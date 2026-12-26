@@ -484,6 +484,9 @@ func stage(m: String, who := "", hour := -1.0) -> void:
 	if list.size() == 1 and first["you"] != Vector3.INF and not women[list[0]].fixed():
 		women[list[0]].face_to(pos)
 		women[list[0]].rotation.y = women[list[0]]._target_yaw
+	if list.size() == 1 and women[list[0]].laid():      # lying, floating, swimming: your eyes are on her face from the start
+		player.attend(women[list[0]], Story.near(women[list[0]]))
+		await wait(0.6)
 	await wait(0.35)
 	ui.fade(false, 0.9)
 

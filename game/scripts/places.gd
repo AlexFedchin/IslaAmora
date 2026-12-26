@@ -202,11 +202,11 @@ func _beach_day() -> void:
 	var o := Vector2(30.5, 70.5)              # the middle of the towels
 	for i in 6:
 		var a := deg_to_rad(-62.0 + i * 25.0)
-		var q := o + Vector2(sin(a), -cos(a)) * 3.4 + Vector2(0, 1.0)
-		var yaw := rad_to_deg(-a) + 180.0      # feet towards the middle and the sea
+		var q := o + Vector2(sin(a), -cos(a)) * 4.0 + Vector2(0, 1.4)
+		var yaw := rad_to_deg(-a) + 180.0 + 48.0      # a fan, turned aside: from the middle you see faces and shoulders, not feet
 		towel(g(q.x, q.y, 0.01), yaw, c[i], cream)
 		mark("towel%d" % i, g(q.x, q.y, 0.03), yaw, ["lean-hands", "hug-knees", "sun-recline", "sun-side", "lean-hands", "sun-front"][i], Vector3.INF, sw.merged({"seat": 0.95}))
-	mark("towel_you", g(o.x + 0.2, o.y + 1.6), 0, "idle-subtle", Vector3.INF, {"seat": 0.95})
+	mark("towel_you", g(o.x + 0.1, o.y + 0.5), 0, "idle-subtle", Vector3.INF, {"seat": 0.95})
 	for i in 2:
 		put("parasol", g(o.x - 2.4 + i * 4.8, o.y - 3.6, -0.05), 40 * i, {"slim": 0.12, "size": 2.5})
 	put("coolbox", g(o.x + 0.9, o.y - 3.4), 15, {"flat": true})

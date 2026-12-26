@@ -183,7 +183,7 @@ func _say(n: Dictionary) -> void:
 	if w and w.visible:
 		if speaking != who:
 			speaking = who
-			Game.player.attend(w, 42.0)
+			Game.player.attend(w, near(w))
 		w.face = mood_of(n["how"], w.face)
 		w.talking = true
 		if randf() < 0.45 and text.length() > 40 and w.speed < 0.1 and w.stand_clip in ["idle-subtle", "idle-a", "idle-listening", "idle-foldarms", "idle-talking"]:
@@ -194,6 +194,10 @@ func _say(n: Dictionary) -> void:
 	if w:
 		w.talking = false
 	Voice.stop()
+
+## How narrow the view of her is. In and over the water it is her face you see, not what is under the surface.
+static func near(w: Woman) -> float:
+	return 27.0 if w.swimming or w.stand_clip in ["swim-idle", "water-stand", "float-back"] else (34.0 if w.fixed() and w.stand_clip != "meditate" and not w.stand_clip.begins_with("sitting") else 42.0)
 
 ## The face that goes with a stage direction.
 static func mood_of(how: String, now: String) -> String:
@@ -276,6 +280,7 @@ func _do(a: PackedStringArray) -> void:
 			speaking = ""
 			Game.player.attend(Vector3(float(a[1]), float(a[2]), float(a[3])), float(a[4]) if a.size() > 4 else 55.0)
 		"scene":                         # scene mark who,who [hour]: everyone goes there, through black
+			speaking = ""                  # whoever speaks next is looked at anew
 			await Game.stage(a[1], a[2] if a.size() > 2 else "", float(a[3]) if a.size() > 3 else -1.0)
 		"put":                           # put who mark
 			Game.put_at(a[1], a[2])

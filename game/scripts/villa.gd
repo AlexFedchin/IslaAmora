@@ -166,7 +166,7 @@ func _poolside() -> void:
 	mark("party0", Vector3(-0.8, F - 0.01, 9.10), 180, "sit-rim", Vector3.INF, sw)
 	mark("party1", Vector3(-13.4 + 11.6, F - 0.01, 9.10), 180, "sit-rim", Vector3.INF, sw)
 	mark("party2", Vector3(-0.6, F + 0.36, 7.25), 180, "sun-recline", Vector3.INF, sw)
-	mark("party3", Vector3(-2.35, F, 7.7), 160, "hip-stand", Vector3.INF, sw)
+	mark("party3", Vector3(-3.3, F, 8.75), 120, "hip-stand", Vector3.INF, sw)
 	mark("party4", Vector3(-4.0, F + 0.36, 7.25), 180, "sun-recline", Vector3.INF, sw)
 	mark("party5", Vector3(-1.4, W - 1.36, 10.9), -35, "swim-idle", Vector3.INF, sw)
 	mark("party_you", Vector3(1.9, F, 8.4), 82, "idle-subtle")

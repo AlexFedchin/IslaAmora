@@ -384,7 +384,11 @@ func set_hour(h: float) -> void:
 	sky_m.set_shader_parameter("glow", f.call(9) * gloom)
 	sky_m.set_shader_parameter("shower", shower)
 	sky_m.set_shader_parameter("energy", f.call(7))
-	env.ambient_light_energy = lerpf(0.95, 1.5, night) * lerpf(1.0, 0.75, storm)
+	env.ambient_light_energy = lerpf(0.80, 1.5, night) * lerpf(1.0, 0.85, storm)
+	env.adjustment_contrast = lerpf(1.13, 1.04, night)          # AgX is soft: full daylight wants more
+	env.adjustment_saturation = lerpf(1.22, 1.12, night)
+	if Game.ui:
+		(Game.ui.vignette.material as ShaderMaterial).set_shader_parameter("amount", lerpf(0.13, 0.28, night))
 	env.ambient_light_color = Color(0.86, 0.84, 0.80).lerp((c.call(4) as Color).linear_to_srgb(), 0.35).lerp(Color(0.17, 0.22, 0.40), night)
 	var rim: Color = (c.call(4) as Color).lerp(grey, storm)
 	env.fog_light_color = rim.lerp(c.call(3), 0.45).linear_to_srgb()

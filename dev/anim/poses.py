@@ -95,7 +95,7 @@ def _(p):
 def _(p):
     k = S(p); return dict(up=V(0, 1, .42), front=V(0, .42, -1), spine=(-3,), chest=(-7 + S(p, 2),), neck=(6,), head=(8, 7 * S(p, 1, .2), 5),
         handL=(V(-.27, -.09, .38), V(-.4, .1, 1), V(-.3, -.12, 1), V(0, -1, -.1)), handR=(V(.27, -.09, .38), V(.4, .1, 1), V(.3, -.12, 1), V(0, -1, -.1)),
-        footL=(V(-.02, -.05, -.93), V(-.1, 1, 0)), pointL=38, footR=(V(.12, -.06, -.50), V(.04 + .06 * k, 1, 0)), soleR=(V(.05, -.1, -1), V(0, 1, -.1)))
+        footL=(V(-.02, -.05, -.93), V(-.1, 1, 0)), pointL=38, footR=(V(.03, -.06, -.54), V(-.42 + .05 * k, 1, 0)), soleR=(V(-.12, -.1, -1), V(0, 1, -.1)))
 
 @pose("hug-knees", 8)
 def _(p):
@@ -119,13 +119,35 @@ def _(p):
 def _(p):
     a, b, k = S(p), S(p, 1, .45), S(p, 1, .1); return dict(at=.115, up=V(0, 1, .06), front=V(0, .06, -1), spine=(3,), chest=(3 + S(p, 2),), neck=(4,), head=(4, 8 * k, 4),
         handL=(V(-.30, -.095, .04), V(-.5, .1, 1), V(-.3, -.1, -1), V(0, -1, 0)), handR=(V(.30, -.095, .04), V(.5, .1, 1), V(.3, -.1, -1), V(0, -1, 0)),
-        footL=(V(-.10, -.50 + .02 * a, -.40 - .09 * a), V(-.05, .4, -1)), pointL=25, footR=(V(.10, -.50 + .02 * b, -.40 - .09 * b), V(.05, .4, -1)), pointR=25)
+        footL=(V(-.02, -.50 + .02 * a, -.40 - .09 * a), V(.14, .4, -1)), pointL=25, footR=(V(.09, -.50 + .02 * b, -.40 - .09 * b), V(-.10, .4, -1)), pointR=25)
 
 @pose("hip-stand", 7)            # the weight on her right leg, a hand on her hip
 def _(p):
     k = S(p); return dict(up=V(-.10 - .008 * k, 1, 0), front=V(.04, 0, -1), spine=(-1, 0, -4), chest=(1 + S(p, 2), 4, -5), neck=(3,), head=(1, 4 * k, 5), ignore=(),
         handR=(V(.225, .05, -.02), V(1, .1, .55), V(-.45, -.35, -.8), V(-1, 0, .2)), handL=(V(-.27, -.08, -.10 + .01 * k), V(-.3, .1, 1), V(-.05, -1, -.25), V(1, 0, 0)),
         footR=(V(.055, -.915, .02), V(.1, 0, -1)), soleR=(V(.18, 0, -1), UP), footL=(V(-.15, -.905, -.10), V(-.25, 0, -1)), soleL=(V(-.40, -.03, -1), UP))
+
+FEET = dict(footL=(V(-.13, -.905, -.07), V(-.2, 0, -1)), soleL=(V(-.32, 0, -1), UP), footR=(V(.075, -.912, .02), V(.1, 0, -1)), soleR=(V(.16, 0, -1), UP))
+OTHER = dict(footL=(V(-.075, -.912, .02), V(-.1, 0, -1)), soleL=(V(-.16, 0, -1), UP), footR=(V(.14, -.905, -.08), V(.2, 0, -1)), soleR=(V(.34, 0, -1), UP))
+@pose("hip-easy", 8)             # both arms down, the weight on her left leg
+def _(p):
+    k = S(p); return dict(OTHER, up=V(.07 + .01 * k, 1, 0), front=V(-.03, 0, -1), spine=(-1, 0, 3), chest=(1 + S(p, 2), -3, 4), neck=(3,), head=(1, 5 * S(p, 1, .3), -4),
+        handL=(V(-.30, -.08, -.05 + .01 * k), V(-.3, .1, 1), V(-.02, -1, -.22), V(1, 0, 0)), handR=(V(.31, -.08, -.03 + .01 * k), V(.3, .1, 1), V(.02, -1, -.15), V(-1, 0, 0)))
+
+@pose("hip-clasp", 8)            # her hands together in front of her
+def _(p):
+    k = S(p); return dict(FEET, up=V(-.06 - .008 * k, 1, 0), front=V(.02, 0, -1), spine=(0, 0, -2), chest=(1 + S(p, 2), 2, -4), neck=(3,), head=(2, 4 * k, 5),
+        handL=(V(-.045, .0, -.30), V(-1, -.2, .45), V(.62, -.75, -.12), V(.1, .1, 1)), handR=(V(.045, .01, -.33), V(1, -.2, .45), V(-.62, -.75, -.05), V(-.1, .1, 1)))
+
+@pose("hip-behind", 5)           # her hands behind her back, swaying a little
+def _(p):
+    k = S(p); return dict(FEET, up=V(-.03 - .03 * k, 1, .01), front=V(.05 * k, 0, -1), spine=(-2, 0, 1.5 * k), chest=(-2 + S(p, 2), 4 * k, 2.5 * k), neck=(4,), head=(3, -4 * k, 6),
+        handL=(V(-.05, .03, .20), V(-1, .1, .35), V(.6, -.75, .1), V(-.1, 0, 1)), handR=(V(.05, .05, .225), V(1, .1, .35), V(-.6, -.75, .1), V(.1, 0, 1)))
+
+@pose("hip-elbow", 9)            # her right hand holds her left elbow
+def _(p):
+    k = S(p); return dict(OTHER, up=V(.05 + .008 * k, 1, 0), front=V(-.02, 0, -1), spine=(1, 0, 2), chest=(2 + S(p, 2), 0, 3), neck=(3,), head=(4, 5 * k, -7),
+        handL=(V(-.30, -.08, -.10), V(-.4, .1, 1), V(-.02, -1, -.2), V(1, 0, .1)), handR=(V(-.11, .19, -.22), V(1, -.8, -.3), V(-1, .05, .32), V(-.25, -.1, 1)))
 
 @pose("water-stand", 6)          # up to the waist: the hands play on the surface
 def _(p):
@@ -142,9 +164,9 @@ def _(p):
 
 @pose("hair", 3.2)               # a hand through her wet hair (once)
 def _(p):
-    q = np.sin(np.pi * np.clip(p, 0, 1)) ** 1.2; low, top = V(.27, -.06, -.06), V(.14, .86, -.02 + .14 * np.clip(p * 1.6 - .5, 0, 1))
+    q = np.sin(np.pi * np.clip(p, 0, 1)) ** 1.2; low, top = V(.27, -.06, -.06), V(.14, .86, -.02 + .14 * np.clip(p * 1.6 - .5, 0, 1)); t = np.radians(-80 + 205 * q)
     return dict(up=V(-.03, 1, 0), front=FWD, chest=(1 - 3 * q, 0, -3 * q), neck=(2,), head=(-5 * q, -10 * q, -8 * q),
-        handR=(low * (1 - q) + top * q + V(.24, 0, -.10) * np.sin(np.pi * q) * .8, V(1, -.2 + .5 * q, -.1), unit(V(.05, -1, -.2) * (1 - q) + V(-.55, .45, .75) * q), unit(V(-1, 0, 0) * (1 - q) + V(-.6, -.8, .1) * q)),
+        handR=(low * (1 - q) + top * q + V(.24, 0, -.10) * np.sin(np.pi * q) * .8, V(1, -.2 + .5 * q, -.1), unit(V(-.35 * q, np.sin(t), -np.cos(t))), unit(V(-1, 0, 0) * (1 - q) + V(-.45 * q, np.cos(t) * q, np.sin(t) * q))),
         handL=(V(-.27, -.08, -.06), V(-.3, .1, 1), V(-.05, -1, -.2), V(1, 0, 0)),
         footL=(V(-.11, -.905, -.05), V(-.2, 0, -1)), soleL=(V(-.25, 0, -1), UP), footR=(V(.10, -.905, .03), V(.1, 0, -1)), soleR=(V(.15, 0, -1), UP))
 

@@ -46,7 +46,31 @@ func _add(n: String, c: Vector3, radius: float, speed: float, kind: String) -> v
 				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 				mi.set_surface_override_material(i, m)
 		mi.visibility_range_end = {"air": 220.0, "flit": 30.0, "swim": 60.0, "crab": 30.0}[kind]
+	if kind == "swim":
+		c.y = _under(a, c)
 	flock.append([a, c, radius, speed, randf() * TAU, kind, randf() * 10.0])
+
+## A school is taller than some water is deep: how high and low it swims in its own animation, then small enough and deep enough. Returns the height for it.
+func _under(a: Node3D, c: Vector3) -> float:
+	var top := -INF
+	var low := INF
+	for p: AnimationPlayer in a.find_children("*", "AnimationPlayer", true, false):
+		var n := p.get_animation_list()
+		for i in 10 if n.size() else 0:
+			p.seek(p.get_animation(n[0]).length * i / 10.0, true)
+			for sk: Skeleton3D in a.find_children("*", "Skeleton3D", true, false):
+				for b in sk.get_bone_count():
+					var y := (sk.global_transform * sk.get_bone_global_pose(b).origin).y - a.global_position.y
+					top = maxf(top, y)
+					low = minf(low, y)
+	if top < low:
+		return c.y
+	var face := 9.55 if c.y > 5.0 else 0.0
+	var bed := w.height(c.x, c.z)
+	var room := maxf(0.8, face - bed - 0.9)
+	var k := minf(1.0, room / maxf(0.1, top - low + 0.3))
+	a.scale *= k
+	return maxf(minf(c.y, face - 0.55 - top * k), bed + 0.25 - low * k)
 
 func _play(a: Node3D) -> void:
 	for p: AnimationPlayer in a.find_children("*", "AnimationPlayer", true, false):

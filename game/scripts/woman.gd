@@ -253,6 +253,34 @@ func stand(clip: String) -> void:
 func act(clip: String, o := {}) -> void:
 	motion.act(clip, o)
 
+## How each of them stands when nothing else is asked of her, walks, and what she does with her hands now and then.
+const WAYS := {
+	"marisol": {"stand": ["hip-behind", "hip-stand", "idle-subtle", "hip-easy"], "every": 9.0, "walk": "walk-happy", "pace": 1.12, "now": ["hair", "idle-shakeoff"]},
+	"freya": {"stand": ["hip-clasp", "hip-elbow", "idle-subtle"], "every": 12.0, "walk": "walk-female", "pace": 1.06, "now": ["idle-talking"]},
+	"scarlett": {"stand": ["idle-foldarms", "hip-easy", "hip-stand"], "every": 20.0, "walk": "walk-relaxed", "pace": 0.92, "now": ["hair"]},
+	"naomi": {"stand": ["hip-easy", "hip-elbow", "hip-stand"], "every": 18.0, "walk": "walk-female", "pace": 0.86, "now": ["hair"]},
+	"isadora": {"stand": ["hip-stand", "hip-clasp", "idle-foldarms"], "every": 16.0, "walk": "walk-female", "pace": 0.98, "now": []},
+	"bianca": {"stand": ["hip-behind", "hip-stand", "hip-easy", "idle-a"], "every": 6.5, "walk": "walk-happy", "pace": 1.16, "now": ["hair", "idle-shakeoff"]},
+}
+var _way := ""
+var _way_left := 0.0
+var _now_left := randf_range(12.0, 50.0)
+func _own_way(dt: float) -> String:
+	var ways: Dictionary = WAYS.get(id, {})
+	if ways.is_empty():
+		return "idle-subtle"
+	_way_left -= dt
+	if _way == "" or (_way_left <= 0.0 and motion.acting() == ""):
+		var list: Array = ways["stand"].filter(func(c: String) -> bool: return c != _way and motion.has(c))
+		_way = ways["stand"][0] if _way == "" or randf() < 0.3 and _way != ways["stand"][0] else list.pick_random()      # the first one is what you know her by
+		_way_left = float(ways["every"]) * randf_range(0.7, 1.5)
+	_now_left -= dt
+	if _now_left <= 0.0 and not talking and motion.acting() == "":
+		_now_left = randf_range(25.0, 70.0)
+		if not ways["now"].is_empty():
+			motion.act((ways["now"] as Array).pick_random(), {"only": UPPER, "in": 0.5, "out": 0.6, "weight": 0.95})
+	return _way
+
 const UPPER := ["spine", "chest", "neck", "head", "armL", "armR", "foreL", "foreR", "handL", "handR"]
 func gesture(clip: String) -> void:
 	if motion.has(clip) and motion.acting() == "":
@@ -261,7 +289,7 @@ func gesture(clip: String) -> void:
 func go(path: Array[Vector3], then := Callable(), pace := 1.15) -> void:
 	walk_path = path
 	arrive = then
-	_pace = pace
+	_pace = pace * float(WAYS.get(id, {"pace": 1.0})["pace"])
 
 func face_to(p: Vector3) -> void:
 	var d := p - global_position
@@ -355,14 +383,16 @@ func animate(dt: float) -> void:
 	elif swimming:
 		motion.idle("swim-idle")
 	elif speed > 0.12:
-		motion.go(["walk-female", "jog"] if id != "marisol" else ["walk-happy", "jog"], speed)
+		motion.go([WAYS.get(id, {"walk": "walk-female"})["walk"], "jog"], speed)
+	elif stand_clip == "idle-subtle":
+		motion.idle(_own_way(dt))
 	else:
-		motion.idle(stand_clip)
+		motion.idle(stand_clip if stand_clip != "sitting-idle" or not talking else "sitting-talking")
 	_gaze(dt)
 	var br := sin(_t * 1.35) * 0.012
 	motion.twist["chest"] = Quaternion(Vector3.RIGHT, br)
 	# the clips were made for a broader body: arms in, legs together
-	if not ((laid() or swimming) and speed <= 0.12) and not swimming and not stand_clip.begins_with("sit") and not stand_clip.begins_with("medit"):
+	if not ((laid(motion.clip) or swimming) and speed <= 0.12) and not swimming and not stand_clip.begins_with("sit") and not stand_clip.begins_with("medit"):
 		_easy = lerpf(_easy, 0.35 if speed > 0.12 or stand_clip.begins_with("dance") or stand_clip in ["guitar-playing", "idle-rail"] else 1.0, 1.0 - exp(-dt * 4.0))
 	else:
 		_easy = lerpf(_easy, 0.0, 1.0 - exp(-dt * 4.0))
@@ -388,7 +418,7 @@ func eye_point() -> Vector3:
 
 ## Lying, sitting or in the water: she turns her head, not her body.
 func fixed() -> bool:
-	return speed < 0.1 and (stand_clip.begins_with("sit") or stand_clip == "meditate" or (laid() and stand_clip not in ["hip-stand", "water-stand", "sunscreen", "swim-idle"]))
+	return speed < 0.1 and (stand_clip.begins_with("sit") or stand_clip == "meditate" or (laid() and not stand_clip.begins_with("hip-") and stand_clip not in ["water-stand", "sunscreen", "swim-idle"]))
 
 func head_point() -> Vector3:
 	return skel.global_transform * skel.get_bone_global_pose(_bone["head"]).origin

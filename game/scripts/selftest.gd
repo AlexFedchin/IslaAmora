@@ -30,8 +30,13 @@ func frames(n: int) -> void:
 		await get_tree().process_frame
 
 func snap(folder: String, n: String) -> void:
+	var bare := "--bare" in OS.get_cmdline_user_args()          # without captions and buttons
+	if bare:
+		Game.ui.root.modulate.a = 0.0
+	await get_tree().process_frame
 	await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_jpg(folder + "/" + n + ".jpg", 0.9)
+	Game.ui.root.modulate.a = 1.0
 	print("[shot] ", n)
 
 ## Walk every path both ways with the real controls, then up to everything that can be used (--fixed-fps 60 makes it quick).

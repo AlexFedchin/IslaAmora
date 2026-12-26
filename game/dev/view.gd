@@ -1,5 +1,5 @@
 extends Node3D
-## Pictures of places. python dev/hidden.py engine:res://dev/view.tscn --out=<folder> [--only=a,b]
+## Pictures of places. python dev/hidden.py engine:res://dev/view.tscn --out=<folder> [--only=a,b] [--hours=7,12,21]: the same place at these hours
 ## View: from x,y,z looking at x,y,z, hour, storm. y is above the ground unless it starts with =.
 
 const VIEWS := {
@@ -42,11 +42,14 @@ const VIEWS := {
 func _ready() -> void:
 	var out := ""
 	var only := []
+	var hours := []
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out = a.substr(6)
 		if a.begins_with("--only="):
 			only = Array(a.substr(7).split(","))
+		if a.begins_with("--hours="):
+			hours = Array(a.substr(8).split(","))
 	DirAccess.make_dir_recursive_absolute(out)
 	var t0 := Time.get_ticks_msec()
 	var w := World.new()
@@ -59,10 +62,17 @@ func _ready() -> void:
 	cam.make_current()
 	await w.build()
 	print("built in ", Time.get_ticks_msec() - t0, " ms")
+	var list := []
 	for n in VIEWS:
 		if only.size() and not only.has(n):
 			continue
-		var v: Array = VIEWS[n]
+		if hours.is_empty():
+			list.append([n, VIEWS[n]])
+		for h: String in hours:
+			list.append(["%s_%s" % [n, h], [VIEWS[n][0], VIEWS[n][1], float(h), VIEWS[n][3]]])
+	for l: Array in list:
+		var n: String = l[0]
+		var v: Array = l[1]
 		cam.position = _at(w, v[0])
 		cam.look_at(_at(w, v[1]))
 		w.set_storm(v[3], true)

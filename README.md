@@ -36,7 +36,7 @@ You need a graphics card with Vulkan. It runs at 1080p "High" on an RTX 3070 Ti;
 | E | talk, use, pick up |
 | 1-9 or click | choose an answer |
 | Tab | phone: hearts, map, journal, messages, photos, bag |
-| P | take a picture |
+| P | stop time and take a picture |
 | Esc | pause |
 
 ## Build the .exe

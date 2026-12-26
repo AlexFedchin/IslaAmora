@@ -308,7 +308,7 @@ func pause() -> void:
 	if not Game.mode in ["play", "talk"] or not _stack.is_empty():
 		return
 	_from = Game.mode
-	var scene := _from == "talk"          # in the middle of a scene there is nothing to save or load
+	var scene: bool = _from == "talk" or Game.player.riding or not Game.heat.searching.is_empty()          # in the middle of a scene there is nothing to save or load
 	Game.set_mode("menu")
 	get_tree().paused = true
 	var c := _screen()

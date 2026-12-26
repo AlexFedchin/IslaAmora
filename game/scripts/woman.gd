@@ -124,6 +124,9 @@ func wear(what: String) -> void:
 		if n.begins_with("day_") or n.begins_with("eve_") or n.begins_with("swim_") or n.begins_with("body_"):
 			(_parts[n] as Node3D).visible = n.begins_with(what + "_") or n.begins_with("body_" + what)
 
+## Put-up hair that shone blue and came in grey and black strips: drawn by hair.gdshader, in this colour. The others keep what they came with.
+const HAIR := {"bianca": {"own": Color(0.046, 0.030, 0.023), "even": 1.0}, "isadora": {"own": Color(0.040, 0.027, 0.022), "even": 0.95}}
+var _hairs: Array[ShaderMaterial] = []
 func _dress(mi: MeshInstance3D, s: int) -> void:
 	var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
 	if m == null:
@@ -149,6 +152,23 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		m.rim_enabled = true
 		m.rim = 0.03            # more draws a pale line along the jaw
 		m.rim_tint = 0.7
+	elif part == "hair" and HAIR.has(id) and not "angled" in n:           # (that one is the brows)
+		var core := ShaderMaterial.new()
+		core.shader = load("res://shaders/hair.gdshader")
+		var ends := ShaderMaterial.new()
+		ends.shader = load("res://shaders/hair_soft.gdshader")
+		var h: Dictionary = HAIR.get(id, {})
+		for q: ShaderMaterial in [core, ends]:
+			q.set_shader_parameter("albedo", m.albedo_texture)
+			q.set_shader_parameter("tint", m.albedo_color)
+			q.set_shader_parameter("own", h.get("own", Color(0.05, 0.035, 0.028)))
+			q.set_shader_parameter("even", h.get("even", 0.0))
+			q.set_shader_parameter("shine", h.get("shine", Color(0.9, 0.75, 0.6)))
+			q.set_shader_parameter("flat_", 1.0 if "scalp" in n or "cap" in n else 0.0)
+			_hairs.append(q)
+		core.next_pass = ends
+		mi.set_surface_override_material(s, core)
+		return
 	elif part == "hair":
 		m.metallic = 0.0
 		m.metallic_texture = null
@@ -257,6 +277,8 @@ func _soak(dt: float) -> void:
 	if absf(wet - _wet_now) < 0.02:
 		return
 	_wet_now = wet
+	for q in _hairs:
+		q.set_shader_parameter("wet", wet)
 	for q in _mats:
 		var m: BaseMaterial3D = q[0]
 		match q[1]:
@@ -474,6 +496,11 @@ func animate(dt: float) -> void:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
 	_face(dt)
+	if _hairs.size() and close and motion.x.has("head"):      # its light goes round the head, not over each strip by itself
+		var mid := skel.global_transform * ((motion.x["head"] as Transform3D) * ((_rest["head"] as Vector3) + Vector3(0, 0.09, 0.02)))
+		for q in _hairs:
+			q.set_shader_parameter("mid", mid)
+			q.set_shader_parameter("rounded", 0.75)
 
 ## Lying and sitting on the ground: the clips' bodies are thicker than theirs (dev/audit.gd measures what is left).
 const SETTLE := {"lean-hands": -0.035, "hug-knees": -0.035, "sun-front": -0.035, "sun-back": -0.03, "meditate": -0.03}

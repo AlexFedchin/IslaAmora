@@ -262,20 +262,31 @@ func _walk(dt: float) -> void:
 		_next = 1.6
 	if _next > 0.0:
 		return
-	_next = 0.45
+	_next = 0.25
 	var side := Basis(Vector3.UP, p.yaw) * Vector3(0.95, 0, -0.25)
 	if _met and d < 1.7 and Vector2(p.velocity.x, p.velocity.z).length() < 0.4:      # you stand, so she stands, and looks at you
 		w.walk_path.clear()
 		w.face_to(p.global_position)
 		w.look_at_me = p.cam
 		return
-	var goal := p.global_position + (side if _met else Vector3.ZERO)
+	var goal := p.global_position + (side + Vector3(p.velocity.x, 0, p.velocity.z) * 1.1 if _met else Vector3.ZERO)      # where you will be, or she is always late
 	var path: Array[Vector3] = [goal]
-	if d > 9.0 or absf(goal.y - w.global_position.y) > 1.2:
+	if d > 5.0 and not _clear(w.global_position, goal):          # round the houses; for a while, or she'd turn back to the first corner each time
 		path = Game.route(w.global_position, goal)
-	w.go(path, Callable(), 1.15 if d < 2.4 else (2.0 if d < 6.0 else 2.9))
+		_next = 3.0
+	w.go(path, Callable(), clampf(Vector2(p.velocity.x, p.velocity.z).length() + (w.global_position.distance_to(goal) - 0.4) * 0.7, 1.0, 4.4) if _met else clampf(0.9 + d * 0.22, 1.2, 3.0))
 	if d < 5.0:
 		w.look_at_me = p.cam
+
+func _clear(a: Vector3, b: Vector3) -> bool:
+	if absf(a.y - b.y) > 1.2 or a.distance_to(b) > 25.0:
+		return false
+	for i in 6:                                      # not through the sea, or down a bank
+		var p := a.lerp(b, i / 5.0)
+		if Game.world.height(p.x, p.z) < 0.15:
+			return false
+	var q := PhysicsRayQueryParameters3D.create(a + Vector3(0, 0.6, 0), b + Vector3(0, 0.6, 0), 1)
+	return Game.world.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 # --------------------------------------------------------------- a knock at night
 func knock() -> void:
@@ -431,7 +442,7 @@ func lean(id: String, sure := false) -> bool:
 		w.look_at_me = mouth if k > 0.3 and fmod(t, 2.6) < 1.0 else p.cam
 		if d <= 0.79:                      # and now she does
 			break
-		if not sure and (Input.is_action_just_pressed("back") or idle > 9.0):
+		if not sure and (Input.is_action_pressed("back") or idle > 9.0):
 			out = false
 			break
 		if sure and idle > 7.0:

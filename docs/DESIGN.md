@@ -20,7 +20,7 @@ Teasing, sensual, romantic. Everyone is an adult (26-34, said in the game). Clot
 You got an unsigned invitation. The villa is to be sold on day 7. Lucia, who built the first house here in 1961, loved the lighthouse keeper; seven of her letters are hidden on the island. Found together they tell where the lighthouse keeper left the deed to the bay, and who invited you. With all seven the villa can be saved.
 
 ## Days
-1 Arrival, welcome toast. 2 Pool party, free evening. 3 Beach day, then the bonfire and Never Have I Ever. 4 Free day, meteor shower. 5 Salsa night. 6 Storm, power cut, candlelight with whoever is closest. 7 A last swim, Lantern Night and the ending.
+1 Arrival, welcome toast. 2 Pool party, free evening. 3 Beach day, then the bonfire and Never Have I Ever. 4 Free day, meteor shower. 5 Salsa night. 6 Storm, power cut, the search, candlelight with whoever is closest. 7 A last swim, Lantern Night and the ending.
 After salsa night, whoever is closest has a quiet scene of her own with you.
 The clock runs from 08:00 to 02:00, one game hour is 45 s; it stops while you talk. Sleep in your bed to end the day.
 
@@ -34,7 +34,26 @@ Each has her own way of standing and walking, her own face at rest and her own h
 - Affection 0-100 per woman, five hearts (every 20). A heart only fills after its **heart scene**: 1 first talk, 2 spark, 3 date, 4 secret, 5 kiss. Each has a place and a time of day; the phone tells you.
 - Choices are tagged **Fire** (bold), **Heart** (sincere), **Wit** (teasing). Using one raises that charm; higher charm opens gold choices.
 - Daily talk, one flirt a day per woman at full value, gifts (each has loves), minigames together.
-- **The Look:** in some scenes you hold her gaze; heartbeat, breath, focus.
+- **The Look:** you hold her gaze in three beats; at the second she looks at your mouth and says something to make you break. Scenes ask for it, and so can you, with anyone at two hearts.
+- **The kiss:** the last few centimetres are yours. Hold to lean in; she comes the rest of the way. Step back and nothing is lost.
+- The closer her face, the quieter the island: heartbeat, breath, vibration. You hold hands, and put a strand of hair behind her ear.
+
+## Risk
+Nothing is ever labelled as the wrong answer. You read it in her face.
+- From day 2 each of them has a **mood** a day (open, guarded, tender, restless). It shows in her resting face and in one line over the answers. In small talk a line of the wrong kind that day misses: her own reply, a little less affection. So does a bold line too early, unless she likes boldness. Gold lines never miss, and gold is rare (charm 10, 13 and 20).
+- Some answers have a **clock**. Saying nothing is an answer too. (Settings > Game turns the clocks off.)
+- **They know:** if you are close to two or more, Bianca talks on salsa night, and in the storm the one with you asks. Honesty never costs much; choosing one cools the others; a lie found out closes her lantern until you put it right.
+- Days 3 to 5: when two are waiting for you, there is time for **one of them**. The other writes the next morning.
+- **Bets** on every minigame; best scores stay between weeks.
+
+## She has a will of her own
+Once a day someone with two hearts walks up to you and comes along for a while. Now and then somebody knocks at night (she comes to talk, and goes again). Late in the evening they text, and wait for an answer.
+
+## Doing
+The **jet ski** goes round the island past twelve buoys, alone or with somebody holding on. In the **storm** someone is missing: you go out with a torch and find her. **P** stops time: walk round the picture, choose the light, ask her to pose; Naomi tells you what she thinks of it.
+
+## Coming back
+Memories & Endings shows every moment each of them has; the ones you have never seen are dark. In a new week, the one you lit the last lantern with half remembers you.
 
 ## Minigames
 The Look, Dance (rhythm, dance_1-3), Cocktails (Bianca), Photo safari (Naomi), Stars (Freya, telescope), Song (Scarlett, repeat the melody), Shells and letters to find.

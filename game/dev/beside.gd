@@ -68,6 +68,14 @@ const VIEWS := {
 	"f_isadora_flirt": {"people": [["isadora", "day", "idle-foldarms", "flirt"]], "hour": 10.0, "fov": 17, "close": "isadora"},
 	"f_bianca_grin": {"people": [["bianca", "day", "idle-foldarms", "grin"]], "hour": 10.0, "fov": 17, "close": "bianca"},
 	"f_speak": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "freya", "say": 1.0},
+	# hair, 26 December: h_
+	"h_bianca": {"people": [["bianca", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 21, "close": "bianca"},
+	"h_isadora": {"people": [["isadora", "eve", "idle-foldarms", "smile"]], "hour": 18.0, "fov": 21, "close": "isadora"},
+	"h_isadora_noon": {"people": [["isadora", "day", "idle-foldarms", "flirt"]], "hour": 10.0, "fov": 21, "close": "isadora"},
+	"h_marisol": {"people": [["marisol", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 21, "close": "marisol"},
+	"h_freya": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 21, "close": "freya"},
+	"h_scarlett": {"people": [["scarlett", "day", "idle-foldarms", "smirk"]], "hour": 10.0, "fov": 21, "close": "scarlett"},
+	"h_naomi": {"people": [["naomi", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 21, "close": "naomi"},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 var w: World

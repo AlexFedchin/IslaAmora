@@ -183,6 +183,7 @@ func new_game() -> void:
 func enter(first: bool) -> void:
 	await ui.fade(true, 1.2)
 	_marks()
+	heat.beside = ""
 	set_hour(s["hour"])
 	world.set_storm(0.0, true)
 	world.power = true
@@ -1019,6 +1020,7 @@ class LookRing extends Control:
 		draw_arc(m, 150.0, -PI / 2, -PI / 2 + TAU * clampf(value, 0.0, 1.0), 96, Kit.HEART, 5.0, true)
 		draw_circle(m + Vector2(off.x, off.y) * 900.0, 7.0, c)
 		var f := Kit.font("serif_i", 500)
+		draw_multiline_string(f, m + Vector2(-378, 216), line, HORIZONTAL_ALIGNMENT_CENTER, 760, 30, 3, Color(0.05, 0.02, 0.04, 0.8))
 		draw_multiline_string(f, m + Vector2(-380, 214), line, HORIZONTAL_ALIGNMENT_CENTER, 760, 30, 3, Color(Kit.CREAM, 0.86))
 
 ## False: you stayed a breath away.

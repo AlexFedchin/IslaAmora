@@ -254,7 +254,7 @@ func _light(dt: float) -> void:
 	var key := 0.0                         # by day: a soft light from the side, for shape
 	if _look is Woman and w:
 		on = clampf(w.night + w.storm * 0.35, 0.0, 1.0)
-		key = lerpf(0.55, 0.42, on)
+		key = lerpf(0.55 - 0.30 * smoothstep(8.0, 10.0, w.hour) * (1.0 - smoothstep(15.0, 17.0, w.hour)), 0.42, on)
 		var e := (_look as Woman).eye_point()
 		var to := (cam.global_position - e).normalized()
 		_fill[0].global_position = e + to * 0.75 + to.cross(Vector3.UP) * lerpf(0.95, 0.45, on) + Vector3(0, 0.25, 0)
@@ -267,7 +267,7 @@ func _light(dt: float) -> void:
 ## What is in front of you.
 func _aim() -> void:
 	target = {}
-	if not free or _look != null or Game.world == null:
+	if not free or _look != null or Game.world == null or riding or not Game.heat.searching.is_empty():
 		return
 	var from := cam.global_position
 	var fwd := -cam.global_basis.z

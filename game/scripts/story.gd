@@ -250,7 +250,7 @@ func _menu(options: Array) -> void:
 	if o["tag"] in ["fire", "heart", "wit"]:
 		Game.add_charm(o["tag"], 2 if o["need"] > 0 else 1)
 	var who := speaking
-	_scale = Game.heat.landing(who, o["tag"], o["need"] > 0, trace.back(), _simple(o["body"]))
+	_scale = Game.heat.landing(who, o["tag"], o["need"] > 0, "" if trace.is_empty() else str(trace.back()), _simple(o["body"]))
 	_scale_for = who
 	if _scale <= 0.0:                     # not today, or not yet: her own answer instead of the one it was written for
 		_scale = 1.0

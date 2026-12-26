@@ -1,6 +1,6 @@
 extends Node
 ## Plays the minigames and menus with simulated keys and mouse, headless.
-##   APPDATA=<empty folder> godot --headless --path game res://dev/input_test.tscn -- --t=menus|talks|fly|dance|cocktails|photo|stars|song
+##   APPDATA=<empty folder> godot --headless --path game res://dev/input_test.tscn -- --t=menus|talks|fly|heat|dance|cocktails|photo|stars|song
 ## Needs a throwaway APPDATA: it writes saves and settings.
 
 const WHO := {"dance": "marisol", "cocktails": "bianca", "photo": "naomi", "stars": "freya", "song": "scarlett"}
@@ -34,6 +34,8 @@ func _ready() -> void:
 		await talks()
 	elif what == "fly":
 		await fly()
+	elif what == "heat":
+		await heat()
 	else:
 		await minis(what)
 	print("[input] %s: %s" % [what, "FAILED %d %s" % [fails.size(), fails] if fails.size() else "all good"])
@@ -336,6 +338,157 @@ func fly() -> void:
 	await tap(KEY_ENTER)
 	await secs(1.5)
 	check(Game.mode == "play" and Game.player.global_position.distance_to(home) > 30.0 and (Game.player.is_on_floor() or Game.player.swim), "Enter stands you where you flew")
+
+func stick(axis: JoyAxis, v: float) -> void:
+	var e := InputEventJoypadMotion.new()
+	e.axis = axis
+	e.axis_value = v
+	send(e)
+
+func pad(b: JoyButton, down: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = down
+	send(e)
+
+## Leaning in, the clock, photo mode, the jet ski, somebody who comes along: with real keys, and a controller's events.
+func heat() -> void:
+	main.menu.hide_all()
+	Game.fresh()
+	await Game.enter(false)
+	await secs(1.0)
+	Game.s["day"] = 4
+	Game.s["event"] = true
+	for i in Game.IDS:
+		Game.s["hearts"][i] = 3
+		Game.s["aff"][i] = 60
+		Game.s["flags"]["met_" + i] = true
+	Game.set_hour(11.0)
+	# the kiss: lean in, and stay away
+	var w: Woman = Game.women["marisol"]
+	for way in ["lean", "back"]:
+		Game.set_mode("talk")
+		await Game.stage("surf_sea", "marisol", 11.0)
+		Game.player.attend(w, 40.0)
+		await secs(1.0)
+		var got := []
+		var run := func() -> void: got.append(await Game.heat.lean("marisol"))
+		run.call()
+		await secs(1.0)
+		if way == "lean":
+			key(KEY_E, true)
+			await secs(3.0)
+			key(KEY_E, false)
+		else:
+			await tap(KEY_S)
+			await secs(1.0)
+			for i in 12:
+				await tap(KEY_SPACE)
+				await secs(0.5)
+		check(got == [way == "lean"], "leaning in: %s gives %s" % [way, got])
+	# a choice with a clock
+	for way in ["wait", "click"]:
+		var got := []
+		var run := func() -> void: got.append(await Game.ui.choose([{"text": "One"}, {"text": "Two"}], 1.5, "She waits."))
+		run.call()
+		await secs(0.6)
+		if way == "click":
+			await click((Game.ui.choices.get_child(1) as Control).get_global_rect().get_center())
+		await secs(1.6)
+		check(got == [-1 if way == "wait" else 1], "clock: %s gives %s" % [way, got])
+	Game.player.attend(null)
+	Game.set_mode("play")
+	# photo mode
+	Game.player.place(w.global_position - w.global_basis.z * 2.2 + Vector3(0, 0.1, 0))
+	Game.player.face(w.head_point())
+	await secs(0.5)
+	var hour: float = Game.s["hour"]
+	await tap(KEY_P)
+	check(Game.mode == "photo" and get_tree().paused, "P stops time")
+	var before := w.stand_clip
+	await tap(KEY_Q)
+	check(w.stand_clip != before, "Q: she poses (%s)" % w.stand_clip)
+	await tap(KEY_L)
+	check(absf(Game.world.hour - 7.4) < 0.1, "L: another light")
+	key(KEY_D, true)
+	await secs(0.7)
+	key(KEY_D, false)
+	check(PhotoMode.on.cam.global_position.distance_to(PhotoMode.on.home) > 0.4, "D: a step aside")
+	await tap(KEY_SPACE)
+	await secs(0.5)
+	check(Game.s.has("photo") and Game.s["memories"].size() > 0, "Space takes it (%.2f)" % float(Game.s.get("photo", -1.0)))
+	await tap(KEY_ESCAPE)
+	await secs(0.3)
+	check(Game.mode == "play" and not get_tree().paused and w.stand_clip == before and main.menu._stack.is_empty() and absf(Game.world.hour - hour) < 0.3, "Esc: everything as it was")
+	# the jet ski, there and back
+	Game.player.place(Ski.body.global_position + Vector3(0, 0.3, -1.9))
+	Game.player.face(Ski.body.global_position + Vector3(0, 0.8, 0))
+	await secs(0.5)
+	check(str(Game.player.target.get("text", "")) == "Take the jet ski", "the jet ski can be used")
+	await tap(KEY_E)
+	await secs(2.5)
+	check(Ski.on != null and Game.player.riding, "on the jet ski")
+	if Ski.on:
+		var from := Ski.on.pos
+		key(KEY_W, true)
+		await secs(4.0)
+		check(Ski.on.pos.distance_to(from) > 20.0, "W: %.0f m" % Ski.on.pos.distance_to(from))
+		var i := 0
+		while Ski.on.next < 13 and i < 9000 and not Game.heat.book.has("lap"):             # all the way round
+			i += 1
+			var to: Vector3 = Ski.on.ring[Ski.on.next % Ski.N] - Ski.on.pos
+			var a := wrapf(atan2(-to.x, -to.z) - Ski.on.yaw, -PI, PI)
+			key(KEY_A, a > 0.12)
+			key(KEY_D, a < -0.12)
+			await get_tree().physics_frame
+		for k in [KEY_W, KEY_A, KEY_D]:
+			key(k, false)
+		check(Game.heat.book.get("lap", 0.0) > 0.0, "round the island in %.0f s (now at %s, next %d %s, %.1f m/s)" % [Ski.on.t, Ski.on.pos.snappedf(1), Ski.on.next, Ski.on.ring, Ski.on.speed])
+		await tap(KEY_E)
+		await secs(2.5)
+		check(Ski.on == null and not Game.player.riding and Game.mode == "play" and Game.player.seated == 0.0, "E: back on the beach")
+		await secs(1.0)
+		check(Game.player.is_on_floor(), "standing on the sand")
+	# she comes to you
+	Game.put_at("naomi", "surf_sea")
+	var n: Woman = Game.women["naomi"]
+	Game.player.place(n.global_position + Vector3(-14, 0.3, 0))
+	Game.heat.come("naomi")
+	await secs(12.0)
+	check(Game.heat._met and n.global_position.distance_to(Game.player.global_position) < 2.8, "Naomi came (%.1f m)" % n.global_position.distance_to(Game.player.global_position))
+	Game.player.yaw = PI * 0.5
+	key(KEY_W, true)
+	await secs(4.0)
+	key(KEY_W, false)
+	await secs(2.0)
+	check(n.global_position.distance_to(Game.player.global_position) < 4.0, "and walks along (%.1f m)" % n.global_position.distance_to(Game.player.global_position))
+	Game.heat.leave()
+	# a controller: the left stick walks, A leans in
+	var at := Game.player.global_position
+	stick(JOY_AXIS_LEFT_Y, -1.0)
+	await secs(1.0)
+	stick(JOY_AXIS_LEFT_Y, 0.0)
+	check(Game.player.global_position.distance_to(at) > 1.0 and Pad.used and Pad.key("E") == "A", "the left stick walks, and the hints say A")
+	# a text, answered
+	Game.message("bianca", Game.heat._first("mail_t_bianca_1"))
+	Game.s["messages"][-1]["scene"] = "mail_t_bianca_1"
+	await tap(KEY_TAB)
+	await secs(0.6)
+	for i in 3:
+		await tap(KEY_E)
+		await secs(0.3)
+	var o: Array = Game.heat.answers(Game.s["messages"][-1])
+	var hit := false
+	for b: Button in main.find_children("*", "Button", true, false):
+		if b.is_visible_in_tree() and b.text == o[1]["text"]:
+			await click(b.get_global_rect().get_center())
+			hit = true
+			break
+	check(hit and Game.s["messages"][-1].has("back"), "a text is answered from the phone")
+	await secs(0.5)
+	await tap(KEY_TAB)
+	await secs(0.5)
+	check(Game.mode == "play", "and the phone is away")
 
 # ------------------------------------------------------------------- bots
 ## A person: 250 ms to react to news, some spread on anything timed.

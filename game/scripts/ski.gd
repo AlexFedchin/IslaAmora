@@ -1,6 +1,6 @@
 class_name Ski
 extends Node3D
-## The jet ski: round the island past eight buoys, alone or with somebody behind you holding on.
+## The jet ski: round the island past twelve buoys, alone or with somebody behind you holding on.
 
 static var body: Node3D          # the one that lies on the beach (places.gd)
 static var on: Ski
@@ -76,7 +76,7 @@ static func ride(id := "") -> void:
 func _ready() -> void:
 	name = "Ski"
 	hull = body.duplicate()
-	hull.rotation = Vector3.ZERO
+	hull.rotation = Vector3(0, PI, 0)            # the model looks the other way
 	hull.position = Vector3.ZERO
 	add_child(hull)
 	for mi: MeshInstance3D in hull.find_children("*", "MeshInstance3D", true, false):
@@ -86,13 +86,24 @@ func _ready() -> void:
 	pos = Vector3(body.global_position.x, 0, body.global_position.z)
 	while w.height(pos.x, pos.z) > -1.1 and pos.z < 190.0:
 		pos.z += 1.0
-	for i in 8:                              # just off the shore, all the way round
-		var a := PI * 0.5 - TAU * (i + 0.6) / 8.0
-		var r := 196.0
-		while r > 40.0 and w.height(cos(a) * r, sin(a) * r) < -1.0:
+	var far: Array[float] = []
+	for i in N:                              # just off the shore, all the way round
+		var r := 210.0
+		while r > 40.0 and w.height(_dir(i).x * r, _dir(i).z * r) < -1.0:
 			r -= 2.0
-		r = minf(r + 13.0, 192.0)
-		ring.append(Vector3(cos(a) * r, 0, sin(a) * r))
+		far.append(minf(r + 13.0, 205.0))
+	for pass_ in 40:                         # and no headland between one and the next
+		for i in N:
+			var j := (i + 1) % N
+			for k in range(1, 12):
+				var p := (_dir(i) * far[i]).lerp(_dir(j) * far[j], k / 12.0)
+				var q := p - p.normalized() * 14.0             # nobody drives a perfectly straight line
+				if maxf(w.height(p.x, p.z), w.height(q.x, q.z)) > -1.0:
+					far[i] = minf(far[i] + 2.0, 222.0)
+					far[j] = minf(far[j] + 2.0, 222.0)
+					break
+	for i in N:
+		ring.append(_dir(i) * far[i])
 		_marks.append(_buoy(ring[i]))
 	_beam = MeshInstance3D.new()
 	var c := CylinderMesh.new()
@@ -117,8 +128,8 @@ func _ready() -> void:
 	add_child(_beam)
 	_beam.top_level = true
 	for s in [-1.0, 1.0]:
-		_spray.append(_foam(Vector3(0.42 * s, 0.05, 0.7), Vector3(1.6 * s, 1.5, 1.2), 90))
-	_spray.append(_foam(Vector3(0, 0.05, 1.45), Vector3(0, 2.1, 2.6), 130))
+		_spray.append(_foam(Vector3(0.50 * s, 0.32, 0.3), Vector3(2.2 * s, 1.9, 1.0), 220))
+	_spray.append(_foam(Vector3(0, 0.32, 1.5), Vector3(0, 2.6, 2.6), 260))
 	_snd = AudioStreamPlayer.new()
 	var st: AudioStreamOggVorbis = load("res://assets/sfx/boat_engine.ogg").duplicate()
 	st.loop = true
@@ -147,6 +158,11 @@ func _ready() -> void:
 	Sfx.music("party")
 	_say("Buoys all the way round the island. Your time starts at the first one.")
 	_place(0.0)
+
+const N := 12
+static func _dir(i: int) -> Vector3:
+	var a := PI * 0.5 - TAU * (i + 0.6) / N
+	return Vector3(cos(a), 0, sin(a))
 
 func _say(s: String, secs := 4.0) -> void:
 	_msg = s
@@ -189,7 +205,7 @@ func _foam(at: Vector3, v: Vector3, n: int) -> CPUParticles3D:
 	p.scale_amount_min = 0.5
 	p.scale_amount_max = 1.5
 	var q := QuadMesh.new()
-	q.size = Vector2(0.20, 0.20)
+	q.size = Vector2(0.34, 0.34)
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -202,6 +218,7 @@ func _foam(at: Vector3, v: Vector3, n: int) -> CPUParticles3D:
 	g.fill_from = Vector2(0.5, 0.5)
 	g.fill_to = Vector2(1.0, 0.5)
 	m.albedo_texture = g
+	m.render_priority = 20                       # over the sea, which is see-through as well
 	q.material = m
 	p.mesh = q
 	var fade := Gradient.new()
@@ -226,7 +243,7 @@ func _physics_process(dt: float) -> void:
 	Game.player.yaw += dy
 	var step := Basis(Vector3.UP, yaw) * Vector3(0, 0, -1) * speed * dt
 	var to := pos + step
-	if w.height(to.x + step.normalized().x * 1.6, to.z + step.normalized().z * 1.6) > -0.45 or Vector2(to.x, to.z).length() > 204.0:
+	if w.height(to.x + step.normalized().x * 1.6, to.z + step.normalized().z * 1.6) > -0.45 or Vector2(to.x, to.z).length() > 236.0:
 		if absf(speed) > 3.0:
 			Game.player.shake = 1.0
 			Pad.rumble(0.5, 0.8, 0.25)
@@ -261,7 +278,7 @@ func _physics_process(dt: float) -> void:
 		Game.speak(who, Game.story.scenes[who + "_ride_1"]["body"][0])
 	if going:
 		lap += dt
-	var goal := ring[next % 8]
+	var goal := ring[next % N]
 	if Vector2(pos.x - goal.x, pos.z - goal.z).length() < 9.0:
 		_reached()
 
@@ -274,7 +291,7 @@ func _reached() -> void:
 		lap = 0.0
 		return
 	next += 1
-	if next <= 8:
+	if next <= N:
 		return
 	going = false
 	next = 0
@@ -300,12 +317,12 @@ func _process(dt: float) -> void:
 	for i in 3:
 		_spray[i].emitting = speed > 3.0 and not air
 		_spray[i].speed_scale = lerpf(0.8, 1.5, k)
-	var goal := ring[next % 8]
+	var goal := ring[next % N]
 	_beam.global_position = goal + Vector3(0, 13, 0)
 	var to := goal - pos
 	var a := wrapf(atan2(-to.x, -to.z) - yaw, -PI, PI)
 	var way := "ahead" if absf(a) < 0.35 else ("behind you" if absf(a) > 2.5 else ("to the left" if a > 0.0 else "to the right"))
-	Game.ui.hint(_msg if _msg_left > 0.0 else ("%sBuoy %d of 8, %d m %s        %s  back to the beach" % ["%.1f s        " % lap if going else "", next % 8 + 1, int(to.length()), way, Pad.key("E")]))
+	Game.ui.hint(_msg if _msg_left > 0.0 else ("%sBuoy %d of %d, %d m %s        %s  back to the beach" % ["%.1f s        " % lap if going else "", next % N + 1, N, int(to.length()), way, Pad.key("E")]))
 	if Input.is_action_just_pressed("use") and t > 1.5:
 		over.emit()
 
@@ -315,8 +332,9 @@ func _place(dt: float) -> void:
 	var nose := (vy * 0.05 if air else k * 0.09 + sin(t * 5.0) * 0.012 * k)
 	var x := Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, nose) * Basis(Vector3.BACK, -turn * 0.30 * k), pos + Vector3(0, y - 0.22, 0))
 	global_transform = x
-	p.global_position = Vector3(pos.x, y, pos.z) + Basis(Vector3.UP, yaw) * Vector3(-turn * 0.10 * k, 0, 0.18)
+	p.global_position = Vector3(pos.x, y, pos.z) + Basis(Vector3.UP, yaw) * Vector3(-turn * 0.10 * k, 0, SIT)
 	p.velocity = Vector3.ZERO
+	p.pitch = maxf(p.pitch, -0.72)               # below that there would have to be a body
 	p.reset_physics_interpolation()
 	p.roll = lerpf(p.roll, -turn * 0.16 * k, 1.0 - exp(-dt * 6.0))
 	var eye := p.cam.global_position
@@ -325,16 +343,17 @@ func _place(dt: float) -> void:
 	for a: Hands.Arm in _arms:
 		var s := 1.0 if a.side == "R" else -1.0
 		var bar := x * Vector3(BAR.x * s, BAR.y, BAR.z)
-		a.pose(eye + side * 0.20 * s - Vector3(0, 0.26, 0) - fwd * 0.05, bar - fwd * 0.085 + Vector3(0, 0.025, 0), (fwd - side * 0.25 * s - Vector3(0, 0.10, 0)).normalized(), Vector3(0, -1, 0), (side * s - Vector3(0, 0.7, 0)).normalized(), 1.05, 0.6)
+		a.pose(eye + side * 0.21 * s - Vector3(0, 0.20, 0) - fwd * 0.12, bar - fwd * 0.085 + Vector3(0, 0.025, 0), (fwd - side * 0.25 * s - Vector3(0, 0.10, 0)).normalized(), Vector3(0, -1, 0), (side * s - Vector3(0, 0.7, 0)).normalized(), 1.05, 0.6)
 	if who != "":
 		var her: Woman = Game.women[who]
-		her.global_position = x * Vector3(0, SEAT, 0.18 + BACK)
+		her.global_position = x * Vector3(0, SEAT, SIT + BACK)
 		her.rotation = Vector3(0, yaw, 0)
 		her._target_yaw = yaw
 		var waist := p.global_position + Vector3(0, EYES - 0.62, 0) + fwd * 0.17
 		her.give = {"L": {"at": waist - side * 0.10, "fwd": (side - Vector3(0, 0.1, 0)).normalized(), "palm": -fwd, "k": 1.0}, "R": {"at": waist + side * 0.10 - Vector3(0, 0.05, 0), "fwd": -side, "palm": -fwd, "k": 1.0}}
 const BAR := Vector3(0.33, 0.98, -0.42)
 const SEAT := 0.28
+const SIT := -0.06
 
 func finish() -> void:
 	var p: Player = Game.player

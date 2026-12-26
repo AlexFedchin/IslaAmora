@@ -361,8 +361,8 @@ func hint(t: String) -> void:
 	if _hint_l == null:
 		_hint_l = Kit.shadow(Kit.label("", 27, Kit.CREAM, "serif_i", 500))
 		_hint_l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		_hint_l.offset_top = -150
-		_hint_l.offset_bottom = -100
+		_hint_l.offset_top = -236
+		_hint_l.offset_bottom = -186
 		_hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		root.add_child(_hint_l)
 	if Pad.used:

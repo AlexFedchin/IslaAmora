@@ -25,7 +25,7 @@ class Arm extends Node3D:
 				_b[n.substr(0, k)] = i
 				_r[n.substr(0, k)] = skel.get_bone_global_rest(i)
 		for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-			mi.visible = ("Right" if s == "R" else "Left") in str(root.get_path_to(mi))
+			mi.visible = (mi.mesh.get_aabb().get_center().x > 0.0) == (s == "R")
 			mi.layers |= Woman.LAYER
 			mi.extra_cull_margin = 8.0
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -64,7 +64,7 @@ class Arm extends Node3D:
 		var rel := hand * swing.inverse()
 		if rel.w < 0.0:
 			rel = -rel
-		swing = Quaternion(dir, 2.0 * atan2(Vector3(rel.x, rel.y, rel.z).dot(dir), rel.w) * 0.6) * swing
+		swing = Quaternion(dir, 2.0 * atan2(Vector3(rel.x, rel.y, rel.z).dot(dir), rel.w) * 0.8) * swing
 		_turn("Forearm", about(swing, rb, elbow))
 		var h := about(hand, rc, end)
 		_turn("Hand", h)
@@ -92,6 +92,8 @@ var _k := 0.0
 var _to := 0.0
 var _t := 0.0
 var _what := ""
+var _was_close := false
+var _stood := false
 
 func _init() -> void:
 	name = "Hands"
@@ -102,6 +104,7 @@ func _begin(id: String, what: String) -> void:
 	_arm = Arm.new("R")
 	Game.world.add_child(_arm)
 	_who = Game.women[id]
+	_was_close = _who.close
 	_who.close = true
 	_what = what
 	_k = 0.0
@@ -114,7 +117,10 @@ func hold(id: String) -> void:
 	Game.come_near(id, 0.98)
 	await Game.wait(0.7)
 	_begin(id, "hold")
-	Game.player.attend(_who, 56.0)
+	if _who.stand_clip == "idle-subtle":         # her own way of standing may need that arm
+		_who.stand_clip = "idle-listening"
+		_stood = true
+	Game.player.attend(_who, 62.0)
 	Game.player.dip = 0.27
 	Pad.rumble(0.1, 0.25, 0.25)
 	await Game.wait(1.5)
@@ -162,7 +168,10 @@ func _process(dt: float) -> void:
 	_t += dt
 	if _to == 0.0 and _k <= 0.0 or not _who.visible or Game.mode == "title":
 		_who.give = {}
-		_who.close = false
+		if _stood and _who.stand_clip == "idle-listening":
+			_who.stand_clip = "idle-subtle"
+		_stood = false
+		_who.close = _was_close
 		_arm.queue_free()
 		_arm = null
 		Game.player.dip = 0.0
@@ -179,11 +188,11 @@ func _process(dt: float) -> void:
 	if _what == "hold":
 		var her := _who.eye_point()
 		var mid := (eye + her) * 0.5
-		mid = Vector3(mid.x, minf(eye.y, her.y) - 0.40 + sin(_t * 1.1) * 0.004, mid.z) + r * 0.04
+		mid = Vector3(mid.x, minf(eye.y, her.y) - 0.36 + sin(_t * 1.1) * 0.004, mid.z) + r * 0.04
 		var low := eye + r * 0.26 - up * 0.72 + d * 0.16
-		_arm.pose(sh, low.lerp(mid - d * 0.105, e), (d + up * 0.10).normalized(), (up - r * 0.25).normalized(), (r * 0.6 - up).normalized(), 0.12 + 0.34 * e, 0.12)
+		_arm.pose(sh, low.lerp(mid - d * 0.105, e), (d + up * 0.10).normalized(), (up - r * 0.25).normalized(), (r * 0.6 - up).normalized(), 0.08 + 0.13 * e, 0.10)
 		var e2 := smoothstep(0.35, 1.0, _k)         # she takes a moment
-		_who.give = {"L": {"at": mid + d * 0.085 + up * 0.052, "fwd": (-d - up * 0.16).normalized(), "palm": (-up - r * 0.1).normalized(), "k": e2}}
+		_who.give = {"L": {"at": mid + d * 0.080 + up * 0.066, "fwd": (-d - up * 0.16).normalized(), "palm": (-up - r * 0.1).normalized(), "k": e2}}
 	else:
 		var her := _who.eye_point()
 		var s := smoothstep(0.7, 2.6, _t)

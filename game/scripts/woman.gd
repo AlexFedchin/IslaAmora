@@ -10,25 +10,6 @@ const ORDER := ["hips", "spine", "chest", "neck", "head", "armL", "armR", "foreL
 const AIMS := {"armL": ["armL", "foreL"], "armR": ["armR", "foreR"], "foreL": ["foreL", "handL"], "foreR": ["foreR", "handR"], "handL": ["foreL", "handL"], "handR": ["foreR", "handR"],
 	"thighL": ["thighL", "shinL"], "thighR": ["thighR", "shinR"], "shinL": ["shinL", "footL"], "shinR": ["shinR", "footR"],
 	"footL": ["footL", "toeL", "flat"], "footR": ["footR", "toeR", "flat"], "toeL": ["footL", "toeL", "flat"], "toeR": ["footR", "toeR", "flat"]}
-## Faces: blend shape -> how much.
-const FACES := {
-	"calm": {"smile": 0.18, "smile_l": 0.05},
-	"smile": {"smile": 0.62, "squint": 0.22, "wide": 0.1},
-	"grin": {"smile": 0.95, "squint": 0.45, "brow_up_l": 0.15, "brow_up_r": 0.15, "v_wide": 0.16},
-	"flirt": {"smile_l": 0.55, "smile": 0.38, "squint": 0.38, "brow_up_r": 0.34},
-	"smirk": {"smile_sharp": 0.45, "smile_l": 0.6, "brow_up_l": 0.55, "squint": 0.2},
-	"shy": {"smile": 0.5, "brow_in": 0.3, "squint": 0.12, "v_closed": 0.12},
-	"soft": {"smile": 0.32, "brow_in": 0.28, "squint": 0.2},
-	"sad": {"frown": 0.4, "brow_in": 0.65, "squint": 0.12},
-	"surprised": {"brow_up_l": 0.75, "brow_up_r": 0.75, "wide": 0.55, "v_open": 0.14},
-	"cross": {"brow_down": 0.6, "frown": 0.34, "squint": 0.24},
-	"serious": {"brow_down": 0.18, "brow_in": 0.12},
-	"laugh": {"smile": 1.0, "squint": 0.62, "v_wide": 0.34, "v_open": 0.24, "brow_up_l": 0.2, "brow_up_r": 0.2},
-	"dreamy": {"smile": 0.36, "squint": 0.5, "v_open": 0.06, "brow_in": 0.12},
-	"kiss": {"v_w": 0.55, "v_closed": 0.2, "blink_l": 1.0, "blink_r": 1.0, "smile": 0.15},
-}
-## What a face needs to look friendly at rest.
-const BASE := {"freya": {"brow_in": 0.34, "brow_up_l": 0.16, "brow_up_r": 0.16}, "marisol": {"brow_in": 0.18, "brow_up_l": 0.10, "brow_up_r": 0.10}, "naomi": {"brow_in": 0.12}, "scarlett": {"brow_in": 0.10}, "isadora": {"brow_up_l": 0.05}}
 const HEIGHT := {"marisol": 1.68, "freya": 1.76, "scarlett": 1.72, "naomi": 1.74, "isadora": 1.74, "bianca": 1.65}
 
 const LAYER := 1 << 6             # only the women are lit by the player's face light
@@ -51,12 +32,9 @@ var _bone := {}
 var _rest := {}
 var _eyes: Array[int] = []
 var _jaw := -1
-var _heads: Array = []           # [mesh, {shape: index}]
+var features: Face               # what her face does
 var _skirts: Array = []          # [mesh, index of its "sit" shape]
 var _sit := 0.0
-var _shape := {}                 # shape -> now
-var _blink := 0.0
-var _next_blink := 2.0
 var _hy := 0.0
 var _hp := 0.0
 var _ey := 0.0
@@ -90,6 +68,7 @@ func _ready() -> void:
 		_rest[j] = skel.get_bone_global_rest(_bone[j]).origin
 	_eyes = [skel.find_bone("L_Eye"), skel.find_bone("R_Eye")]
 	_jaw = skel.find_bone("JawRoot")
+	var heads := []
 	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		mi.layers |= LAYER
 		_parts[str(mi.name)] = mi
@@ -105,7 +84,8 @@ func _ready() -> void:
 			if ids.has("sit"):
 				_skirts.append([mi, ids["sit"]])
 			else:
-				_heads.append([mi, ids])
+				heads.append([mi, ids])
+	features = Face.new(id, heads)
 	_fingers()
 	motion = Motion.new()
 	var leg := (_rest["thighL"] as Vector3).distance_to(_rest["shinL"]) + (_rest["shinL"] as Vector3).distance_to(_rest["footL"])
@@ -353,71 +333,35 @@ func _gaze(dt: float) -> void:
 	_nod = lerpf(_nod, 0.0, 1.0 - exp(-dt * 5.0))
 	var tilt := sin(_t * 0.43) * 0.03 + (0.09 if face in ["flirt", "dreamy", "soft", "shy"] else 0.0)
 	if talking:
-		_hp += sin(_t * 3.1) * 0.0022 * 60.0 * dt
 		tilt += sin(_t * 1.27) * 0.035
 	# the clip already turns the head; take back what it turned, then look
 	motion.twist = {}
-	var cur := _hy
-	motion.twist["neck"] = Quaternion(Vector3.UP, cur * 0.38) * Quaternion(Vector3.RIGHT, (_hp + _nod) * 0.35)
-	motion.twist["head"] = Quaternion(Vector3.UP, cur * 0.62) * Quaternion(Vector3.RIGHT, (_hp + _nod) * 0.65) * Quaternion(Vector3.BACK, tilt)
+	var cur := _hy + features.look.x * 0.45
+	var up := _hp + _nod + features.look.y * 0.4 - features.nod - features.beat * 0.16
+	tilt += features.tilt
+	motion.twist["neck"] = Quaternion(Vector3.UP, cur * 0.38) * Quaternion(Vector3.RIGHT, up * 0.35)
+	motion.twist["head"] = Quaternion(Vector3.UP, cur * 0.62) * Quaternion(Vector3.RIGHT, up * 0.65) * Quaternion(Vector3.BACK, tilt)
 	if goal != null and motion.x.has("head"):
 		# what is left for the eyes
 		var from2: Vector3 = global_transform * ((motion.x["head"] as Transform3D) * ((_rest["head"] as Vector3) + Vector3(0, 0.07, -0.08)))
 		var hb: Basis = global_basis.orthonormalized() * (motion.x["head"] as Transform3D).basis
 		var d2: Vector3 = hb.inverse() * ((goal as Vector3) - from2)
-		_ey = lerpf(_ey, clampf(atan2(-d2.x, -d2.z), -0.5, 0.5) + _dart.x, 1.0 - exp(-dt * 22.0))
-		_ep = lerpf(_ep, clampf(atan2(d2.y, Vector2(d2.x, d2.z).length()), -0.34, 0.30) + _dart.y, 1.0 - exp(-dt * 22.0))
+		_ey = lerpf(_ey, clampf(atan2(-d2.x, -d2.z), -0.5, 0.5) * (1.0 - minf(1.0, features.look.length() * 5.0)) + _dart.x + features.look.x, 1.0 - exp(-dt * 22.0))
+		_ep = lerpf(_ep, clampf(atan2(d2.y, Vector2(d2.x, d2.z).length()), -0.34, 0.30) * (1.0 - minf(1.0, features.look.length() * 5.0)) + _dart.y + features.look.y, 1.0 - exp(-dt * 22.0))
 	else:
 		_ey = lerpf(_ey, _dart.x * 3.0, 1.0 - exp(-dt * 12.0))
 		_ep = lerpf(_ep, _dart.y * 2.0, 1.0 - exp(-dt * 12.0))
+
+func react(what: String) -> void:
+	features.react(what)
 
 func nod(k := 0.16) -> void:
 	_nod = -k
 
 func _face(dt: float) -> void:
-	var want: Dictionary = (FACES.get(face, FACES["calm"]) as Dictionary).duplicate()
-	if face != "cross":
-		for s in BASE.get(id, {}):
-			want[s] = want.get(s, 0.0) + BASE[id][s]
-	var jaw := 0.0
-	if talking:
-		var m: Vector4 = Voice.mouth()       # open, wide, round, hiss
-		var damp := 1.0 - 0.5 * clampf(m.x * 1.4, 0.0, 1.0)
-		for s in ["smile", "smile_l", "smile_sharp", "v_open", "v_wide", "v_closed", "frown"]:
-			if want.has(s):
-				want[s] = float(want[s]) * damp
-		want["v_open"] = want.get("v_open", 0.0) + m.x * 0.62
-		want["v_wide"] = want.get("v_wide", 0.0) + m.y * 0.5
-		want["v_o"] = want.get("v_o", 0.0) + m.z * 0.55
-		want["v_w"] = want.get("v_w", 0.0) + m.z * 0.22
-		want["v_ch"] = want.get("v_ch", 0.0) + m.w * 0.35
-		jaw = m.x * 0.19
-		want["brow_up_l"] = want.get("brow_up_l", 0.0) + maxf(0.0, sin(_t * 1.9)) * 0.14
-		want["brow_up_r"] = want.get("brow_up_r", 0.0) + maxf(0.0, sin(_t * 1.9)) * 0.14
-	jaw += float(want.get("v_open", 0.0)) * 0.06
-	_next_blink -= dt
-	if _next_blink <= 0.0:
-		_next_blink = randf_range(1.8, 5.5) if randf() > 0.15 else 0.22
-		_blink = 1.0
-	_blink = maxf(0.0, _blink - dt * 7.5)
-	var lid := sin(clampf(_blink, 0.0, 1.0) * PI)
-	want["blink_l"] = maxf(want.get("blink_l", 0.0), maxf(lid, clampf(-_ep * 1.1, 0.0, 0.4)))
-	want["blink_r"] = maxf(want.get("blink_r", 0.0), maxf(lid, clampf(-_ep * 1.1, 0.0, 0.4)))
-	for s in want:
-		if not _shape.has(s):
-			_shape[s] = 0.0
-	for s in _shape:
-		var to := clampf(want.get(s, 0.0), 0.0, 1.0)
-		var r := 26.0 if s.begins_with("v_") else (60.0 if s.begins_with("blink") and face != "kiss" else 5.0)
-		_shape[s] = lerpf(_shape[s], to, 1.0 - exp(-dt * r)) if dt > 0.0 else to
-	for h in _heads:
-		for s in _shape:
-			if h[1].has(s):
-				(h[0] as MeshInstance3D).set_blend_shape_value(h[1][s], _shape[s])
-	_jaw_now = lerpf(_jaw_now, jaw, 1.0 - exp(-dt * 24.0))
+	features.step(dt, face, talking, look_at_me != null, clampf(-_ep * 1.1, 0.0, 0.4))
 	if _jaw >= 0:
-		skel.set_bone_pose_rotation(_jaw, skel.get_bone_rest(_jaw).basis.get_rotation_quaternion() * Quaternion(Vector3.RIGHT, -_jaw_now))
+		skel.set_bone_pose_rotation(_jaw, skel.get_bone_rest(_jaw).basis.get_rotation_quaternion() * Quaternion(Vector3.RIGHT, -features.jaw))
 	for e in _eyes:
 		skel.set_bone_pose_rotation(e, skel.get_bone_rest(e).basis.get_rotation_quaternion() * Quaternion(Vector3.UP, _ey) * Quaternion(Vector3.RIGHT, _ep))
-var _jaw_now := 0.0
 var _easy := 1.0

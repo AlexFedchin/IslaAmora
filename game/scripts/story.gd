@@ -216,7 +216,26 @@ func _menu(options: Array) -> void:
 	var o: Dictionary = options[i]
 	if o["tag"] in ["fire", "heart", "wit"]:
 		Game.add_charm(o["tag"], 2 if o["need"] > 0 else 1)
+	_lands(o)
 	await _play(o["body"])
+
+## What you said shows on her face before she answers.
+func _lands(o: Dictionary) -> void:
+	var w: Woman = Game.women.get(speaking)
+	if w == null or not w.visible:
+		return
+	var up := 0
+	for n in o["body"]:
+		if n["k"] == "do" and n["a"][0] == "aff" and n["a"][1] == speaking:
+			up += int(n["a"][2])
+	if up < 0:
+		w.react("hurt")
+	elif o["tag"] in ["fire", "heart", "wit"]:
+		w.react({"fire": "flutter", "heart": "touched", "wit": "amused"}[o["tag"]])
+	elif up > 0:
+		w.react("glad")
+	else:
+		w.react("think")
 
 func _do(a: PackedStringArray) -> void:
 	var rest := " ".join(a.slice(1))
@@ -236,6 +255,8 @@ func _do(a: PackedStringArray) -> void:
 			if w: w.stand(a[2])
 		"nod":
 			if w: w.nod()
+		"react":                         # react who what (REACT in face.gd)
+			if w: w.react(a[2])
 		"shy":
 			if w: w.shy_eyes = float(a[2])
 		"wear":

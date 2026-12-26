@@ -1,11 +1,15 @@
 extends Node
-## Speech. Lines are recorded by voice/bake_vo.py as assets/vo/<who>_<key>.ogg; the mouth
-## follows what is heard.
+## Speech. Lines are recorded by voice/bake_vo.py as assets/vo/<who>_<key>.ogg; the face
+## follows assets/lips.bin, which voice/lips.py makes from the recordings.
 
 var player: AudioStreamPlayer
 var who := ""
-var _an: AudioEffectSpectrumAnalyzerInstance
-var _m := Vector4.ZERO
+var _names: PackedStringArray
+var _lines := {}                # <who>_<key> -> [first frame, frames]
+var _data: PackedByteArray      # how much of each expression, a byte for each, 30 times a second
+var _fps := 30.0
+var _line: Array = []
+var _since := 0.0
 var fake := 0.0                 # tests without sound: pretend to talk
 
 func _ready() -> void:
@@ -13,13 +17,14 @@ func _ready() -> void:
 	player.bus = "Voice"
 	add_child(player)
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	var b := AudioServer.get_bus_index("Voice")
-	if b >= 0:
-		var fx := AudioEffectSpectrumAnalyzer.new()
-		fx.buffer_length = 0.1
-		fx.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_1024
-		AudioServer.add_bus_effect(b, fx)
-		_an = AudioServer.get_bus_effect_instance(b, AudioServer.get_bus_effect_count(b) - 1)
+	var f := FileAccess.open("res://assets/lips.bin", FileAccess.READ)
+	if f and f.get_buffer(4).get_string_from_ascii() == "LIPS":
+		var h: Dictionary = JSON.parse_string(f.get_buffer(f.get_32()).get_string_from_utf8())
+		for n in h["names"]:
+			_names.append("a_" + n)
+		_lines = h["lines"]
+		_fps = h["fps"]
+		_data = f.get_buffer(f.get_length() - f.get_position()).decompress(int(h["frames"]) * _names.size(), FileAccess.COMPRESSION_GZIP)
 
 static func key(voice: String, text: String) -> String:
 	return (voice + "|" + text).sha1_text().substr(0, 12)
@@ -34,6 +39,8 @@ func has(voice: String, text: String) -> bool:
 func say(voice: String, text: String) -> float:
 	stop()
 	who = voice
+	_line = _lines.get(voice + "_" + key(voice, text), [])
+	_since = 0.0
 	if not has(voice, text):
 		if Game.test:
 			print("[voice] missing: %s: %s" % [voice, text])
@@ -55,18 +62,20 @@ func _process(dt: float) -> void:
 	if player.stream_paused:
 		return
 	fake = maxf(0.0, fake - dt)
-	var to := Vector4.ZERO
-	if fake > 0.0:
-		var t := Time.get_ticks_msec() * 0.001
-		to = Vector4(maxf(0.0, sin(t * 13.0)) * 0.7, maxf(0.0, sin(t * 5.1)) * 0.5, maxf(0.0, sin(t * 4.3 + 1.0)) * 0.5, 0.0)
-	elif player.playing and _an:
-		var lvl := func(a: float, b: float) -> float: return clampf(inverse_lerp(-62.0, -20.0, linear_to_db(_an.get_magnitude_for_frequency_range(a, b).length() + 0.000001)), 0.0, 1.0)
-		var low: float = lvl.call(180.0, 520.0)
-		var mid: float = lvl.call(560.0, 1300.0)
-		var high: float = lvl.call(1700.0, 3200.0)
-		var hiss: float = lvl.call(4500.0, 9000.0)
-		to = Vector4(clampf(mid * 1.25 - 0.25, 0.0, 1.0), clampf(high * 1.3 - mid * 0.45, 0.0, 1.0), clampf(low * 1.15 - high * 0.75 - 0.1, 0.0, 1.0), clampf(hiss * 1.5 - mid, 0.0, 1.0))
-	_m = _m.lerp(to, 1.0 - exp(-dt * 28.0))
+	_since += dt
 
-func mouth() -> Vector4:
-	return _m
+## What the line does to her face at this moment: {expression: 0..1}, empty when nothing is said.
+func track() -> Dictionary:
+	if _line.is_empty() or _data.is_empty() or not (player.playing or fake > 0.0):
+		return {}
+	var t := _since
+	if player.playing:              # what is heard now, a moment early: lips move before the sound
+		t = player.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency() + 0.045
+	var at := clampf(t * _fps, 0.0, float(_line[1]) - 1.001)
+	var a := (int(_line[0]) + int(at)) * _names.size()
+	var b := mini(a + _names.size(), _data.size() - _names.size())
+	var k := at - floorf(at)
+	var out := {}
+	for i in _names.size():
+		out[_names[i]] = lerpf(_data[a + i], _data[b + i], k) / 255.0
+	return out

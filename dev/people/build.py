@@ -25,6 +25,14 @@ SHAPES = {"v_open": [(0, 1)], "v_closed": [(1, 1)], "v_dental": [(2, 1)], "v_o":
           "brow_in": [(8, 1), (9, 1)], "brow_up_l": [(10, 1)], "brow_up_r": [(11, 1)], "brow_down": [(12, 1), (13, 1)],
           "blink_l": [(16, 1)], "blink_r": [(17, 1)], "squint": [(18, 1), (19, 1)], "wide": [(20, 1), (21, 1)],
           "smile": [(66, 1), (67, 1)], "smile_l": [(66, 1)], "smile_sharp": [(68, 1), (69, 1)], "frown": [(70, 1), (71, 1)]}
+# the 52 standard (ARKit) expressions out of the donor's 148 (Character Creator's order: 8 brows, 16 eyes, 44 nose, 60 cheeks, 66 mouth), as strong as
+# in Audio2Face's own head (measured by laying one head over the other). voice/lips.py writes how much of each a recording needs.
+for _n, _l, _r in (("mouthSmile", [(68, .55), (66, .24)], 1), ("mouthFrown", [(70, .45), (84, .1)], 1), ("mouthDimple", [(74, .45)], 1), ("mouthStretch", [(72, .32), (70, .1)], 1), ("mouthPress", [(76, .85)], 1),
+                   ("mouthLowerDown", [(120, .5)], 1), ("mouthUpperUp", [(118, .7)], 1), ("cheekSquint", [(60, .6)], 1), ("noseSneer", [(44, .4), (46, .5)], 1), ("browDown", [(12, 1.2), (14, .3)], 1), ("browOuterUp", [(10, .5)], 1),
+                   ("eyeSquint", [(18, .7), (60, .1)], 1), ("eyeWide", [(20, .7)], 1)):
+    SHAPES["a_" + _n + "Left"] = _l; SHAPES["a_" + _n + "Right"] = [(i + 1, w) for i, w in _l]
+SHAPES |= {"a_mouthClose": [(123, .42)], "a_mouthFunnel": [(3, .35), (86, .4), (87, .4), (88, .4), (89, .4)], "a_mouthPucker": [(4, 1.1), (3, .2)], "a_mouthLeft": [(108, .7)], "a_mouthRight": [(109, .7)],
+           "a_mouthRollLower": [(92, .6), (93, .6)], "a_mouthRollUpper": [(90, .8), (91, .8)], "a_mouthShrugLower": [(115, 1.3)], "a_mouthShrugUpper": [(114, .8)], "a_cheekPuff": [(64, .45), (65, .45)], "a_browInnerUp": [(8, .5), (9, .5), (14, .5), (15, .5)]}
 # name: source, height, hair share kept, outfits: outfit -> (what it is, options). "own" are the source's own clothes.
 CAST = {
     "marisol": dict(src="hg_crop", h=1.69, own=["Female_T_Shirt", "Denim_shorts", "Canvas_shoes"], eve=("corset", {"tint": (5.2, .62, .85)})),

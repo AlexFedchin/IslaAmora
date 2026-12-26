@@ -196,6 +196,7 @@ func play_week(round_: int) -> void:
 			if randf() < 0.25 and Game.s["letters"].size() < 7:
 				Game.find_letter(Game.s["letters"].size() + 1)
 				await _calm()
+		print("[test]   day %d: charm %s, hearts %s" % [d, Game.s["charm"].values(), Game.s["hearts"].values()])
 		if Game.s["ending"] == "":
 			if Game.s["day"] >= 7 and "ev7" in Game.s["seen"]:
 				await frames(30)
@@ -230,6 +231,10 @@ func shots(folder: String, what: PackedStringArray) -> void:
 	if what.size() and what[0].begins_with("scene:"):
 		for w in what:
 			await tour(folder, w.trim_prefix("scene:"))
+		return
+	if what.size() and what[0].begins_with("heat"):
+		for w in what:
+			await _heat(folder, w.get_slice(":", 1) if ":" in w else "")
 		return
 	if "fly" in what:                                         # developer mode
 		Game.fresh()
@@ -312,6 +317,217 @@ func shots(folder: String, what: PackedStringArray) -> void:
 	if what.is_empty() or "menus" in what:
 		if main.menu.has_method("shots"):
 			await main.menu.shots(self, folder)
+
+## Risk and closeness, one after the other:  --what=heat  or  heat:hold, heat:hair, heat:lean, heat:look, heat:clock, heat:ski, heat:photo, heat:storm, heat:walk, heat:phone
+func _heat(folder: String, one: String) -> void:
+	Game.fresh()
+	await Game.enter(false)
+	Game.s["day"] = 4
+	Game.s["event"] = true
+	for i in Game.IDS:
+		Game.s["hearts"][i] = 3
+		Game.s["aff"][i] = 60
+		Game.s["flags"]["met_" + i] = true
+	var stand := func(id: String, mark: String, hour: float) -> void:
+		Game.set_mode("talk")
+		await Game.stage(mark, id, hour)
+		for i in Game.IDS:
+			Game.women[i].visible = i == id
+		Game.women[id].stand("idle-subtle")
+		Game.women[id].face = "soft"
+		Game.women[id].look_at_me = Game.player.cam
+		Game.player.attend(Game.women[id], 38.0)
+		await frames(90)
+	if one in ["", "hold"]:
+		for q in [["scarlett", "terrace_rail", 18.5], ["freya", "surf_sea", 11.0], ["isadora", "terrace_rail", 21.0]]:
+			await stand.call(q[0], q[1], q[2])
+			await Game.hands.hold(q[0])
+			await snap(folder, "hold_" + q[0])
+			Game.hands.let_go()
+			await get_tree().create_timer(1.0).timeout
+	if one in ["", "hair"]:
+		for q in [["bianca", "surf_sea", 11.0], ["marisol", "terrace_rail", 18.5]]:
+			await stand.call(q[0], q[1], q[2])
+			Game.hands.hair(q[0])
+			for i in 3:
+				await get_tree().create_timer(1.25 if i == 0 else 0.8).timeout
+				await snap(folder, "hair_%s_%d" % [q[0], i])
+			await get_tree().create_timer(2.0).timeout
+	if one in ["", "lean"]:
+		await stand.call("marisol", "surf_sea", 18.4)
+		Game.heat.lean("marisol")
+		await get_tree().create_timer(1.0).timeout
+		await snap(folder, "lean_0")
+		Input.action_press("use")
+		for i in 2:
+			await get_tree().create_timer(0.85).timeout
+			await snap(folder, "lean_%d" % (i + 1))
+		await get_tree().create_timer(1.0).timeout
+		Input.action_release("use")
+		Game.heat.pulse = 0.0
+	if one in ["", "look"]:
+		await stand.call("naomi", "terrace_rail", 18.4)
+		Game.player.set_process_unhandled_input(false)
+		Game.heat.look("naomi", 11.0)
+		for i in 5:
+			await get_tree().create_timer(2.2).timeout
+			await snap(folder, "look_%d" % i)
+		await get_tree().create_timer(2.0).timeout
+		Game.player.set_process_unhandled_input(true)
+	if one in ["", "clock"]:
+		await stand.call("freya", "surf_sea", 11.0)
+		Game.ui.choose([{"text": "A bold thing, said quickly", "tag": "fire"}, {"text": "A true thing, said slowly", "tag": "heart"}, {"text": "Something silly about the crab", "tag": "wit"}], 5.0, Heat.CUES["guarded"])
+		await get_tree().create_timer(1.5).timeout
+		await snap(folder, "clock_0")
+		await get_tree().create_timer(2.2).timeout
+		await snap(folder, "clock_1")
+		await get_tree().create_timer(2.0).timeout
+	if one in ["", "ski"]:
+		for id in ["", "marisol"]:
+			Game.set_mode("play")
+			Game.set_hour(16.5)
+			Game.player.attend(null)
+			Ski.ride(id)
+			await get_tree().create_timer(1.6).timeout
+			var s: Ski = Ski.on
+			s.over.connect(func() -> void: pass)
+			await snap(folder, "ski_%s_0" % id)
+			Input.action_press("forward")
+			await get_tree().create_timer(3.0).timeout
+			await snap(folder, "ski_%s_1" % id)
+			Input.action_press("left")
+			await get_tree().create_timer(1.5).timeout
+			await snap(folder, "ski_%s_2" % id)
+			Input.action_release("left")
+			Game.player.pitch = -0.95
+			await get_tree().create_timer(0.5).timeout
+			await snap(folder, "ski_%s_down" % id)
+			Game.player.pitch = -0.1
+			var cam := Camera3D.new()
+			s.add_child(cam)
+			cam.position = Vector3(3.2, 1.7, -2.4)
+			cam.look_at(s.to_global(Vector3(0, 0.9, 0.2)))
+			cam.make_current()
+			await get_tree().create_timer(0.4).timeout
+			await snap(folder, "ski_%s_side" % id)
+			Game.player.cam.make_current()
+			cam.queue_free()
+			Input.action_release("forward")
+			print("[test] ring ", s.ring)
+			s.over.emit()
+			await get_tree().create_timer(2.5).timeout
+	if one in ["", "photo"]:
+		Game.set_mode("play")
+		Game.put_at("bianca", "surf_sea")
+		Game.women["bianca"].visible = true
+		var b: Woman = Game.women["bianca"]
+		Game.player.place(b.global_position - b.global_basis.z * 2.4 + Vector3(0.6, 0.1, 0))
+		Game.player.face(b.head_point())
+		await frames(60)
+		PhotoMode.open()
+		await get_tree().create_timer(0.6).timeout
+		var ph := PhotoMode.on
+		ph.cam.fov = 34.0
+		await snap(folder, "photo_0")
+		ph._light(3)
+		ph._pose(3, PhotoMode.POSES)
+		ph._pose(4, PhotoMode.FACES)
+		ph._pose(4, PhotoMode.FACES)
+		ph._pose(4, PhotoMode.FACES)
+		await get_tree().create_timer(2.2).timeout
+		await snap(folder, "photo_1")
+		print("[test] picture scores %.2f" % ph.score())
+		await ph.shoot()
+		ph.close()
+		await frames(5)
+		if get_tree().paused or Game.mode != "play" or not Game.s.has("photo"):
+			bad("photo mode left something behind")
+	if one in ["", "storm"]:
+		Game.s["day"] = 6
+		Game.set_mode("talk")
+		Game.world.power = false
+		await Game.stage("living_window", "all", 20.4)
+		var run := func() -> void: await Game.heat.search()
+		run.call()
+		for i in 12:
+			await get_tree().create_timer(0.5).timeout
+			if Game.ui.talk.visible or Game.ui.story_l.visible:
+				Game.ui.advanced.emit()
+			if not Game.heat.searching.is_empty():
+				break
+		await get_tree().create_timer(2.0).timeout
+		await snap(folder, "storm_0")
+		if Game.heat.searching.is_empty():
+			bad("the search never began")
+		else:
+			var at: Vector3 = Game.heat.searching["at"]
+			Game.player.place(at + (Game.world.spot("bar") * 0.0 + Vector3(0, 0.2, 9.0)))
+			Game.player.face(at + Vector3(0, 1.2, 0))
+			await get_tree().create_timer(1.5).timeout
+			await snap(folder, "storm_1")
+			Game.player.place(Game.women[Game.heat.searching["who"]].global_position + Vector3(0, 0.2, 2.6))
+			await get_tree().create_timer(2.5).timeout
+			await snap(folder, "storm_2")
+			for i in 20:
+				await get_tree().create_timer(0.5).timeout
+				if Game.ui.choices.get_child_count():
+					Game.ui.picked.emit(0)
+				else:
+					Game.ui.advanced.emit()
+		Game.world.set_storm(0.0, true)
+		Game.world.power = true
+		Game.s["day"] = 4
+	if one in ["", "walk"]:
+		Game.set_mode("play")
+		Game.set_hour(15.0)
+		Game.player.attend(null)
+		for i in Game.IDS:
+			Game.women[i].visible = true
+		Game.put_at("naomi", "surf_sea")
+		var n: Woman = Game.women["naomi"]
+		Game.player.place(n.global_position + Vector3(-13, 0.2, 2.0))
+		Game.heat.come("naomi")
+		await get_tree().create_timer(4.0).timeout
+		Game.player.face(n.head_point())
+		await get_tree().create_timer(4.0).timeout
+		Game.player.face(n.head_point())
+		await frames(4)
+		await snap(folder, "walk_0")
+		print("[test] naomi is %.1f m away" % n.global_position.distance_to(Game.player.global_position))
+		Game.player.yaw = PI * 0.5
+		Input.action_press("forward")
+		await get_tree().create_timer(4.0).timeout
+		Input.action_release("forward")
+		print("[test] and %.1f m after a walk" % n.global_position.distance_to(Game.player.global_position))
+		Game.player.face(n.head_point())
+		await frames(3)
+		await snap(folder, "walk_1")
+		Game.heat.leave()
+	if one in ["", "phone"]:
+		for i in 2:
+			var sc := "mail_t_%s_1" % ["marisol", "bianca"][i]
+			Game.message(["marisol", "bianca"][i], Game.heat._first(sc))
+			Game.s["messages"][-1]["scene"] = sc
+		Game.heat.answer(Game.s["messages"][-1], 1)
+		Game.s["messages"][-1]["shown"] = true
+		for i in Heat.MOMENTS.slice(0, 5):
+			Game.heat.book["scenes"].append((i[0] as String) % "marisol")
+		var layer := CanvasLayer.new()
+		layer.layer = 60
+		add_child(layer)
+		for i in 2:
+			var c := CenterContainer.new()
+			layer.add_child(Kit.full(c))
+			var p: Control = MenuPhone.new(main.menu, 3) if i == 0 else MenuPages.endings(main.menu, ["marisol"])
+			c.add_child(p)
+			if i == 1:
+				for b: Button in p.find_children("*", "Button", true, false):
+					if b.text == "Moments":
+						b.pressed.emit()
+			await frames(20)
+			await snap(folder, ["phone", "moments"][i])
+			c.queue_free()
+		layer.queue_free()
 
 ## Play a scene as a player sees it, with a picture every few lines and at every choice.
 ##   --what=scene:marisol_2,scene:ev1

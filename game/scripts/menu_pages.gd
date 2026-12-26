@@ -14,11 +14,24 @@ static func endings(menu: Menu, seen: Array) -> Control:
 	var v := Kit.vbox(20)
 	panel.add_child(v)
 	v.add_child(MenuKit.heading("Memories & Endings", "%d of %d endings found" % [ENDINGS.keys().filter(func(k: String) -> bool: return k in seen).size(), ENDINGS.size()]))
+	var bar := CenterContainer.new()
+	v.add_child(bar)
 	var g := GridContainer.new()
+	var all := _moments()
+	var show := {}
+	show["do"] = func(i: int) -> void:
+		for c in bar.get_children():
+			bar.remove_child(c)
+			c.queue_free()
+		bar.add_child(MenuKit.tabs(["Endings", "Moments"], i, show["do"], 24))
+		g.visible = i == 0
+		all.visible = i == 1
 	g.columns = 3
 	g.add_theme_constant_override("h_separation", 18)
 	g.add_theme_constant_override("v_separation", 18)
 	v.add_child(g)
+	v.add_child(all)
+	show["do"].call(0)
 	for k in ENDINGS:
 		var got: bool = k in seen
 		var p := MenuKit.card(18, got)
@@ -43,6 +56,26 @@ static func endings(menu: Menu, seen: Array) -> Control:
 	back.add_child(MenuKit.button("Back", menu.back))
 	v.add_child(back)
 	return panel
+
+## Every scene she has, in any week so far; the ones you have never seen stay dark.
+static func _moments() -> Control:
+	var v := Kit.vbox(10)
+	var had: Array = Game.heat.book["scenes"]
+	for id in Game.IDS:
+		var row := Kit.hbox(8)
+		v.add_child(row)
+		row.add_child(MenuKit.portrait(id, Vector2(62, 70), 12))
+		var list: Array = Heat.MOMENTS.filter(func(m: Array) -> bool: return Game.story.scenes.has((m[0] as String) % id))
+		for m in list:
+			var got: bool = (m[0] as String) % id in had
+			var p := PanelContainer.new()
+			p.add_theme_stylebox_override("panel", Kit.box(Color(Game.WOMEN[id]["color"], 0.30) if got else Color(0.03, 0.02, 0.05, 0.72), 12, Color(Kit.GOLD, 0.45 if got else 0.10), 8))
+			p.custom_minimum_size = Vector2(100, 70)
+			var l := MenuKit.centred(MenuKit.text(m[1] if got else "?", 84, 16 if got else 26, Kit.CREAM if got else Color(Kit.GOLD, 0.30), "serif", 600))
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			p.add_child(l)
+			row.add_child(p)
+	return v
 
 # --------------------------------------------------------------- the kiosk
 static func shop(menu: Menu) -> Control:

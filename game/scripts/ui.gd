@@ -31,6 +31,10 @@ var _type := 0.0
 var _typing := false
 var _hold := 0.0
 var _heart: Control
+var _time := 0.0                 # what is left of a timed choice
+var _time_all := 0.0
+var _cue_l: Label
+var _hint_l: Label
 
 func _init() -> void:
 	layer = 10
@@ -179,8 +183,18 @@ func _process(dt: float) -> void:
 		var t: Dictionary = Game.player.target if Game.player else {}
 		prompt.visible = not t.is_empty()
 		if prompt.visible:
-			prompt_l.text = "E   " + str(t["text"])
+			prompt_l.text = Pad.key("E") + "   " + str(t["text"])
 		phone_dot.visible = Game.unread() > 0
+	if _time > 0.0 and Game.mode != "menu" and not get_tree().paused:
+		_time -= dt
+		for c in choices.get_children():         # she's waiting: they fade as it runs out
+			if _time < _time_all * 0.5:
+				(c as Control).modulate.a = clampf(0.35 + 1.3 * _time / _time_all, 0.0, 1.0)
+		for c in root.get_children():
+			if _time_all > 0.0 and c is Control and c.get_child_count() == 0:
+				(c as Control).queue_redraw()
+		if _time <= 0.0:
+			picked.emit(-1)
 	if _typing:
 		_type += dt * 46.0 * float(Settings.v["text_speed"])
 		text_l.visible_characters = int(_type)
@@ -342,18 +356,57 @@ func narrate(text: String) -> void:
 		await advanced
 	story_l.visible = false
 
-func choose(options: Array) -> int:
+## What to do right now, at the bottom: "" takes it away.
+func hint(t: String) -> void:
+	if _hint_l == null:
+		_hint_l = Kit.shadow(Kit.label("", 27, Kit.CREAM, "serif_i", 500))
+		_hint_l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_hint_l.offset_top = -150
+		_hint_l.offset_bottom = -100
+		_hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		root.add_child(_hint_l)
+	if Pad.used:
+		t = t.replace("  E  ", "  A  ").replace("  S  ", "  left stick back  ")
+	_hint_l.text = t
+	_hint_l.visible = t != ""
+
+## `secs`: how long she waits; then it returns -1. `cue`: something you notice about her, over the choices.
+func choose(options: Array, secs := 0.0, cue := "") -> int:
 	if Game.story.fast:
 		await get_tree().process_frame
+		if secs > 0.0 and randf() < 0.2:
+			return -1
 		var ok := []
 		for i in options.size():
 			if not options[i].get("locked", false):
 				ok.append(i)
 		return ok[randi() % ok.size()]
+	if cue != "":
+		_cue_l = Kit.shadow(Kit.label(cue, 25, Kit.GOLD, "serif_i", 500))
+		_cue_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_cue_l.custom_minimum_size.x = 650
 	for i in options.size():
 		choices.add_child(_choice(i, options[i]))
+	if cue != "":
+		_place_cue()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if Pad.used:
+		for b: Button in choices.get_children():
+			if not b.disabled:
+				b.grab_focus.call_deferred()
+				break
+	_time = secs
+	_time_all = secs
+	var bar: Control = null
+	if secs > 0.0:
+		bar = _clock_bar()
 	var i: int = await picked
+	_time = 0.0
+	if bar:
+		bar.queue_free()
+	if _cue_l:
+		_cue_l.queue_free()
+		_cue_l = null
 	for c in choices.get_children():         # one of them is still being pressed: it can't be freed yet
 		choices.remove_child(c)
 		c.queue_free()
@@ -391,6 +444,35 @@ func _choice(i: int, o: Dictionary) -> Button:
 	tw.tween_interval(0.06 * i)
 	tw.tween_property(b, "modulate:a", 1.0, 0.22)
 	return b
+
+## A line that burns down under the choices.
+func _clock_bar() -> Control:
+	var c := Control.new()
+	c.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	c.offset_left = -720
+	c.offset_right = -70
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func() -> void:
+		var y := choices.size.y * 0.5 + 20.0
+		var k := clampf(_time / _time_all, 0.0, 1.0)
+		c.draw_line(Vector2(0, y), Vector2(650, y), Color(1, 1, 1, 0.16), 4.0, true)
+		c.draw_line(Vector2(0, y), Vector2(650 * k, y), Kit.CORAL.lerp(Kit.GOLD, k), 5.0, true)
+		c.draw_circle(Vector2(650 * k, y), 6.0 + 1.5 * sin(_time * 9.0), Kit.GOLD, true, -1.0, true))
+	root.add_child(c)
+	return c
+
+func _place_cue() -> void:
+	root.add_child(_cue_l)
+	_cue_l.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	_cue_l.offset_left = -720
+	_cue_l.offset_right = -70
+	_cue_l.modulate.a = 0.0
+	await get_tree().process_frame
+	if _cue_l:
+		var y := -choices.size.y * 0.5 - 24.0
+		_cue_l.offset_bottom = y
+		_cue_l.offset_top = y - _cue_l.get_combined_minimum_size().y
+		_cue_l.create_tween().tween_property(_cue_l, "modulate:a", 1.0, 0.4)
 
 func _pad() -> Control:
 	var c := Control.new()

@@ -67,6 +67,8 @@ var world: World
 var player: Player
 var ui: Ui
 var story: Story
+var heat: Heat
+var hands: Hands
 var women := {}
 var main: Node
 var slot := 0
@@ -105,11 +107,15 @@ func _ready() -> void:
 		InputMap.action_add_event(a, b)
 	story = Story.new()
 	add_child(story)
+	heat = Heat.new()
+	add_child(heat)
+	hands = Hands.new()
+	add_child(hands)
 	story.read_all()
 
 func fresh() -> void:
 	s = {"day": 1, "hour": 16.0, "money": 80, "charm": {"fire": 0, "heart": 0, "wit": 0}, "aff": {}, "hearts": {}, "talked": {}, "flirted": {}, "gifted": {}, "chat": {}, "flirt": {},
-		"bag": {}, "letters": [], "flags": {}, "quests": {}, "messages": [], "memories": [], "seen": [], "event": false, "shells": [], "ending": "", "with": "", "played": 0.0}
+		"bag": {}, "letters": [], "flags": {}, "quests": {}, "messages": [], "memories": [], "seen": [], "event": false, "shells": [], "ending": "", "with": "", "played": 0.0, "tonight": [], "seed": randi() % 100000}
 	for id in IDS:
 		s["aff"][id] = 0
 		s["hearts"][id] = 0
@@ -166,7 +172,7 @@ func leave() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if mode in ["play", "dev"] and not test:
+		if mode in ["play", "dev"] and not test and heat.searching.is_empty() and not player.riding:
 			save_game(0)
 		leave()
 
@@ -224,6 +230,8 @@ func event() -> Dictionary:
 	return {}
 
 func goal() -> String:
+	if heat.goal() != "":
+		return heat.goal()
 	var e := event()
 	if not e.is_empty():
 		if s["hour"] >= float(e["hour"]) - 0.02:
@@ -239,7 +247,7 @@ func _process(dt: float) -> void:
 	if mode == "play" and world:
 		s["played"] = float(s["played"]) + dt
 		var e := event()
-		var stop: bool = not e.is_empty() and s["hour"] >= float(e["hour"]) + 0.9 and not e.has("soft")
+		var stop: bool = not heat.searching.is_empty() or not e.is_empty() and s["hour"] >= float(e["hour"]) + 0.9 and not e.has("soft")
 		if not stop:
 			var before: float = s["hour"]
 			s["hour"] = before + dt / HOUR
@@ -248,19 +256,19 @@ func _process(dt: float) -> void:
 				_half_hour()
 			if s["hour"] >= 26.0:
 				sleep()
-		if not e.is_empty() and s["hour"] >= float(e["hour"]) - 0.02:
+		if not e.is_empty() and s["hour"] >= float(e["hour"]) - 0.02 and not player.riding:
+			heat.leave()
 			var p: Vector3 = Build.marks[e["at"]]["at"]
 			if player.global_position.distance_to(p) < 9.0:
 				_begin_event(e)
 		_bark -= dt
-		if _bark <= 0.0:
+		if _bark <= 0.0 and heat.searching.is_empty() and heat.beside == "" and not player.riding:
 			_bark = randf_range(16.0, 34.0)
 			_say_hello()
 		if Input.is_action_just_pressed("use") and not player.target.is_empty():
 			_use(player.target)
 		elif Input.is_action_just_pressed("photo"):
-			ui.toast("Picture saved to your photos", "star")
-			memory("snap%d" % Time.get_ticks_msec(), "Day %d" % s["day"], true)
+			PhotoMode.open()
 	_amb -= dt
 	if _amb <= 0.0 and world and player:
 		_amb = 0.5
@@ -269,6 +277,7 @@ func _process(dt: float) -> void:
 			_notice()
 
 func _half_hour() -> void:
+	heat.half_hour()
 	for id in IDS:
 		_send(id)
 	changed.emit()
@@ -297,7 +306,7 @@ func _ambience() -> void:
 	Sfx.ambience({"waves_beach": clampf(1.1 - d / 60.0, 0.06, 0.9) * k * lerpf(0.6, 1.0, calm), "waves_big": world.storm * 0.8 * k,
 		"jungle_day": (1.0 - n) * clampf(d / 60.0, 0.12, 0.65) * k * calm, "jungle_night": n * clampf(d / 40.0, 0.25, 0.7) * k * calm,
 		"wind_palms": (0.14 + world.storm * 0.7) * k, "waterfall": fall * fall * 0.95, "rain": clampf(world.storm - 0.35, 0.0, 0.6) * 1.4 * (0.55 if inside else 1.0),
-		"pool": 0.3 if p.z > 2.0 and p.z < 21.0 and absf(p.x) < 21.0 and p.y > 8.0 else 0.0, "room": 0.18 if inside else 0.0,
+		"pool": 0.3 if p.z > 2.0 and p.z < 21.0 and absf(p.x) < 21.0 and p.y > 8.0 else 0.0, "room": 0.18 if inside else 0.0, "heartbeat": smoothstep(0.2, 1.0, heat.close_) * 0.9,
 		"party": barn * barn * 0.35 * smoothstep(18.5, 20.0, s["hour"]) * calm, "fire": clampf(1.0 - Vector2(p.x - fire.x, p.z - fire.z).length() / 14.0, 0.0, 1.0) * 0.8 if world.night > 0.3 else 0.0})
 	if Sfx.hold == "" and mode != "title":
 		var h := fposmod(s["hour"], 24.0)
@@ -382,6 +391,8 @@ func _group(prefix: String) -> Array:
 	return g
 
 func _send(id: String, now := false) -> void:
+	if heat.beside == id and not now or not heat.searching.is_empty():
+		return
 	var m := want_mark(id)
 	if m == _mark.get(id, "?"):
 		return
@@ -556,6 +567,8 @@ func in_time(scene: String) -> bool:
 ## What the phone says about her next step.
 func hint(id: String) -> String:
 	var n: int = s["hearts"][id] + 1
+	if s["flags"].has("lied_" + id):
+		return "She knows you lied to her. Put it right before Lantern Night."
 	if n > 5:
 		return "She is yours, if you ask her on Lantern Night."
 	var m := story.meta(next_scene(id))
@@ -601,7 +614,9 @@ func talk(id: String) -> void:
 	if not s["flags"].has("met_" + id):
 		s["flags"]["met_" + id] = true
 		_met()
-	if scene_ready(id) and in_time(next_scene(id)):
+	if heat.beside == id:
+		heat.leave()
+	if scene_ready(id) and in_time(next_scene(id)) and not s["flags"].has("lied_" + id):
 		var h: float = s["hour"]
 		await heart_scene(id)
 		if s["hour"] < h:
@@ -618,8 +633,11 @@ func heart_scene(id: String) -> void:
 	Sfx.hold = "flirt" if n > 1 else Sfx.hold
 	if n > 1:
 		Sfx.music("date" if n >= 3 else "flirt")
+	if n == 1 and heat.book["last"] == id and not story.fast:      # a new week, and she half remembers
+		await story.run(id + "_dejavu")
 	await story.run(scene)
 	s["hearts"][id] = n
+	heat.kept(id)
 	s["seen"].append(scene)
 	s["flags"]["scene_" + id] = s["day"]
 	add_aff(id, 8)
@@ -637,8 +655,10 @@ func _met() -> void:
 ## Ordinary talk: chat, flirt, gifts, play.
 func _hub(id: String) -> void:
 	var w: Woman = women[id]
-	w.face = "smile"
-	await story.run("%s_hello_%d" % [id, 1 + (s["day"] + int(s["hour"])) % 3])
+	w.face = Heat.FACES[heat.mood(id)]
+	var first := heat.before(id)
+	await story.run(first if first != "" else "%s_hello_%d" % [id, 1 + (s["day"] + int(s["hour"])) % 3])
+	story._cue = heat.cue(id)
 	while true:
 		var o := []
 		var act := []
@@ -661,14 +681,25 @@ func _hub(id: String) -> void:
 		if id != "freya" or world.night > 0.6:
 			o.append({"text": play})
 			act.append("mini")
+		if id != "isadora" and s["hearts"][id] >= 2 and s["flags"].get("look_" + id, 0) != s["day"]:
+			o.append({"text": "Bet I can hold your gaze", "tag": "fire"})
+			act.append("look")
+		if id == "naomi" and s.has("photo") and s["flags"].get("showed", 0) != s["day"]:
+			o.append({"text": "Look at a picture I took"})
+			act.append("show")
 		if can_swim(id):
 			o.append({"text": "Fancy a swim?", "tag": "heart" if id + "_swim" not in s["seen"] else ""})
 			act.append("swim")
+		if s["hearts"][id] >= 2 and s["flags"].get("ride_" + id, 0) != s["day"] and Ski.can():
+			o.append({"text": "Get on the jet ski with me", "tag": "fire"})
+			act.append("ride")
 		o.append({"text": "See you around"})
 		act.append("bye")
 		ui.talk.visible = false
-		var i: int = await ui.choose(o)
+		var i: int = await ui.choose(o, 0.0, story._cue)
 		var a: String = act[i]
+		if a not in ["chat", "flirt"]:
+			story._cue = ""
 		if story.fast and act.size() > 1 and randf() < 0.3:
 			a = "bye"
 		match a:
@@ -688,6 +719,22 @@ func _hub(id: String) -> void:
 			"mini":
 				await _play_with(id)
 				_pass(0.7)
+			"look":
+				s["flags"]["look_" + id] = s["day"]
+				var r := await the_look(id, 11.0)
+				await story.run("%s_look_%s" % [id, "won" if r >= 0.6 else "lost"])
+				add_aff(id, int(round(r * 7.0)))
+				_pass(0.2)
+			"show":
+				s["flags"]["showed"] = s["day"]
+				var q := float(s["photo"])
+				await story.run("naomi_photo_" + ("good" if q > 0.7 else ("fair" if q > 0.0 else "empty")))
+				add_aff(id, 6 if q > 0.7 else (3 if q > 0.0 else 1))
+			"ride":
+				s["flags"]["ride_" + id] = s["day"]
+				player.attend(null)
+				await Ski.ride(id)
+				return
 			"swim":
 				await swim_with(id)
 				return
@@ -696,7 +743,8 @@ func _hub(id: String) -> void:
 				return
 			_:
 				await story.run(a.substr(2))
-				s["seen"].append(a.substr(2))
+				if not s["flags"].has("lied_" + id):      # said sorry, but not well enough: she can be asked again
+					s["seen"].append(a.substr(2))
 		player.attend(w, 42.0)
 		w.face = "smile"
 
@@ -764,13 +812,26 @@ func _gift(id: String, bag: Array) -> void:
 func _play_with(id: String) -> void:
 	var kind: String = {"marisol": "dance", "freya": "stars", "scarlett": "song", "naomi": "photo", "bianca": "cocktails", "isadora": "look"}[id]
 	var r := 0.0
+	var had := heat.best(kind)
+	var bet := false
+	if s["hearts"][id] >= 1 and s["flags"].get("bet_" + id, 0) != s["day"]:
+		bet = await heat.bet()
+		if bet:
+			s["flags"]["bet_" + id] = s["day"]
 	if kind == "look":
 		r = await the_look(id, 11.0)
 	else:
 		r = await play_mini(kind, {"who": id, "level": clampi(s["hearts"][id], 1, 3)})
 	if r >= 0.6:
 		s["flags"][kind + "_won"] = true
-	await story.run("%s_%s" % [id, "won" if r >= 0.6 else "lost"])
+	if heat.record(kind, r):
+		ui.toast("Your best yet: %d%%" % roundi(r * 100.0), "star", Kit.GOLD, "sparkle")
+	if bet:
+		await heat.settle(id, kind, r, had)
+	elif kind == "look":
+		await story.run("isadora_look_" + ("won" if r >= 0.6 else "lost"))
+	else:
+		await story.run("%s_%s" % [id, "won" if r >= 0.6 else "lost"])
 	var once: bool = s["flags"].get("mini_" + id, 0) != s["day"]
 	s["flags"]["mini_" + id] = s["day"]
 	add_aff(id, (int(round(r * 6.0)) if once else 1))
@@ -924,6 +985,7 @@ func finale() -> void:
 		name_ = "friends"
 	s["ending"] = name_
 	await story.run("end_" + name_)
+	heat.ended(name_)
 	if not test:
 		var seen := endings_seen()
 		if name_ not in seen:
@@ -939,48 +1001,13 @@ func the_look(id: String, secs: float) -> float:
 	if story.fast:
 		await get_tree().process_frame
 		return randf()
-	var w: Woman = women[id]
-	var ring := LookRing.new()
-	ui.root.add_child(Kit.full(ring))
-	ui.talk.visible = false
-	var was := w.face
-	player.attend(w, 25.0)
-	come_near(id, 0.95)
-	player.wobble = 0.34 + 0.05 * s["hearts"][id]
-	await wait(1.0)
-	var t := 0.0
-	var held := 0.0
-	var beat := 0.0
-	Sfx.ambience({"heartbeat": 0.0})
-	while t < secs:
-		var dt := get_process_delta_time()
-		await get_tree().process_frame
-		t += dt
-		var off := player._lead.length()
-		var good := off < 0.105
-		held = clampf(held + (dt if good else -dt * 0.35), 0.0, secs)
-		ring.value = held / (secs * 0.8)
-		ring.off = player._lead
-		ring.good = good
-		beat += dt * lerpf(1.1, 2.1, ring.value)
-		var p := pow(maxf(0.0, sin(beat * TAU * 0.5)), 6.0)
-		ui.pulse(p * ring.value * 0.8)
-		if fmod(beat, 2.0) < dt * 2.1:
-			Sfx.play("heartbeat", -8.0 + ring.value * 6.0)
-		player._look_fov = lerpf(27.0, 19.0, ring.value)
-		w.face = "dreamy" if ring.value > 0.75 else ("flirt" if ring.value > 0.35 else was)
-	ring.queue_free()
-	ui.pulse(0.0)
-	player.wobble = 0.0
-	player.attend(w, 38.0)
-	var r := clampf(held / (secs * 0.8), 0.0, 1.0)
-	add_charm("fire", 1 if r > 0.6 else 0)
-	return r
+	return await heat.look(id, secs)
 
 class LookRing extends Control:
 	var value := 0.0
 	var off := Vector2.ZERO
 	var good := false
+	var line := "Hold her gaze"
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _process(_d: float) -> void:
@@ -992,19 +1019,21 @@ class LookRing extends Control:
 		draw_arc(m, 150.0, -PI / 2, -PI / 2 + TAU * clampf(value, 0.0, 1.0), 96, Kit.HEART, 5.0, true)
 		draw_circle(m + Vector2(off.x, off.y) * 900.0, 7.0, c)
 		var f := Kit.font("serif_i", 500)
-		draw_string(f, m + Vector2(-300, 220), "Hold her gaze" if value < 0.9 else "…", HORIZONTAL_ALIGNMENT_CENTER, 600, 30, Color(Kit.CREAM, 0.8))
+		draw_multiline_string(f, m + Vector2(-380, 214), line, HORIZONTAL_ALIGNMENT_CENTER, 760, 30, 3, Color(Kit.CREAM, 0.86))
 
-func kiss(id: String, mem := "") -> void:
+## False: you stayed a breath away.
+func kiss(id: String, mem := "") -> bool:
 	var w: Woman = women[id]
 	if int(s["hearts"][id]) < 5 and mem != "kiss_" + id and not s["flags"].has("kissed_" + id):      # the first kiss belongs to her fifth heart: until then it stays a breath away
-		await _almost(id, mem)
-		return
+		return await _almost(id, mem)
 	ui.talk.visible = false
 	Sfx.hold = "date"
 	player.attend(w, 30.0)
-	come_near(id, 0.66)
+	if not await heat.lean(id, mem.begins_with("end_")):
+		return false
+	come_near(id, 0.62)
 	w.face = "dreamy"
-	await wait(2.2)
+	await wait(0.9)
 	if mem != "":
 		await memory(mem, ("The first kiss: " if not s["flags"].has("kissed_" + id) else "A kiss: ") + WOMEN[id]["name"], true)
 	w.face = "kiss"
@@ -1014,27 +1043,32 @@ func kiss(id: String, mem := "") -> void:
 	Sfx.play("kiss", 2.0)
 	await ui.fade(true, 1.3)
 	ui.pulse(0.0)
+	heat.pulse = 0.0
 	await wait(1.4)
 	w.face = "dreamy"
 	come_near(id, 1.1)
 	player.attend(w, minf(40.0, Story.near(w) + 6.0))
 	s["flags"]["kissed_" + id] = true
 	ui.fade(false, 1.6)
+	return true
 
-func _almost(id: String, mem: String) -> void:
+func _almost(id: String, mem: String) -> bool:
 	var w: Woman = women[id]
 	ui.talk.visible = false
 	Sfx.hold = "date"
 	player.attend(w, 30.0)
+	if not await heat.lean(id):
+		return false
 	come_near(id, 0.7)
 	w.face = "dreamy"
-	await wait(2.0)
+	await wait(0.5)
 	if mem != "":
 		await memory(mem, "Almost: " + WOMEN[id]["name"], true)
 	player._look_fov = 23.0
 	ui.pulse(0.25)
 	await wait(1.4)
 	ui.pulse(0.0)
+	heat.pulse = 0.0
 	var q := "almost_%s_%d" % [id, 1 if not s["flags"].has("almost_" + id) else 2]
 	story.trace.append(q)
 	await story._play(story.scenes[q]["body"])
@@ -1043,6 +1077,7 @@ func _almost(id: String, mem: String) -> void:
 	come_near(id, 1.1)
 	player.attend(w, minf(40.0, Story.near(w) + 6.0))
 	await wait(0.6)
+	return true
 
 ## Keep a picture of this moment in the phone.
 func memory(id: String, title: String, quiet := false) -> void:
@@ -1073,6 +1108,7 @@ func play_mini(kind: String, args: Dictionary) -> float:
 	set_mode("mini")
 	var m: Control = (load(path) as GDScript).new()
 	ui.root.add_child(Kit.full(m))
+	args["kind"] = kind
 	m.start(args)
 	var r: float = await m.done
 	m.queue_free()
@@ -1113,6 +1149,7 @@ func ask_sleep() -> void:
 		await wait(0.8)
 		ui.fade(false, 1.2)
 	elif a.begins_with("Sleep"):
+		await heat.knock()
 		sleep()
 
 func sleep() -> void:
@@ -1154,6 +1191,7 @@ func unread() -> int:
 
 ## Morning messages: what is in the story files as mail_<day>, and from who likes you.
 func _mail() -> void:
+	heat.morning()
 	if story.scenes.has("mail_%d" % s["day"]):
 		for n in story.scenes["mail_%d" % s["day"]]["body"]:
 			if n["k"] == "say":

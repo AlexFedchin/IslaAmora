@@ -324,17 +324,47 @@ func _messages() -> void:
 		head.add_child(d)
 		v.add_child(head)
 		v.add_child(MenuKit.text(m["text"], W - 180, 22))
+		if m.has("scene"):
+			_reply(v, m)
 		row.add_child(v)
 		list.add_child(p)
 		m["read"] = true
 	list.custom_minimum_size.x = W - 20
 	_body.add_child(MenuKit.scroll(list, Vector2(W, H)))
 
+## Under a message that asks something: three answers; then yours, and after a moment hers.
+func _reply(v: VBoxContainer, m: Dictionary) -> void:
+	if m.has("you"):
+		var mine := Kit.label("You:  " + str(m["you"]), 21, Kit.GOLD, "serif_i", 500)
+		v.add_child(mine)
+		if m.has("back"):
+			var hers := MenuKit.text(m["back"], W - 180, 22)
+			v.add_child(hers)
+			if not m.has("shown"):                    # she's typing
+				m["shown"] = true
+				hers.text = "…"
+				await get_tree().create_timer(1.6, true).timeout
+				if is_instance_valid(hers):
+					hers.text = m["back"]
+					Sfx.play("notify", -12.0)
+		return
+	if m.has("old"):
+		v.add_child(Kit.label("You never answered.", 19, Kit.DIM, "serif_i", 500))
+		return
+	var o := Game.heat.answers(m)
+	for i in o.size():
+		var b := MenuKit.button(o[i]["text"], func() -> void:
+			Game.heat.answer(m, i)
+			show_tab(3), W - 200)
+		b.custom_minimum_size.y = 46
+		b.add_theme_font_size_override("font_size", 21)
+		v.add_child(b)
+
 # --------------------------------------------------------------- photos
 func _photos() -> void:
 	var all: Array = Game.s["memories"]
 	if all.is_empty():
-		_empty("No pictures yet. P keeps the moment you are looking at.")
+		_empty("No pictures yet. P stops time and lets you take one.")
 		return
 	var g := GridContainer.new()
 	g.columns = 3

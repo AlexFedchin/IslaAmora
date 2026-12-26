@@ -7,6 +7,7 @@ extends Node
 ##   * Text                        narration        you: Text      what you say (not voiced)
 ##   ? fire | Text                 a choice; what follows from it is indented below. Tags: fire heart wit, or nothing.
 ##   ? gold wit 3 | Text           a choice that needs charm 3
+##   ? silent | Say nothing.       after `! timed 7`: what happens when the time runs out (a choice like others if clocks are off)
 ##   ? if heart freya 4 | Text     a choice that is only there when the test is true
 ##   ~ if flag x / ~ if not flag x / ~ if aff marisol 40 / ~ if look 0.6 / ~ if item rose / ~ else
 ##   ! command …                   see _do()
@@ -17,6 +18,11 @@ var scenes := {}                 # id -> {meta, body}
 var speaking := ""               # who the camera is on
 var last_look := 0.0
 var last_mini := 0.0
+var last_kiss := true             # false: you stayed where you were
+var _clock := 0.0                # the next choice has this many seconds
+var _scale := 1.0                # how well a line landed
+var _scale_for := ""
+var _cue := ""                   # said once, above the next choices
 var playing := false
 var _stop := false
 var fast := false                # self-test: no waiting, first or random choices
@@ -112,6 +118,7 @@ func run(id: String) -> void:
 		push_warning("no scene " + id)
 		return
 	trace.append(id)
+	Game.heat.saw(id)
 	playing = true
 	_stop = false
 	await _play(scenes[id]["body"])
@@ -130,11 +137,16 @@ func _play(body: Array) -> void:
 				await _play(n["yes"] if _test(n["test"]) else n["no"])
 			"do":
 				await _do(n["a"])
+				if n["a"][0] == "kiss" and not last_kiss:      # what follows was written for a kiss
+					return
 			"goto":
+				if (n["to"] as String).ends_with("*"):          # after_*: hers, whoever you are closest to now
+					n = {"k": "goto", "to": (n["to"] as String).replace("*", Game.closest())}
 				if n["to"] == "end":
 					_stop = true
 				elif scenes.has(n["to"]):
 					trace.append(n["to"])
+					Game.heat.saw(n["to"])
 					await _play(scenes[n["to"]]["body"])
 				else:
 					push_error("no scene " + n["to"])
@@ -165,6 +177,10 @@ func _test(t: PackedStringArray) -> bool:
 			return Game.s["day"] >= int(t[1])
 		"closest":
 			return Game.closest() == t[1]
+		"free":                          # she would say yes on Lantern Night
+			return Game.heat.ready_for(t[1])
+		"rumour":
+			return Game.heat.rumour(t[1])
 		"with":
 			return Game.s.get("with", "") == t[1]
 	push_error("unknown test " + " ".join(t))
@@ -214,14 +230,43 @@ static func mood_of(how: String, now: String) -> String:
 func _menu(options: Array) -> void:
 	var open := []
 	options = options.filter(func(o: Dictionary) -> bool: return o["test"].is_empty() or _test(o["test"]))
+	var secs := _clock if Settings.v["timed"] else 0.0
+	_clock = 0.0
+	var quiet = null
 	for o in options:
-		open.append({"text": o["text"], "tag": o["tag"], "need": o["need"], "locked": o["need"] > 0 and Game.s["charm"].get(o["tag"], 0) < o["need"]})
-	var i: int = await Game.ui.choose(open)
+		if o["tag"] == "silent":
+			quiet = o
+	if quiet != null and secs > 0.0:
+		options.erase(quiet)
+	for o in options:
+		open.append({"text": o["text"], "tag": o["tag"] if o["tag"] != "silent" else "", "need": o["need"], "locked": o["need"] > 0 and Game.s["charm"].get(o["tag"], 0) < o["need"]})
+	var i: int = await Game.ui.choose(open, secs, _cue)
+	_cue = ""
+	if i < 0:                             # you said nothing
+		if quiet != null:
+			await _play(quiet["body"])
+		return
 	var o: Dictionary = options[i]
 	if o["tag"] in ["fire", "heart", "wit"]:
 		Game.add_charm(o["tag"], 2 if o["need"] > 0 else 1)
+	var who := speaking
+	_scale = Game.heat.landing(who, o["tag"], o["need"] > 0, trace.back(), _simple(o["body"]))
+	_scale_for = who
+	if _scale <= 0.0:                     # not today, or not yet: her own answer instead of the one it was written for
+		_scale = 1.0
+		_scale_for = ""
+		Game.women[who].react("doubt" if o["tag"] == "fire" else "hurt")
+		trace.append("%s_miss_%s" % [who, o["tag"]])
+		await _play(scenes["%s_miss_%s" % [who, o["tag"]]]["body"])
+		Game.add_aff(who, -3)
+		return
 	_lands(o)
 	await _play(o["body"])
+	_scale_for = ""
+
+## Nothing in it but her answer: it can be left out.
+func _simple(body: Array) -> bool:
+	return body.all(func(n: Dictionary) -> bool: return n["k"] == "say" and n["who"] in [speaking, ""] or n["k"] == "do" and n["a"][0] in ["aff", "charm", "react", "face"])
 
 ## What you said shows on her face before she answers.
 func _lands(o: Dictionary) -> void:
@@ -246,7 +291,18 @@ func _do(a: PackedStringArray) -> void:
 	var w: Woman = Game.women.get(a[1]) if a.size() > 1 else null
 	match a[0]:
 		"aff":
-			Game.add_aff(a[1], int(a[2]))
+			var n := int(a[2])
+			Game.add_aff(a[1], maxi(1, roundi(n * _scale)) if n > 0 and a[1] == _scale_for else n)
+		"timed":                         # the next choice has a clock
+			_clock = float(a[1])
+		"chosen":
+			Game.heat.chosen(a[1])
+		"search":
+			await Game.heat.search()
+		"hold":                          # your hand in hers
+			await Game.hands.hold(a[1])
+		"hair":                          # a strand behind her ear
+			await Game.hands.hair(a[1])
 		"charm":
 			Game.add_charm(a[1], int(a[2]))
 		"face":
@@ -316,7 +372,7 @@ func _do(a: PackedStringArray) -> void:
 		"mini":                          # mini kind [args]
 			last_mini = await Game.play_mini(a[1], {"who": a[2] if a.size() > 2 else speaking, "level": int(a[3]) if a.size() > 3 else 1})
 		"kiss":
-			await Game.kiss(a[1], rest.get_slice(" ", 1) if a.size() > 2 else "")
+			last_kiss = await Game.kiss(a[1], rest.get_slice(" ", 1) if a.size() > 2 else "")
 		"memory":
 			await Game.memory(a[1], " ".join(a.slice(2)))
 		"close":

@@ -119,3 +119,4 @@ kitchenstuff 5fa5c4bb089c4dbf80b5ad1a847726a8 0.7 0.8  # Kitchen Stuff | dm3V | 
 palevases a2c3319dd4664490bf306e511c181c5d 1 0.45  # Whitewashed Terracotta Vase | hoaisonsp | two, ribbed; CC Attribution
 tulips 80187f09dc43403ca8916d3618149579 0.5 0.6  # Pots and vase with flowers | naira001 | white ring vase with tulips, two blue pots; CC Attribution
 utensils 4373130bc33c442eb5ed4a0bca818eaf 1 0.9  # Kitchen Utensils | nkilstrup | a kit laid out: spoons, rails; CC Attribution
+fpsarms 007f5dd998ad4376943ed6fb3dfa2e15 1 0.8  # FREE GameReady [FPS Female Arms] | bamenwo05 | your hands, first person; CC Attribution

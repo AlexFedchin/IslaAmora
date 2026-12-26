@@ -11,6 +11,7 @@ var track := ""
 var mood := ""
 var hold := ""                   # a scene keeps this music on
 var _quiet := 0.0
+var near := 0.0                  # 1: her face is right in front of you, and the island goes quiet
 var duck := 0.0                  # 1 while somebody speaks
 
 func _ready() -> void:
@@ -125,7 +126,7 @@ func _process(dt: float) -> void:
 		var l: Array = _loops[n]
 		l[2] = move_toward(l[2], l[1], dt * 0.55)
 		var p: AudioStreamPlayer = l[0]
-		p.volume_db = linear_to_db(maxf(0.0005, l[2]))
+		p.volume_db = linear_to_db(maxf(0.0005, l[2] * (1.0 if n == "heartbeat" else 1.0 - 0.72 * near)))
 		if l[2] <= 0.0 and l[1] <= 0.0:
 			p.queue_free()
 			_loops.erase(n)
@@ -133,7 +134,7 @@ func _process(dt: float) -> void:
 	for i in 2:
 		var p := _music[i]
 		var on := i == _cur and track != ""
-		var to := lerpf(0.75, 0.30, duck) if on else 0.0
+		var to := lerpf(0.75, 0.30, duck) * (1.0 - 0.42 * near) if on else 0.0
 		var now := db_to_linear(p.volume_db)
 		now = move_toward(now, to, dt * 0.35)
 		p.volume_db = linear_to_db(maxf(0.0005, now))

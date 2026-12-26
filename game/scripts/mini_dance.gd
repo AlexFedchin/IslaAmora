@@ -105,6 +105,13 @@ func _tick(dt: float) -> void:
 		var line := "She stops an inch away. \"Again tomorrow. That is not a question.\"" if acc > 0.8 else (
 			"\"Good hips for a tourist. We work on the rest.\"" if acc > 0.45 else "\"You owe me two toes and another dance.\"")
 		react("grin" if acc > 0.45 else "smirk", "clapping")
+		var book: Dictionary = Game.heat.book
+		if best > int(book["streak"]):
+			line += "\n\nLongest streak: %d steps, your best ever" % best
+			book["streak"] = best
+			Game.heat._keep()
+		else:
+			line += "\n\nLongest streak: %d steps. Your best ever is %d" % [best, int(book["streak"])]
 		finish(acc * 1.04, line)
 
 ## Eight clean beats: she trusts you with something new.

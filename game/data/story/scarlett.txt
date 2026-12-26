@@ -59,6 +59,7 @@ scarlett (slow, provoking): Let's play a game. One question, one true answer. Wh
 	scarlett (dry): It's already locked. ...I'm joking. It's just stuck.
 	! aff scarlett 4
 scarlett (curious, low): All right. Who was the last person you wanted to kiss, and didn't?
+! timed 7
 ? fire | "Give me ten minutes and I'll tell you if it's still true."
 	scarlett (breath catching, husky laugh): ...Nine and a half, now.
 	! aff scarlett 7
@@ -71,6 +72,9 @@ scarlett (curious, low): All right. Who was the last person you wanted to kiss, 
 ? | "My turn. Same question."
 	scarlett (slow, looking at your mouth): I'm looking at my answer. Ask me something harder.
 	! aff scarlett 6
+? silent | Say nothing.
+	scarlett (low, wry): Too slow. Doesn't matter. Your face went and answered without you.
+	! aff scarlett 3
 scarlett (abruptly soft, looking away): I'm good at this bit, you know. The roof. The voice. It's the next morning I've never learned the chords for.
 scarlett (husky, wry): Go to bed. Alone, tragically. I want to see if you come back when I'm not performing.
 ! phone scarlett For the record it was nine minutes and I was counting.
@@ -104,7 +108,7 @@ scarlett (close, almost whispering): I hum it when I can't sleep. Which is alway
 ? heart | "What keeps you awake?"
 	scarlett (honest, low): The bit before the chorus. You know. When it could still be anything.
 	! aff scarlett 6
-? gold fire 8 | "Then stop humming. Come and not sleep somewhere I can hear you."
+? gold fire 13 | "Then stop humming. Come and not sleep somewhere I can hear you."
 	scarlett (sharp breath, wrecked laugh): ...I've written eleven number ones, and that's better than any of them. You absolute bastard.
 	! aff scarlett 13
 ? wit | "I accept no liability for insomnia."
@@ -138,6 +142,7 @@ scarlett (voice breaking): That night, before I went on, he rang. I saw it. I sa
 scarlett (barely audible): And then in the second chorus somebody held up a sign that said, Danny would be proud. Because they knew. The whole front row knew before I did.
 * The sea goes on, far below. She isn't crying. It's worse than that.
 ? heart | Hold out your hand, and wait.
+	! hold scarlett
 	* She looks at it for a long time. Then she takes it, hard, like a railing.
 	scarlett (whispering): Don't say anything clever.
 	! aff scarlett 10
@@ -145,7 +150,7 @@ scarlett (barely audible): And then in the second chorus somebody held up a sign
 ? heart | "What did he say? In the message?"
 	scarlett (tears, a cracked laugh): I've never played it. Fourteen months. Isn't that pathetic? It's nineteen seconds long.
 	! aff scarlett 9
-? gold heart 12 | "He rang to hear you, and he did. You were already singing."
+? gold heart 20 | "He rang to hear you, and he did. You were already singing."
 	scarlett (breaking, long): ...Say that again tomorrow. And the day after. I'll be needing that for quite a while.
 	! aff scarlett 15
 ? | "I'm so sorry, Scarlett."

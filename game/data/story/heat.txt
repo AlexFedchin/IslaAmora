@@ -1,0 +1,749 @@
+# Risk, closeness and what they know. <who>_miss_<tag>: a line that didn't land. <who>_look_n: what she says to make you look away.
+# <who>_come_n: she walks up to you. <who>_notyet: you didn't kiss her. <who>_unread: you left her on read. <who>_bet_won / _lost: you won / she won.
+# <who>_dejavu: a new week after her ending. <who>_ride_n: behind you on the jet ski. know_<who>: the talk in the storm. found_<who>: out in the storm.
+
+# ------------------------------------------------------------------ Marisol
+== marisol_miss_fire
+marisol (a short laugh, stepping back): Ay, slowly! You're swimming before you've looked at the sea.
+== marisol_miss_heart
+marisol (restless, looking away): That's sweet. Not today, okay? Today I can't stand still long enough for sweet.
+== marisol_miss_wit
+marisol (flat, tired): Ha. ...Sorry. I'm not in the mood to be funny today.
+== marisol_look_1
+marisol (low, teasing): You've got sand on your lip. No, don't touch it. Leave it there.
+== marisol_look_2
+marisol (barely a whisper, smiling): Blink. Come on. I won't tell anybody.
+== marisol_look_won
+marisol (laughing, covering her face): Okay! Okay, you win! I looked away! Nobody ever makes me look away!
+== marisol_look_lost
+marisol (triumphant, warm): Ha! You looked at my mouth. I saw it. That's two points for me.
+== marisol_come_1
+marisol (out of breath, happy): There you are! I saw you from over there and my feet just went.
+== marisol_come_2
+marisol (grinning): Walk with me. I don't care where. I only want to walk next to you.
+== marisol_notyet
+marisol (whispering, warm): ...No? Okay. Then we both know what we're waiting for. That's nice too.
+== marisol_unread
+marisol (pretending to be offended): You read my message. I saw it. The little tick was blue, corazón. I talked to a coconut instead.
+== marisol_bet_won
+marisol (groaning, laughing): No! Fine! I owe you one. Ask me when I least expect it.
+== marisol_bet_lost
+marisol (wicked): You lose! So. You go to that bar, you climb on a chair, and you sing. One verse. I'll clap.
+* You sing one verse. Somewhere a parrot leaves the building.
+== marisol_dejavu
+marisol (frowning, curious): Wait. Do I know you? I've got the feeling I've already taught you to fall off a board.
+== marisol_ride_1
+marisol (shouting, thrilled): Faster! You drive like my grandmother! And she was afraid of water!
+== marisol_ride_2
+marisol (close to your ear, laughing): I could let go. I don't want to. I'm only telling you that I could!
+== marisol_cool
+marisol (polite, too bright): Oh. Hi. I'm a bit busy. With... the boards. They need me.
+
+== knock_marisol
+! scene bed_door marisol 24.2
+! music date
+marisol (whispering): You're awake. Good. I was lying there, and my legs wanted to walk, and they walked here.
+? heart | "Come and sit. I couldn't sleep either."
+	marisol (soft): Only five minutes. ...I say that at every party.
+	! aff marisol 6
+? fire | "I hoped it would be you."
+	marisol (a slow breath, smiling): Say that again tomorrow, when it's light. I want to see your face.
+	! aff marisol 7
+? wit | "Did you count the steps?"
+	marisol (whispering, giggling): Sixty-one! It would be less if you moved closer!
+	! aff marisol 5
+* You sit on the floor with your backs against the bed, and share a mango she had in her pocket. She falls asleep against your shoulder in the middle of a sentence about the moon.
+marisol (sleepy, at the door): Good night. Don't get up. I like to know you're lying there, thinking about it.
+! aff marisol 4
+! fade out 1.0
+
+== found_marisol
+! on marisol 40
+marisol (shouting over the wind, shaking): The boards! The door blew open, and all the boards were going! I couldn't leave them!
+? heart | "Leave them. I came for you."
+	marisol (stopping, small): ...You came out in this? For me? Nobody comes back for me. I'm the one who leaves.
+	! aff marisol 9
+? fire | Take her hand, and run.
+	! hold marisol
+	marisol (shrieking, laughing, half crying): Run! Run, run, run!
+	! aff marisol 9
+* You tie the door shut with her hair band and your belt. Then you go home with one jacket over two heads.
+
+== know_marisol
+marisol (quiet, not smiling): Can I ask you something? And you don't make it pretty. Bianca talks. I'm not the only one you've been close to this week.
+! timed 9
+? heart | "No. You're not. I should have told you myself."
+	marisol (long breath): ...Okay. It hurts a little. But it's a clean hurt, like salt. Thank you for not dancing round it.
+	! aff marisol 8
+	! flag honest_marisol
+? fire | "There was somebody. It's you I came looking for."
+	marisol (searching your face): Then don't tell me twice. Show me on the beach, when everybody's there.
+	! aff marisol 6
+	! chosen marisol
+? wit | "Bianca talks a lot. Nothing happened."
+	marisol (cold, soft): I've left so many people. I know exactly what it sounds like, when somebody has one hand on the door.
+	! aff marisol -14
+	! flag lied_marisol
+? silent | Say nothing.
+	marisol (sad, almost kind): ...That's an answer too, corazón. Tell me with words, when you've found them.
+	! aff marisol -3
+
+== sorry_marisol | who=marisol | ask=I lied to you in the storm | needs=flag lied_marisol
+marisol (arms crossed): I know. I was there.
+? heart | "I was afraid you'd leave. So I gave you a reason to."
+	marisol (slowly, softening): ...That's the stupidest thing I ever heard. I've done it nine times. Come here, you idiot.
+	! aff marisol 12
+	! unflag lied_marisol
+? | "I just wanted you to know I know."
+	marisol (quiet): Okay. That's a start. It isn't all the way.
+	! aff marisol 3
+
+# ------------------------------------------------------------------ Freya
+== freya_miss_fire
+freya (stiff, stepping back): Oh. I... no. That was rather a lot. I haven't got a form for that.
+== freya_miss_heart
+freya (guarded, quiet): That's kind. I don't quite know where to put it today. Could you keep it for me?
+== freya_miss_wit
+freya (dry, a little hurt): I see. That was a joke. I'd actually been about to say something.
+== freya_look_1
+freya (whispering, dry): Your pupils are getting larger. I'm not saying why that happens. I'm only taking notes.
+== freya_look_2
+freya (very quiet): Octopuses do this. For hours. I've never understood until now what they get out of it.
+== freya_look_won
+freya (breathless, looking at her hands): I looked away. That's never... I can outstare a moray eel. I'll have to start again from the beginning.
+== freya_look_lost
+freya (pleased, soft): Forty-one seconds. That's very good, for a mammal.
+== freya_come_1
+freya (shy, a little breathless): Hello. I wasn't following you. I was walking in the same direction, on purpose.
+== freya_come_2
+freya (soft): Would you mind some company? I've nothing to report. I just noticed you were here.
+== freya_notyet
+freya (a tiny breath): ...No. You're right. I'd like to be nervous about it for one more day.
+== freya_unread
+freya (dry, a little fragile): You didn't answer. It's all right. I've drafted several explanations for you, and in one of them you were eaten.
+== freya_bet_won
+freya (astonished): You won. I'd calculated that at eleven percent. I owe you... within reason. Or a little outside it.
+== freya_bet_lost
+freya (delighted, trying to hide it): You lost. So you have to hold Gunnar. For one whole minute. He's been told.
+* You hold Gunnar for one whole minute. Neither of you will ever speak of it.
+== freya_dejavu
+freya (puzzled): Excuse me. This isn't scientific at all. But have you stood exactly there before?
+== freya_ride_1
+freya (shrieking, close to your ear): Thirty-four knots! That's a sailfish! We're a sailfish!
+== freya_ride_2
+freya (breathless, holding on tighter): I'm holding on for safety! The safety is only part of it!
+== freya_cool
+freya (correct, distant): Good day. I've a great many samples. They're very... numerous.
+
+== knock_freya
+! scene bed_door freya 24.2
+! music date
+freya (whispering, nervous): I know what time it is. I always know what time it is. That's more or less the problem.
+? heart | "You can stay until it's less of a problem."
+	freya (a small breath): ...That's the nicest prescription I've ever been given.
+	! aff freya 7
+? fire | "I was lying here thinking about your hands."
+	freya (completely lost): My... both of them?
+	! aff freya 5
+? wit | "Is it about the crab?"
+	freya (whispering, laughing): For once, no. He's asleep. I checked, so I'd have no excuse.
+	! aff freya 6
+* She sits on the edge of the armchair and tells you about the deepest sound ever recorded. It turned out to be ice, letting go. By the end of it she's sitting on the floor beside you.
+freya (at the door, very softly): I sleep better, when I've said good night to somebody. I've only got the one measurement. I'd like to repeat it.
+! aff freya 4
+! fade out 1.0
+
+== found_freya
+! on freya 40
+freya (soaked, shaking, stubborn): The pump's stopped! If the water gets warm, she'll die! I couldn't sit in a nice dry room and count seconds!
+? heart | "Then show me what to hold."
+	freya (staring at you, undone): ...You don't even ask whether it's worth it. Here. Both hands. Don't let go.
+	! aff freya 10
+? fire | "You first. Then the octopus."
+	freya (a wild little laugh): Nobody's ever put me before the octopus!
+	! aff freya 8
+* You pump by hand, in turns, until Greta puts out one arm and pats the glass. Then you run home through the rain, and she counts the thunder out loud.
+
+== know_freya
+freya (very careful, not looking at you): I've made an observation. I'd rather be wrong. I'm not the only one you've been near, am I?
+! timed 9
+? heart | "No. You're not. I'm sorry you had to work it out."
+	freya (long silence, then steady): Thank you. I can live with a fact. It's the missing data that keeps me awake.
+	! aff freya 9
+	! flag honest_freya
+? fire | "I got lost for a moment. I know where I'm going now."
+	freya (barely audible): ...Then I'd like that in writing. On a lantern would do.
+	! aff freya 6
+	! chosen freya
+? wit | "Your sample must be contaminated."
+	freya (quiet, closing up): Don't. I'm good at very few things with people. But I do know when I'm being told a number that isn't true.
+	! aff freya -14
+	! flag lied_freya
+? silent | Say nothing.
+	freya (soft, sad): No data. I see. That's also a result.
+	! aff freya -3
+
+== sorry_freya | who=freya | ask=I lied to you in the storm | needs=flag lied_freya
+freya (quiet): Yes. I wrote it down, and then I crossed it out, and it was still there.
+? heart | "You asked me something true, and I got scared. Ask me again."
+	freya (long look, then a breath): ...No. I don't think I need to. That was the correction. Thank you.
+	! aff freya 12
+	! unflag lied_freya
+? | "I hope you can forget it."
+	freya (wry, sad): I can't forget the Latin for sea cucumber. I'll try to put it somewhere further back.
+	! aff freya 3
+
+# ------------------------------------------------------------------ Scarlett
+== scarlett_miss_fire
+scarlett (cool, one eyebrow): Down, tiger. I've had that line from a drummer. He said it better.
+== scarlett_miss_heart
+scarlett (sharp, defensive): Don't be nice to me today. I'll only do something horrible with it.
+== scarlett_miss_wit
+scarlett (flat, tired): Yeah. Good one. ...Could you be a person for a minute?
+== scarlett_look_1
+scarlett (husky, unhurried): You're thinking about my mouth. I'm not guessing, sunshine. I can see you do it.
+== scarlett_look_2
+scarlett (very low): Stadiums, I've done this to. Whole stadiums. You're doing better than Wembley.
+== scarlett_look_won
+scarlett (a shaky laugh, turning her head): Oh, sod off. I blinked. If you tell anyone, I'll write you into a B-side.
+== scarlett_look_lost
+scarlett (purring): There it goes. Straight to my mouth. They always do. ...I didn't mind it, that time.
+== scarlett_come_1
+scarlett (gruff, falling into step): Don't say anything. I was going this way. I'm always going this way.
+== scarlett_come_2
+scarlett (husky, dry): You walk like somebody with nowhere to be. Mind if I haven't got anywhere either?
+== scarlett_notyet
+scarlett (a rough breath, half a laugh): ...You're leaving me on the second chorus. God. That's actually quite hot. Fine.
+== scarlett_unread
+scarlett (deadpan): I texted you. With my thumbs. Do you know what those are insured for?
+== scarlett_bet_won
+scarlett (scowling, delighted): I demand a recount. ...Fine. I owe you. Don't be boring about it.
+== scarlett_bet_lost
+scarlett (gleeful): You lose. So you tell me one thing you've never told anybody. A small one'll do. I'm not a monster.
+* You tell her. She doesn't laugh. "Right," she says. "That's mine now. I'll look after it."
+== scarlett_dejavu
+scarlett (narrowing her eyes): Hang on. Have we met? Not a gig. It feels like... a song I've had stuck in my head, and I can't get past the first line.
+== scarlett_ride_1
+scarlett (screaming with joy): Is that all it's got?! I've been in faster TAXIS!
+== scarlett_ride_2
+scarlett (close, rough, laughing): If we die, I'm haunting YOU! Go on! Again!
+== scarlett_cool
+scarlett (without looking up): I'm not in. Leave a message.
+
+== knock_scarlett
+! scene bed_door scarlett 24.2
+! music date
+scarlett (husky whisper): I'm not here. You're dreaming. It's very flattering, I'm wearing my good boots.
+? heart | "Bad night?"
+	scarlett (quiet): Loud one. In here. ...It gets quieter near you. I've tested it.
+	! aff scarlett 7
+? fire | "Then come in, before I wake up."
+	scarlett (low laugh): Careful. I'm the sort of dream that nicks the blanket.
+	! aff scarlett 6
+? wit | "Do ghosts usually knock?"
+	scarlett (dry): The well brought up ones. I'm trying something.
+	! aff scarlett 5
+* She lies on the rug with her boots on and looks at the ceiling, and hums, and stops, and waits. After a while you understand that you're supposed to hum the next bit. It takes until two to finish the verse.
+scarlett (at the door, soft): You've got a terrible voice. Lock this door tomorrow. ...No, don't.
+! aff scarlett 4
+! fade out 1.0
+
+== found_scarlett
+! on scarlett 40
+scarlett (soaked, furious, frightened): I dropped it! My notebook! It's got the end of the song in it, and I went and left it out here like an idiot!
+? heart | "We'll find it. I've got the torch, you've got the ears."
+	scarlett (a cracked laugh): What are the ears for? ...Oh, never mind. Stay close. I hate this. Stay close.
+	! aff scarlett 9
+? fire | "You know the end of the song. You've been humming it at me for days."
+	scarlett (going still in the rain): ...Bloody hell. I have. I bloody have. It's you that's got it.
+	! aff scarlett 10
+* It's under a palm leaf, two steps from where she's standing, wet at the corners and alive. She puts it inside your jacket, not hers, and doesn't explain.
+
+== know_scarlett
+scarlett (husky, very calm): Quick one, sunshine. I heard I've got a support act. Or I'm the support act. Which is it?
+! timed 8
+? heart | "There's been somebody else. You should have heard it from me."
+	scarlett (long exhale): ...Ta. I mean it. Everyone I've ever known would've sent a manager. I can work with the truth.
+	! aff scarlett 9
+	! flag honest_scarlett
+? fire | "You're the headliner. I'm sure now."
+	scarlett (rough, trying not to smile): Then act like it. In front of the whole crowd. No playback.
+	! aff scarlett 6
+	! chosen scarlett
+? wit | "You've been reading the tabloids again."
+	scarlett (ice): I've been lied to by professionals. You're not even good at it. Pass me the candle. I'll find my own way.
+	! aff scarlett -14
+	! flag lied_scarlett
+? silent | Say nothing.
+	scarlett (quiet, looking at the flame): Yeah. That's the bit where the crowd goes quiet. I know that bit.
+	! aff scarlett -3
+
+== sorry_scarlett | who=scarlett | ask=I lied to you in the storm | needs=flag lied_scarlett
+scarlett (flat): Did you. I'd forgotten. I've thought about it eleven times and I'd completely forgotten.
+? heart | "It was cowardly. You've told me harder things than that."
+	scarlett (jaw tight, then giving up): ...Yeah. I have. Right. That's an apology, that is. I've been collecting bad ones, so I know. We're all right.
+	! aff scarlett 12
+	! unflag lied_scarlett
+? | "Can I make it up to you?"
+	scarlett (tired, husky): Dunno. Can you? Start by not asking me to do the work.
+	! aff scarlett 2
+
+# ------------------------------------------------------------------ Naomi
+== naomi_miss_fire
+naomi (cool, velvety): No. You're looking at what you want, not at me. Try again when you can tell the two apart.
+== naomi_miss_heart
+naomi (gently distant): That was a beautiful sentence. I think you made it before you saw me.
+== naomi_miss_wit
+naomi (slow, unamused): Mm. You put the joke in front of the lens. Now I can't see anything.
+== naomi_look_1
+naomi (velvety, very slow): You have a small scar, just there. Don't tell me. I'd like to go on wondering.
+== naomi_look_2
+naomi (almost inaudible): I'm looking at your mouth now. I thought it was fair to warn you.
+== naomi_look_won
+naomi (unsteady, laughing low): ...Ah. I closed the shutter. I never do that first. What have you done to me, chéri?
+== naomi_look_lost
+naomi (warm, amused): You blinked. It's all right. I kept the second just before it.
+== naomi_come_1
+naomi (velvety): I've been watching how the light follows you. I decided to do the same.
+== naomi_come_2
+naomi (soft, amused): Don't change your step. I'll find it. ...There. Now we're walking.
+== naomi_notyet
+naomi (low, close): Mm. The second before. You leave it to me, just as it is? That's very generous. Or very cruel.
+== naomi_unread
+naomi (calm, cool velvet): I sent you a few words last night. They're still standing there, I think. In their good dress.
+== naomi_bet_won
+naomi (one eyebrow, impressed): So. I owe you a picture of me. A bad one. That's much rarer.
+== naomi_bet_lost
+naomi (velvet, merciless): You lost. So you'll sit for me. Ten minutes. Without the smile that you use for people.
+* You sit for ten minutes without it. It's the longest anybody has looked at you in years.
+== naomi_dejavu
+naomi (tilting her head, slow): I never forget a face. And I've never seen yours. ...So why do I know what it does next?
+== naomi_ride_1
+naomi (laughing out loud, surprised): Oh! Oh, that's indecent! Do that again!
+== naomi_ride_2
+naomi (close to your ear, warm): I've got no camera, and no free hand. I'll have to remember this with my whole body.
+== naomi_cool
+naomi (courteous, far away): Good day. The light's difficult at the moment. I'd rather be alone with it.
+
+== knock_naomi
+! scene bed_door naomi 24.2
+! music date
+naomi (velvety whisper): Forgive me. The moon's in your window, and it's not in mine. I came to complain.
+? fire | "Stay as long as the moon does."
+	naomi (slow smile): It sets at four, chéri. Think about what you're offering.
+	! aff naomi 7
+? heart | "I'm glad it was unfair."
+	naomi (soft): So am I. I've been standing at this door long enough to memorise it.
+	! aff naomi 7
+? wit | "I'll have a word with it."
+	naomi (low laugh): Do. Tell it that it's over-exposed.
+	! aff naomi 5
+* She turns your chair to the window and sits on the arm of it. You don't talk. After a while she rests her hand in your hair, as if she'd put it down there for a moment, and forgotten it.
+naomi (at the door): Don't turn on the light when I've gone. It would be a pity.
+! aff naomi 4
+! fade out 1.0
+
+== found_naomi
+! on naomi 40
+naomi (calling over the wind, shaken): The lamp's out! Every light on this island, and that one as well! I couldn't bear it, I thought, somebody has to go!
+? heart | "Then let's do it together."
+	naomi (her voice breaking a little): ...I came to photograph the dark. I've changed my mind about it. Take my hand, the steps are wet.
+	! hold naomi
+	! aff naomi 10
+? fire | "You're the only light I came out for."
+	naomi (laughing, trembling): In this wind, with that hair! ...You mean it. I can see that you mean it.
+	! aff naomi 9
+* You can't mend the lamp. You put your torch in the great glass eye instead, and for a minute it goes out over the sea, small and crooked and stubborn. Then you go home.
+
+== know_naomi
+naomi (velvety, very still): I look at people for a living. Someone else on this island looks at you the way I do. And you look back. Am I wrong?
+! timed 9
+? heart | "You're not wrong. I should have said it before you saw it."
+	naomi (a slow nod): Yes. You should. ...But you didn't look away while you said it. I'll keep that.
+	! aff naomi 9
+	! flag honest_naomi
+? fire | "I looked. And then I came here."
+	naomi (low): Then stay in focus, chéri. I won't share the frame a second time.
+	! aff naomi 6
+	! chosen naomi
+? wit | "It must have been a trick of the light."
+	naomi (quiet, final): I know every trick it has. That wasn't one. ...I think I'd like to have my picture of you back the way it was this morning.
+	! aff naomi -14
+	! flag lied_naomi
+? silent | Say nothing.
+	naomi (soft, sad): No. Don't compose it. I'll wait for the one that isn't posed.
+	! aff naomi -3
+
+== sorry_naomi | who=naomi | ask=I lied to you in the storm | needs=flag lied_naomi
+naomi (cool, waiting): Go on. I'm looking.
+? heart | "I hid something from the one person who'd see it anyway. I'm sorry."
+	naomi (a long, slow breath): ...There. That's your face again. I was afraid I'd invented it. Come here.
+	! aff naomi 12
+	! unflag lied_naomi
+? | "I'm not proud of it."
+	naomi (velvety, sad): No. It shows. That's something. It's not yet enough.
+	! aff naomi 3
+
+# ------------------------------------------------------------------ Isadora
+== isadora_miss_fire
+isadora (icy, perfectly polite): I beg your pardon? ...I'm going to pretend that was the wind.
+== isadora_miss_heart
+isadora (smooth, closing a door): How thoughtful. I'm quite all right, thank you. I'm always quite all right.
+== isadora_miss_wit
+isadora (weary): Very droll. I've had a long day, and it isn't noon.
+== isadora_look_1
+isadora (silky, quite calm): I've made ministers nervous like this. You're fidgeting far less than they did.
+== isadora_look_2
+isadora (half a tone lower): I ought to tell you that I never lose. I ought also to tell you that I'm not entirely certain I mind.
+== isadora_look_won
+isadora (turning away, a hand at her throat): ...How very annoying. I seem to have dropped my composure. Would you look for it? Not too hard.
+== isadora_look_lost
+isadora (serene, a smile at one corner): There. You looked down first. Most people do. Most people don't look down there.
+== isadora_come_1
+isadora (composed, slightly out of breath): I happened to be passing. I've been happening to pass for ten minutes.
+== isadora_come_2
+isadora (silky): Give me your arm. One doesn't stroll alone when there's an alternative.
+== isadora_notyet
+isadora (an unsteady breath): ...Restraint. How perfectly infuriating. It used to be my own best trick.
+== isadora_unread
+isadora (velvet over steel): I wrote you two lines last night. I revised them four times. I do hope they weren't a burden.
+== isadora_bet_won
+isadora (faintly scandalised): I've lost. I'd forgotten what one does with one's face. Very well. I'm in your debt. Be civilised about it.
+== isadora_bet_lost
+isadora (delicious satisfaction): You've lost. So you'll serve dinner tonight. With the white gloves. And you'll call Bianca "madam".
+* You serve dinner in white gloves. Bianca has never been so happy in her life.
+== isadora_dejavu
+isadora (a pause, unsettled): Forgive me. For a moment I was about to ask whether you'd like your usual room.
+== isadora_ride_1
+isadora (a very undignified scream): SLOWER! ...No! Not slower! Who said slower?!
+== isadora_ride_2
+isadora (breathless, at your ear): If my sister sees this, I shall simply have to have her deported!
+== isadora_cool
+isadora (perfectly polite, frozen): Good day. Breakfast is until ten. I believe that's everything.
+
+== knock_isadora
+! scene bed_door isadora 24.2
+! music date
+isadora (whispering, composed): I'm doing my rounds. I check that every guest is comfortable. You're the only guest on the list.
+? wit | "The pillow's a bit lonely."
+	isadora (a caught laugh): I'll have a word with the management. She's standing in a corridor at midnight, so I doubt that she'll be strict.
+	! aff isadora 7
+? heart | "And who checks on you?"
+	isadora (silence, then very low): ...Nobody's asked me that. Not since the red door had somebody behind it.
+	! aff isadora 8
+? fire | "Then come in and check properly."
+	isadora (softly, a warning and a wish): You've no idea how close that came to working.
+	! aff isadora 6
+* She sits down for exactly one minute, by the clock. She stays for forty. She tells you which stair creaks, and that it was she who broke the green lamp, in 1999, and blamed the cat.
+isadora (at the door, barely): Good night. I've left the corridor light on. I don't usually.
+! aff isadora 4
+! fade out 1.0
+
+== found_isadora
+! on isadora 40
+isadora (soaked, hair down, not composed at all): Go inside! That's Lucia's roof, and it's coming off, and I promised her! I promised her one roof!
+? heart | "Then we'll hold it together."
+	isadora (staring, then moving over): ...Take that end. No. No, not like that. Oh, good God. Thank you.
+	! aff isadora 10
+? wit | "Is this the evening dress code?"
+	isadora (a wild, helpless laugh): I'm barefoot! In a hurricane! With a rope! Pull!
+	! aff isadora 9
+* You pull. It holds. She stands in the rain with a rope in both hands and laughs until she has to lean on you, and then she goes on leaning.
+
+== know_isadora
+isadora (silky, not quite steady): I've no claim on you. I should like that to be clear. I'd only prefer to know whether I'm the only one making a fool of myself.
+! timed 9
+? heart | "You're not a fool. And there has been someone else. I should have told you."
+	isadora (a long, careful breath): ...Thank you. People protect me from things. It's a very lonely sort of courtesy. You didn't.
+	! aff isadora 9
+	! flag honest_isadora
+? fire | "There's one person I looked for tonight. She's soaking wet and arguing."
+	isadora (disarmed, whispering): I don't argue. ...Then say so tomorrow, in front of my sister. I'll never hear the end of it. I find I want that.
+	! aff isadora 6
+	! chosen isadora
+? wit | "I can't imagine what you've heard."
+	isadora (very quiet, putting it all back on): I see. Then I imagined it. Good night. There are candles in the second drawer.
+	! aff isadora -14
+	! flag lied_isadora
+? silent | Say nothing.
+	isadora (gently, wounded): You needn't. I've hosted a great many silences. I know what they're worth.
+	! aff isadora -3
+
+== sorry_isadora | who=isadora | ask=I lied to you in the storm | needs=flag lied_isadora
+isadora (composed): So I gathered. I've been running a house on lies since April. One recognises the furniture.
+? heart | "You told all of us the truth that night. I couldn't manage one sentence."
+	isadora (silence, then the smile, slowly): ...That was three. And rather well chosen. It's forgotten. No. It isn't forgotten. It's forgiven, that's the better one.
+	! aff isadora 12
+	! unflag lied_isadora
+? | "I hope there are no hard feelings."
+	isadora (silky, sad): None that you'd notice.
+	! aff isadora 2
+
+# ------------------------------------------------------------------ Bianca
+== bianca_miss_fire
+bianca (flinching, too quick): Whoa. Okay! That was a lot of eyebrows for before lunch.
+== bianca_miss_heart
+bianca (squirming): Don't be serious at me. I'm holding it together with glitter today. I mean it.
+== bianca_miss_wit
+bianca (small, hurt): Ha ha. ...People always do the joke with me. I kind of hoped you'd do the other one.
+== bianca_look_1
+bianca (whispering fast): You've got really long eyelashes, and I'm totally calm, and this is totally a normal thing to be doing.
+== bianca_look_2
+bianca (hoarse little whisper): Okay, you should know that I'm winning. My knees are losing. But I'm winning.
+== bianca_look_won
+bianca (squealing, hiding behind her hands): I looked away! I LOOKED AWAY! Double or nothing! Best of nine!
+== bianca_look_lost
+bianca (jumping up and down): I win! I always win! What do I win? ...Can I win that again?
+== bianca_come_1
+bianca (panting): Hi! I ran. I wasn't going to say that I ran. Hi.
+== bianca_come_2
+bianca (cheeky, falling into step): I'm your bodyguard now. I'm very cheap. You pay in attention.
+== bianca_notyet
+bianca (tiny, wide-eyed): ...Oh, you're evil. You're so evil. I'm going to think about that for, like, a year.
+== bianca_unread
+bianca (mock tragic, a little real): You left me on read. Me! I showed the parrot. The parrot said a word I can't repeat.
+== bianca_bet_won
+bianca (outraged): You WON? Nobody wins! I haven't got a system for this! Okay. Okay, I owe you a dare. Be nice.
+== bianca_bet_lost
+bianca (cackling): Pay up! You have to order your next drink in Italian, on one leg, to my sister!
+* You do it. Isadora, without blinking, corrects your grammar.
+== bianca_dejavu
+bianca (squinting): Okay, weird question. Do you owe me money? Because I've got this really strong feeling that you owe me a drink.
+== bianca_ride_1
+bianca (screaming): I'VE CHANGED MY MIND! No I haven't! YES I HAVE! GO FASTER!
+== bianca_ride_2
+bianca (yelling happily into your back): I lost an earring! I DON'T EVEN CARE!
+== bianca_cool
+bianca (quiet, polishing a glass): Bar's closed. ...I know it's open. It's closed.
+
+== knock_bianca
+! scene bed_door bianca 24.2
+! music date
+bianca (whispering very fast): Room service! You didn't order anything. I brought it anyway. It's toast. I panicked, and I made toast.
+? wit | "Is it at least good toast?"
+	bianca (whispering, offended): It's INCREDIBLE toast.
+	! aff bianca 6
+? heart | "You could have just come. Without the toast."
+	bianca (stopping, small): ...Could I? Huh. I never know whether I'm allowed in a room if I'm not carrying something.
+	! aff bianca 8
+? fire | "I'd have ordered you."
+	bianca (a squeak, then nothing): ...I'm going to need a second. Hold the toast.
+	! aff bianca 6
+* You eat it sitting on the bed like a raft, and play the game where you say what the ceiling looks like. She says a horse. You say a map. In the end you agree it's a horse with a map.
+bianca (at the door, soft): Good night. I'm leaving with empty hands. Look. See? I did it.
+! aff bianca 4
+! fade out 1.0
+
+== found_bianca
+! on bianca 40
+bianca (crying, soaked, yelling at a tree): Lawyer! He got out! He's a PARROT, he's got no idea about weather, he thinks he's a lawyer!
+? heart | "We'll get him. I'm not going back without either of you."
+	bianca (sniffing, holding your sleeve): ...Say that again when I'm not so wet. I want to hear it properly.
+	! aff bianca 10
+? wit | "Has he tried filing an objection?"
+	bianca (laughing and crying): Don't make me laugh! I'm being TRAGIC!
+	! aff bianca 9
+* He's in the shaker cupboard. He has been there the whole time. He says "closed", very clearly, and gets into your jacket.
+
+== know_bianca
+bianca (not joking, hands still): So. I'm the one who hears everything. That's my thing. And I heard about you and somebody else. And I'd really like to be wrong.
+! timed 8
+? heart | "You're not wrong. I'm sorry I let you hear it over the bar."
+	bianca (eyes wet, nodding): ...Okay. Ow. Okay. You know nobody ever tells me stuff? They wait till I leave the room. You told me. To my face.
+	! aff bianca 9
+	! flag honest_bianca
+? fire | "Then hear this one too. I came out for you."
+	bianca (hoarse): ...Don't say that if it's a line. I collect lines. I'd know.
+	! aff bianca 6
+	! chosen bianca
+? wit | "You bet on the wrong horse. It's nothing."
+	bianca (very small): You know what my tell is? I go loud. You know what yours is? You get funny. ...I'm going to go and stand with my sister.
+	! aff bianca -14
+	! flag lied_bianca
+? silent | Say nothing.
+	bianca (trying to smile): That's okay. I talk enough for two. I just thought, this once, you'd do the other half.
+	! aff bianca -3
+
+== sorry_bianca | who=bianca | ask=I lied to you in the storm | needs=flag lied_bianca
+bianca (arms wrapped round herself): Uh-huh. I was there. I had front row seats.
+? heart | "You asked me like a grown-up, and I treated you like a kid."
+	bianca (chin wobbling, then a laugh): ...Oh, that's exactly the right one! That's so unfair! I had a whole speech! Fine. FINE. Come here.
+	! aff bianca 12
+	! unflag lied_bianca
+? | "I'll buy you a drink?"
+	bianca (sad little shrug): I own the bar.
+	! aff bianca 2
+
+# ------------------------------------------------------------------ what everybody hears
+== rumour
+* On the way out somebody's laughing by the bar, and then, when you come past, nobody is.
+! on bianca 40
+bianca (stage whisper, too loud): I'm just SAYING. That's two of us with the same look on their face. I run a bar. I can count.
+! on isadora 40
+isadora (dry, low): Bianca. The entire island can hear you count.
+! on scarlett 40
+scarlett (husky, not quite joking): Careful, sunshine. It's a very small island. And it's going to rain.
+! flag rumour
+
+== storm_missing
+! on isadora 38
+isadora (counting, then sharp): Five. There are five candles. Who's missing? Who isn't here?
+
+== candle_alone
+! fade out 1.2
+* You sit on the stairs with your own candle until it's a puddle. The storm has a great deal to say about honesty, and says it until two.
+-> candle_out
+
+# ------------------------------------------------------------------ Naomi looks at your pictures
+== naomi_photo_good
+naomi (slow, genuinely struck): Mm. This one. You waited for it. ...I'd hang it, and I'd say it was mine. That's the highest praise I have.
+== naomi_photo_fair
+naomi (thoughtful, kind): You're close. Go nearer than you dare, and put her a little to one side. People need somewhere to look to.
+== naomi_photo_empty
+naomi (amused velvet): A very nice picture of the island. The island is always free. Next time, ask a person.
+
+# ------------------------------------------------------------------ texts late in the evening, with an answer (not voiced)
+== mail_t_marisol_1
+marisol: are you asleep? I'm on the beach and the water is WARM. like soup. like very romantic soup 🌊
+? wit | Save me a spoon.
+	marisol: 😂😂 there's only one spoon. we share
+	! aff marisol 3
+? fire | Don't move. I want to picture you there.
+	marisol: ...ok now I can't move. this is your fault. it's very nice
+	! aff marisol 4
+? heart | Are you all right?
+	marisol: yes. now yes. I just wanted somebody to ask 💛
+	! aff marisol 4
+== mail_t_marisol_2
+marisol: question. if I stay in one place for longer than a summer, do I grow roots. asking for my feet
+? heart | Trees seem happy.
+	marisol: I'm going to think about this all night. thank you / how dare you
+	! aff marisol 4
+? wit | Send a photo of the feet, I'll check.
+	marisol: this is a SERIOUS message and I'm laughing in the dark like a crazy person
+	! aff marisol 3
+? fire | You could grow them here. Next to me.
+	marisol: 🌴❤️ ok. good night. I'm switching off this phone before I say something
+	! aff marisol 4
+== mail_t_freya_1
+freya: The octopus has changed colour eleven times since you left. I've changed once. I thought you might like the comparison.
+? heart | Which colour?
+	freya: Pink. Mostly the ears. Please don't put that in the log.
+	! aff freya 4
+? wit | Is it contagious?
+	freya: Early data suggest yes. Goodnight. (I've read your message four times. That's also data.)
+	! aff freya 4
+? fire | I'd like to see that up close.
+	freya: I typed three different replies and they were all just the word "oh".
+	! aff freya 3
+== mail_t_freya_2
+freya: Are you awake? This isn't an emergency. I only wanted to know what it's like to send this kind of message.
+? heart | And what's it like?
+	freya: Like standing on the edge of the dock. Rather high. Rather nice.
+	! aff freya 4
+? wit | You've done very well. Full marks.
+	freya: I've saved this. For my file.
+	! aff freya 3
+? fire | It's like leaving a window open. I like it.
+	freya: Then I'll leave it open. ...The window. And the other thing.
+	! aff freya 4
+== mail_t_scarlett_1
+scarlett: can't sleep. need a word that rhymes with "island" and isn't highland. this is the glamour they told you about
+? wit | "Violent." If you mumble.
+	scarlett: that's terrible. it's going in the song. S
+	! aff scarlett 4
+? heart | Maybe it doesn't need to rhyme.
+	scarlett: ...don't be wise at me at midnight. it works and I resent it. S
+	! aff scarlett 4
+? fire | Come up here and I'll help you look.
+	scarlett: you'd be no help at all. that's the problem. that's exactly the problem. night. S
+	! aff scarlett 4
+== mail_t_scarlett_2
+scarlett: say something boring so I can sleep. S
+? wit | There are several kinds of grout.
+	scarlett: oh that's good. tell me more about grout. no don't, I'm getting interested. S
+	! aff scarlett 4
+? heart | You did fine today.
+	scarlett: that's not boring you absolute sod. now I'm awake AND crying. night. S
+	! aff scarlett 4
+? fire | I can't be boring about you.
+	scarlett: useless. absolutely useless. screenshotted it. S
+	! aff scarlett 4
+== mail_t_naomi_1
+naomi: I'm developing today's film. There you are, in the corner of the third picture. You weren't supposed to be in it. It's the best one.
+? heart | What am I doing?
+	naomi: Looking for somebody. I'd like to believe I know who.
+	! aff naomi 4
+? fire | I was looking at you.
+	naomi: Yes. The picture says so as well. Good night, chéri.
+	! aff naomi 4
+? wit | I'll send you my agent's number.
+	naomi: I've met your agent. It has your smile and it's always late.
+	! aff naomi 3
+== mail_t_naomi_2
+naomi: Open your window. Don't look for anything. Just listen for a minute, and then tell me one thing.
+? heart | The sea is breathing slower than I am.
+	naomi: Oh. ...I'm going to write that on the back of a picture.
+	! aff naomi 4
+? fire | I hear you not being here.
+	naomi: That was almost too much. I've read it twice to be sure. It was exactly enough.
+	! aff naomi 4
+? wit | A frog. He sounds overworked.
+	naomi: That's Bernard. He's an artist. Be kind.
+	! aff naomi 3
+== mail_t_isadora_1
+isadora: You left a book on the terrace. I've brought it in out of the dew. I read the page you'd stopped at. I had no business to. I.V.
+? heart | What did you think of it?
+	isadora: That you stop at the same sort of sentence as I do. Good night. I.V.
+	! aff isadora 5
+? wit | That'll be a fine of one glass of wine.
+	isadora: Payable tomorrow, at the usual window. I keep good records. I.V.
+	! aff isadora 4
+? fire | I'd left it there for you to find.
+	isadora: That's outrageous, and almost certainly untrue. I've gone back to look at the page again. I.V.
+	! aff isadora 4
+== mail_t_isadora_2
+isadora: I wished to say good night, and you'd already gone upstairs. So. Good night. That's the whole of the message. I.V.
+? heart | It's the best one I've had all day.
+	isadora: I'm glad I sent it, then. I very nearly had it checked by a lawyer. I.V.
+	! aff isadora 5
+? wit | I'll need that in triplicate.
+	isadora: Good night. Good night. Good night. I.V.
+	! aff isadora 5
+? fire | Say it in Italian.
+	isadora: Buonanotte. ...One says it more slowly than it's written. I.V.
+	! aff isadora 4
+== mail_t_bianca_1
+bianca: ok so rate me out of ten as a texter. be honest. (it's ten) (I'm so good at this)
+? wit | Seven. Not enough crabs.
+	bianca: 🦀🦀🦀🦀🦀🦀 NOW
+	! aff bianca 4
+? heart | Eleven. I was hoping it was you.
+	bianca: i just put my phone face down on the bar and walked around it. ok. back. hi
+	! aff bianca 4
+? fire | I'd rather rate you in person.
+	bianca: SIR/MADAM THIS IS A FAMILY PARROT
+	! aff bianca 3
+== mail_t_bianca_2
+bianca: do you ever think the stars look like someone spilled something and just went "it's fine, it's art"
+? heart | I think you'd have been the one who spilled it.
+	bianca: that's the nicest thing anyone's ever said about me and spilling
+	! aff bianca 4
+? wit | And Isadora is still wiping.
+	bianca: I LAUGHED SO LOUD SHE CAME IN. she's wiping something right now
+	! aff bianca 4
+? fire | I'm looking at them too. Move over.
+	bianca: ok. moved. ...there's space now. it's a very obvious space
+	! aff bianca 4
+== mail_missed_marisol
+marisol: I waited last night. It's ok. The sea came. But the sea doesn't talk so much. Come today? 💛
+== mail_missed_freya
+freya: You didn't come. I had prepared two topics. They'll keep. I'd still like to, if you would.
+== mail_missed_scarlett
+scarlett: so I sat there like a plum. it's fine. plums are underrated. offer's still open. S
+== mail_missed_naomi
+naomi: I kept your place empty in the picture last night. It's a good picture. It's a little sad. Come and spoil it.
+== mail_missed_isadora
+isadora: I'd laid two glasses. I've washed one. The other I've left out, in case. I.V.
+== mail_missed_bianca
+bianca: you didn't come so I told everything to a lime. the lime was very supportive. rematch today??

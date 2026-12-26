@@ -469,6 +469,7 @@ func animate(dt: float) -> void:
 	motion.step(dt)
 	_plant(dt)
 	_play(dt)
+	_give()
 	for j in ORDER:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
@@ -740,6 +741,27 @@ static func black_guitar(mi: MeshInstance3D) -> void:
 			m.metallic_texture = null
 			m.metallic = 0.0
 			mi.set_surface_override_material(i, m)
+
+## Her hands in yours, or round you: {"L": {at, fwd, palm, k}}, in the world's space; k 0..1.
+var give := {}
+func _give() -> void:
+	for s: String in give:
+		var o: Dictionary = give[s]
+		var k: float = o["k"]
+		if k <= 0.001:
+			continue
+		var was := {}
+		for j in ["arm", "fore", "hand"]:
+			was[j] = motion.x[j + s]
+		_reach(s, skel.global_transform.affine_inverse(), o["at"], o["fwd"], o["palm"], Vector3(-0.55 if s == "L" else 0.55, -0.85, 0.15))
+		if k < 0.999:                      # the joints stay together: turn by part, then hang each on the one before
+			var at := (was["arm"] as Transform3D) * (_rest["arm" + s] as Vector3)
+			var chain := ["arm", "fore", "hand"]
+			for i in 3:
+				var q := (was[chain[i]] as Transform3D).basis.get_rotation_quaternion().slerp((motion.x[chain[i] + s] as Transform3D).basis.get_rotation_quaternion(), k)
+				motion.x[chain[i] + s] = _about(q, _rest[chain[i] + s], at)
+				if i < 2:
+					at = (motion.x[chain[i] + s] as Transform3D) * (_rest[chain[i + 1] + s] as Vector3)
 
 ## An arm to a place on the guitar. `at` the wrist, `fwd` the way the hand points, `palm` the way the palm looks (all in the guitar's space);
 ## `pole`: the elbow's side, in the body's.

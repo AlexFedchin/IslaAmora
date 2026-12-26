@@ -58,6 +58,7 @@ bianca (close, playful, quieter): No peeking. ...You've got very trusting hair, 
 	bianca (quietly stunned): ...Pink pepper. I grew it. Nobody ever tastes the pepper.
 	! aff bianca 7
 bianca (soft, for once): Okay, that's a right one. So ask.
+! timed 7
 ? heart | "What would you do, if nobody called you little for a year?"
 	bianca (a long pause, honest): ...Open one of these with my own name over the door. And invite her. And let her be impressed. God. Just once.
 	! aff bianca 8
@@ -67,6 +68,9 @@ bianca (soft, for once): Okay, that's a right one. So ask.
 ? fire | "Who's the last person you blindfolded?"
 	bianca (cheeky, breathy): You're the first one who didn't hold on to the table.
 	! aff bianca 6
+? silent | Say nothing.
+	bianca (laughing, a bit let down): Time! You had one question, and you spent it staring! ...I mean, it's fine. Stare.
+	! aff bianca 2
 * The towel comes off. She is much nearer than she needs to be, and she seems to notice it at the same moment you do.
 bianca (flustered, fast): Right! Good! That's science! Everybody back to work! Not you. You can stay.
 ! phone bianca lawyer has been saying "trusting hair" for an HOUR
@@ -89,7 +93,7 @@ bianca (playful): Bet you can't make me stop talking for one whole minute. Ten c
 	* Her eyes go very wide, and then very soft. The sea does the talking.
 	bianca (afterwards, whispering): ...Fifty-eight, fifty-nine. I let you win.
 	! aff bianca 8
-? gold wit 8 | "Fine. I'll do the talking. Bianca Valente, twenty-six, whistles when she's happy, and hasn't noticed she's doing it now."
+? gold wit 13 | "Fine. I'll do the talking. Bianca Valente, twenty-six, whistles when she's happy, and hasn't noticed she's doing it now."
 	* She stops whistling. She goes red to the tips of her ears. She doesn't say a word for two whole minutes.
 	bianca (weakly): ...Keep the ten coins. Keep the bar. Keep everything.
 	! aff bianca 14
@@ -138,7 +142,7 @@ bianca (hurt, honest): She was seventeen when she got me. I was nine, and I bit 
 	bianca (breaking, relieved): ...Okay. Okay. Just for a bit, then.
 	! aff bianca 9
 	! charm heart 1
-? gold heart 12 | "Seventeen years of making sure she was all right. Bianca, you raised her too."
+? gold heart 20 | "Seventeen years of making sure she was all right. Bianca, you raised her too."
 	bianca (a sound like a small door opening): ...Oh. Oh, no. Oh, I did, didn't I? Nobody ever counted that one. Nobody ever counted mine.
 	! aff bianca 15
 ? fire | "I'm angry for you. I'd like to break one of those glasses."

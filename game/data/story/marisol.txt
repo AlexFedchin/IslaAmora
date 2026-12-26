@@ -57,6 +57,7 @@ marisol (energetic): Okay. When I say up, you go up, one move, like somebody jus
 * You make it. For one second. Then the board, the beach and your elbow disagree, and she catches you by both arms, laughing.
 marisol (laughing, very close, then slowly quieter): I've got you. I've got... you.
 * Neither of you steps back right away. A drop of sea water runs from her hair down her neck.
+! timed 7
 ? fire | Keep looking at her.
 	marisol (breathless, low): Careful. I bite, and then I dance.
 	! aff marisol 6
@@ -66,6 +67,9 @@ marisol (laughing, very close, then slowly quieter): I've got you. I've got... y
 ? | Step back and give her room.
 	marisol (warm, amused): A gentle one. Hm. That's rare, you know. Dangerous, and rare.
 	! aff marisol 4
+? silent | Say nothing.
+	marisol (soft, a little breathless): You went quiet. ...That's allowed. The sea does it too, just before.
+	! aff marisol 3
 marisol (bright again, slightly flustered): Same time never! I mean, any time. Go, go, before I make you do push-ups.
 ! phone marisol You have a great fall. 10/10. Would catch again 💛
 
@@ -106,7 +110,7 @@ marisol (quiet, uncertain for once): This is the part where I usually make a jok
 ? heart | "You don't have to, with me."
 	marisol (soft, a little shaken): No? ...No. Okay.
 	! aff marisol 6
-? gold fire 6 | Lead her into one last turn, and stop it a breath from her mouth.
+? gold fire 10 | Lead her into one last turn, and stop it a breath from her mouth.
 	marisol (gasping, delighted, whispering): Who taught you that?! ...No. Don't tell me. Do it again.
 	! aff marisol 12
 ? fire | "Or you could stay exactly this close and not say anything."
@@ -148,7 +152,7 @@ marisol (quiet, afraid): The thing is, since then I make everybody laugh, and th
 ? heart | "And me?"
 	marisol (whispering, vulnerable): You're a problem. I looked for the window, and I didn't want it.
 	! aff marisol 6
-? gold heart 12 | "Then I'll sit by the window. In case you want company on the way out."
+? gold heart 20 | "Then I'll sit by the window. In case you want company on the way out."
 	marisol (a sob and a laugh at once): You'd come out of the window with me? ...That's it. That's the vow. That was the only one I ever wanted.
 	! aff marisol 14
 ? fire | "Try leaving. I'll learn to surf fast enough."

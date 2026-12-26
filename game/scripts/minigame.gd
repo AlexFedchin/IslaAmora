@@ -116,7 +116,9 @@ func _intro() -> void:
 	var p := Kit.panel(Color(0.10, 0.055, 0.11, 0.90), 26, 36)
 	var v := Kit.vbox(10)
 	for q in [[_title(), 74, Kit.CREAM, "title", 400], [_how(), 28, Kit.GOLD, "serif_i", 500], [_keys(), 23, Kit.CREAM, "body", 400],
-			["Space to begin  ·  Esc to leave", 19, Kit.DIM, "body", 400]]:
+			["Your best: %d%%" % roundi(Game.heat.best(args.get("kind", "")) * 100.0) if Game.heat.best(args.get("kind", "")) > 0.0 else "", 21, Kit.HEART, "body", 400], ["Space to begin  ·  Esc to leave", 19, Kit.DIM, "body", 400]]:
+		if q[0] == "":
+			continue
 		var l := Kit.label(q[0], q[1], q[2], q[3], q[4])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(l)

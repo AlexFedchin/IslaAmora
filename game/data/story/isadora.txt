@@ -53,6 +53,7 @@ isadora (teaching, sensual): You don't drink it yet. First you let it breathe. T
 	isadora (quietly pleased): ...Yes. You take instruction beautifully. That's far rarer than taking charge.
 	! aff isadora 6
 isadora (thoughtful): Everyone who comes here wants to tell me something. The house does that. What nobody ever does is ask.
+! timed 7
 ? heart | "Then I'll ask. Are you happy here, Isadora?"
 	isadora (very still, then low): ...What a terrible question. On such a nice evening. ...I'm careful here. It resembles it, from a distance.
 	! aff isadora 8
@@ -63,6 +64,9 @@ isadora (thoughtful): Everyone who comes here wants to tell me something. The ho
 ? fire | "What do you wear when nobody's visiting?"
 	isadora (silky, unbothered): Reading glasses. You'd never recover.
 	! aff isadora 5
+? silent | Say nothing.
+	isadora (a little sad, light): No. You see? Nobody ever does. ...Never mind. The wine asks better questions than either of us.
+	! aff isadora 1
 isadora (soft, setting down the glass): You've let me finish every sentence. I'd forgotten how long they are. Good night. Take the rest of the bottle, and take your time.
 ! phone isadora You left your glass on the railing. I have not moved it. I don't know why I'm telling you.
 
@@ -76,7 +80,7 @@ isadora (silky, looking at the board): I have been about to lose for eleven days
 ? fire | "He's got the post. I've got tonight."
 	isadora (low laugh): And you play very fast.
 	! aff isadora 5
-? gold wit 8 | "Write to him: 'My king has been captured. Regards.' And come and be captured."
+? gold wit 13 | "Write to him: 'My king has been captured. Regards.' And come and be captured."
 	isadora (stunned, then a low, enchanted laugh): In all my life nobody has ever... I shall need a stamp. I shall need to sit down.
 	! aff isadora 13
 ? heart | "What happens if you lose?"
@@ -134,9 +138,10 @@ isadora (voice failing): And I can't look at her and say it's going out. I can h
 	! aff isadora 9
 	! charm heart 1
 ? | Take her hand. The one with the ring.
+	! hold isadora
 	isadora (a breath, holding on): Nobody's touched that hand in years. They kiss the air beside it.
 	! aff isadora 8
-? gold heart 12 | "You promised her a light, not a house. It's you. It's always been you."
+? gold heart 20 | "You promised her a light, not a house. It's you. It's always been you."
 	isadora (hand over her mouth, a long time): ...You've no idea what you've just put down for me. You've no idea how long I've been carrying it upstairs.
 	! aff isadora 15
 ? wit | "You could tell her in a cocktail. Something bitter with an umbrella."

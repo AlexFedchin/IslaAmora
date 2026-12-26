@@ -18,10 +18,15 @@ var _lead := Vector2.ZERO        # small free look while led
 var attrs: CameraAttributesPractical
 var _dof := 0.0
 var slide_to = null              # Vector3: walked there by the scene
+var dip := 0.0                  # looks this much lower than her eyes, to see the hands
 var wobble := 0.0                # The Look
 var _was_floor := true
 var _fall := 0.0
 var _fill: Array[OmniLight3D] = []
+var push := Vector3.ZERO        # wind
+var shake := 0.0
+var roll := 0.0
+var riding := false             # on the jet ski: it moves you
 var seated := 0.0                # eye height lowered
 
 func _ready() -> void:
@@ -103,7 +108,7 @@ func eye() -> Vector3:
 
 func _physics_process(dt: float) -> void:
 	var w: World = World.me
-	if w == null:
+	if w == null or riding:
 		return
 	var in2 := Vector2.ZERO
 	if free and _look == null:
@@ -124,6 +129,8 @@ func _physics_process(dt: float) -> void:
 			dir = d.normalized() * minf(1.0, d.length() * 2.0)
 			run = false
 	var sp := 5.2 if run else 2.7
+	if not is_on_floor() and not swim and push != Vector3.ZERO:
+		sp *= 0.9
 	if deep > 0.4:
 		sp *= 0.62
 	if swim:
@@ -140,8 +147,8 @@ func _physics_process(dt: float) -> void:
 		velocity = velocity.lerp(to, 1.0 - exp(-dt * 2.8))
 	else:
 		var k := 1.0 - exp(-dt * (11.0 if is_on_floor() else 2.0))
-		velocity.x = lerpf(velocity.x, dir.x * sp, k)
-		velocity.z = lerpf(velocity.z, dir.z * sp, k)
+		velocity.x = lerpf(velocity.x, dir.x * sp + push.x * minf(1.0, dir.length() + 0.25), k)
+		velocity.z = lerpf(velocity.z, dir.z * sp + push.z * minf(1.0, dir.length() + 0.25), k)
 		if is_on_floor():
 			if free and _look == null and Input.is_action_just_pressed("jump"):
 				velocity.y = 3.9
@@ -216,7 +223,7 @@ func _process(dt: float) -> void:
 		else:
 			_lead = _lead.lerp(Vector2.ZERO, 1.0 - exp(-dt * 0.8))
 		yaw = lerp_angle(yaw, ty + _lead.x, k)
-		pitch = lerpf(pitch, tp + _lead.y, k)
+		pitch = lerpf(pitch, tp + _lead.y - dip, k)
 		fov = _look_fov
 		dof = d.length()
 	cam.fov = lerpf(cam.fov, fov, 1.0 - exp(-dt * 3.0))
@@ -235,7 +242,9 @@ func _process(dt: float) -> void:
 		var v := clampf(Vector2(velocity.x, velocity.z).length() / 5.0, 0.0, 1.0)
 		bob = Vector3(cos(_bob * 2.1) * 0.016, sin(_bob * 4.2) * 0.022, 0) * v
 	cam.position = Vector3(0, _eye, 0) + Basis(Vector3.UP, yaw) * bob
-	cam.rotation = Vector3(pitch, yaw, 0)
+	shake = move_toward(shake, 0.0, dt * 1.6)
+	var q := Time.get_ticks_msec() * 0.001
+	cam.rotation = Vector3(pitch + sin(q * 19.0) * 0.006 * shake, yaw + sin(q * 13.0) * 0.005 * shake, sin(q * 7.0) * 0.012 * shake + roll)
 	_light(dt)
 	_aim()
 

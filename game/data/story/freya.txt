@@ -48,6 +48,7 @@ freya (whispering): Now wait. Don't chase. Everything worth meeting in the sea c
 	! aff freya 4
 * A small orange arm unrolls from under a stone, hesitates, and curls once around your finger.
 freya (breathless with joy): Greta. Oh, she likes you. She's tasting you. They taste with their skin, did you know? With every arm. Everything they touch, they also taste.
+! timed 7
 ? fire | "Imagine shaking hands."
 	freya (a scandalised giggle): I have. More than once. In a conference hotel. I had to go for a walk.
 	! aff freya 6
@@ -58,6 +59,9 @@ freya (breathless with joy): Greta. Oh, she likes you. She's tasting you. They t
 ? wit | "What do I taste of?"
 	freya (scientific, amused): Sunscreen, panic and, I'd say, coffee. She's had worse.
 	! aff freya 5
+? silent | Say nothing.
+	freya (whispering, pleased): You're not saying anything. That's the correct reaction, actually. Most people squeal.
+	! aff freya 4
 freya (shy, honest): I do go on. Tell me when to stop, people usually do a thing with their eyebrows.
 ? heart | "Don't stop. I came for the going on."
 	freya (moved, barely audible): ...Then I'll need to sit down for a moment.
@@ -90,7 +94,7 @@ freya (awed, tender): Plankton. Each of them is smaller than a full stop. They o
 ? fire | "Then let's disturb them. Come swimming."
 	freya (half shocked, half delighted): At night? In a dress? ...Put your feet in first. We'll negotiate.
 	! aff freya 6
-? gold wit 8 | "Smaller than a full stop. So all night long the sea is saying: and another thing..."
+? gold wit 13 | "Smaller than a full stop. So all night long the sea is saying: and another thing..."
 	freya (a silence, then helpless, bright laughter): Oh, that's perfect! That's going on the door of the lab! Under it I'll write your name, and the date, and the water temperature!
 	! aff freya 13
 ? wit | "So the ocean is basically a very big, touchy nightclub."
@@ -130,7 +134,7 @@ freya (small, breaking): And then I was so quiet that he said there was nothing 
 ? fire | "He was a fool, and I'm grateful, because now you're here with me."
 	freya (startled, warm, shy): That's outrageous. Say it again more slowly.
 	! aff freya 7
-? gold heart 12 | "He turned you down so he could hear himself. I'd turn myself down to hear you."
+? gold heart 20 | "He turned you down so he could hear himself. I'd turn myself down to hear you."
 	freya (completely still, then a whisper): I'm going to need that in writing. I'd like to have it, for the days when I forget.
 	! aff freya 14
 ? wit | "Radios can't steal pens. I checked."

@@ -733,6 +733,7 @@ func _upstairs() -> void:
 	mark("roof", Vector3(-13.4, U + 0.05, 1.4), 180, "idle-subtle", Vector3(1.2, 0, -0.5))
 	mark("roof_side", Vector3(-12.2, U + 0.05, 0.6), 180, "idle-subtle", Vector3(1.1, 0, -0.7))
 	mark("balcony", Vector3(9.4, U + 0.05, 2.2), 180, "idle-subtle", Vector3(-1.2, 0, -0.45))
+	mark("bed_door", Vector3(4.25, U + 0.02, -7.35), 180, "idle-subtle", Vector3(0.30, 0, 1.30))
 	mark("bedroom", Vector3(6.0, U + 0.02, -3.2), 60, "idle-subtle")
 	use("bed", Vector3(8.4, U + 0.7, -5.6), "Sleep until morning", func() -> void: Game.ask_sleep(), 2.6)
 	use("telescope", Vector3(-14.8, U + 1.4, 0.8), "Look through the telescope", func() -> void: Game.stars(), 2.2, func() -> bool: return World.me.night > 0.6 and World.me.storm < 0.3)

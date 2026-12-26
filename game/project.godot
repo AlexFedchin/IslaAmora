@@ -22,6 +22,7 @@ Settings="*res://scripts/settings.gd"
 Game="*res://scripts/game.gd"
 Sfx="*res://scripts/sfx.gd"
 Voice="*res://scripts/voice.gd"
+Pad="*res://scripts/pad.gd"
 
 [display]
 

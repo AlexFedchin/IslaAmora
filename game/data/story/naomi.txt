@@ -53,6 +53,7 @@ naomi (quiet, instructing): Stand here. Now don't look at the camera. Look at so
 	! aff naomi 5
 * Click. She comes over, turns your chin a little with one finger, considers it, and doesn't take the finger away at once.
 naomi (velvet, close): Do you know the difference between looking and staring?
+! timed 7
 ? heart | "Whether you'd mind being caught?"
 	naomi (struck, slow): Whether you'd mind being caught. ...I'm going to steal that. I'll credit you. In very small letters.
 	! aff naomi 7
@@ -61,6 +62,9 @@ naomi (velvet, close): Do you know the difference between looking and staring?
 	! aff naomi 6
 ? wit | "A restraining order."
 	naomi (laughing warmly): You've dated photographers.
+	! aff naomi 4
+? silent | Say nothing.
+	naomi (velvet, very quiet): No answer. Only the looking. ...Or was it the staring?
 	! aff naomi 4
 naomi (soft): Last frame. I won't tell you what it's of.
 ! phone naomi I developed the roll. Frame 36 is you, looking. I've put it where I can see it.
@@ -86,7 +90,7 @@ naomi (velvet, amused): You're staring.
 ? heart | "I'm trying to remember it. I haven't got a camera either."
 	naomi (moved): Then you'll have to do it the old way. With the whole body.
 	! aff naomi 7
-? gold fire 8 | Take her wrist, and find out how the mango tastes from there.
+? gold fire 13 | Take her wrist, and find out how the mango tastes from there.
 	naomi (breath stopping, velvet and shaken): ...Mon Dieu. Nobody's going to believe the colour of this sunset.
 	! aff naomi 13
 ? wit | "At the mango. It's a very lucky mango."
@@ -124,7 +128,7 @@ naomi (soft, admitting): So I went to the other side of the camera. It's safe th
 	naomi (whispering, undone): Say it again and look at me this time. ...Yes. Like that.
 	! aff naomi 9
 	! charm heart 1
-? gold heart 12 | "Nine years. Then I'll start with today: your left hand shakes when you're brave."
+? gold heart 20 | "Nine years. Then I'll start with today: your left hand shakes when you're brave."
 	naomi (a tear, a slow smile): That's a portrait. You've just taken my portrait. ...And I'm still here.
 	! aff naomi 14
 ? wit | "So there's no evidence at all? You could be anyone. You could be Gunnar."

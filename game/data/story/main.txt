@@ -216,7 +216,7 @@ scarlett (husky, warm): Your go, seventh. Finish us off.
 	! aff naomi 4
 	! aff freya 3
 	! aff marisol 3
-? gold fire 6 | "Never have I ever kissed all six people at a fire goodnight. ...On the hand. For now."
+? gold fire 10 | "Never have I ever kissed all six people at a fire goodnight. ...On the hand. For now."
 	* You get up, and you do it properly, one hand after the other, all the way round. By the time you reach the sixth, nobody's drinking and nobody's laughing.
 	! on isadora 38
 	isadora (faintly): Well. That's the etiquette dealt with.
@@ -262,6 +262,7 @@ bianca (small voice in the dark): I wish it'd stay like this. ...Was that out lo
 	! scene dock_sit freya
 	freya (whispering): You chose the lecture seat. ...That one was from Perseus. That one too. And that one, I think, was for us.
 	? heart | Find her hand on the boards.
+		! hold freya
 		freya (a tiny breath, then steady): ...I'm going to leave it there. So you know. It's on purpose.
 		! aff freya 9
 	? wit | "Is wishing scientific?"
@@ -368,6 +369,8 @@ scarlett (husky, grinning): Right. Everybody. Drums. Tables count.
 ! on naomi 40
 naomi (velvety, close to your ear): Look at them. That's the second after. ...Somebody knew. Whoever wrote those cards, knew.
 ! memory ev5_salsa Salsa night
+~ if rumour any
+	-> rumour
 * You walk home along the tide line with your shoes in your hand and a rhythm in your hips that hasn't been told it's over.
 ! hour 23.8
 
@@ -434,23 +437,23 @@ isadora (voice breaking): All of it. I'm so sorry. I tried to keep a light on, a
 ! power off
 * The lights go. All at once, all over the island. Somebody shrieks. It was Scarlett, and it will never be mentioned again.
 isadora (in the dark, calm at last): Candles are in the second drawer. Everybody take one. And... stay close to somebody, would you? I think that's what tonight is for.
-* Small flames wander off through the big dark house. One of them stops, and waits for you.
-~ if closest marisol
-	-> candle_marisol
-~ if closest freya
-	-> candle_freya
-~ if closest scarlett
-	-> candle_scarlett
-~ if closest naomi
-	-> candle_naomi
-~ if closest isadora
-	-> candle_isadora
-~ if closest bianca
-	-> candle_bianca
+! search
+-> after_*
 
-== candle_marisol
+== after_marisol
 ! scene living_window marisol 21
 ! music date
+* Dry towels, and one candle. The rain is running down every pane at once.
+~ if rumour marisol
+	-> know_marisol
+~ if flag lied_marisol
+	-> candle_alone
+~ else
+	-> candle_marisol
+
+== candle_marisol
+! music date
+! hair marisol
 marisol (whispering, unusually small): Don't laugh. I love the sea, but I don't love it when it shouts. When I was little I hid in the wardrobe with my grandmother. She sang against it.
 ? heart | "Then sing me what she sang."
 	marisol (singing softly, trembling, then steadier): Duerme, duerme, mi amor... el mar está cansado... ...It works. It still works.
@@ -465,9 +468,20 @@ marisol (whispering, unusually small): Don't laugh. I love the sea, but I don't 
 marisol (sleepy, warm): It's going away. ...You're not.
 -> candle_out
 
-== candle_freya
+== after_freya
 ! scene library freya 21
 ! music date
+* Dry towels, and one candle. The rain is running down every pane at once.
+~ if rumour freya
+	-> know_freya
+~ if flag lied_freya
+	-> candle_alone
+~ else
+	-> candle_freya
+
+== candle_freya
+! music date
+! hair freya
 freya (whispering, excited): Four seconds. That's one point four kilometres. Five. It's leaving. I always count. If you can measure it, it can't quite eat you.
 ? heart | "And what do you do with the things you can't measure?"
 	freya (long pause, soft): ...I put on a dress, and go to the dock.
@@ -482,9 +496,20 @@ freya (whispering, excited): Four seconds. That's one point four kilometres. Fiv
 freya (quiet, wondering): I've never read aloud to anybody who stayed until the index.
 -> candle_out
 
-== candle_scarlett
+== after_scarlett
 ! scene guitar_room scarlett 21
 ! music date
+* Dry towels, and one candle. The rain is running down every pane at once.
+~ if rumour scarlett
+	-> know_scarlett
+~ if flag lied_scarlett
+	-> candle_alone
+~ else
+	-> candle_scarlett
+
+== candle_scarlett
+! music date
+! hair scarlett
 scarlett (husky whisper): No amps, no lights, no crowd. This is what it was like at the start. My brother's bedroom, and a candle, because we'd not paid the meter.
 ? heart | "Play it like that, then. Like nobody's paid the meter."
 	scarlett (very soft): ...Yeah. Come here, then. You've got to sit close, or it doesn't count.
@@ -499,9 +524,20 @@ scarlett (husky whisper): No amps, no lights, no crowd. This is what it was like
 scarlett (barely voiced): If the roof goes, I'm fine with that. I just want that on record.
 -> candle_out
 
-== candle_naomi
+== after_naomi
 ! scene studio naomi 21
 ! music date
+* Dry towels, and one candle. The rain is running down every pane at once.
+~ if rumour naomi
+	-> know_naomi
+~ if flag lied_naomi
+	-> candle_alone
+~ else
+	-> candle_naomi
+
+== candle_naomi
+! music date
+! hair naomi
 naomi (velvety, very quiet): One candle. A painter's light. Everyone's beautiful at this distance, even the furniture.
 ? fire | "And me?"
 	naomi (slow, close): You, I'd have to examine. ...Hold still. No. That's not for the picture. Just hold still.
@@ -516,9 +552,20 @@ naomi (velvety, very quiet): One candle. A painter's light. Everyone's beautiful
 naomi (whispering): There. Developed.
 -> candle_out
 
-== candle_isadora
+== after_isadora
 ! scene piano isadora 21
 ! music date
+* Dry towels, and one candle. The rain is running down every pane at once.
+~ if rumour isadora
+	-> know_isadora
+~ if flag lied_isadora
+	-> candle_alone
+~ else
+	-> candle_isadora
+
+== candle_isadora
+! music date
+! hair isadora
 isadora (whispering, unlaced): It's quite dark. Nobody can see whether I'm being gracious. ...I believe I shall stop, for an hour.
 ? heart | "Stop for as long as you like."
 	isadora (long shaky breath): Oh. ...Oh, that's heavy, when one puts it down. Did you know?
@@ -533,9 +580,20 @@ isadora (whispering, unlaced): It's quite dark. Nobody can see whether I'm being
 isadora (soft): Let it rain. I've cancelled everything.
 -> candle_out
 
-== candle_bianca
+== after_bianca
 ! scene kitchen bianca 21
 ! music date
+* Dry towels, and one candle. The rain is running down every pane at once.
+~ if rumour bianca
+	-> know_bianca
+~ if flag lied_bianca
+	-> candle_alone
+~ else
+	-> candle_bianca
+
+== candle_bianca
+! music date
+! hair bianca
 bianca (whispering): I made a fort. Don't judge. It's got cushions, and three kinds of cheese, and structural integrity.
 ? wit | "Is there a password?"
 	bianca (whispering seriously): It's "Bianca is right". You have to say it slowly.
@@ -584,27 +642,28 @@ naomi (velvety): You write a name inside. Or a wish. Or nothing, if you're brave
 ! on marisol 38
 marisol (tender, teasing): And you, seventh? Whose lantern are you lighting? No pressure. We're only all looking.
 * Six lanterns. Six faces, warm in the light. You came here with nothing you'd miss.
-? if heart marisol 4 | Take Marisol's hand.
+? if free marisol | Take Marisol's hand.
 	! with marisol
 	! on marisol 34
+	! hold marisol
 	marisol (whispering, shining): Me? ...I had my running shoes ready. Just in case. I'm throwing them in the sea.
-? if heart freya 4 | Go to Freya.
+? if free freya | Go to Freya.
 	! with freya
 	! on freya 34
 	freya (breathless): I'd calculated the odds. I'm very, very glad I'm bad at it.
-? if heart scarlett 4 | Hold out a match to Scarlett.
+? if free scarlett | Hold out a match to Scarlett.
 	! with scarlett
 	! on scarlett 34
 	scarlett (husky, soft): You sure? I snore, I sulk, and I'm about to be extremely happy. ...All right. Strike it.
-? if heart naomi 4 | Look at Naomi, and don't look away.
+? if free naomi | Look at Naomi, and don't look away.
 	! with naomi
 	! on naomi 34
 	naomi (velvety, trembling): ...Ah. There you are. I've been waiting for that one all week.
-? if heart isadora 4 | Offer Isadora your arm.
+? if free isadora | Offer Isadora your arm.
 	! with isadora
 	! on isadora 34
 	isadora (softly, no silk at all): In front of everybody? ...Yes. In front of everybody. Good.
-? if heart bianca 4 | Say Bianca's full name.
+? if free bianca | Say Bianca's full name.
 	! with bianca
 	! on bianca 34
 	bianca (hands over her mouth, squeaking): You asked me! Properly! In front of my SISTER!

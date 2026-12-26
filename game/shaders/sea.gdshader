@@ -38,6 +38,7 @@ vec3 roll(vec2 p, vec2 d, float len, float amp, float speed) {
 	return vec3(d.x * cos(f) * amp * 0.7, sin(f) * amp, d.y * cos(f) * amp * 0.7);
 }
 
+uniform vec3 lull = vec3(0.0);      // around you the swell is low, so that it doesn't wash over your eyes: x, z, how much
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float g = hat(w.xz);
@@ -45,10 +46,10 @@ void vertex() {
 	float open = smoothstep(0.3, 6.0, depth) * swell;
 	vec3 o = roll(w.xz, normalize(vec2(-0.3, -1.0)), 31.0, 0.30, 4.6) + roll(w.xz, normalize(vec2(0.5, -0.8)), 19.0, 0.16, 3.7)
 		+ roll(w.xz, normalize(vec2(-0.9, -0.4)), 11.0, 0.08, 2.9) + roll(w.xz, normalize(vec2(0.8, 0.5)), 6.3, 0.04, 2.2);
-	o *= open;
+	o *= open * mix(1.0, smoothstep(3.0, 14.0, distance(w.xz, lull.xy)) * 0.88 + 0.12, lull.z);
 	// the wash: breakers roll up the beach
 	float ph = depth * 2.9 + TIME * 0.62 + sin(w.x * 0.06) * 0.9 + sin(w.z * 0.045) * 0.7;
-	float br = pow(max(0.0, sin(ph)), 9.0);
+	float br = pow(max(0.0, sin(ph)), 9.0) * mix(1.0, smoothstep(2.0, 9.0, distance(w.xz, lull.xy)), lull.z);
 	float zone = smoothstep(2.8, 0.7, depth) * smoothstep(-0.7, 0.35, -g);
 	o.y += br * zone * 0.30 * (0.5 + 0.5 * swell);
 	o.y += (sin(TIME * 0.62 + sin(w.x * 0.06) * 0.9) * 0.10 + 0.02) * smoothstep(2.0, 0.0, depth);

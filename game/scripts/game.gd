@@ -993,6 +993,9 @@ class LookRing extends Control:
 
 func kiss(id: String, mem := "") -> void:
 	var w: Woman = women[id]
+	if int(s["hearts"][id]) < 5 and mem != "kiss_" + id and not s["flags"].has("kissed_" + id):      # the first kiss belongs to her fifth heart: until then it stays a breath away
+		await _almost(id, mem)
+		return
 	ui.talk.visible = false
 	Sfx.hold = "date"
 	player.attend(w, 30.0)
@@ -1000,7 +1003,7 @@ func kiss(id: String, mem := "") -> void:
 	w.face = "dreamy"
 	await wait(2.2)
 	if mem != "":
-		await memory(mem, "The first kiss: " + WOMEN[id]["name"], true)
+		await memory(mem, ("The first kiss: " if not s["flags"].has("kissed_" + id) else "A kiss: ") + WOMEN[id]["name"], true)
 	w.face = "kiss"
 	player._look_fov = 22.0
 	ui.pulse(0.35)
@@ -1011,9 +1014,32 @@ func kiss(id: String, mem := "") -> void:
 	await wait(1.4)
 	w.face = "dreamy"
 	come_near(id, 1.1)
-	player.attend(w, 40.0)
+	player.attend(w, minf(40.0, Story.near(w) + 6.0))
 	s["flags"]["kissed_" + id] = true
 	ui.fade(false, 1.6)
+
+func _almost(id: String, mem: String) -> void:
+	var w: Woman = women[id]
+	ui.talk.visible = false
+	Sfx.hold = "date"
+	player.attend(w, 30.0)
+	come_near(id, 0.7)
+	w.face = "dreamy"
+	await wait(2.0)
+	if mem != "":
+		await memory(mem, "Almost: " + WOMEN[id]["name"], true)
+	player._look_fov = 23.0
+	ui.pulse(0.25)
+	await wait(1.4)
+	ui.pulse(0.0)
+	var q := "almost_%s_%d" % [id, 1 if not s["flags"].has("almost_" + id) else 2]
+	story.trace.append(q)
+	await story._play(story.scenes[q]["body"])
+	s["flags"]["almost_" + id] = true
+	add_aff(id, 6)
+	come_near(id, 1.1)
+	player.attend(w, minf(40.0, Story.near(w) + 6.0))
+	await wait(0.6)
 
 ## Keep a picture of this moment in the phone.
 func memory(id: String, title: String, quiet := false) -> void:

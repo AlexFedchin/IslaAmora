@@ -488,3 +488,35 @@ bianca (yelling): Bomb! BOMB! ...I'm not going to do it, I just like how your fa
 bianca (cheeky): You can borrow Sandro. The flamingo. But he only likes honest people.
 == bianca_wet_3
 bianca (singing, then innocent): What? I'm drying. This is how I dry.
+
+# ------------------------------------------------------------------ Almost: the kiss that comes too early (before her fifth heart). Game.kiss() plays these instead.
+== almost_marisol_1
+marisol (a whisper, her forehead against yours): ...Wait. Wait. One second more. I always go too early, it's my whole problem.
+marisol (laughing softly, dazed): I want this one at sunset, with my shoes off. Let me do ONE thing slowly.
+== almost_marisol_2
+marisol (trembling, smiling): Ay. So close. I can hear your heart, or it's mine, somebody's is dancing.
+== almost_freya_1
+freya (a tiny breath): ...I've stopped thinking. That never happens. I'd like to remember it properly, and I haven't got anything to write with.
+freya (very soft): Not yet. But I'd like it noted that it was very, very close.
+== almost_freya_2
+freya (whispering, eyes shut): Four centimetres. I'm good at distances. ...It's the best four centimetres I've ever measured.
+== almost_scarlett_1
+scarlett (husky, stopping a breath away): ...No. Not till I've finished your song. I'm superstitious.
+scarlett (rough, tender): Don't look at me like that. I'm hanging on by a thread here, you lovely idiot.
+== almost_scarlett_2
+scarlett (barely audible): That's the bar before the chorus, that is. Best bar there is. ...Stay in it a minute.
+== almost_naomi_1
+naomi (velvet, her fingertips on your lips): The second before. Shh. Nobody ever keeps this one. I'm keeping it.
+naomi (low, smiling): The rest, I'll ask you for. Out loud. When I'm ready.
+== almost_naomi_2
+naomi (a whisper, breathing with you): ...Mm. You waited again. You have no idea what that does to me.
+== almost_isadora_1
+isadora (a breath against your cheek): ...I'm going to be sensible for exactly one more day. I want you to know that I resent it.
+isadora (silky, unsteady): You may consider yourself reserved.
+== almost_isadora_2
+isadora (undone, quiet): If you come any closer, I shall forget where I live. ...Stay just there. Just like that.
+== almost_bianca_1
+bianca (a squeak, nose against yours): Hang on, hang on. I'm going to make a joke. I can feel it coming. I don't want there to be a joke in it.
+bianca (whispering, very serious): Can we save it? For when I'm not scared? I'm really good at being not scared, usually.
+== almost_bianca_2
+bianca (whispering, giggling): Our noses are touching. That's basically paperwork. ...That's a pre-kiss agreement.

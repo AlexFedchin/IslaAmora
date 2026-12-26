@@ -350,6 +350,8 @@ func tour(folder: String, id: String) -> void:
 		Game.set_hour(21.0 if id.begins_with("end") else 16.0)
 		for i in Game.IDS:
 			Game.women[i].visible = false
+			Game.s["hearts"][i] = 4
+			Game.s["aff"][i] = 60
 		var run := func() -> void:
 			await Game.story.run(id)
 			over[0] = true

@@ -65,6 +65,7 @@ func place(p: Vector3, yaw_ := 0.0, pitch_ := 0.0) -> void:
 		p.y = g + 0.05                     # never inside a slope
 	global_position = p
 	velocity = Vector3.ZERO
+	slide_to = null
 	yaw = yaw_
 	pitch = pitch_
 	reset_physics_interpolation()

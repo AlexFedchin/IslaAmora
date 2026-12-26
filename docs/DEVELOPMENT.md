@@ -31,6 +31,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - `--what=mark:<mark>:<who or all>[:hour],…` photographs a place in use, once from your eyes and once from the side.
 - `python dev/hidden.py engine:res://dev/talk.tscn --out=…` takes close-ups: `--moods=`, `--react=`, or while she speaks. `python dev/sheet.py <folder> <out.jpg>` puts pictures side by side.
 - `python dev/hidden.py engine:res://dev/view.tscn --out=…` photographs places, `res://dev/cast.tscn` the women.
+- Before/after pages: `dev/beside.py`, `dev/beside_page.py`, `game/dev/beside.gd`; the steps are in `CLAUDE.md`.
 
 ## Making things
 - Island: `python dev/world/island.py`. People: `python dev/people/build.py`. Props: `dev/models/`. Sounds: `dev/audio/`. Music: `dev/music/`. Phone portraits: `cast.tscn` with `--dress=day --faces=smile --hour=8.6 --sea=1`, cropped to `assets/ui/face_<id>.jpg`.
@@ -42,6 +43,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 
 ### Days, places and swimming (`game.gd`, `build.gd`)
 - `EVENTS`: what happens on each day, in order. `soft`: may be missed, and is over two hours later.
+- A kiss in a swim or night scene stays an `almost_<who>_n` until her fifth heart: the first kiss belongs to that scene.
 - `PLANS`: where someone is on certain days (sunbathing, laps), before the usual `SCHED`. A fifth value is a flag it needs.
 - `mark(name, at, yaw, clip, you, more)`: `more` can hold `wear` ("swim"), `seat` (how much lower you sit), `laps` (two ends of a swim), `far` (how far away you can talk to her), `face`.
 - `<who>_swim` is her own swim, the first time you ask; `<who>_again` later ones; `<who>_wet_1..` what she says in passing in her swimsuit. `night_<who>` follows salsa night with whoever is closest. `over_*` with `who=a,b` is what two of them say to each other when you're near.

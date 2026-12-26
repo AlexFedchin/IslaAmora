@@ -140,7 +140,7 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		m.subsurf_scatter_strength = 0.16
 		m.subsurf_scatter_skin_mode = true
 		m.rim_enabled = true
-		m.rim = 0.12
+		m.rim = 0.03            # more draws a pale line along the jaw
 		m.rim_tint = 0.7
 	elif part == "hair":
 		m.metallic = 0.0

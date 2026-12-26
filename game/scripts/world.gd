@@ -236,7 +236,11 @@ func water(p: Vector3) -> float:
 
 ## Rings around everybody who is in the water, and around you.
 var _rings := PackedVector4Array()
+var _lull := 0.0
 func _ripples() -> void:
+	if Game.player and Game.player.get_parent():
+		_lull = move_toward(_lull, 1.0 if Game.player.swim else 0.0, get_process_delta_time() * 0.8)
+		sea_m.set_shader_parameter("lull", Vector3(Game.player.global_position.x, Game.player.global_position.z, _lull))
 	var r := PackedVector4Array()
 	r.resize(8)
 	var i := 0
@@ -328,9 +332,9 @@ const DAY := {
 	4.8: ["000000", 0.0, "040818", "121a38", "33304c", "2c3048", "0a0c18", 0.9, 0.014, 0.0],
 	6.0: ["ff8a4a", 0.5, "24386e", "8a7a9c", "f2a070", "f6b49a", "5a5474", 0.9, 0.012, 1.0],
 	7.2: ["ffd0a0", 1.6, "2f69b6", "96b8d4", "fbdcb8", "ffecd8", "949cb0", 1.0, 0.007, 1.0],
-	9.5: ["fff0da", 2.4, "1f62b8", "78b4e0", "d6e8ea", "ffffff", "b4c0cc", 1.05, 0.0035, 0.8],
-	13.0: ["fff6e6", 2.8, "1a5cb2", "6cb0e0", "cde6ea", "ffffff", "b8c2cc", 1.1, 0.0025, 0.7],
-	16.0: ["ffeccc", 2.5, "2060ae", "7cb4d8", "e4e6d8", "fffaf0", "acb4c0", 1.05, 0.0035, 0.9],
+	9.5: ["fff0da", 2.4, "1f62b8", "78b4e0", "d6e8ea", "ffffff", "b4c0cc", 1.05, 0.0018, 0.8],
+	13.0: ["fff6e6", 2.8, "1a5cb2", "6cb0e0", "cde6ea", "ffffff", "b8c2cc", 1.1, 0.0010, 0.7],
+	16.0: ["ffeccc", 2.5, "2060ae", "7cb4d8", "e4e6d8", "fffaf0", "acb4c0", 1.05, 0.0018, 0.9],
 	17.6: ["ffd09a", 2.1, "2e62aa", "a8bac8", "ffdca4", "ffe8c8", "9c98a8", 1.0, 0.006, 1.2],
 	18.7: ["ffb070", 1.6, "3a5a9a", "c8a0ac", "ffb878", "ffb890", "7c6684", 0.95, 0.009, 1.5],
 	19.4: ["ff8a56", 0.7, "2a3c78", "9a7098", "ff945c", "f48a90", "4c4068", 0.88, 0.011, 1.3],
@@ -393,7 +397,7 @@ func set_hour(h: float) -> void:
 	var rim: Color = (c.call(4) as Color).lerp(grey, storm)
 	env.fog_light_color = rim.lerp(c.call(3), 0.45).linear_to_srgb()
 	env.fog_light_energy = 0.75
-	env.fog_density = lerpf(0.0008, 0.0065, storm)
+	env.fog_density = lerpf(lerpf(0.0004, 0.0008, night), 0.0065, storm)
 	env.volumetric_fog_density = f.call(8) * (1.0 + storm * 0.8)
 	env.volumetric_fog_albedo = Color(0.95, 0.96, 1.0)
 	sun.light_volumetric_fog_energy = 1.3

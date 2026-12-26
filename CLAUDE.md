@@ -46,6 +46,14 @@ Rules:
 - Screenshots: `python dev/hidden.py --shots=<absolute folder>`. Headless Godot can't render images, so this runs the game on a hidden Windows desktop with audio off.
 - Never launch `Play.cmd` or the game normally to test.
 
+## Before/after page (after every visual change)
+After every change the player can see, make an artifact page with before/after sliders of real screenshots, and give the user the link.
+1. Views (camera, hour, people) are in `game/dev/beside.gd`: add one for each changed thing.
+2. `python dev/beside.py <commit before the change> <folder outside the project> [view,view]` photographs both versions from the same spots.
+3. Save the pairs as `<id>-before.jpg` and `<id>-after.jpg` (same size, cropped at most, never retouched). Write a `page.json` with intro, foot and views (id, title, text, before, after, `half` for two in a row; the last one is `build/beside/2026-12-26.json`).
+4. `python dev/beside_page.py page.json <pictures> build/beside/<date>`, then publish that folder as a new artifact with `publish_files`.
+5. Look at every pair first: nobody cut off or standing in furniture, no closed eyes, and the texts say only what the pictures show.
+
 ## Animations
 - Clips come from Mesh2Motion (CC0). To use another one: add its name to `dev/anim/clips.txt`, run `python dev/anim/bake.py` (writes `game/assets/anim/human.bin`), and play it with `motion.idle()`, `go()` or `act()` (`motion.gd`).
 

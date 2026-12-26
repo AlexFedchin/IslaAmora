@@ -36,15 +36,28 @@ const SCHED := {
 }
 const NEED := [0, 0, 14, 34, 54, 74]             # affection a heart scene asks for
 const DAYFOR := [0, 1, 1, 2, 3, 4]               # and the first day it can happen
+## What happens, day by day. `soft`: it can be missed; the others wait for you.
 const EVENTS := {
-	1: {"hour": 19.5, "id": "ev1", "at": "terrace_toast", "goal": "Welcome toast on the terrace, 19:30", "card": "The invitation"},
-	3: {"hour": 20.5, "id": "ev3", "at": "fire0", "goal": "Bonfire on the beach, 20:30", "card": "Never have I ever"},
-	4: {"hour": 21.5, "id": "ev4", "at": "dock_end", "goal": "Falling stars, end of the dock, 21:30", "card": "Falling stars"},
-	5: {"hour": 20.5, "id": "ev5", "at": "dance", "goal": "Salsa night at the Tipsy Parrot, 20:30", "card": "Salsa night"},
-	6: {"hour": 18.0, "id": "ev6", "at": "sofa", "goal": "The storm is coming. Be in the living room by 18:00", "card": "The storm"},
-	7: {"hour": 20.0, "id": "ev7", "at": "beach_l", "goal": "Lantern Night on the beach, 20:00", "card": "Lantern Night"},
+	1: [{"hour": 19.5, "id": "ev1", "at": "terrace_toast", "goal": "Welcome toast on the terrace, 19:30", "card": "The invitation"}],
+	2: [{"hour": 14.0, "id": "ev2", "at": "party_you", "goal": "Pool party on the terrace, 14:00", "card": "Seven towels"}],
+	3: [{"hour": 13.5, "id": "ev3a", "at": "towel_you", "goal": "Beach day by the volleyball net, 13:30", "card": "The net", "soft": true},
+		{"hour": 20.5, "id": "ev3", "at": "fire0", "goal": "Bonfire on the beach, 20:30", "card": "Never have I ever"}],
+	4: [{"hour": 21.5, "id": "ev4", "at": "dock_end", "goal": "Falling stars, end of the dock, 21:30", "card": "Falling stars"}],
+	5: [{"hour": 20.5, "id": "ev5", "at": "dance", "goal": "Salsa night at the Tipsy Parrot, 20:30", "card": "Salsa night"}],
+	6: [{"hour": 18.0, "id": "ev6", "at": "sofa", "goal": "The storm is coming. Be in the living room by 18:00", "card": "The storm"}],
+	7: [{"hour": 10.0, "id": "ev7a", "at": "pool_rim", "goal": "One last swim at the villa pool, 10:00", "card": "The last swim", "soft": true},
+		{"hour": 20.0, "id": "ev7", "at": "beach_l", "goal": "Lantern Night on the beach, 20:00", "card": "Lantern Night"}],
 }
-const DAYCARD := {2: "A free day, and nobody watching", 3: "Tonight: a fire on the beach", 4: "Tonight: falling stars", 5: "Tonight: salsa", 6: "The air is too still", 7: "Lantern Night"}
+## Where they go when a day has its own plans: who -> [days, from, to, mark, only with this flag]. Before SCHED, after events and heart scenes.
+const PLANS := {
+	"marisol": [[[2], 16.0, 18.0, "pool_lap"], [[4, 5], 14.0, 16.5, "pool_arms"], [[7], 14.0, 17.0, "towel0"], [[3, 5], 23.0, 26.0, "bar_side"]],
+	"freya": [[[2], 15.8, 17.5, "pool_rim2"], [[4], 14.0, 16.0, "towel1"], [[5], 12.0, 14.0, "pool_rim"], [[7], 14.0, 17.0, "towel1"]],
+	"scarlett": [[[2, 4, 5], 13.0, 17.5, "pool_sun1"], [[3], 15.0, 17.5, "towel2"], [[7], 13.0, 17.0, "pool_sun1"]],
+	"naomi": [[[2], 15.8, 18.0, "pool_sun2"], [[4], 14.0, 16.8, "cove_sun"], [[5], 14.0, 16.0, "pool_sun2"], [[7], 14.0, 17.0, "towel3"]],
+	"isadora": [[[4, 5, 6, 7], 8.0, 9.5, "pool_lap", "isa_swims"], [[2], 15.8, 17.0, "pool_sun0"], [[4], 14.0, 15.5, "pool_sun0"]],
+	"bianca": [[[2], 15.8, 17.0, "pool_float"], [[4], 12.5, 14.8, "pool_float"], [[5], 13.5, 15.0, "pool_towel"], [[7], 14.0, 16.8, "towel5"], [[4], 23.0, 24.5, "roof"]],
+}
+const DAYCARD := {2: "This afternoon: the pool", 3: "Sand first. Fire later", 4: "Tonight: falling stars", 5: "Tonight: salsa", 6: "The air is too still", 7: "Lantern Night"}
 const HOUR := 45.0                               # seconds per game hour
 const LETTERS := {1: "library", 2: "lighthouse", 3: "cove", 4: "gazebo", 5: "lagoon", 6: "dock", 7: "cliff"}
 
@@ -204,12 +217,16 @@ func part_of_day() -> String:
 	return "Night" if h < 5.0 or h >= 21.0 else ("Morning" if h < 12.0 else ("Afternoon" if h < 17.5 else "Evening"))
 
 func event() -> Dictionary:
-	return EVENTS.get(s["day"], {}) if not s["event"] else {}
+	if not s["event"]:
+		for e: Dictionary in EVENTS.get(s["day"], []):
+			if e["id"] not in s["seen"] and not (e.has("soft") and s["hour"] > float(e["hour"]) + 2.0):
+				return e
+	return {}
 
 func goal() -> String:
 	var e := event()
 	if not e.is_empty():
-		if s["hour"] >= float(e["hour"]):
+		if s["hour"] >= float(e["hour"]) - 0.02:
 			return "Everyone is waiting:\n" + e["goal"].get_slice(",", 0)
 		if s["day"] == 1 or s["hour"] > float(e["hour"]) - 4.0:
 			return e["goal"]
@@ -222,7 +239,7 @@ func _process(dt: float) -> void:
 	if mode == "play" and world:
 		s["played"] = float(s["played"]) + dt
 		var e := event()
-		var stop: bool = not e.is_empty() and s["hour"] >= float(e["hour"]) + 0.9
+		var stop: bool = not e.is_empty() and s["hour"] >= float(e["hour"]) + 0.9 and not e.has("soft")
 		if not stop:
 			var before: float = s["hour"]
 			s["hour"] = before + dt / HOUR
@@ -248,6 +265,8 @@ func _process(dt: float) -> void:
 	if _amb <= 0.0 and world and player:
 		_amb = 0.5
 		_ambience()
+		if mode == "play":
+			_notice()
 
 func _half_hour() -> void:
 	for id in IDS:
@@ -329,18 +348,24 @@ func route(a: Vector3, b: Vector3) -> Array[Vector3]:
 	return out
 
 func want_mark(id: String) -> String:
-	if s["day"] == 6 and s["hour"] >= 16.0 and not s["event"]:
+	if s["day"] == 6 and s["hour"] >= 16.0 and "ev6" not in s["seen"]:
 		return {"marisol": "sofa2", "freya": "library", "scarlett": "piano", "naomi": "living_window", "isadora": "sofa", "bianca": "kitchen"}[id]
 	var e := event()
 	if not e.is_empty() and s["hour"] >= float(e["hour"]) - 0.6:
-		var g := {"ev1": "toast", "ev3": "fire", "ev4": "dock_", "ev5": "salsa", "ev6": "living", "ev7": "beach_l"}
+		if e["id"] == "ev7a":
+			return ["pool_lap", "pool_rim", "pool_sun1", "pool_rim2", "pool_sun0", "pool_float"][IDS.find(id)]
+		var g := {"ev1": "toast", "ev2": "party", "ev3a": "towel", "ev3": "fire", "ev4": "dock_", "ev5": "salsa", "ev6": "living", "ev7": "beach_l"}
 		return "%s%d" % [g[e["id"]], IDS.find(id) + (1 if e["id"] == "ev3" else 0)]
-	if s["day"] == 1 and s["hour"] >= 18.4 and not s["event"]:
+	if s["day"] == 1 and s["hour"] >= 18.4 and "ev1" not in s["seen"]:
 		return "toast%d" % IDS.find(id)
 	if scene_ready(id):
 		var m := story.meta(next_scene(id))
 		if in_time(next_scene(id)) and Build.marks.has(m.get("at", "")):
 			return m["at"]
+	for q in PLANS[id]:
+		if s["day"] in q[0] and s["hour"] >= float(q[1]) and s["hour"] < float(q[2]):
+			if q.size() < 5 or s["flags"].has(q[4]):
+				return q[3]
 	var out: String = SCHED[id][0][1]
 	for q in SCHED[id]:
 		if s["hour"] >= float(q[0]):
@@ -362,21 +387,30 @@ func _send(id: String, now := false) -> void:
 		return
 	_mark[id] = m
 	var w: Woman = women[id]
-	w.wear("eve" if s["hour"] >= 18.0 or (s["hour"] < 5.0) else "day")
 	if m == "":                                  # asleep
 		w.visible = false
 		return
 	var k: Dictionary = Build.marks[m]
+	var on: String = k.get("wear", evening())
+	w.reach = k.get("far", 0.0)
 	var seen := player.global_position.distance_to(w.global_position) < 60.0 or player.global_position.distance_to(k["at"]) < 40.0
 	if now or not w.visible or not seen or w.global_position.distance_to(k["at"]) > 140.0:
+		w.change(on, now or not w.visible)
 		w.visible = true
 		w.jump_to(k["at"], k["yaw"], k["clip"])
+		w.laps = k.get("laps", [])
 	else:
+		w.change(on)
 		w.stand("idle-subtle")
+		w.laps = []
 		w.go(route(w.global_position, k["at"]), func() -> void:
 			w.global_position = k["at"]
 			w.set_yaw(k["yaw"])
+			w.laps = k.get("laps", [])
 			w.stand(k["clip"]))
+
+func evening() -> String:
+	return "eve" if s["hour"] >= 18.0 or s["hour"] < 5.0 else "day"
 
 func put_at(id: String, m: String) -> void:
 	if not Build.marks.has(m):
@@ -384,8 +418,11 @@ func put_at(id: String, m: String) -> void:
 		return
 	var k: Dictionary = Build.marks[m]
 	women[id].visible = true
-	if s["hour"] >= 18.0 or s["hour"] < 5.0:
-		women[id].wear("eve")
+	if k.has("wear"):
+		women[id].wear(k["wear"])
+	elif evening() == "eve" or women[id].outfit == "swim":
+		women[id].wear(evening())
+	women[id].reach = k.get("far", 0.0)
 	women[id].jump_to(k["at"], k["yaw"], k["clip"])
 	women[id].look_at_me = player.cam
 	_mark[id] = "?"
@@ -408,8 +445,9 @@ func stage(m: String, who := "", hour := -1.0) -> void:
 		if Build.marks.has(m + "_you"):          # a place kept for you
 			var me: Dictionary = Build.marks[m + "_you"]
 			for i in list.size():
-				put_at(list[i], g[i % g.size()])
+				put_at(list[i], g[(IDS.find(list[i]) if m in ["party", "towel"] else i) % g.size()])
 			pos = me["at"]
+			player.seated = me.get("seat", 0.0)
 			mid = pos + Basis(Vector3.UP, me["yaw"]) * Vector3(0, 0, -3)
 			if m == "dockseat":
 				player.seated = 0.8
@@ -429,17 +467,21 @@ func stage(m: String, who := "", hour := -1.0) -> void:
 			put_at(list[i], m)
 			if i > 0:
 				women[list[i]].global_position += Basis(Vector3.UP, first["yaw"]) * Vector3(0.95 * i, 0, 0.2)
-		if str(first["clip"]).begins_with("sit"):
+		if first.has("seat"):
+			player.seated = first["seat"]
+		elif str(first["clip"]).begins_with("sitting"):
 			player.seated = 0.8 if m == "dock_sit" else 0.42
 	var y := world.height(pos.x, pos.z)
 	if m == "light_look":
 		pos.y = y + 0.05
+	elif first.has("wear") and first["you"] != Vector3.INF and world.water(first["at"] + Vector3(0, 0.6, 0)) > -100.0 and list.size() == 1 and m not in ["pool_rim", "pool_rim2", "pool_arms"]:
+		pos.y = maxf(pos.y, y + 0.05) if absf(y - pos.y) < 2.0 else pos.y      # in the water, as deep as said
 	else:
 		pos.y = maxf(maxf(pos.y, first["at"].y), y if absf(y - first["at"].y) < 1.0 else first["at"].y) + 0.05
 	player.attend(null)
 	player.place(pos)
 	player.face(look)
-	if list.size() == 1 and first["you"] != Vector3.INF and not str(first["clip"]).begins_with("sit"):
+	if list.size() == 1 and first["you"] != Vector3.INF and not women[list[0]].fixed():
 		women[list[0]].face_to(pos)
 		women[list[0]].rotation.y = women[list[0]]._target_yaw
 	await wait(0.35)
@@ -530,14 +572,17 @@ func _greet(id: String) -> void:
 	w.speed = 0.0
 	w.look_at_me = player.cam
 	w.close = true
-	var sit := w.stand_clip.begins_with("sit") or w.stand_clip == "meditate"
+	_over = false
+	ui.caption("", Color.WHITE, "", 0.0)
+	var sit := w.fixed()
 	if sit:
-		player.seated = 0.42 if w.stand_clip != "sit-ground-idle" else 0.72
+		var low := w.head_point().y - player.global_position.y
+		player.seated = 0.42 if w.stand_clip.begins_with("sitting") else clampf(Player.EYE - low - 0.25, 0.0, 1.12)
 	if not sit:
 		w.face_to(player.global_position)
 	var d := player.global_position - w.global_position
 	d.y = 0.0
-	if absf(d.length() - 1.3) > 0.2 and id != "bianca":
+	if absf(d.length() - 1.3) > 0.2 and id != "bianca" and not w.laid() and not w.swimming:
 		player.slide_to = w.global_position + d.normalized() * 1.3
 	story.speaking = id
 	player.attend(w, 42.0)
@@ -610,6 +655,9 @@ func _hub(id: String) -> void:
 		if id != "freya" or world.night > 0.6:
 			o.append({"text": play})
 			act.append("mini")
+		if can_swim(id):
+			o.append({"text": "Fancy a swim?", "tag": "heart" if id + "_swim" not in s["seen"] else ""})
+			act.append("swim")
 		o.append({"text": "See you around"})
 		act.append("bye")
 		ui.talk.visible = false
@@ -634,6 +682,9 @@ func _hub(id: String) -> void:
 			"mini":
 				await _play_with(id)
 				_pass(0.7)
+			"swim":
+				await swim_with(id)
+				return
 			"bye":
 				await story.run("%s_bye_%d" % [id, 1 + randi() % 2])
 				return
@@ -642,6 +693,27 @@ func _hub(id: String) -> void:
 				s["seen"].append(a.substr(2))
 		player.attend(w, 42.0)
 		w.face = "smile"
+
+## In the water with her: her own afternoon the first time, a short one after that.
+func can_swim(id: String) -> bool:
+	var h: float = s["hour"]
+	if h < 8.5 or h > 18.0 or s["day"] < 2 or (s["day"] == 6 and h > 14.0) or s["flags"].get("swam_" + id, 0) == s["day"]:
+		return false
+	return s["hearts"][id] >= (3 if id == "isadora" else 1) and s["aff"][id] >= 12 and story.scenes.has(id + "_swim")
+
+func swim_with(id: String) -> void:
+	var first: bool = id + "_swim" not in s["seen"]
+	s["flags"]["swam_" + id] = s["day"]
+	var h: float = s["hour"]
+	Sfx.hold = "flirt"
+	Sfx.music("flirt")
+	await story.run(id + ("_swim" if first else "_again"))
+	if first:
+		s["seen"].append(id + "_swim")
+	add_aff(id, 7 if first else 4)
+	set_hour(maxf(h, s["hour"]) + (0.6 if first else 0.4))
+	_mark[id] = "?"
+	player.attend(null)
 
 func _quest_open(q: String, m: Dictionary) -> bool:
 	if s["seen"].has(q):
@@ -722,26 +794,102 @@ func _after() -> void:
 	set_mode("play")
 	changed.emit()
 
-func _say_hello() -> void:
+## They notice you: a look, a wave, a word.
+const WAVES := {"marisol": ["greeting", "glad"], "freya": ["head-nod", "lips"], "scarlett": ["", "amused"], "naomi": ["", "slow"], "isadora": ["head-nod", "doubt"], "bianca": ["greeting", "wrinkle"]}
+var _met_at := {}                                # who -> when she last greeted you
+var _over := false                               # two of them are talking
+
+func _notice() -> void:
+	var now := Time.get_ticks_msec() * 0.001
 	for id in IDS:
 		var w: Woman = women[id]
-		if w.visible and w.global_position.distance_to(player.global_position) < 7.0:
+		if not w.visible or _over:
+			continue
+		var d := w.global_position.distance_to(player.global_position)
+		if d > 9.0 and w.look_at_me != null:
+			w.look_at_me = null
+			w.face = Build.marks.get(_mark.get(id, ""), {}).get("face", "calm")
+		if d < 6.5 and w.look_at_me == null and s["flags"].has("met_" + id) and now - float(_met_at.get(id, -999.0)) > 75.0:
+			var to := player.global_position - w.global_position
+			if (-w.global_basis.z).angle_to(to) < 1.9 or d < 3.5:
+				_met_at[id] = now
+				w.look_at_me = player.cam
+				w.face = "smile" if s["aff"][id] < 30 else ("flirt" if randf() < 0.5 else "grin")
+				w.react(WAVES[id][1])
+				if WAVES[id][0] != "" and not w.fixed() and not w.swimming and w.speed < 0.1:
+					w.gesture(WAVES[id][0])
+				if not Voice.busy() and randf() < 0.75:
+					_bark_of(id)
+
+func _bark_of(id: String) -> void:
+	var w: Woman = women[id]
+	var kind := "%s_wet_" % id if w.outfit == "swim" and story.scenes.has(id + "_wet_1") else "%s_bark_" % id
+	var b := "%s%d" % [kind, 1 + randi() % _count(kind)]
+	if story.scenes.has(b):
+		_bark = randf_range(16.0, 34.0)
+		speak(id, story.scenes[b]["body"][0])
+
+## A line in passing: her voice, her lips, a caption. Returns how long it takes.
+func speak(id: String, n: Dictionary) -> float:
+	var w: Woman = women[id]
+	w.talking = true
+	w.face = Story.mood_of(n["how"], "smile")
+	var len := maxf(1.4 + str(n["text"]).length() * 0.02, Voice.say(id, n["text"]))
+	ui.caption(WOMEN[id]["name"], WOMEN[id]["color"], n["text"], len + 0.5)
+	get_tree().create_timer(len).timeout.connect(func() -> void:
+		if mode == "play":
+			w.talking = false)
+	return len
+
+func _say_hello() -> void:
+	if await _overhear():
+		return
+	for id in IDS:
+		var w: Woman = women[id]
+		if w.visible and w.global_position.distance_to(player.global_position) < 7.0 and s["flags"].has("met_" + id) and not Voice.busy():
 			w.look_at_me = player.cam
-			var b := "%s_bark_%d" % [id, 1 + randi() % _count(id + "_bark_")]
-			if s["flags"].has("met_" + id) and story.scenes.has(b) and not Voice.busy():
-				var n: Dictionary = story.scenes[b]["body"][0]
-				w.talking = true
-				w.face = Story.mood_of(n["how"], "smile")
-				var len := maxf(1.0, Voice.say(id, n["text"]))
-				get_tree().create_timer(len).timeout.connect(func() -> void:
-					if mode == "play":
-						w.talking = false
-						w.face = "calm")
+			_bark_of(id)
 			return
+
+## Two of them near each other, and you near enough: scenes "over_*" with who=a,b.
+func _overhear() -> bool:
+	if _over or Voice.busy():
+		return false
+	for q in story.scenes:
+		if not (q as String).begins_with("over_") or q in s["seen"]:
+			continue
+		var m: Dictionary = story.scenes[q]["meta"]
+		if s["day"] < int(m.get("day", 1)):
+			continue
+		var a: Woman = women[(m["who"] as String).get_slice(",", 0)]
+		var b: Woman = women[(m["who"] as String).get_slice(",", 1)]
+		if not a.visible or not b.visible or a.speed > 0.1 and not a.swimming or b.speed > 0.1 and not b.swimming or a.global_position.distance_to(b.global_position) > 7.5:
+			continue
+		var d := player.global_position.distance_to((a.global_position + b.global_position) * 0.5)
+		if d > 11.0 or not s["flags"].has("met_" + a.id) or not s["flags"].has("met_" + b.id):
+			continue
+		_over = true
+		s["seen"].append(q)
+		a.look_at_me = b
+		b.look_at_me = a
+		for n in story.scenes[q]["body"]:
+			if n["k"] != "say" or n["who"] == "":
+				continue
+			await get_tree().create_timer(speak(n["who"], n) + 0.35, false).timeout
+			(b if n["who"] == a.id else a).react(["amused", "glad", "brows", "think"].pick_random())
+			if mode != "play" or player.global_position.distance_to(a.global_position) > 20.0:
+				break
+		_over = false
+		if mode == "play":
+			for w: Woman in [a, b]:
+				w.look_at_me = null
+				w.talking = false
+		return true
+	return false
 
 # --------------------------------------------------------------- set pieces
 func _begin_event(e: Dictionary) -> void:
-	s["event"] = true
+	s["seen"].append(e["id"])
 	set_mode("talk")
 	for id in IDS:
 		if not s["flags"].has("met_" + id) and s["day"] == 1:
@@ -750,7 +898,9 @@ func _begin_event(e: Dictionary) -> void:
 				s["flags"]["toast_" + id] = true
 	_met()
 	await story.run(e["id"])
-	s["seen"].append(e["id"])
+	if e["id"] == "ev5" and s["aff"][closest()] >= 26 and story.scenes.has("night_" + closest()):
+		await story.run("night_" + closest())
+		s["seen"].append("night_" + closest())
 	if e["id"] == "ev7":
 		await finale()
 		return
@@ -981,6 +1131,10 @@ func _mail() -> void:
 			var t: String = story.meta(next_scene(id)).get("sms", "")
 			if t != "":
 				message(id, t)
+				continue
+		if s["day"] >= 3 and s["day"] != 6 and s["hearts"][id] >= (3 if id == "isadora" else 1) and s["aff"][id] >= 12 and id + "_swim" not in s["seen"] and not s["flags"].has("asked_swim_" + id):
+			s["flags"]["asked_swim_" + id] = true
+			message(id, story.meta(id + "_swim").get("sms", ""))
 
 const QUESTS := {
 	"meet": ["Six strangers", "Meet everybody on the island: at the surf shack, the lab, the music room, the lighthouse, the terrace and the bar."],

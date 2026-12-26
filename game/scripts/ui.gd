@@ -166,6 +166,9 @@ func hearts(who: String, n: int) -> void:
 	Sfx.play("heart_up" if n > 0 else "heart_down", -9.0)
 
 func _process(dt: float) -> void:
+	if _cap:
+		_cap_t -= dt
+		_cap.modulate.a = move_toward(_cap.modulate.a, 1.0 if _cap_t > 0.0 and Game.mode == "play" else 0.0, dt * 4.0)
 	hud.visible = Game.mode == "play" and not hidden_ui
 	if hud.visible:
 		var h: float = Game.s.get("hour", 9.0)
@@ -299,6 +302,32 @@ func say(who: String, c: Color, text: String, len: float) -> void:
 		return
 	await advanced
 	talk.visible = false
+
+## What somebody says in passing: small, at the bottom, gone by itself.
+var _cap: RichTextLabel
+var _cap_t := 0.0
+func caption(who: String, c: Color, text: String, time: float) -> void:
+	if _cap == null:
+		_cap = RichTextLabel.new()
+		_cap.bbcode_enabled = true
+		_cap.fit_content = true
+		_cap.scroll_active = false
+		_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cap.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_cap.offset_left = 420
+		_cap.offset_right = -420
+		_cap.offset_top = -150
+		_cap.offset_bottom = -60
+		_cap.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_cap.add_theme_font_override("normal_font", Kit.font("serif", 500))
+		_cap.add_theme_constant_override("shadow_offset_x", 1)
+		_cap.add_theme_constant_override("shadow_offset_y", 2)
+		_cap.add_theme_constant_override("shadow_outline_size", 6)
+		_cap.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
+		root.add_child(_cap)
+	_cap.add_theme_font_size_override("normal_font_size", int(27 * float(Settings.v["subtitle_size"])))
+	_cap.text = "[center][color=#%s]%s[/color]  %s[/center]" % [c.to_html(false), who, text] if text != "" else ""
+	_cap_t = time
 
 func narrate(text: String) -> void:
 	talk.visible = false

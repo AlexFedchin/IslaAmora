@@ -225,6 +225,10 @@ def bake(kind):
                 k, val = fl.split("="); info[k] = float(val)
         info["at"] = at; at += n; clips[c] = info; frames.append(F)
         print(kind, c, n, {k: v for k, v in info.items() if k in ("speed", "loop")})
+    if kind == "human":                      # and those made here (poses.py)
+        import poses
+        for c, (dur, F, loop) in poses.frames(names, {n: J[n][1] for n in names}, {n: v / height for n, v in rest.items()}, mquat, FPS).items():
+            clips[c] = {"n": len(F), "dur": dur, "loop": loop, "at": at}; at += len(F); frames.append(F)
     A = np.concatenate(frames)
     A[:, -3:] /= 4
     head = json.dumps({"joints": names, "parents": [idx.get(J[n][1], -1) for n in names], "fps": FPS,

@@ -1,0 +1,58 @@
+# What they say to each other when you happen to be near: who=a,b. Each is heard once.
+== over_pool_bet | who=marisol,bianca
+bianca (conspiratorial): Ten coins says they come out here before five.
+marisol (laughing): Twenty says they're standing right there.
+bianca (hissing): ...Act NATURAL.
+marisol (loudly, terribly): So! The weather! It's very outside today!
+
+== over_rim | who=marisol,freya
+marisol (coaxing): You kick from the hip, like you're a bit angry with somebody.
+freya (serious): I'm not angry with anybody.
+marisol (warm): Not even the one who turned the radio down?
+freya (a pause, then a splash): ...Oh. That's very effective.
+
+== over_sisters_sun | who=isadora,bianca
+bianca (sing-song): Isa. Isaaa. You're smiling at a book.
+isadora (not looking up): It's a very good book.
+bianca (gleeful): It's upside down.
+isadora (turning it round, serene): It has several sides. Go and polish something.
+
+== over_shade | who=scarlett,naomi
+scarlett (lazy): You're doing it again. The looking.
+naomi (velvety): You're humming again. The new one.
+scarlett (muttering): It's not about anyone.
+naomi (softly amused): I didn't ask, chérie. The song did.
+
+== over_scar_isa | who=scarlett,isadora
+isadora (dry): You've had my best sunglasses since Tuesday.
+scarlett (unrepentant): They like me better.
+isadora (after a moment): ...They do, in fact. It's extremely irritating.
+scarlett (grinning): You could borrow my jacket. Frighten the bank.
+
+== over_freya_naomi | who=freya,naomi
+freya (worried): Do I talk too much? You'd tell me.
+naomi (unhurried): You talk like somebody opening windows.
+freya (taken aback): ...That's a good thing?
+naomi (warm): It depends on how long the house has been shut.
+
+== over_mar_scar | who=marisol,scarlett
+marisol (sly): So. You like them.
+scarlett (gravelly): I like silence, gin, and people who mind their own.
+marisol (happy): You like them SO much.
+scarlett (defeated): ...Tell anyone and I'll put your surfboard in a song.
+
+== over_bar | who=marisol,bianca | day=3
+bianca (sighing): Do you ever think about what happens after the seventh day?
+marisol (too quickly): No.
+marisol (quieter): Yes. All the time. Pour me something loud.
+
+== over_library | who=freya,isadora | day=2
+isadora (low): You're reading by one candle again, Doctor. You'll ruin your eyes.
+freya (absorbed): Octopuses see with their skin.
+isadora (sitting down): Then move over. And read me the good part.
+
+== over_roof | who=scarlett,bianca | day=4
+bianca (small): Was he funny? Danny?
+scarlett (a long breath): ...Terrible jokes. Worst in London. You'd have loved him.
+bianca (softly): Tell me one.
+scarlett (voice warming): What's brown and sticky? ...A stick. That's the standard. That's what I grew up with.

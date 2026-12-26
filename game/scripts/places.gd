@@ -190,8 +190,38 @@ func _surf() -> void:
 	mark("surf", Vector3(b.x - 1.6, y, b.z + 1.0), 180, "idle-a")
 	mark("surf_sea", g(b.x - 4.0, b.z + 13.0), 180, "idle-subtle", Vector3(0.7, 0, -1.1))
 	node("surf_w", g(b.x - 5.2, b.z - 1.5), "surf shore_e")
+	_beach_day()
 	node("surf_in", Vector3(b.x - 1.0, y, b.z + 1.0), "surf_w")
 	node("shore_e", g(b.x - 5.6, b.z + 10.5), "beach_e")
+
+## Towels, a net, and the sea in front of it all.
+func _beach_day() -> void:
+	var sw := {"wear": "swim"}
+	var cream := Color(0.95, 0.92, 0.84)
+	var c := [Color(0.93, 0.45, 0.36), Color(0.10, 0.17, 0.33), Color(0.20, 0.20, 0.22), Color(0.12, 0.48, 0.34), Color(0.72, 0.62, 0.48), Color(0.95, 0.74, 0.28)]
+	var o := Vector2(30.5, 70.5)              # the middle of the towels
+	for i in 6:
+		var a := deg_to_rad(-62.0 + i * 25.0)
+		var q := o + Vector2(sin(a), -cos(a)) * 3.4 + Vector2(0, 1.0)
+		var yaw := rad_to_deg(-a) + 180.0      # feet towards the middle and the sea
+		towel(g(q.x, q.y, 0.01), yaw, c[i], cream)
+		mark("towel%d" % i, g(q.x, q.y, 0.03), yaw, ["lean-hands", "hug-knees", "sun-recline", "sun-side", "lean-hands", "sun-front"][i], Vector3.INF, sw.merged({"seat": 0.95}))
+	mark("towel_you", g(o.x + 0.2, o.y + 1.6), 0, "idle-subtle", Vector3.INF, {"seat": 0.95})
+	for i in 2:
+		put("parasol", g(o.x - 2.4 + i * 4.8, o.y - 3.6, -0.05), 40 * i, {"slim": 0.12, "size": 2.5})
+	put("coolbox", g(o.x + 0.9, o.y - 3.4), 15, {"flat": true})
+	put("barbottles", g(o.x + 0.9, o.y - 3.4, 0.10), 15, {"flat": true, "size": 0.42})
+	put("volleyball", g(o.x + 4.6, o.y + 1.4), 0, {"flat": true})
+	put("sunscreen", g(o.x - 1.4, o.y - 1.0), 70, {"flat": true})
+	put("snorkel", g(o.x - 3.6, o.y - 0.2), 20, {"flat": true})
+	put("beachball", g(o.x + 3.1, o.y + 4.0), 0, {"flat": true})
+	put("swimrings", g(o.x - 4.6, o.y + 2.6), 0, {"flat": true, "only": ["Ring_06"], "size": 1.0})
+	for i in 2:                                 # at the net
+		mark("net%d" % i, g(38.2 + i * 1.6, 72.0 + i * 2.6), -80, ["hip-stand", "idle-a"][i], Vector3(1.6, 0, 0.4), sw)
+	mark("sea_wade", g(30.0, 92.0), 180, "water-stand", Vector3(0.35, 0, 1.25), sw)
+	mark("sea_float", Vector3(58.0, -0.02, 112.0), 200, "float-back", Vector3(0.56, -1.34, -1.1), sw)
+	mark("sea_deep", Vector3(58.0, -1.30, 112.0), 180, "swim-idle", Vector3(0.1, -0.06, 1.25), sw)
+	mark("sea_board", Vector3(56.0, -0.02, 114.0), 180, "sit-rim", Vector3(1.0, -0.4, 0.5), sw)
 
 func _dock() -> void:
 	var b := w.spot("dock")
@@ -248,6 +278,8 @@ func _lab() -> void:
 	w.lamp(Vector3(b.x + 0.6, y + 1.3, b.z + 1.5), Color(0.3, 0.9, 1.0), 1.3, 4.5, {"fire": true})
 	w.lamp(Vector3(b.x - 0.6, y + 2.5, b.z - 1.4), Color(1.0, 0.85, 0.65), 2.0, 8.0, {"shadow": true})
 	text3("Marine Station Nº 1", Vector3(b.x + 4.1, y + 2.55, b.z + 0.15), 90, 0.26, Color(0.1, 0.25, 0.32))
+	mark("reef", Vector3(-73.6, -1.30, 112.0), 90, "swim-idle", Vector3(-1.25, -0.06, 0.1), {"wear": "swim"})
+	mark("reef_float", Vector3(-73.6, -0.02, 112.0), 160, "float-back", Vector3(1.13, -1.34, -0.49), {"wear": "swim"})
 	mark("lab", Vector3(b.x - 1.9, y, b.z - 2.45), 0, "idle-a", Vector3(1.2, 0, 0.55))
 	mark("lab_talk", Vector3(b.x - 0.8, y, b.z - 1.0), 90, "idle-subtle")
 	mark("pools", g(-134.5, 33.5), -110, "idle-a")
@@ -357,6 +389,12 @@ func _lagoon() -> void:
 	put("picnic", g(b.x + 17.5, b.z + 9.0), 200, {"flat": true})
 	mark("lagoon", g(b.x + 14.5, b.z + 11.0), 140, "idle-subtle")
 	mark("lagoon_sit", g(b.x + 12.0, b.z + 13.5), 160, "idle-subtle")
+	var sw := {"wear": "swim"}
+	towel(g(b.x + 1.9, b.z + 17.4, 0.01), 4, Color(0.20, 0.20, 0.22), Color(0.78, 0.20, 0.22))
+	mark("lagoon_sun", g(b.x + 1.9, b.z + 17.4, 0.03), 4, "hug-knees", Vector3(1.1, 0, 0.1), sw.merged({"seat": 0.95}))
+	mark("lagoon_wade", g(b.x - 0.6, b.z + 11.9), 0, "water-stand", Vector3(0.2, 0, -1.25), sw)
+	mark("lagoon_float", Vector3(b.x - 0.4, 9.52, b.z + 9.0), 0, "float-back", Vector3(0.9, -0.9, 0.8), sw)
+	mark("lagoon_deep", Vector3(b.x + 0.4, 9.55 - 1.30, b.z + 2.0), 180, "swim-idle", Vector3(0.1, -0.06, 1.25), sw)
 	node("lagoon_in", g(b.x + 15.0, b.z + 11.5), "lagoon")
 
 static var _soft: Texture2D
@@ -487,6 +525,10 @@ func _cove() -> void:
 	put("champagne", g(b.x + 1.2, b.z + 1.6), 0, {"flat": true})
 	mark("cove", g(b.x - 0.8, b.z - 1.4), 0, "idle-subtle", Vector3(1.2, 0, 0.5))
 	mark("cove_sit", g(b.x - 0.2, b.z + 0.6), 0, "idle-subtle")
+	towel(g(b.x - 1.0, b.z - 4.0, 0.01), 0, Color(0.12, 0.48, 0.34), Color(0.95, 0.92, 0.84))
+	mark("cove_sun", g(b.x - 1.0, b.z - 4.0, 0.03), 0, "sun-front", Vector3(0.95, 0, -0.95), {"wear": "swim", "seat": 1.15})
+	mark("cove_side", g(b.x - 1.0, b.z - 4.0, 0.03), 0, "sun-side", Vector3(0.15, 0, -1.15), {"wear": "swim", "seat": 1.05})
+	mark("cove_wade", g(b.x - 2.5, b.z - 17.6), 180, "water-stand", Vector3(0.2, 0, 1.25), {"wear": "swim"})
 
 func _paths() -> void:
 	# low lanterns along the paths

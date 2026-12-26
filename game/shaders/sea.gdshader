@@ -12,6 +12,17 @@ uniform float swell = 1.0;
 uniform float light = 1.0;
 global uniform float wind;
 const float SIZE = 512.0;
+uniform vec4 rings[8];      // around whoever is in the water: x, z, how strong, how far off the surface breaks
+vec2 ripple(vec2 p) {
+	vec2 o = vec2(0.0);
+	for (int i = 0; i < 8; i++) {
+		if (rings[i].z <= 0.0) continue;
+		vec2 d = p - rings[i].xy; float l = length(d) + 0.001;
+		if (l > 6.0) continue;
+		o += d / l * sin(l * 11.0 - TIME * 5.5 + float(i)) * exp(-l * 0.75) * smoothstep(0.05, 0.35, l) * rings[i].z;
+	}
+	return o;
+}
 varying vec3 wp;
 varying float ground;
 varying float crest;
@@ -55,7 +66,7 @@ void fragment() {
 	vec3 n1 = texture(waves_a, p * 0.085 + vec2(0.021, 0.013) * t).rgb * 2.0 - 1.0;
 	vec3 n2 = texture(waves_a, p * 0.031 - vec2(0.009, 0.014) * t).rgb * 2.0 - 1.0;
 	vec3 n3 = texture(waves_a, p * 0.31 + vec2(-0.03, 0.045) * t).rgb * 2.0 - 1.0;
-	vec2 tilt = (n1.xy * 0.55 + n2.xy * 0.7 + n3.xy * 0.3 * smoothstep(40.0, 4.0, dist)) * (0.24 + wind * 0.30);
+	vec2 tilt = (n1.xy * 0.55 + n2.xy * 0.7 + n3.xy * 0.3 * smoothstep(40.0, 4.0, dist)) * (0.24 + wind * 0.30) + ripple(p) * 0.20;
 	vec3 dx = dFdx(wp), dz = dFdy(wp);
 	vec3 gn = normalize(cross(dz, dx)); gn *= sign(gn.y + 1e-5);
 	gn = normalize(mix(gn, vec3(0, 1, 0), smoothstep(20.0, 160.0, dist)));
@@ -67,7 +78,7 @@ void fragment() {
 	float raw = texture(depth_t, SCREEN_UV).r;
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
 	float through = max(0.0, length(v.xyz / v.w) - length(VERTEX));
-	vec2 rim2 = smoothstep(vec2(0.0), vec2(0.06), SCREEN_UV) * smoothstep(vec2(1.0), vec2(0.94), SCREEN_UV);
+	vec2 rim2 = smoothstep(vec2(0.0), vec2(0.22), SCREEN_UV) * smoothstep(vec2(1.0), vec2(0.78), SCREEN_UV);
 	vec2 suv = SCREEN_UV + vn.xy * 0.035 * rim2.x * rim2.y * clamp(through, 0.0, 1.0) * clamp(6.0 / dist, 0.15, 1.0);
 	float raw2 = texture(depth_t, suv).r;
 	vec4 v2 = INV_PROJECTION_MATRIX * vec4(suv * 2.0 - 1.0, raw2, 1.0);

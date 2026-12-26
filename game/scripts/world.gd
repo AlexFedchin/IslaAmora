@@ -234,6 +234,35 @@ func water(p: Vector3) -> float:
 		return 9.55
 	return 0.0 if height(p.x, p.z) < 0.5 else -INF
 
+## Rings around everybody who is in the water, and around you.
+var _rings := PackedVector4Array()
+func _ripples() -> void:
+	var r := PackedVector4Array()
+	r.resize(8)
+	var i := 0
+	var all := (Game.women as Dictionary).values() if "women" in Game else []
+	if Game.player and Game.player.get_parent():
+		all.append(Game.player)
+	for b: Node3D in all:
+		if i >= 8 or not b.visible or not b.is_inside_tree():
+			continue
+		var at: Vector3 = (b as Woman).body_point() if b is Woman else b.global_position
+		var w := water(at + Vector3(0, 0.2, 0))
+		if w < -100.0:
+			continue
+		var top: float = at.y + (0.45 if b is Woman else 1.6)
+		if top < w - 0.1 or b.global_position.y > w - 0.12 and not (b is Woman and (b as Woman).afloat()):
+			continue
+		var v: float = (b as Woman).speed if b is Woman else Vector2(b.velocity.x, b.velocity.z).length()
+		r[i] = Vector4(at.x, at.z, clampf(0.35 + v * 0.55, 0.0, 1.3), 0.0)
+		i += 1
+	if i == 0 and _rings.size() and _rings[0].z == 0.0:
+		return
+	_rings = r
+	sea_m.set_shader_parameter("rings", r)
+	for m in stills:
+		m.set_shader_parameter("rings", r)
+
 # --------------------------------------------------------------------- sky
 func _sky() -> void:
 	sky_m = ShaderMaterial.new()
@@ -464,12 +493,15 @@ func _process(dt: float) -> void:
 		if rain:
 			rain.global_position = p + Vector3(0, 12, 0)
 			(get_node("Roof") as Node3D).global_position = Vector3(p.x, p.y + 2.0, p.z)
+		_ripples()
 		var w := water(p)
 		var u := w > -100.0 and p.y < w - 0.02
 		if u != under:
 			under = u
 			env.volumetric_fog_enabled = not u
 			env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+			if not u:
+				set_hour(hour)                  # the air is clear again
 		if under:
 			env.fog_light_color = Color(0.03, 0.30, 0.34)
 			env.fog_light_energy = lerpf(0.7, 0.05, night)

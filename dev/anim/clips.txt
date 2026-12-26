@@ -42,3 +42,16 @@ human swim-idle loop
 human turn-left-90
 human turn-right-90
 human pick-up
+human swim-fwd loop still
+human swim-2 loop still
+human sleeping loop
+human throw-ball
+human overhandthrow
+human jump-2
+human sitting-writing loop
+human shiver loop
+human walk-formal loco
+human run-anime loco
+human laytoidle
+human jumping-jacks loop
+human fixing-kneeling loop

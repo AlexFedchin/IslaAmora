@@ -297,4 +297,5 @@ isadora (silky, guarded): I mentioned that once. In passing. In a weak moment.
 * When she comes up she isn't composed at all. She's twenty, and screaming with laughter.
 isadora (gasping, laughing): It's freezing! Oh, it's freezing! Why did nobody tell me it was freezing! For eleven years!
 ! aff isadora 8
+! flag isa_swims
 ! charm wit 1

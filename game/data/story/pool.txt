@@ -1,0 +1,508 @@
+# The days in swimsuits: the pool party (day 2), the beach (day 3), the last swim (day 7), the night after the salsa (day 5).
+
+# ------------------------------------------------------------------ day 2
+== ev2
+! scene party all 14.2
+! music party
+* Somebody has laid out seven towels, folded square, with a number on each in green thread. Nobody admits to it. Yours is the seventh, and the sun has already been lying on it.
+! on bianca 40
+bianca (shouting from the water): You're LATE! I've been a mermaid for an HOUR! Look at my hands, I'm a prune!
+! on marisol 40
+marisol (delighted): There you are! Turn around, let me see! ...Ay, no. That's not fair. You can't just walk out here like that.
+? fire | "You're one to talk. I forgot how doors work."
+	marisol (laughing, very pleased): That was the door? I thought somebody dropped a piano!
+	! aff marisol 5
+	! aff bianca 2
+? heart | "I stood behind that door for ten minutes, being brave."
+	freya (quiet, relieved): Twenty-five. I had a cardigan on.
+	! aff freya 5
+	! aff marisol 2
+? wit | "It's the only one I own. It's seen one lake and a divorce party."
+	scarlett (husky, snorting): Finally. A swimsuit with a past.
+	! aff scarlett 4
+	! aff bianca 2
+! on scarlett 40
+scarlett (husky, lazy): Could everybody be gorgeous a bit more quietly? Some of us are working.
+! on naomi 40
+naomi (velvety, amused): Working at what, chérie?
+! on scarlett 40
+scarlett (dry): Not looking. It's a full-time job round here.
+! on isadora 40
+isadora (silky): The rules of the pool. No running. No glass in the water. And nobody pushes a person who is holding a drink.
+! on bianca 40
+bianca (cheeky): So put the drink down, Isa.
+! on isadora 40
+isadora (serene): I have been holding this glass for eleven years, for precisely that reason.
+* Six women, one afternoon, and you with a towel under your arm. Where do you put it down?
+? | By Marisol, at the edge of the water.
+	! scene pool_arms marisol
+	marisol (warm, teasing): Good choice. The others have shade. I have gossip.
+	? fire | "I came for the view."
+		marisol (low, playful): The sea's behind me, corazón. ...Ah. You know that. Okay. Okay!
+		! react marisol flutter
+		! aff marisol 7
+	? heart | "You look different here. Slower."
+		marisol (soft, thinking): A pool is water with nowhere to go. It makes me nervous. Stay and talk, so I forget.
+		! aff marisol 7
+	? wit | "Tell me the worst thing you know."
+		marisol (whispering, wicked): Freya brought a snorkel. For the POOL. She says you never know.
+		! aff marisol 6
+? | By Freya, with her feet in the water.
+	! scene pool_rim freya
+	freya (shy, deadpan): I should warn you that I'm not good at leisure. I've been sitting here since one, waiting for it to start.
+	? fire | "That suit's very serious. It makes me want to misbehave."
+		freya (a small shocked laugh): It's regulation. It has a pocket. For... for samples.
+		! react freya flutter
+		! aff freya 6
+	? heart | Put your feet in next to hers, and say nothing.
+		freya (very soft, after a while): ...Oh. It's started.
+		! aff freya 8
+	? wit | "What lives in a swimming pool, Doctor?"
+		freya (animated, then dry): Officially? Nothing. ...I've named him Bertil.
+		! aff freya 7
+? | By Scarlett, in the shade.
+	! scene pool_sun1 scarlett
+	scarlett (husky, eyes closed): If you've come to ask why I'm not in the water, there's a queue, and it's imaginary.
+	? fire | "I came to see if black gets hot in the sun."
+		scarlett (low, amused): It does. So do I. Mind your fingers.
+		! react scarlett bite
+		! aff scarlett 7
+	? heart | "I came to sit where it's quiet."
+		scarlett (softer): ...All right. You can have the end of the lounger. Don't tell them I share.
+		! aff scarlett 7
+	? wit | "What's the factor on that sunscreen? Church?"
+		scarlett (laughing out loud): I'm English! I burn at a loud conversation!
+		! aff scarlett 6
+? | By Naomi, who is pretending to look at the light.
+	! scene pool_stand naomi
+	naomi (velvety, unhurried): No camera today. I made myself a promise. It's terrible. I keep seeing things.
+	? fire | "Such as?"
+		naomi (slow, looking at you): Water, on a shoulder. That one there. ...No. Leave it.
+		! react naomi slow
+		! aff naomi 8
+	? heart | "Then just look. I'll remember it with you."
+		naomi (touched, soft): Mm. Two people make a better film than any I can buy.
+		! aff naomi 7
+	? wit | "I could stand still and be a photograph."
+		naomi (a low laugh): You've never stood still in your life, chéri. It's all in the knees.
+		! aff naomi 5
+? | By Isadora, who has kept a chair free without mentioning it.
+	! scene pool_sun0 isadora
+	isadora (silky, dry): That chair is for guests who don't splash.
+	? fire | "And what happens to the ones who do?"
+		isadora (low, without looking up): They're made to dry off. Slowly. Where I can supervise.
+		! react isadora doubt
+		! aff isadora 7
+	? heart | "Do you ever go in?"
+		isadora (a pause, light, too light): Somebody has to hold the towels. ...What a nosy, gentle question.
+		! aff isadora 8
+	? wit | "I iron my swimsuits too. We should form a club."
+		isadora (icy, then laughing): I'll have that child deported.
+		! aff isadora 7
+? | In the water, with Bianca.
+	! sound splash
+	! scene pool_float bianca
+	bianca (lying on the water, blissful): Shh. I'm being elegant. This is my elegant. ...How long do I look like I've been elegant?
+	? fire | "Long enough that I swallowed some of the pool."
+		bianca (going under, coming up coughing): You can't SAY that when a person's floating! It's a safety thing!
+		! react bianca shock
+		! aff bianca 8
+	? heart | "You look like nobody's ever called you little."
+		bianca (small, surprised): ...Water doesn't know how tall you are. That's why I like it.
+		! aff bianca 8
+	? wit | "Eleven seconds. I've got you down for eleven."
+		bianca (outraged): It was at least FOURTEEN!
+		! aff bianca 7
+! scene party all 15.4
+! on bianca 40
+bianca (announcing): Right! Diving contest! Off the edge, best of one, and the lady with the glass is the judge, because she's got the face for it!
+! on isadora 40
+isadora (long-suffering): I have no qualifications whatsoever.
+* Marisol goes in like something thrown for joy. Freya goes in like a well-written letter. Scarlett says her entry is conceptual, and doesn't get up.
+! sound splash_big
+! on isadora 38
+isadora (quick, exact): Marisol, your knees. Freya, lovely, but you looked at the water. One never looks at the water. You look at where you'd like to be, and the water comes to you.
+* It goes rather quiet round the pool.
+! on naomi 40
+naomi (velvety, curious): ...That's a very precise thing, for somebody with no qualifications.
+! on isadora 38
+isadora (smoothly, a second late): One reads. ...Number seven. You're up.
+? fire | A swan dive. Straight at her, eyes and all.
+	* It starts as a swan. It ends as furniture. But you never once look at the water.
+	! sound splash
+	isadora (startled, quiet): ...Form, two. Nerve, ten.
+	! aff isadora 6
+	! charm fire 1
+? heart | Stop beside her first. "Show me where to put my hands."
+	isadora (very quiet): Above your head. Thumbs locked. ...Yes. Exactly there. Now don't think about me.
+	* You think about her all the way down, and it's the best dive of your life.
+	! sound splash
+	! aff isadora 8
+	! charm heart 1
+? wit | Announce it properly. "The Drowning Accountant!"
+	* You hit the pool like a filing cabinet. A wave goes over Scarlett, her book and her opinion.
+	! sound splash
+	! on scarlett 40
+	scarlett (howling): My FACE! That was my only DRY one!
+	! aff scarlett 5
+	! aff bianca 4
+	! aff marisol 3
+	! charm wit 1
+* By five the shadows of the palms have come as far as the water, and everybody has a towel round their shoulders that belongs to somebody else.
+! on marisol 40
+marisol (sleepy, happy): Whoever put out seven towels... I'd like to kiss them on the head.
+! on freya 40
+freya (thoughtful): The stitching's old. The thread isn't. Somebody has kept seven towels, and waited.
+! memory ev2_pool Seven towels
+! hour 16.4
+
+# ------------------------------------------------------------------ day 3
+== ev3a
+! scene towel all 13.6
+! music party
+* A net, a ball, a line drawn in the sand with somebody's heel. Six towels in a half circle, and one cool box with more ambition than ice.
+! on bianca 38
+bianca (bossy, cheerful): Nobody plays until everybody's got cream on! Last summer Isadora went the colour of a fire engine and blamed ME!
+! on isadora 38
+isadora (dignified): I was glowing.
+! on freya 38
+freya (practical, pink already): There's one bottle, and seven backs. If we sat in a row, each could do the one in front. It's what macaques do. It's extremely efficient.
+* There's a silence, in which six adults and you consider macaques.
+! on scarlett 38
+scarlett (husky, dry): That's the filthiest thing anyone's ever said in a science voice.
+* And then you're all sitting in the sand, one behind the other, like the world's most relaxed train. Someone's back is in front of you, and it's waiting. Whose?
+? | Marisol's
+	! on marisol 36
+	marisol (giggling, squirming): Cold! Cold, cold! ...Oh. Okay. Now it's not cold. You can go on forever, I've no more appointments.
+	! react marisol flutter
+	! aff marisol 7
+? | Freya's
+	! on freya 36
+	freya (breath held, then letting go): You've missed the left shoulder blade. ...No. You haven't. I just wanted it again.
+	! react freya flutter
+	! aff freya 8
+? | Scarlett's
+	! on scarlett 36
+	scarlett (husky, quieter than usual): There's a scar there. Fell off a speaker stack in Leeds. ...You went round it. Most people ask first.
+	! react scarlett touched
+	! aff scarlett 8
+? | Naomi's
+	! on naomi 36
+	naomi (a long, low hum): Slowly. The sun isn't going anywhere. ...You have careful hands. Did you know?
+	! react naomi slow
+	! aff naomi 8
+? | Isadora's
+	! on isadora 36
+	isadora (silky, not quite steady): Up to the edge of the fabric, and no further. ...Thank you. You'd be amazed how rarely one is asked to stay inside the lines, and does.
+	! react isadora slow
+	! aff isadora 8
+? | Bianca's
+	! on bianca 36
+	bianca (shrieking, then silent): I'm not ticklish! I'm NOT tick... okay. Okay that's just nice. Nobody told me it could be just nice.
+	! react bianca touched
+	! aff bianca 8
+* And somebody behind you is drawing something on your back with one finger and the last of the cream. It might be a fish. It might be a heart. Nobody owns up.
+! on marisol 38
+marisol (clapping, up already): Teams! I'm captain! Scarlett's the other captain!
+! on scarlett 38
+scarlett (appalled): I'm bloody not. I came here to lie down.
+! on marisol 38
+marisol (sweetly): That's okay. If you're afraid to lose.
+* Scarlett takes off her sunglasses. You've heard about this look. Stadiums have.
+! on scarlett 36
+scarlett (dangerously calm): ...Seven. You're with me.
+? fire | "Point me at somebody, captain."
+	scarlett (low, delighted): Oh, that's nice. Say captain again. Later.
+	! aff scarlett 6
+	! charm fire 1
+? heart | "Sorry, Scarlett. I owe Marisol a lesson."
+	marisol (whooping): HA! Loyal! And doomed!
+	! aff marisol 6
+	! aff scarlett 1
+? wit | "I should tell you I was once sent off in chess."
+	naomi (laughing low): Then you're with whoever has a first aid kit.
+	! aff naomi 4
+	! aff freya 3
+	! aff scarlett 2
+! act marisol overhandthrow
+* It isn't volleyball for long. Freya calculates angles out loud. Naomi doesn't run, she simply turns out to be where the ball is. Isadora serves once, underarm, in a hat, and nobody can return it.
+! on bianca 38
+bianca (panting, accusing): Fourteen all! Next one wins! No mercy! I will bite a PERSON!
+* The ball goes up into the sun. It's coming down to you.
+? fire | Jump. Everything you've got.
+	* You hang there for a moment, longer than you have a right to. Six faces, looking up. Then you hit it, and it goes in, and you go in too, through the net, face first.
+	marisol (screaming, laughing): GOOOL! It's the wrong sport and I don't care!
+	! aff marisol 4
+	! aff bianca 3
+? heart | "Freya! Yours!"
+	* Freya, who hasn't touched the ball in forty minutes, closes her eyes, and hits it over the net, the palm trees and possibly the horizon.
+	freya (stunned, breathless): ...I've never been passed to before.
+	! aff freya 8
+? wit | Head it. Bow. Fall over.
+	* It bounces off your forehead, off the post, off Scarlett, and drops dead on the line. There'll be songs about it.
+	scarlett (rubbing her head, awed): That was football, snooker and assault. We'll take it.
+	! aff scarlett 5
+	! aff bianca 3
+! scene sea_wade marisol
+! sound splash_big
+* Afterwards everybody walks straight into the sea, as they are, as if the afternoon had simply been getting to that.
+marisol (out of breath, happy): Look at them. On Monday nobody here could look at anybody. Now they're throwing seaweed.
+? heart | "You did that."
+	marisol (quiet, shaking her head): No. A little. ...You noticed, though. You always notice. It's a good thing about you, and it makes my stomach funny.
+	! aff marisol 6
+? fire | "You've got some on your shoulder. Hold still."
+	marisol (still, for once): ...That was hair, corazón. ...Did you get it?
+	! aff marisol 6
+? wit | Throw seaweed.
+	marisol (gasping with outrage): Oh, you're dead. You're dead! I grew up in this!
+	! sound splash
+	! aff marisol 6
+! memory ev3a_net Fourteen all
+! hour 15.6
+
+# ------------------------------------------------------------------ day 7
+== ev7a
+! scene pool_rim freya 10
+! music morning
+* The morning after the storm smells of split wood and salt. There are leaves on the bottom of the pool, and nobody can bear to fish them out. One by one, they've all come down.
+freya (soft): Bertil survived. I've checked.
+! scene pool_sun1 scarlett
+scarlett (husky, hugging her coffee): I had a rule. Never get attached to a hotel. ...I'm only saying, it was a good rule.
+! scene pool_arms marisol
+marisol (quiet, chin on her arms): I came for a week, and then I was going to run again. I'm very good at it. But my shoes are wet. So.
+! scene pool_deep bianca
+bianca (treading water, hoarse from yesterday): If anyone says "last" anything today, I'm drowning them. Last one in's a... a FIRST one. Get IN.
+? fire | Jump, right beside her.
+	! sound splash
+	bianca (shrieking with joy): MY HAIR! It took me four DAYS!
+	! aff bianca 4
+	! aff scarlett 2
+? heart | Go down the steps slowly, and look at every one of them.
+	! on bianca 36
+	bianca (small): ...Don't do the face. If you do the face, I'll do the face.
+	! aff bianca 4
+	! aff naomi 3
+	! aff freya 3
+	! aff marisol 3
+	! aff isadora 3
+	! aff scarlett 3
+? wit | "First one in gets the flamingo!"
+	! sound splash
+	bianca (paddling for her life): He's MINE! He has a NAME! It's SANDRO!
+	! aff bianca 5
+! scene pool_steps isadora
+isadora (barefoot, low, looking at all of them): I have had this pool cleaned every morning for eleven years. For nobody. I should like you all to know that it was for you.
+* Nobody says anything clever. Then six and a half people go under at the same moment, because it's easier to have wet eyes in a swimming pool.
+! sound splash_big
+! memory ev7a_last The last swim
+! hour 11.2
+
+# ------------------------------------------------------------------ the night after the salsa: with the one you're closest to
+== night_marisol
+! phone marisol Are you asleep? Don't be asleep. Pool. I'll be the one in the pool 🌙
+! scene pool_deep marisol 24.3
+! music date
+* The house is dark. The pool isn't. It throws slow nets of light up into the palms, and in the middle of it, only a head, and two brown shoulders, and a grin.
+marisol (whispering): Shhh. If Isadora hears, she'll bring a rule. Come in. It's warmer than the air.
+? fire | "Is there still music in you?"
+	marisol (low, breathless): All of it. Come here, I'll show you. Water salsa. Nobody can step on anybody.
+	! aff marisol 6
+? heart | "You couldn't sleep either."
+	marisol (soft): I lay down, and my feet kept dancing. And it was always the same person holding my hand.
+	! aff marisol 7
+? wit | "Does the lifeguard know you're here?"
+	marisol (giggling, hand over her mouth): I am the lifeguard! This is very bad!
+	! aff marisol 6
+* She takes both your hands under the water and begins to turn, slowly, one, two, three, and the light turns with you.
+marisol (very quiet): In Cartagena they say, don't dance with somebody at midnight, unless you want to know them at noon.
+~ if heart marisol 3
+	? fire | "What time is it now?"
+		marisol (almost no voice): ...Late. Early. Come here.
+		! kiss marisol night_marisol
+	? heart | "I'd like to know you at noon."
+		marisol (almost no voice): ...Then come here.
+		! kiss marisol night_marisol
+	? | Turn with her once more, and let that be all.
+		marisol (whispering, warm): Yes. Like this. Just like this.
+		! aff marisol 4
+~ else
+	* She lets go first, floats back on the dark, and looks at you as if she'd just thought of something and meant to keep it.
+	marisol (whispering): Noon. I'll be on the beach. Bring your feet.
+	! aff marisol 4
+! fade out 1.4
+! hour 25.4
+
+== night_freya
+! phone freya The pool lights attract moths, and I can't sleep, and those two facts are only partly related. Would you come down?
+! scene pool_rim freya 24.3
+! music date
+* She's sitting on the edge with her feet in the light. There's a moth on her knee, and she's explaining something to it.
+freya (whispering): There you are. I was about to go in. Then I thought, I've had enough wonderful things happen to me with nobody there.
+? heart | "I'm here. Go on."
+	freya (moved, steadying herself): ...You say that as if it was easy to be. Here. You just do it.
+	! aff freya 7
+? fire | "Then let's give the moths something to talk about."
+	freya (a shocked little laugh): They've no mouths. The adult ones. ...They'd have to write it down.
+	! aff freya 6
+? wit | "Did you bring the snorkel?"
+	freya (dignified whisper): It's in the bushes. As a precaution.
+	! aff freya 6
+! sound splash_big
+! scene pool_deep freya
+* She slides in without a sound. The light comes from below, and takes every worry off her face.
+freya (very softly): I danced tonight. In front of people. On purpose. I kept waiting for the embarrassment, and it didn't come, and I think... I think it was because you were the wall I was dancing at.
+~ if heart freya 3
+	? heart | "Come here, and I'll be a door."
+		freya (a breath, a smile in it): That's a terrible metaphor. ...Don't move.
+		! kiss freya night_freya
+	? fire | "How long can you hold your breath, Doctor?"
+		freya (barely audible): I'm about to have to find out.
+		! kiss freya night_freya
+	? | Float there with her, and look at the moths.
+		freya (whispering, happy): This is my favourite kind of nothing.
+		! aff freya 4
+~ else
+	* Her hand finds the rim beside yours. Two fingers, then three. She counts them, you can tell.
+	freya (whispering): Good night. In a while.
+	! aff freya 4
+! fade out 1.4
+! hour 25.4
+
+== night_scarlett
+! phone scarlett pool. bring yourself. leave the jokes. ok bring one
+! scene pool_steps scarlett 24.3
+! music date
+* She is standing on the third step, in black, in the blue light, arms round herself, looking at the water as if it had asked her a question.
+scarlett (husky, low): I don't really... do water. You've probably noticed. I do edges.
+? heart | "Edges are fine. I'll stand on this one with you."
+	scarlett (quiet, rough): ...Yeah. All right. Closer than that, though. It's bloody freezing.
+	! aff scarlett 8
+? fire | "You sang to forty thousand people. This is just a big glass of water."
+	scarlett (a low laugh): They never got up my nose, though.
+	! aff scarlett 5
+? wit | "I brought the one joke. A singer walks into a pool."
+	scarlett (waiting, then): ...That's it? That's the whole joke? ...God, that's actually quite good.
+	! aff scarlett 6
+* One more step. It comes up round her ribs, and she breathes in, and takes hold of your hand, hard, as if it had been her idea all along.
+scarlett (barely singing, then stopping): Hear that? It's different down here. There's no echo. It just... goes in.
+~ if heart scarlett 3
+	? fire | "Then say something you wouldn't want echoed."
+		scarlett (husky whisper): Kiss me before I turn it into a chorus.
+		! kiss scarlett night_scarlett
+	? heart | "I heard it. That's enough of an audience."
+		scarlett (undone, quiet): You absolute... come here.
+		! kiss scarlett night_scarlett
+	? | Hold her hand, and let the water be quiet.
+		scarlett (very low): Nobody's ever let me have the silence before. Ta.
+		! aff scarlett 5
+~ else
+	* She doesn't let go when you're back on dry land. She just doesn't mention it.
+	scarlett (gruff): If you tell anyone I held your hand, I'll say you were drowning.
+	! aff scarlett 5
+! fade out 1.4
+! hour 25.4
+
+== night_naomi
+! phone naomi The moon's in the pool. I thought you'd like to see it before somebody swims through it.
+! scene pool_rim naomi 24.3
+! music date
+* She doesn't turn round. She pats the stone beside her, once, and the stone is still warm from the day.
+naomi (velvety whisper): Look. Whole. It never lasts. Somebody always wants to touch it.
+? fire | "And if somebody did? Very slowly?"
+	naomi (a low breath): Then it would shake a little. And come back. It always comes back. ...I'm still talking about the moon.
+	! aff naomi 7
+? heart | "Then we'll be the ones who didn't."
+	naomi (tender): Mm. For one more minute. And then I'm going to, I'm sorry, I'm only human.
+	! aff naomi 7
+? wit | "I've got a net."
+	naomi (laughing under her breath): You would. You'd catch it, and then apologise to it.
+	! aff naomi 5
+! scene pool_deep naomi
+* She goes in like ink. The moon breaks into a hundred pieces, and they all come and lie down around her shoulders.
+naomi (velvet, close): Tonight they danced as if nobody would ever leave. I didn't take one picture. I wanted to be in it.
+~ if heart naomi 3
+	? heart | "You're in it. You're right in the middle."
+		naomi (a whisper): Then don't blink, chéri.
+		! kiss naomi night_naomi
+	? fire | "Closer. You're out of focus."
+		naomi (smiling, almost touching): That is my line. ...Keep it.
+		! kiss naomi night_naomi
+	? | Wait until the moon is whole again.
+		naomi (slow, soft): You waited. ...Nobody waits. I'll remember that one longer.
+		! aff naomi 5
+~ else
+	* You float there, two dark heads in a broken moon, until it has mended itself.
+	naomi (velvety whisper): There. The second after.
+	! aff naomi 4
+! fade out 1.4
+! hour 25.4
+
+== night_isadora
+! phone isadora I find I have taken off my shoes and walked out to the pool, and I should like a witness. I.V.
+! scene pool_rim isadora 24.3
+! music date
+* Isadora Valente is sitting on the edge of her own swimming pool at midnight, with her hair coming down, swinging her feet like a girl on a wall.
+isadora (low, a little drunk on dancing): I've been dizzy for three hours. I don't want it to stop. Is that very foolish?
+? heart | "It's the least foolish thing I've seen all week."
+	isadora (soft): ...You say these things as though they cost nothing. They don't, you know. I pay for every one. I lie awake.
+	! aff isadora 8
+? wit | "Medically? Keep your feet in the water and avoid bankers."
+	isadora (laughing, helpless): Yes, Doctor. How often?
+	! aff isadora 7
+? fire | "You're beautiful when you're not in charge."
+	isadora (very still, silky): Then you had better see to it that I'm not. ...For an hour.
+	! aff isadora 7
+* She leans back on her hands and looks up. The strings of bulbs move in the wind, and so does her shadow, all the way across the water to the other side.
+isadora (quiet): At noon I'll be impossible again. I've a delivery at ten, and a face to put on. I only wanted somebody to have met this one.
+~ if heart isadora 3
+	? heart | "I like her. Will she be back?"
+		isadora (a breath, close): That rather depends... on whether anybody asks her nicely.
+		! kiss isadora night_isadora
+	? fire | "Introduce us properly."
+		isadora (almost against your mouth): Isadora. Enchanted.
+		! kiss isadora night_isadora
+	? | Kiss her hand, and wish her good night.
+		isadora (faint, delighted): ...Oh, you devil. That's far worse.
+		! aff isadora 6
+~ else
+	* She holds out her hand, to be helped up, and then doesn't get up. It stays in yours, quite relaxed, as if it lived there.
+	isadora (softly): Five more minutes. The hostess permits it.
+	! aff isadora 5
+! fade out 1.4
+! hour 25.4
+
+== night_bianca
+! phone bianca pool. NOW. I've got two spoons and a whole tub of the good lemon one and it's melting and it's your fault
+! scene pool_rim bianca 24.3
+! music date
+* She has the ice cream between her knees and lemon on her nose, and she's budged up to make a space that's exactly your width.
+bianca (whispering very fast): Okay so I couldn't sleep, because you danced with me, or near me, in front of the WHOLE bar, and now everyone knows, and I don't even know what it is they know!
+? wit | "I think they know about the lemon on your nose."
+	bianca (crossing her eyes to see it): ...How long. How LONG has it been there.
+	! aff bianca 7
+? heart | "We could work it out. We've got two spoons."
+	bianca (going quiet): ...Yeah. We have. ...You're so calm. How are you so calm, my heart's doing the Macarena.
+	! aff bianca 8
+? fire | "Hold still. You've got a bit there."
+	bianca (perfectly still, tiny voice): ...Did you get it? ...There might be more. I'm a very messy eater.
+	! aff bianca 8
+! sound splash_big
+! scene pool_deep bianca
+* The spoons sink. Nobody goes after them. She treads water in front of you, all eyes, and for once in her life she isn't filling the silence.
+bianca (whispering): I always make a joke now. This is where the joke goes. I haven't got one.
+~ if heart bianca 3
+	? heart | "Then leave it empty."
+		bianca (barely): ...Okay.
+		! kiss bianca night_bianca
+	? wit | "Knock knock."
+		bianca (whispering, laughing, very close): Who's... oh, just come IN.
+		! kiss bianca night_bianca
+	? | Splash her, gently.
+		bianca (gasping, radiant): Oh thank GOD! ...I was about to be so sincere!
+		! aff bianca 6
+~ else
+	* Then a light goes on upstairs, and you both go under at once, and stay there, holding hands, trying not to laugh out all your air.
+	bianca (bursting up, whispering): Best. Night. EVER.
+	! aff bianca 6
+! fade out 1.4
+! hour 25.4

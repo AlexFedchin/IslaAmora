@@ -253,6 +253,10 @@ func _do(a: PackedStringArray) -> void:
 			elif speaking != "": Game.women[speaking].act(a[1])
 		"pose":
 			if w: w.stand(a[2])
+		"wet":                           # wet who 0..1
+			if w: w.wet = float(a[2])
+		"seat":                          # how much lower your eyes are
+			Game.player.seated = float(a[1])
 		"nod":
 			if w: w.nod()
 		"react":                         # react who what (REACT in face.gd)

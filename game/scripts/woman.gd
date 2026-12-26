@@ -48,6 +48,13 @@ var _next_idle := 5.0
 var heel := 0.0
 var close := false               # a close-up: everything at full detail
 var held: Node3D
+var laps: Array = []             # [a, b]: swims to and fro between them
+var wet := 0.0                   # 1: just out of the water
+var swimming := false
+var reach := 0.0                 # can be talked to from further off (in the pool, you on the edge)
+var _wants := ""                 # what she'll have on as soon as nobody is looking
+var _mats: Array = []            # [material, what, roughness, colour, specular]
+var _wet_now := -1.0
 
 static func make(who: String, dress := "day") -> Woman:
 	var w := Woman.new()
@@ -95,8 +102,22 @@ func _ready() -> void:
 	_target_yaw = rotation.y
 	animate(0.0)
 
+## She changes where you can't see her. `now`: at once (a cut, or the place was empty).
+func change(what: String, now := false) -> void:
+	if what == outfit:
+		_wants = ""
+	elif now or not _seen():
+		wear(what)
+	else:
+		_wants = what
+
+func _seen() -> bool:
+	var cam := get_viewport().get_camera_3d()
+	return visible and cam != null and cam.global_position.distance_to(global_position) < 45.0 and (cam.is_position_in_frustum(global_position + Vector3(0, 0.9, 0)) or cam.global_position.distance_to(global_position) < 4.0)
+
 func wear(what: String) -> void:
 	outfit = what
+	_wants = ""
 	for n: String in _parts:
 		if n.begins_with("day_") or n.begins_with("eve_") or n.begins_with("swim_") or n.begins_with("body_"):
 			(_parts[n] as Node3D).visible = n.begins_with(what + "_") or n.begins_with("body_" + what)
@@ -162,6 +183,42 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		m.rim = 0.10
 		m.rim_tint = 0.6
 	mi.set_surface_override_material(s, m)
+	var what := "skin" if ("skin" in n or part == "head") else ("hair" if part == "hair" else ("cloth" if part.begins_with("swim_") else ""))
+	if what != "":
+		_mats.append([m, what, m.roughness, m.albedo_color, m.metallic_specular])
+		if m.next_pass is BaseMaterial3D:
+			_mats.append([m.next_pass, what, m.roughness, m.albedo_color, m.metallic_specular])
+
+## Fresh out of the water: skin shines, hair is dark and heavy.
+func _soak(dt: float) -> void:
+	var w: World = World.me
+	var body := body_point()
+	var lvl := w.water(body + Vector3(0, 0.2, 0)) if w and w.heights.size() else -INF
+	if lvl > -100.0 and body.y < lvl + 0.12:
+		wet = minf(1.0, wet + dt * 1.5)
+	else:
+		wet = maxf(0.0, wet - dt / 150.0)
+	if absf(wet - _wet_now) < 0.02:
+		return
+	_wet_now = wet
+	for q in _mats:
+		var m: BaseMaterial3D = q[0]
+		match q[1]:
+			"skin":
+				m.roughness = lerpf(q[2], 0.27, wet)
+				m.metallic_specular = lerpf(q[4], 0.55, wet)
+			"hair":
+				m.roughness = lerpf(q[2], 0.34, wet)
+				m.albedo_color = (q[3] as Color) * Color(lerpf(1.0, 0.55, wet), lerpf(1.0, 0.55, wet), lerpf(1.0, 0.58, wet), 1.0)
+			"cloth":
+				m.roughness = lerpf(q[2], 0.42, wet)
+				m.albedo_color = (q[3] as Color) * Color(lerpf(1.0, 0.8, wet), lerpf(1.0, 0.8, wet), lerpf(1.0, 0.82, wet), 1.0)
+
+func body_point() -> Vector3:
+	return skel.global_transform * skel.get_bone_global_pose(_bone["hips"]).origin
+
+func afloat() -> bool:
+	return swimming or stand_clip.begins_with("float") or stand_clip.begins_with("edge") or stand_clip.begins_with("swim") or stand_clip == "water-stand"
 
 ## Relaxed fingers: curled a little, less towards the index.
 func _fingers() -> void:
@@ -182,6 +239,14 @@ func _fingers() -> void:
 					skel.set_bone_pose_rotation(bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion() * Quaternion(axis, k[f] * (0.75 if i == 1 else 1.0)))
 
 # ----------------------------------------------------------------- moving
+## Poses that were made for these bodies (dev/anim/poses.py) or that lie in the water: nothing is corrected.
+const LAID := ["sun-", "lean-", "hug-", "float-", "edge-", "sit-", "hip-", "swim-", "sleeping", "water-", "sunscreen"]
+func laid(clip := stand_clip) -> bool:
+	for b in LAID:
+		if clip.begins_with(b):
+			return true
+	return false
+
 func stand(clip: String) -> void:
 	stand_clip = clip if clip != "" else "idle-subtle"
 
@@ -208,6 +273,8 @@ func set_yaw(y: float) -> void:
 
 func jump_to(p: Vector3, yaw: float, clip := "") -> void:
 	walk_path = []
+	laps = []
+	swimming = false
 	speed = 0.0
 	global_position = p
 	rotation.y = yaw
@@ -217,6 +284,12 @@ func jump_to(p: Vector3, yaw: float, clip := "") -> void:
 
 func _steer(dt: float) -> void:
 	var want := 0.0
+	if walk_path.is_empty() and laps.size() == 2 and look_at_me == null:
+		var a: Vector3 = laps[0]
+		var b: Vector3 = laps[1]
+		walk_path.append(b if global_position.distance_to(a) < global_position.distance_to(b) else a)
+	elif look_at_me != null and laps.size() == 2:
+		walk_path.clear()
 	if not walk_path.is_empty():
 		var d := walk_path[0] - global_position
 		d.y = 0.0
@@ -228,7 +301,7 @@ func _steer(dt: float) -> void:
 				c.call()
 		else:
 			_target_yaw = atan2(-d.x, -d.z)
-			want = _pace
+			want = _pace if not swimming else (0.95 if laps.size() == 2 else 0.8)
 			var me := Game.player as Node3D if "player" in Game else null
 			if me:                    # don't walk through you
 				var q := me.global_position - global_position
@@ -239,12 +312,21 @@ func _steer(dt: float) -> void:
 			want *= clampf(1.3 - off, 0.15, 1.0)
 	speed = move_toward(speed, want, dt * 2.2)
 	rotation.y = lerp_angle(rotation.y, _target_yaw, 1.0 - exp(-dt * (4.5 if want > 0.0 else 3.2)))
-	if speed > 0.02:
+	if speed > 0.02 or swimming:
 		global_position += -global_basis.z * speed * dt
-		global_position.y = lerpf(global_position.y, _floor(global_position), 1.0 - exp(-dt * 12.0))
+		var ground := _floor(global_position)
+		var lvl := World.me.water(global_position + Vector3(0, 1.0, 0)) if World.me and World.me.heights.size() else -INF
+		if lvl < -100.0:
+			lvl = World.me.water(global_position + Vector3(0, 0.1, 0)) if World.me and World.me.heights.size() else -INF
+		swimming = lvl > -100.0 and lvl - ground > (1.05 if swimming else 1.2)
+		if swimming:                     # hips under the surface; upright, the shoulders
+			ground = maxf(ground, lvl - (0.99 if speed > 0.12 else 1.30) * HEIGHT.get(id, 1.7) / 1.69)
+		elif lvl - ground > 0.45:
+			speed = minf(speed, 0.8)
+		global_position.y = lerpf(global_position.y, ground, 1.0 - exp(-dt * (3.0 if swimming else 12.0)))
 
 func _floor(p: Vector3) -> float:
-	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.9, 0), p - Vector3(0, 1.6, 0), 1)
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.9, 0), p - Vector3(0, 1.6 if not swimming else 3.5, 0), 1)
 	var r := get_world_3d().direct_space_state.intersect_ray(q)
 	return r["position"].y if not r.is_empty() else p.y
 
@@ -253,6 +335,9 @@ var _owed := 0.0
 var _skip := randi() % 3
 func _process(dt: float) -> void:
 	_steer(dt)
+	_soak(dt)
+	if _wants != "" and not _seen():
+		wear(_wants)
 	_owed += dt
 	var cam := get_viewport().get_camera_3d()
 	if cam and not close:
@@ -265,7 +350,11 @@ func _process(dt: float) -> void:
 
 func animate(dt: float) -> void:
 	_t += dt
-	if speed > 0.12:
+	if swimming and speed > 0.12:
+		motion.idle("swim-2" if id in ["marisol", "isadora", "bianca"] else "swim-fwd", clampf(speed / 0.95, 0.6, 1.2))
+	elif swimming:
+		motion.idle("swim-idle")
+	elif speed > 0.12:
 		motion.go(["walk-female", "jog"] if id != "marisol" else ["walk-happy", "jog"], speed)
 	else:
 		motion.idle(stand_clip)
@@ -273,7 +362,7 @@ func animate(dt: float) -> void:
 	var br := sin(_t * 1.35) * 0.012
 	motion.twist["chest"] = Quaternion(Vector3.RIGHT, br)
 	# the clips were made for a broader body: arms in, legs together
-	if not stand_clip.begins_with("sit") and not stand_clip.begins_with("medit"):
+	if not ((laid() or swimming) and speed <= 0.12) and not swimming and not stand_clip.begins_with("sit") and not stand_clip.begins_with("medit"):
 		_easy = lerpf(_easy, 0.35 if speed > 0.12 or stand_clip.begins_with("dance") or stand_clip in ["guitar-playing", "idle-rail"] else 1.0, 1.0 - exp(-dt * 4.0))
 	else:
 		_easy = lerpf(_easy, 0.0, 1.0 - exp(-dt * 4.0))
@@ -297,6 +386,10 @@ func animate(dt: float) -> void:
 func eye_point() -> Vector3:
 	return skel.global_transform * skel.get_bone_global_pose(_eyes[0]).origin.lerp(skel.get_bone_global_pose(_eyes[1]).origin, 0.5)
 
+## Lying, sitting or in the water: she turns her head, not her body.
+func fixed() -> bool:
+	return speed < 0.1 and (stand_clip.begins_with("sit") or stand_clip == "meditate" or (laid() and stand_clip not in ["hip-stand", "water-stand", "sunscreen", "swim-idle"]))
+
 func head_point() -> Vector3:
 	return skel.global_transform * skel.get_bone_global_pose(_bone["head"]).origin
 
@@ -312,7 +405,10 @@ func _gaze(dt: float) -> void:
 		var from: Vector3 = global_position + global_basis.y * (HEIGHT.get(id, 1.7) - 0.11 if not stand_clip.begins_with("sit") else 1.1)
 		if motion.x.has("head"):
 			from = global_transform * ((motion.x["head"] as Transform3D) * ((_rest["head"] as Vector3) + Vector3(0, 0.07, -0.05)))
-		var d: Vector3 = global_basis.inverse() * ((goal as Vector3) - from)
+		var fr := global_basis
+		if laid() and speed <= 0.12 and motion.x.has("chest"):      # lying or leaning: from where her chest faces
+			fr = (global_basis * (motion.x["chest"] as Transform3D).basis).orthonormalized()
+		var d: Vector3 = fr.inverse() * ((goal as Vector3) - from)
 		yaw = atan2(-d.x, -d.z)
 		pitch = atan2(d.y, Vector2(d.x, d.z).length())
 		if absf(yaw) > 2.0:

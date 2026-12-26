@@ -120,7 +120,7 @@ func logic() -> void:
 	Game._marks()
 	var near := 0
 	for n in Build.marks:                    # everybody can get everywhere
-		if Build.marks[n]["clip"] == "":      # only something to look at
+		if Build.marks[n]["clip"] == "" or n.begins_with("sea_") or n in ["cove_wade", "reef", "reef_float"]:      # only something to look at, or out in the sea: only in scenes
 			continue
 		var p: Vector3 = Build.marks[n]["at"]
 		var i := Game._near_node(p)
@@ -197,7 +197,7 @@ func play_week(round_: int) -> void:
 				Game.find_letter(Game.s["letters"].size() + 1)
 				await _calm()
 		if Game.s["ending"] == "":
-			if Game.s["day"] >= 7 and Game.s["event"]:
+			if Game.s["day"] >= 7 and "ev7" in Game.s["seen"]:
 				await frames(30)
 				if Game.s["ending"] == "":
 					bad("the week never ends")
@@ -230,6 +230,36 @@ func shots(folder: String, what: PackedStringArray) -> void:
 	if what.size() and what[0].begins_with("scene:"):
 		for w in what:
 			await tour(folder, w.trim_prefix("scene:"))
+		return
+	if what.size() and what[0].begins_with("mark:"):          # mark:<name>:<who>[:hour] - as you see her there, and from the side
+		Game.fresh()
+		Game.s["event"] = true
+		for w in what:
+			var p := w.split(":")
+			var hour := float(p[3]) if p.size() > 3 else 11.0
+			Game.set_mode("talk")
+			await Game.stage(p[1], p[2], hour)
+			for id in Game.IDS:
+				Game.women[id].visible = p[2] == "all" or id in p[2].split(",")
+			await frames(70)
+			if p[2] != "all":
+				Game.player.attend(Game.women[p[2].get_slice(",", 0)], 50.0)
+				await frames(110)
+			await snap(folder, "%s_you" % p[1])
+			var cam := Camera3D.new()
+			Game.world.add_child(cam)
+			var t: Vector3 = Game.women[p[2].get_slice(",", 0) if p[2] != "all" else "freya"].body_point()
+			cam.fov = 45
+			var side := Basis(Vector3.UP, 0.9) * (Game.player.global_position - t)
+			side.y = 0.0
+			cam.global_position = t + side.normalized() * (3.6 if p[2] != "all" else 6.0) + Vector3(0, 1.5, 0)
+			cam.look_at(t)
+			cam.make_current()
+			await frames(10)
+			await snap(folder, "%s_side" % p[1])
+			cam.queue_free()
+			Game.player.cam.make_current()
+			Game.player.attend(null)
 		return
 	if what.is_empty() or "minis" in what or what[0].begins_with("mini:"):
 		var kinds := ["dance", "cocktails", "photo", "stars", "song"] if not what[0].begins_with("mini:") else [what[0].substr(5)]
@@ -297,9 +327,14 @@ func tour(folder: String, id: String) -> void:
 			over[0] = true
 		run.call()
 	elif id.begins_with("ev"):
-		Game.s["day"] = int(id.right(1))
+		var e: Dictionary = {}
+		for d in Game.EVENTS:
+			for q in Game.EVENTS[d]:
+				if q["id"] == id:
+					Game.s["day"] = d
+					e = q
 		Game.s["event"] = true
-		Game.set_hour(Game.EVENTS[Game.s["day"]]["hour"])
+		Game.set_hour(e["hour"])
 		for i in Game.IDS:
 			Game.s["hearts"][i] = 4
 			Game.s["aff"][i] = 60

@@ -76,7 +76,7 @@ func face(p: Vector3) -> void:
 
 ## Lead the eyes to somebody and come closer, for a talk. null: let go.
 func attend(who, fov := 42.0) -> void:
-	if who is Woman and who.speed < 0.1 and not (who as Woman).stand_clip.begins_with("sit"):      # she doesn't talk over her shoulder
+	if who is Woman and who.speed < 0.1 and not (who as Woman).fixed():      # she doesn't talk over her shoulder
 		var d: Vector3 = global_position - (who as Woman).global_position
 		d.y = 0.0
 		if d.length() > 0.3 and (-(who as Woman).global_basis.z).angle_to(d) > 1.2:
@@ -266,8 +266,8 @@ func _aim() -> void:
 		var w: Woman = Game.women[id]
 		if not w.visible:
 			continue
-		var d := w.global_position + Vector3(0, 1.25 if not w.stand_clip.begins_with("sit") else 0.8, 0) - from
-		if d.length() < 3.0:
+		var d := w.head_point() + Vector3(0, -0.15, 0) - from
+		if d.length() < 3.0 + w.reach:
 			var a := d.normalized().dot(fwd) + 0.06
 			if a > best:
 				best = a

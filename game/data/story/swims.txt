@@ -1,0 +1,490 @@
+# A swim with each of them. <who>_swim: the first time, her own afternoon. <who>_again: later. <who>_wet_n: in passing, at the water.
+
+# ------------------------------------------------------------------ Marisol: beyond the breakers
+== marisol_swim | who=marisol | sms=The sea is a mirror today. I want to show you something you can only see from the other side of the waves. Bring yourself. And sunscreen, you're very edible 🌊
+! scene sea_wade marisol
+marisol (bright, already walking backwards into the water): Rule number one! You never turn your back on the sea. Rule number two, you can turn it on me.
+? fire | "I wouldn't dream of it. The view's on this side."
+	marisol (laughing, splashing water at you): Eyes up here! ...Okay. A little bit there too. It's a holiday.
+	! react marisol flutter
+	! aff marisol 6
+	! charm fire 1
+? heart | "Is it far? Be honest. I'm a bath person."
+	marisol (gentle): Forty strokes. I counted them for you this morning. I'll be next to you for every one.
+	! aff marisol 7
+? wit | "Is there a rule about screaming?"
+	marisol (delighted): Screaming is free!
+	! aff marisol 5
+* You go through the white water together, once, twice. The third wave picks you up as if it had an opinion about you. Then it's gone, and everything is flat, and blue, and very quiet.
+! sound splash_big
+! scene sea_deep marisol
+marisol (softly): There. You hear it?
+* You don't hear anything. The beach is a line. The music from the bar is a rumour.
+marisol (quiet, happy): That's it. That's what I wanted to show you. On that side of the waves everybody wants something. Here nobody can even call me.
+? heart | "Is this where you go when you leave first?"
+	marisol (caught, then honest): ...Yes. Always at the end of the party. They think I'm getting ice.
+	marisol (soft, wondering): I never brought anybody. It just came to me, now, that I brought you.
+	! react marisol touched
+	! aff marisol 8
+	! charm heart 1
+? fire | "So nobody can call me either. What a pity. We're all alone."
+	marisol (low, drifting closer): Terrible. Nobody to save you. ...Only me, and I'm not so sure I'm safe.
+	! aff marisol 7
+? wit | "I can hear my own thighs complaining."
+	marisol (giggling): They're singing! It's a workers' song!
+	! aff marisol 6
+marisol (instructing, warm): Now you do nothing. That's lesson three. Lie back. Ears under. Let it carry you. I know, I know. You think if you stop, you sink.
+! scene sea_float marisol
+* She lies beside you on the water, arms wide, eyes closed. Now and then a small swell comes through, and lifts her first, and then you, like one long breath.
+marisol (dreamy): My grandmother said the sea only holds people who've stopped pulling. I'm twenty-seven, and I think I just understood her.
+? heart | "What were you pulling at?"
+	marisol (quiet, eyes still closed): Everything. The next beach. The next joke. ...Ask me tomorrow if I still want to be somewhere else. I think I'll have to think about it.
+	! aff marisol 8
+? fire | Let your fingers find hers.
+	marisol (a small breath, not opening her eyes): ...That's not the sea. ...Don't you dare let go, it's the best wave of the day.
+	! react marisol flutter
+	! aff marisol 8
+? wit | "Something touched my foot."
+	marisol (perfectly calm): It's fine. It's only... AH!
+	* She's holding on to your neck. It was a leaf. Neither of you mentions the leaf, and neither of you lets go for a while.
+	! aff marisol 8
+~ if heart marisol 3
+	* When you open your eyes she's upright in the water in front of you, hair flat, no grin at all.
+	? fire | Kiss the salt off her mouth.
+		! scene sea_deep marisol
+		marisol (whispering): Slowly. We've got all the way to Panama.
+		! kiss marisol swim_marisol
+	? | "Race you back?"
+		marisol (yelling, already ahead): You should NEVER say that to a Reyes!
+		! aff marisol 4
+~ else
+	marisol (yelling, suddenly gone): Last one on the beach buys the coconuts!
+	! aff marisol 3
+! memory swim_marisol Beyond the breakers
+! fade out 0.9
+! scene pool_towel marisol
+marisol (drowsy, wrapped in a towel): Nobody's allowed to be this happy before dinner. It ruins the appetite.
+! phone marisol I'm still floating. You have to come and hold me down 🌊💛
+
+== marisol_again
+! sound splash_big
+! scene sea_deep marisol
+marisol (out of breath, grinning): Thirty-eight strokes! You see? You're getting faster, or you're getting keener!
+? fire | "Keener. Have you seen what's out here?"
+	marisol (laughing, swimming a circle round you): I hope you mean me! If you mean the fish, I'll cry!
+	! aff marisol 4
+? heart | "I like it best when it goes quiet."
+	marisol (soft): Me too. Now. Before, it scared me. Now it's just... us, with the sound off.
+	! aff marisol 4
+
+== marisol_wet_1
+marisol (calling, happy): Come in! It's like swimming in soup! In a good way!
+== marisol_wet_2
+marisol (teasing): You've been standing there for a long time, corazón. The pool's over HERE.
+== marisol_wet_3
+marisol (singing under her breath, then): If you've got cream, my shoulders are free for appointments.
+
+# ------------------------------------------------------------------ Freya: under the dock
+== freya_swim | who=freya | sms=Visibility is eleven metres today. That's unheard of. I have two masks. One of them has never been used by anybody but me. That's all I wanted to say.
+! scene dock_side freya
+! wear freya swim
+freya (practical, a bit too fast): So. This is the mask, you spit in it. That's not a joke, it's surface chemistry. And underwater we can't talk, so I've made a list of signs.
+* She holds up a hand. Flat: stop. Two fingers: look. A fist on the heart.
+? heart | "What's the last one?"
+	freya (pink, looking at the fist): It's... beautiful. It means, this is beautiful. I use it a lot. Mostly nobody's there.
+	! react freya flutter
+	! aff freya 7
+? fire | "And what's the sign for 'come closer'?"
+	freya (flustered, dignified): There... there isn't one. One would simply have to swim.
+	! aff freya 6
+	! charm fire 1
+? wit | "You had me at spit."
+	freya (a snort of laughter): That's the most anyone has ever enjoyed my briefing.
+	! aff freya 6
+! sound splash_big
+! scene reef freya
+* Below the dock there is a second island, upside down, made of light. Small yellow fish stand in the shade of the posts like people waiting for a bus.
+freya (surfacing, gasping with excitement): Did you see her? Third post! She was the colour of the wood, and then she looked at you, and she went pale. All over! They do that when they're curious!
+? wit | "I have that effect on women."
+	freya (laughing, swallowing water): She's got three hearts! You'd be a serious risk!
+	! aff freya 6
+? heart | "You went the same colour as her, telling me."
+	freya (stopped, treading water): ...Did I? ...It's possible. We've been working together for a long time.
+	! react freya touched
+	! aff freya 7
+	! charm heart 1
+? fire | Make a fist, and put it on your heart. Look at her, not at the reef.
+	freya (completely silent, then very small): ...That's the sign for the fish.
+	freya (barely audible): You weren't looking at the fish.
+	! react freya flutter
+	! aff freya 9
+freya (shy, brave): Would you come down with me once more? You can take my hand. It's a safety measure. It's in the literature.
+* You go down side by side. Her hair opens like something that lives here. She points at nothing at all, at the blue, where the bottom ends and the deep begins, and she squeezes your hand twice.
+! sound splash_big
+! scene reef_float freya
+freya (floating, catching her breath): I've shown people slides of that. For years. The edge. They always ask how deep it is.
+? heart | "What should they ask?"
+	freya (soft, after a long pause): Whether I was lonely, looking at it. ...I was. I didn't know, until just now, because just now I wasn't.
+	! aff freya 9
+? wit | "How deep is it?"
+	freya (giggling): Four hundred metres! I walked into that!
+	! aff freya 6
+? fire | "Ask me what I was looking at."
+	freya (hardly breathing): ...I have the data. I'd just like it repeated.
+	! aff freya 7
+~ if heart freya 3
+	* A wave lifts you both, and puts you down closer together. Her mask is pushed up into her hair, and has left a red line across her forehead that you'll remember for years.
+	? fire | Take the mask off her, carefully, and kiss her.
+		! scene reef freya
+		freya (whispering): Low tide's not until six. We've time.
+		! kiss freya swim_freya
+	? | Make the fist on your heart again.
+		freya (making it too, eyes shining): ...I'll need a bigger list of signs.
+		! aff freya 5
+~ else
+	freya (climbing the ladder, wringing out her hair): I'll write it up. "Day four. Visibility exceptional." I shan't say of what.
+	! aff freya 4
+! memory swim_freya Under the dock
+! fade out 0.9
+! phone freya I've hung both masks on the same nail. It seemed more efficient.
+
+== freya_again
+! sound splash_big
+! scene reef freya
+freya (surfacing, triumphant): Third post, she's moved house! She's got a bottle now! With a view!
+? wit | "Is she renting?"
+	freya (dry, delighted): She's squatting. I've decided not to report her.
+	! aff freya 4
+? heart | Fist on the heart.
+	freya (softly, returning it): ...Yes. It is. Every time.
+	! aff freya 5
+
+== freya_wet_1
+freya (thoughtful): The chlorine is far too high. ...It's very nice, though. I'm being nice about it.
+== freya_wet_2
+freya (shy, quickly): You can sit here. If you like. The stone's warm. I've, ah, warmed it.
+== freya_wet_3
+freya (quietly amused): I've put cream on my nose, haven't I? And nobody was going to say.
+
+# ------------------------------------------------------------------ Scarlett: floating
+== scarlett_swim | who=scarlett | sms=if you laugh i will end you. do you know how to teach somebody to swim. asking for a friend. the friend is me. waterfall. tell NO ONE
+! scene lagoon_sun scarlett
+* She's sitting under the palms by the lagoon with her arms round her knees, in the black suit and her sunglasses, looking at the water like a contract.
+scarlett (husky, defensive): Go on, then. Twenty-nine. Four world tours. Pool in every bloody hotel, and I've sat next to all of them looking mysterious.
+? heart | "Nobody ever asked if you could?"
+	scarlett (quiet): No. They asked who I was wearing.
+	! react scarlett touched
+	! aff scarlett 8
+	! charm heart 1
+? wit | "Honestly? The mystery was excellent. I'd assumed vampires."
+	scarlett (a reluctant laugh): ...I let them print that. It was easier.
+	! aff scarlett 6
+? fire | "So today I get to have you completely in my hands."
+	scarlett (raising her glasses, slow): Careful. I go to the bottom like a Steinway. ...Yeah. All right. You do.
+	! aff scarlett 6
+	! charm fire 1
+! sound splash_big
+! scene lagoon_wade scarlett
+scarlett (through her teeth): It's cold. It's got leaves in. Something's looking at me. I hate nature. Don't let go of my hand.
+* You haven't got any plan to. The waterfall talks, further back, like a crowd that's in no hurry.
+scarlett (rough, fast): Danny could swim. He used to shout from the deep end. Come on, Scar, it's only water. I'd stand there in my jeans going, I'll do it after. ...After.
+? heart | "Then we'll do it now. For no reason but now."
+	scarlett (swallowing, nodding): ...Now. Yeah. Okay. Now's good.
+	! aff scarlett 9
+? fire | "Look at me. Not at the water. Just me."
+	scarlett (low, steadying): ...That's cheating. That actually works. Bastard.
+	! aff scarlett 7
+? wit | "I'll shout something from the deep end if it helps."
+	scarlett (laughing with wet eyes): Shout something rude. He'd like that.
+	! aff scarlett 7
+* You put one hand flat under her back, and tell her to look for the highest leaf on the highest tree. She lies back by the centimetre. Her whole body argues. And then, all at once, it stops.
+! scene lagoon_float scarlett
+scarlett (tiny voice, not moving a muscle): What's happening. Is it... am I doing it? Don't you dare take your hand away.
+? heart | "It's been away for a minute."
+	scarlett (utterly silent, then cracking): ...You absolute... I'm FLOATING. Oh my God. Look at me. I'm a bloody lily!
+	! react scarlett shock
+	! aff scarlett 10
+? | Leave the hand there. Say nothing.
+	scarlett (after a long time, quiet): ...I know you've still got me. I can tell. ...Leave it. I like it there.
+	! aff scarlett 9
+? fire | "I'll take it away when you ask me to."
+	scarlett (husky, eyes on the leaves): Then you're going to be here a very, very long time.
+	! aff scarlett 9
+	! charm fire 1
+* The noise in her face goes out, like stage lights. What's left is somebody you haven't met before, somewhere around nine years old, and entirely unafraid.
+scarlett (soft): You can hear your own blood. It's in four-four. ...I'm going to steal that.
+~ if heart scarlett 3
+	? fire | "Come up here and tell me the rest of it."
+		! scene lagoon_wade scarlett
+		scarlett (dripping, laughing, very close): There isn't any rest. That's it. That's the whole song. ...Shut up. Kiss me while I'm brave.
+		! kiss scarlett swim_scarlett
+	? | Float beside her until your fingers are wrinkled.
+		scarlett (dreamy, off guard): If you tell the band I was a lily, I'll deny it. ...I was, though. Wasn't I?
+		! aff scarlett 5
+~ else
+	scarlett (standing up, wiping her face, gruff): Right. Never happened. Same time tomorrow?
+	! aff scarlett 5
+! memory swim_scarlett The lily
+! fade out 0.9
+! phone scarlett told the plant i can swim. plant didn't believe me either
+
+== scarlett_again
+! sound splash_big
+! scene lagoon_float scarlett
+scarlett (smug, floating): Look. No hands. Look at that. That's pure technique, that is.
+? fire | "I miss having an excuse to hold you up."
+	scarlett (low, grinning at the sky): ...Oh no. I'm sinking. Help. Whatever shall we do.
+	! aff scarlett 5
+? wit | "The lily returns for an encore."
+	scarlett (regal): Thank you. Thank you. No flash photography.
+	! aff scarlett 4
+
+== scarlett_wet_1
+scarlett (husky, not opening her eyes): You're in my sun. ...No, stay. You do a nice shadow.
+== scarlett_wet_2
+scarlett (dry): I'm not asleep. I'm resting my reputation.
+== scarlett_wet_3
+scarlett (lazy, teasing): If you're going to stare, at least turn me over in ten minutes.
+
+# ------------------------------------------------------------------ Naomi: being looked at
+== naomi_swim | who=naomi | sms=The cove, when the light is high. I'd like to try something, and I need somebody I trust with their eyes. Leave your phone.
+! scene cove_sun naomi
+* The secret beach is empty, and so white it hums. She's lying on a green striped towel, up on her elbows, with her feet in the air. There's no camera anywhere.
+naomi (velvety, a little nervous underneath): You left the phone. Good. Sit. Here's the experiment. I'm going to lie in the sun, and you're going to look at me. And I'll say when it stops.
+? heart | "And I'll stop when you say."
+	naomi (a breath, slowly let go): ...Yes. I know. That's why it's you, and not the sea.
+	! react naomi touched
+	! aff naomi 9
+	! charm heart 1
+? fire | "That may be the best job I've ever been offered."
+	naomi (a low laugh): There's no pay. There's only sand. ...And that expression you've got. That's rather good.
+	! aff naomi 7
+? wit | "Do I get a certificate?"
+	naomi (amused, loosening): If you don't blink. I'm very strict with my students.
+	! aff naomi 6
+* So you look. The light on her shoulder. Salt, drying in small maps. The place where she's bitten her lip, thinking. She keeps her eyes on the horizon, and it takes her a while to breathe.
+naomi (quiet): It's strange. I've done this to a thousand people. I had no idea it was so... loud. Tell me what you see. Not pretty things. True ones.
+? heart | "Somebody who's deciding to stay in the picture."
+	naomi (eyes suddenly wet, low): ...Mm. Put that in very small letters. ...No. Put it in big ones.
+	! aff naomi 9
+? fire | "Your pulse. Just there. It's faster than your voice."
+	naomi (caught, velvet): It's not supposed to do that. It has no manners. ...Keep going.
+	! react naomi flutter
+	! aff naomi 8
+	! charm fire 1
+? wit | "Sand on your nose. About an acre."
+	naomi (laughing, rolling over): I asked for true! I'm punished!
+	! aff naomi 7
+! scene cove_side naomi
+* She turns on her side, her head in her hand, and now she looks back. It's a good deal harder to be looked at than you remembered.
+naomi (slow, tender): Now you see? It goes both ways. The good ones always do. A man once took, and never let me look back. That was the whole crime. Not the photograph.
+? heart | "You can look for as long as you like."
+	naomi (barely a voice): I'm going to need the whole afternoon, then.
+	! aff naomi 8
+? fire | "What do you see?"
+	naomi (deliberately slow): Someone who'd like to come three hands closer, and is far too well brought up. ...I like the manners. I like the three hands also.
+	! aff naomi 8
+? wit | "Please mind my bad side."
+	naomi (considering, very seriously): I'm looking for it. Turn round. ...No. Hopeless. You're all one good side.
+	! aff naomi 6
+naomi (stretching, decided): Enough. That's the word. You see? I said it, and the sky's still up. ...Come. I'm hot, and the sea's been patient.
+! sound splash_big
+! scene cove_wade naomi
+naomi (laughing softly, up to her waist): In Martinique we say, the sea washes off everything that was never yours. Give it a minute.
+~ if heart naomi 3
+	? fire | "And what stays?"
+		naomi (putting two wet fingers against your mouth): ...This, I should think.
+		! kiss naomi swim_naomi
+	? | Stand beside her, and let it wash.
+		naomi (after a while, light): There. A building in four cities. Gone. ...Fourteen metres high, and it didn't even make a splash.
+		! aff naomi 6
+~ else
+	* She ducks under, stays there for a long time, and comes up with her face to the light, and doesn't cover it.
+	naomi (velvety, new): You may remember that one.
+	! aff naomi 6
+! memory swim_naomi The experiment
+! fade out 0.9
+! phone naomi I drew you from memory. It's bad. It's the first thing I've made in years that isn't true to life, and it's completely true.
+
+== naomi_again
+! scene cove_side naomi
+naomi (drowsy, velvet): Same towel. Same light. You've moved a hand closer than last time. I notice these things.
+? fire | "Shall I move it back?"
+	naomi (a lazy hum): I'd have to file a complaint. ...With you. In person. Slowly.
+	! aff naomi 5
+? heart | "I like how you say 'enough' and laugh now."
+	naomi (soft): It turns out it's a lovely word, when somebody listens to it.
+	! aff naomi 5
+
+== naomi_wet_1
+naomi (velvety, half asleep): Shhh. The light's doing something on the water. Come and be quiet with me.
+== naomi_wet_2
+naomi (amused): You walk differently when you're barefoot. More honest.
+== naomi_wet_3
+naomi (warm, slow): There's room on this side. And shade on that one. I'd choose this one.
+
+# ------------------------------------------------------------------ Isadora: the high board
+== isadora_swim | who=isadora | sms=The pool, while my sister is at work. Come in swimming things. I shall be wearing mine, and I do not wish to discuss it. I.V.
+! scene pool_stand isadora
+isadora (silky, extremely composed): You are punctual. I've been standing here for a quarter of an hour with my sunglasses on, like a widow in a film.
+~ if flag isa_swims
+	isadora (lower): Since that business with the dress, I can't stop thinking about it. It's most inconvenient. I've been adding up invoices, and pointing my toes.
+~ else
+	isadora (lower): I told you once about the high board. I haven't been in this water for eleven years. I'd like it to stop today, and I'd like somebody there in case I'm ridiculous.
+? heart | "And if you're not ridiculous?"
+	isadora (a very small smile): Then I'll need you even more. I wouldn't know what to do with that at all.
+	! react isadora touched
+	! aff isadora 8
+	! charm heart 1
+? wit | "I've come to supervise. I've got a whistle and no qualifications."
+	isadora (laughing, relieved): Then we're colleagues.
+	! aff isadora 7
+? fire | "White suits you. It looks like a warning."
+	isadora (slowly taking off the glasses): It's ivory. ...And it is one.
+	! aff isadora 7
+	! charm fire 1
+* She unpins nothing. She walks to the edge, puts her toes over it, and all the hostess goes out of her back. What stands there is an athlete.
+isadora (quiet, to herself): Chin. Shoulders. Don't look at the water. Look at where you'd like to be.
+* She looks at you. Then she goes, up first and then out, and there's a moment, you'd swear to it, when nothing holds her at all.
+! sound splash_big
+! scene pool_deep isadora
+isadora (surfacing, gasping, radiant): Did you see? Did you see it? My feet were together!
+? heart | "I saw you up there. You weren't anybody's hostess."
+	isadora (breathless, undone): No. No, I wasn't, was I? For one second I was twenty, and I had nobody's supper to think about.
+	! aff isadora 9
+? fire | "I forgot to breathe. I'm sending you the bill."
+	isadora (laughing, swimming nearer): I shall pay it. In instalments. ...You'll have to come and collect.
+	! react isadora flutter
+	! aff isadora 8
+? wit | "Nine point eight. You had a leaf."
+	isadora (outraged, magnificent): Where? I'll have it dismissed!
+	! aff isadora 7
+isadora (softer, treading water): They'd picked me, you know. For the national team. The letter came the same week as the other telephone call. I put it in a drawer. There was a child upstairs who needed her hair plaited.
+? heart | "Does Bianca know?"
+	isadora (shaking her head slowly): She'd make a joke, and then she'd cry in the cellar. ...Perhaps I ought to let her. Perhaps that's what sisters are for.
+	! aff isadora 9
+? wit | "I'd pay to see you plait hair in a wet swimsuit."
+	isadora (melting into laughter): I was dreadful at it! She went to school looking like a rope bridge!
+	! aff isadora 7
+? fire | "You've spent long enough holding other people's towels."
+	isadora (very quiet, looking at you): ...Then you might hold mine.
+	! aff isadora 8
+! scene pool_arms isadora
+* You rest side by side with your arms on the warm stone. Her hair has come down after all. She lets it.
+isadora (low, content): I don't want to be sensible for another ten minutes. You may set a watch.
+~ if heart isadora 3
+	? fire | "I haven't got a watch. I'll count."
+		! scene pool_deep isadora
+		isadora (silky, one arm round your neck): Count slowly, tesoro. In Italian, if you can.
+		! kiss isadora swim_isadora
+	? heart | Put your head down on your arms, and look at her until the ten minutes are over.
+		isadora (closing her eyes): ...Eleven years. And it was four steps from the kitchen.
+		! aff isadora 6
+~ else
+	isadora (closing her eyes in the sun): ...Eleven years. And it was four steps from the kitchen.
+	! aff isadora 5
+! flag isa_swims
+! memory swim_isadora The high board
+! fade out 0.9
+! phone isadora I have cancelled the pool man. I intend to wear the water out myself. I.V.
+
+== isadora_again
+! sound splash_big
+! scene pool_deep isadora
+isadora (brisk, glowing): Twenty lengths before breakfast. The staff think I'm unwell.
+? wit | "You have no staff."
+	isadora (serene): The parrot, then.
+	! aff isadora 4
+? fire | "Teach me the bit where nothing holds you."
+	isadora (low, moving closer): You let go of the edge. That's all it is. ...The other edge. This one, here. That's my shoulder.
+	! aff isadora 5
+
+== isadora_wet_1
+isadora (silky, content): You may join me. Quietly. I'm being nobody in particular.
+== isadora_wet_2
+isadora (dry): If my sister asks, I'm inspecting the tiles.
+== isadora_wet_3
+isadora (languid): Do sit. You're making the horizon untidy.
+
+# ------------------------------------------------------------------ Bianca: treasure
+== bianca_swim | who=bianca | sms=ok so. 44 earrings. they can't ALL be in the sea. some of them must be in the POOL. i need a diver. pay is crisps 🤿
+! scene pool_towel bianca
+* She's drawn a map on a bar tab. There's an X on it, and another X, and about twelve more, and one of them says SANDRO WAS HERE.
+bianca (urgent, delighted): Okay! So! I've been in this pool every day since I was nine! I've lost earrings since I was fourteen! Do the maths! There's a FORTUNE down there!
+? wit | "What's the finder's fee?"
+	bianca (businesslike): Crisps. And I'll owe you one. An IOU from me is basically currency on this island.
+	! aff bianca 6
+? heart | "What if we find them all? What would you lose then?"
+	bianca (blinking): ...Oh. I'd have to lose something else, I suppose. ...You ask questions like a really nice burglar.
+	! react bianca touched
+	! aff bianca 8
+	! charm heart 1
+? fire | "I'd have come for the crisps alone. The view's a bonus."
+	bianca (squeaking, pulling at her towel): You can't... it's a TREASURE HUNT! It's got a MAP! Don't look at me like that in front of the map!
+	! aff bianca 7
+	! charm fire 1
+! sound splash_big
+! scene pool_deep bianca
+* You dive. The tiles are blue and white, and there are forty years of summers in the cracks. A hairpin. A coin with a king on it. Something that was once a sandwich.
+bianca (surfacing, spluttering, holding something up): GOT ONE! Got one! It's... it's a button.
+? wit | "It's a very small earring for a coat."
+	bianca (laughing so hard she goes under): I can't, I can't laugh in water, I'll DIE!
+	! aff bianca 7
+? heart | "Hold on. Keep your ear above the water. Look."
+	* It's in your palm. A little silver anchor, black with time. She stops moving altogether.
+	bianca (hushed): ...That's number one. That's the very first one. Isa gave me those when I got my ears done. I cried for a week. I told her a bird took it.
+	! flag bianca_anchor
+	! aff bianca 10
+? fire | "One more dive. For luck, I'd need a kiss on the cheek."
+	bianca (bright pink, doing it so fast it's nearly a headbutt): There! Done! That's luck! Go AWAY, dive!
+	! react bianca flutter
+	! aff bianca 8
+bianca (floating closer, quieter): You know what's funny? Nobody ever just came in here to look for something with me. They'd say, oh Bianca, buy new ones.
+? heart | "New ones don't come with a map."
+	bianca (very soft): ...No. They don't, do they.
+	! aff bianca 8
+? wit | "Have you tried being less careless?"
+	bianca (dignified): I'm not careless. I'm generous. To drains.
+	! aff bianca 6
+? fire | "I'd search a much bigger pool than this."
+	bianca (lost for words, for a full second): ...I had a comeback. It was really good. It's gone. You've made it go.
+	! aff bianca 8
+! scene pool_float bianca
+* In the end you find three, a key, and somebody's front tooth. She lies on her back in the middle of it all, wearing one earring from 2013 and one from last week.
+bianca (dreamy): I'm not going to tell Isa. Yes, I am. No. ...I'm going to wear them to dinner and just see how long it takes her.
+~ if heart bianca 3
+	? fire | "They suit you. Come here, they're crooked."
+		! scene pool_deep bianca
+		bianca (whispering, holding very still): ...You're not fixing my earring. ...That's my mouth. ...I'm not complaining.
+		! kiss bianca swim_bianca
+	? wit | "Forty-one to go."
+		bianca (grabbing your wrist, beaming): That's at LEAST four more dates! ...I mean dives. No. I don't.
+		! aff bianca 6
+~ else
+	bianca (beaming): Forty-one to go. That's at LEAST four more dates. DIVES. I said dives!
+	! aff bianca 5
+! memory swim_bianca Forty-one to go
+! fade out 0.9
+! give necklace
+bianca (gruff, pushing something into your hand): Here. That's from the bottom. It's not mine. It is now yours. Don't be weird about it.
+! phone bianca she noticed in FOUR SECONDS. then she went to "check on the oven" for ten minutes. we don't own an oven that works
+
+== bianca_again
+! sound splash_big
+! scene pool_float bianca
+~ if flag bianca_anchor
+	bianca (showing off one ear): Look! Anchor's still in! Longest I've kept an earring since I was FOURTEEN!
+bianca (floating, bossy): Right! Sector four! By the ladder! I've got a FEELING about sector four!
+? wit | "Last time your feeling was a sandwich."
+	bianca (hurt): It was a VINTAGE sandwich!
+	! aff bianca 4
+? fire | "I've got a feeling about sector you."
+	bianca (groaning, delighted): That's so bad. That's so... say it again though.
+	! aff bianca 5
+
+== bianca_wet_1
+bianca (yelling): Bomb! BOMB! ...I'm not going to do it, I just like how your face goes!
+== bianca_wet_2
+bianca (cheeky): You can borrow Sandro. The flamingo. But he only likes honest people.
+== bianca_wet_3
+bianca (singing, then innocent): What? I'm drying. This is how I dry.

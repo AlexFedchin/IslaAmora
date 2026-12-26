@@ -180,8 +180,89 @@ func node(n: String, at: Vector3, to := "") -> void:
 		links.append("%s %s" % [n, t])
 
 ## yaw 180 looks south, to the sea. `you`: where you stand in a scene here, seen from her (default: in front of her).
-func mark(n: String, at: Vector3, yaw := 0.0, clip := "", you := Vector3.INF) -> void:
+## `more`: wear (an outfit that goes with the place), seat (how much lower your eyes are), laps [a, b] (swims to and fro),
+## face (her mood there), far (she can be talked to from this far).
+func mark(n: String, at: Vector3, yaw := 0.0, clip := "", you := Vector3.INF, more := {}) -> void:
 	marks[n] = {"at": at, "yaw": deg_to_rad(yaw), "clip": clip, "you": you}
+	marks[n].merge(more)
+
+## A beach towel lying on the sand (or on a lounger): soft stripes, a little uneven.
+func towel(at: Vector3, yaw: float, a: Color, b: Color, size := Vector2(0.95, 1.95)) -> MeshInstance3D:
+	var im := Image.create(64, 128, true, Image.FORMAT_RGB8)
+	for y in 128:
+		for x in 64:
+			var v := y / 128.0
+			var stripe := fposmod(v * 9.0, 1.0) < 0.5
+			var c := a if stripe else b
+			if v < 0.05 or v > 0.95:
+				c = b
+			var weave := 0.94 + 0.06 * ((x + y) % 2)
+			im.set_pixel(x, y, c * weave)
+	im.generate_mipmaps()
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(im)
+	m.roughness = 1.0
+	m.metallic_specular = 0.1
+	m.normal_enabled = true
+	m.normal_texture = (Mats.pbr("Fabric032", 0.3) as StandardMaterial3D).normal_texture
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx := 8
+	var nz := 16
+	var turn := Basis(Vector3.UP, deg_to_rad(yaw))
+	for z in nz + 1:
+		for x in nx + 1:
+			var u := Vector2(x / float(nx), z / float(nz))
+			var q := Vector3((u.x - 0.5) * size.x, 0.0, (u.y - 0.5) * size.y)
+			q.x += sin(u.y * 9.0 + at.x) * 0.012
+			var wp := at + turn * q
+			var h := 0.012 + 0.010 * absf(sin(u.x * 11.0 + u.y * 5.0 + at.z)) * float(x % 2)
+			if World.me and World.me.heights.size() and absf(World.me.height(wp.x, wp.z) - at.y) < 0.35:
+				h += World.me.height(wp.x, wp.z) - at.y      # it lies on the sand as the sand lies
+			st.set_uv(u)
+			st.add_vertex(q + Vector3(0, h, 0))
+	for z in nz:
+		for x in nx:
+			var i := z * (nx + 1) + x
+			for k in [i, i + 1, i + nx + 1, i + 1, i + nx + 2, i + nx + 1]:
+				st.add_index(k)
+	st.generate_normals()
+	st.generate_tangents()
+	var g := MeshInstance3D.new()
+	g.mesh = st.commit()
+	g.material_override = m
+	g.position = at
+	g.basis = turn
+	g.visibility_range_end = 70.0
+	g.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(g)
+	return g
+
+## Something that lies on the water and rocks with it.
+class Afloat extends Node3D:
+	var home := Vector3.ZERO
+	var _k := randf() * TAU
+	func _process(_dt: float) -> void:
+		var cam := get_viewport().get_camera_3d()
+		if cam == null or cam.global_position.distance_to(home) > 60.0:
+			return
+		var t := Time.get_ticks_msec() * 0.001 + _k
+		position = home + Vector3(sin(t * 0.21) * 0.25, sin(t * 1.3) * 0.018, cos(t * 0.17) * 0.25)
+		rotation = Vector3(sin(t * 0.9) * 0.025, _k + sin(t * 0.13) * 0.5, sin(t * 1.1 + 1.0) * 0.03)
+
+func afloat(n: String, at: Vector3, o := {}) -> Afloat:
+	var a := Afloat.new()
+	var g := Props.make(n, o)
+	g.position.y = -float(o.get("sink", 0.06))
+	a.add_child(g)
+	a.home = at
+	a.position = at
+	add_child(a)
+	for mi: MeshInstance3D in g.find_children("*", "MeshInstance3D", true, false):
+		mi.visibility_range_end = 80.0
+		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	return a
 
 static func use(id: String, at: Vector3, text: String, call: Callable, reach := 2.2, when := Callable()) -> void:
 	uses.append({"id": id, "at": at, "text": text, "call": call, "reach": reach, "when": when})

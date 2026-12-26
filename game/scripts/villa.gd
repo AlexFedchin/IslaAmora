@@ -128,6 +128,49 @@ func glow(c: Color, e: float, fire := false) -> StandardMaterial3D:
 	w.glows.append([m, e, fire])
 	return m
 
+## Everything for a day in the sun: who lies, sits, floats and swims where. W: the surface of the pool.
+const W := 8.86
+func _poolside() -> void:
+	var sw := {"wear": "swim"}
+	var coral := Color(0.93, 0.45, 0.36)
+	var cream := Color(0.95, 0.92, 0.84)
+	var teal := Color(0.12, 0.52, 0.56)
+	var sun := Color(0.95, 0.74, 0.28)
+	var navy := Color(0.10, 0.17, 0.33)
+	put("towelfolded", Vector3(-9.1, F, 8.1), 20, {"flat": true, "size": 0.42})
+	put("towelfolded", Vector3(-9.05, F + 0.10, 8.12), 32, {"flat": true, "size": 0.40})
+	put("sunscreen", Vector3(-5.65, F, 7.9), 40, {"flat": true})
+	put("coolbox", Vector3(2.3, F, 6.9), -20, {"flat": true, "size": 0.62})
+	put("barbottles", Vector3(2.3, F + 0.10, 6.9), -20, {"flat": true, "size": 0.42})
+	put("beachball", Vector3(-12.9, F, 8.3), 0, {"flat": true})
+	towel(Vector3(1.6, F, 8.3), 90, coral, cream)
+	towel(Vector3(-13.4, F, 6.4), 0, navy, cream)
+	var fl := afloat("flamingofloat", Vector3(-9.4, W, 13.8))
+	fl.name = "Flamingo"
+	afloat("swimrings", Vector3(1.8, W, 15.3), {"only": ["Ring_04"], "size": 1.15, "sink": 0.10})
+	afloat("swimrings", Vector3(-12.4, W, 11.0), {"only": ["Ring_05"], "size": 1.10, "sink": 0.10})
+	for i in 4:                       # on the loungers
+		var x := -10.8 + i * 3.4
+		mark("pool_sun%d" % i, Vector3(x, F + 0.36, 7.25), 180, ["sun-recline", "sun-recline", "sun-front", "sun-recline"][i], Vector3(1.25, 0, 0.45), sw.merged({"seat": 0.88}))
+	mark("pool_towel", Vector3(1.6, F + 0.02, 8.3), 180, "lean-hands", Vector3(-1.1, 0, 0.2), sw.merged({"seat": 0.95}))
+	mark("pool_rim", Vector3(-1.6, F - 0.01, 9.10), 180, "sit-rim", Vector3(-0.95, 0, -0.12), sw.merged({"seat": 0.85}))
+	mark("pool_rim2", Vector3(-0.5, F - 0.01, 9.10), 180, "sit-rim", Vector3(-0.95, 0, -0.12), sw.merged({"seat": 0.85}))
+	mark("pool_arms", Vector3(-2.3, F, 9.03), 0, "edge-arms", Vector3(0.15, 0, -1.05), sw.merged({"seat": 1.12}))
+	mark("pool_float", Vector3(-5.0, W - 0.03, 12.6), 160, "float-back", Vector3(1.13, -1.36, -0.49), sw)
+	mark("pool_deep", Vector3(-3.0, W - 1.36, 12.4), 0, "swim-idle", Vector3(0.1, -0.08, -1.25), sw.merged({"far": 2.0}))
+	mark("pool_steps", Vector3(4.7, 8.04, 9.9), 90, "water-stand", Vector3(-1.3, -0.35, 0.25), sw)
+	mark("pool_lap", Vector3(-2.0, W - 1.36, 10.4), 90, "swim-idle", Vector3(0.0, 0.3, -1.6), sw.merged({"far": 2.4, "laps": [Vector3(-12.4, W, 10.5), Vector3(2.4, W, 10.5)]}))
+	mark("pool_stand", Vector3(3.3, F, 7.9), 150, "hip-stand", Vector3(-0.7, 0, 1.2), sw)
+	mark("pool_stand2", Vector3(-6.2, F, 8.3), 180, "sunscreen", Vector3(0.9, 0, -0.9), sw)
+	# the party: a place for each of them, and yours on the edge
+	mark("party0", Vector3(-0.8, F - 0.01, 9.10), 180, "sit-rim", Vector3.INF, sw)
+	mark("party1", Vector3(-13.4 + 11.6, F - 0.01, 9.10), 180, "sit-rim", Vector3.INF, sw)
+	mark("party2", Vector3(-0.6, F + 0.36, 7.25), 180, "sun-recline", Vector3.INF, sw)
+	mark("party3", Vector3(-2.35, F, 7.7), 160, "hip-stand", Vector3.INF, sw)
+	mark("party4", Vector3(-4.0, F + 0.36, 7.25), 180, "sun-recline", Vector3.INF, sw)
+	mark("party5", Vector3(-1.4, W - 1.36, 10.9), -35, "swim-idle", Vector3.INF, sw)
+	mark("party_you", Vector3(1.9, F, 8.4), 82, "idle-subtle")
+
 func _terrace() -> void:
 	var deck := Mats.pbr("Travertine009", 1.8, Color(0.96, 0.92, 0.85), {"rough": 0.95})
 	var azul := Mats.pbr("Tiles101", 1.2, Color(0.75, 1.0, 1.0), {"rough": 0.6})
@@ -192,6 +235,7 @@ func _terrace() -> void:
 	for i in 6:
 		var a := deg_to_rad(-75.0 + i * 30.0)
 		mark("toast%d" % i, Vector3(12.0 + sin(a) * 3.2, F, 9.4 + cos(a) * 2.6), rad_to_deg(a), ["idle-subtle", "idle-a", "idle-listening"][i % 3])
+	_poolside()
 	for i in 8:                     # strings of bulbs over the terrace
 		for k in 9:
 			var t := k / 8.0

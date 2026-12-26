@@ -44,9 +44,11 @@ you: "Come to Isla Amora. Seven days. Bring nothing you'd miss."
 == mail_2
 marisol: Good morning new person!! The sea is awake and so are your legs. Beach. Today. 🌊
 bianca: ok so everyone liked you. EVERYONE. it was a bit much. I had to go and stand in the fridge
+bianca: ALSO. pool party. two o'clock. swimwear is COMPULSORY. isa says it's not. it is
 isadora: Breakfast is on the terrace until somebody eats it. I.V.
 
 == mail_3
+marisol: Beach day!! All of us! Half past one, by the towels. I'm bringing a ball and Freya's bringing a parasol the size of Norway 🌞
 bianca: BONFIRE TONIGHT. half past eight. there will be a game. there will be regret
 scarlett: Whatever Bianca tells you about the game, I've never done any of it.
 
@@ -63,7 +65,7 @@ isadora: The barometer has fallen further than I've ever seen it. I want everybo
 freya: The crabs have all gone inland. I've told Gunnar to follow the evacuation plan. Please be careful today.
 
 == mail_7
-marisol: The sea is flat like nothing happened. Like a man who knows he was wrong.
+marisol: The sea is flat like nothing happened. Like a man who knows he was wrong. Last swim at ten? All of us. Nobody says the word last.
 naomi: Tonight we light the lanterns. In Martinique you never light one alone, unless you mean it.
 bianca: it's TONIGHT. eight o'clock. beach. wear something you want to be remembered in. ask whoever you want to ask. you know who. (is it me)
 

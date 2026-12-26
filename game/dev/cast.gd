@@ -1,5 +1,5 @@
 extends Node3D
-## Pictures of the women: python dev/hidden.py engine:res://dev/cast.tscn --out=<folder> [--who=a,b] [--clips=x,y] [--dress=day] [--faces=a,b] [--turns=0,150] [--near=1.0]
+## Pictures of the women: python dev/hidden.py engine:res://dev/cast.tscn --out=<folder> [--who=a,b] [--clips=x,y] [--dress=day] [--faces=a,b] [--turns=0,150] [--near=1.0] [--aim=0.88] [--from=x,y,z]
 func _ready() -> void:
 	var a := {}
 	for s in OS.get_cmdline_user_args():
@@ -40,7 +40,7 @@ func _ready() -> void:
 					p.stand(c)
 					p.face = "smile"
 					cam.fov = 34 * float(a.get("near", "1"))
-					cam.global_position = at + Vector3(-0.8, 1.2, 3.6)
+					cam.global_position = at + (Vector3(-0.8, 1.2, 3.6) if not a.has("from") else str_to_var("Vector3(%s)" % a["from"]) as Vector3)
 					cam.look_at(at + Vector3(0, float(a.get("aim", "0.88")), 0))
 					p.look_at_me = cam.global_position if turn == "0" else null
 					await _snap(out + "/%s_%s_%s%s.jpg" % [n, d, c, "" if turn == "0" else "_" + turn], 75)

@@ -1,0 +1,226 @@
+== end_marisol
+! scene beach_l marisol 21
+! music ending
+marisol (laughing, crying a little): I wrote your name so big there was no room for a wish. So you're the wish now. Sorry.
+? heart | "I wrote: how does the song end?"
+	marisol (whispering): ...It doesn't, corazón. That's what I found out. If nobody runs, it doesn't.
+? fire | "I wrote: finally."
+	marisol (low, thrilled): Finally! Ay. Look at you. Seven days ago you were wearing shoes.
+? wit | "I wrote: help, I'm being held by a surfer."
+	marisol (laughing, pulling you in): Nobody is coming to save you!
+! sound match
+* You hold it together until it's warm and light and pulls. Then you both let go.
+! fireworks 6
+marisol (whispering): One, two, three... and wait.
+! kiss marisol end_marisol
+! fade out 1.5
+~ if flag saved
+	* The red shack has a new board outside it: SURF, SALSA, AND SECOND CHANCES. The handwriting is terrible. It's yours.
+~ else
+	* The hotel opens in spring. By then there's a red van on a coast two countries on, with two boards on the roof, and sand in absolutely everything.
+* She still leaves first, in the mornings. For the waves. And every single time she turns round on the sand, and comes back, because she's forgotten to kiss you.
+! ending marisol
+
+== end_freya
+! scene dock_side freya 21
+! music ending
+freya (nervous, radiant): I've written the hypothesis on it. It's only one line. "It is possible to be happy in the presence of another vertebrate."
+? wit | "And the result?"
+	freya (soft laugh): Reproducible. So far every single time.
+? heart | "I wrote: stay as long as the tide does."
+	freya (moved, whispering): That's for ever. That's... do you know that that's for ever? You do. You chose it.
+? fire | "I wrote something that isn't peer reviewed."
+	freya (breathless giggle): Show me. ...Oh. Oh, my. Yes. That's a very ambitious study.
+! sound match
+* The lantern goes up over the dark water, and under it, one by one, as if to answer, the small blue lights come on.
+! fireworks 6
+freya (whispering): I'm going to come closer now. You needn't hold still.
+! kiss freya end_freya
+! fade out 1.5
+~ if flag saved
+	* There's a sign on the lab now: LINDQVIST STATION, ISLA AMORA. The pump still makes that noise. Bergen has written twice, asking whether you two are hiring.
+~ else
+	* She got them to move the turtles' beach into a reserve. It took forty letters, one hearing, and a crab in a bucket. You carried the bucket.
+* Thirty years from now, one in a thousand will come back to nest here. It's in the calendar. In her handwriting. "Both of us. Bring a blanket."
+! ending freya
+
+== end_scarlett
+! scene beach_l scarlett 21
+! music ending
+scarlett (husky, thick): Mine says Danny. The other side says you. Hope he's all right with sharing. He never was.
+? heart | "He's in row twelve. Best seat."
+	scarlett (cracked laugh, tears): ...Yeah. Yeah, he bloody is. Come here.
+? fire | "Then let's give him something to complain about."
+	scarlett (low, laughing): He'd be sick in a bucket. Come here.
+? wit | "I can put in a word for him. I know the band."
+	scarlett (soft): You ARE the band, you daft thing.
+! sound match
+* It goes up. She sings after it, not loud, the whole song, all the words. The others on the beach have gone completely quiet.
+! fireworks 6
+scarlett (hoarse whisper): That's the encore. There's nobody left to play for. Just you.
+! kiss scarlett end_scarlett
+! fade out 1.5
+~ if flag saved
+	* She plays on Fridays now, at the Tipsy Parrot. Sixty seats, no lights, no encore. People come by ferry, and are asked not to clap until the second after.
+~ else
+	* The record was made in a kitchen, with rain on it, and a parrot on track six. It's called "Row Twelve". She says it's about nobody. She says it looking at you.
+* She's learned the chords for the next morning. It turns out there are only two. Coffee, and stay.
+! ending scarlett
+
+== end_naomi
+! scene lighthouse2 naomi 21
+! music ending
+naomi (velvety, trembling): I wrote nothing on it. I put a picture in. The one you took. I don't need to keep it, now that I know there'll be another.
+? heart | "May I, tomorrow? And the day after?"
+	naomi (soft, sure): Ask every time. I'll say yes every time. That's going to be my favourite part.
+? fire | "I'd like the next ten thousand."
+	naomi (a low, unsteady laugh): You'll need a great deal of film, chéri. ...And a lock on the door.
+? wit | "As long as you get my ear. My good side's behind it."
+	naomi (laughing, wet eyes): I've got nothing but ear. I've got a whole wall of ear.
+! sound match
+* The lantern climbs past the lighthouse until it's one more star, and the two of you look at each other instead.
+! fireworks 6
+naomi (whispering): No camera. Nobody watching. ...This is ours.
+! kiss naomi end_naomi
+! fade out 1.5
+~ if flag saved
+	* The keeper's house has curtains now, and a darkroom where the coal used to be. On the door there's a small brass sign. It says: KNOCK, THEN ASK.
+~ else
+	* You went to Lyon together, with a ladder. The bank was very reasonable about it, in the end.
+* The exhibition was called "The Second After". Every picture was of somebody who had said yes. The last one was a self-portrait, and she was laughing, and it was blurred, because somebody had just kissed her ear.
+! ending naomi
+
+== end_isadora
+! scene beach_l isadora 21
+! music ending
+isadora (soft, unarmoured): I've written "not yet" on it, and crossed out the first word. It says "yet". I'm not certain it's grammar.
+? wit | "It's Mina, technically."
+	isadora (laughing, helpless): It is! It's very nearly Mina! Oh, how did I live, before you were insolent to me?
+? heart | "It's the longest yes I've ever read."
+	isadora (stilled, whispering): ...She said that. Lucia. You read them all the way to the end, didn't you. You always wait for the end.
+? fire | "Then stop writing, Isadora."
+	isadora (low, a catch of breath): ...Yes. Take the pen away from me. Quite right.
+! sound match
+* She lets go of it later than you do. You see the exact moment when her hand opens. And it stays open, and it's looking for yours.
+! fireworks 6
+isadora (whispering): Everybody's watching. How perfectly wonderful. Let them.
+! kiss isadora end_isadora
+! fade out 1.5
+~ if flag saved
+	* The villa has eight rooms, one red door, and a co-manager with forty-four single earrings. Dinner is at half past seven. The hostess is frequently late. She's in the pool.
+~ else
+	* It's a small flat over a harbour. There's one good chair, and you take turns. She burns the coffee every morning, and has never apologised for it in any of her four languages.
+* The man in Trieste lost in nine moves. He wrote, in very shaky letters: "Signora, you have started to enjoy yourself."
+! ending isadora
+
+== end_bianca
+! scene beach_l bianca 21
+! music ending
+bianca (fast, tearful, laughing): Okay so I wrote yours, and then mine, and then I got nervous and wrote a drinks list. So if it goes to heaven they're getting two mojitos.
+? wit | "And a warning, I hope."
+	bianca (giggling through tears): May contain feelings!
+? heart | "I bet on you. First day. Everything I had."
+	bianca (overwhelmed, slow): ...That's my line. You stole my... how much did you win?
+? fire | "Bianca. Put down the lantern and come here."
+	bianca (small gasp): ...I'm literally on fire. One sec. One sec! Don't move!
+! sound match
+* It wobbles, it catches a palm leaf, it thinks it over, and goes up. It would be exactly hers.
+! fireworks 6
+bianca (whispering, slow, no joke at all): I'm not going to say anything. Look. This is me, not saying anything.
+! kiss bianca end_bianca
+! fade out 1.5
+~ if flag saved
+	* The sign over the door says BIANCA'S. Underneath, in chalk: "formerly somebody's little sister". Isadora cut the ribbon, made a speech, and cried on a sommelier.
+~ else
+	* The new bar's on another beach, and the parrot hates it, and says so in two languages. It made a profit in May.
+* The board behind her still has one drink that's never been taken off. The Stranger. She makes it for you every anniversary. It needs salt. You've never told her. She knows.
+! ending bianca
+
+== end_friends
+! scene circle all 21
+! music ending
+* Seven hands on one lantern is too many. It tears. Somebody swears in Swedish. Marisol mends it with her hair tie.
+! on naomi 40
+naomi (velvety, amused): It's crooked. It's perfect. Nobody touch it. Everybody touch it.
+! on scarlett 40
+scarlett (husky): On three. Bianca. On THREE.
+! sound match
+* It goes up like a drunk moon, and seven people cheer it as though it had scored.
+! fireworks 8
+! on freya 40
+freya (soft): I believe this is called belonging. I've only ever read about it.
+! on isadora 40
+isadora (moved): To the seventh. Who came with nothing they'd miss.
+? heart | "I'd miss you. Every one of you. Badly."
+	marisol (crying loudly): GROUP HUG! It's the law!
+? wit | "To Gunnar."
+	* "TO GUNNAR!" It's heard on the mainland.
+? fire | "Same time next year? Fewer beds?"
+	bianca (cackling): I'll do the floor plan!
+! fade out 1.5
+~ if flag saved
+	* There's a room at the villa with your name on the door, and it's always made up. You're there more often than not.
+~ else
+	* The hotel has two hundred rooms. None of you has ever stayed in it. You meet every year in the cove next door, with too much cake, and one crooked lantern.
+* The group chat's called "The Six Suspects and the Seventh". It has never once been quiet for longer than a day.
+! ending friends
+
+== end_alone
+! scene cove_sit
+! music ending
+! view 20 6 160 55
+* You carry it round to the quiet side of the bay, where there's nobody to be charming for.
+* You think about what to write. In the end you write your own name. It looks surprised to see you.
+! sound match
+* It goes up straight and steady. It doesn't look lonely at all from down here. It looks like something that knows the way.
+! fireworks 4
+* Behind you, along the beach, six women are pretending very loudly not to have followed you. Somebody's got a blanket. Somebody's saying shh.
+? | Stay a little longer with the sea.
+	* You stay until it's a star. Then you get up, brush off the sand, and go to where the noise is.
+? | "I can hear you, you know."
+	* A silence. Then Bianca's voice, dignified: "We're turtles."
+! fade out 1.5
+* You came with nothing you'd miss. You're leaving with a phone full of numbers, a sunburned nose, and somebody you hadn't seen for years, and had missed the most: you.
+~ if flag saved
+	* The boat's at ten. The bay will still be here. You've seen to that yourself. There's always next summer.
+! ending alone
+
+== end_keeper
+! scene circle all 21
+! lanterns
+! music ending
+* Before anyone can strike the match, Naomi raises her hand. "Listen."
+* Oars. Slow ones. At the edge of the light there's a small boat, with a lantern in the bow, and it stops where the water's still deep.
+! view 0 1.5 130 34
+lucia (warm, amused, across the water): Don't get up. I've only come to see whether it worked.
+! on isadora 34
+isadora (a whisper that breaks): ...Lucia?
+! view 0 1.5 130 30
+lucia (dry, tender): You've stopped wearing my ring, child. Good. It took me sixty years. You were always quicker.
+! on bianca 38
+bianca (hushed, then not): You're the GREEN INK?! I've been accusing the PARROT!
+! view 0 1.5 130 28
+lucia (laughing, then very gentle): And you, with his eyes. You went up the stairs. Was it dark?
+? heart | "No. Somebody had left a light on."
+	lucia (a long breath, tears in the smile): ...He would. Oh, he would. Thank you, tesoro. I can stop wondering.
+? wit | "A hundred and four steps, Lucia. You could have mentioned it."
+	lucia (delighted laugh): I'm eighty-nine! What's your excuse!
+? fire | "It isn't now."
+	lucia (low, pleased): There. That's a keeper talking.
+* She doesn't come ashore. She says she never could stand a long goodbye. She asks for one thing only, and all seven of you go up and do it together.
+! scene light_look none 22
+* The great lamp turns. Twice, slowly. It's exactly ten.
+! scene rim all 22
+! fireworks 8
+* Out on the bay a small light goes off, and on, and off, and on. And moves on, quite unhurried, to where the stars come down to the water.
+! on marisol 40
+marisol (whispering, wet-cheeked): Who keeps it now? The light?
+* They're all looking at you. Six women who'd once said not yet. You find you already have the matches in your hand.
+? | "I do."
+	naomi (velvety, soft): Yes. That's what the picture was missing.
+? | "We do."
+	freya (certain): Seven. It's a good number. It's a prime.
+! fade out 1.8
+* The house with the red door has eight rooms, and the eighth belongs to whoever arrives with a card in their pocket and no idea why. You write the cards yourself now. You use green ink.
+* And whether one of the six stays longest in the lamp room in the evenings, and which one, and what's said up there: that's nobody's business. The light turns twice. That's all anybody sees.
+! ending keeper

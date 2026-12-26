@@ -1,0 +1,68 @@
+sofa 1d09094be7fc4e809841992d8801f217 0.07 2.4  # Sofa 3 - 3DX | Snowism | white 3-seat, wood side panels; CC Attribution
+armchair 6b457224b3e0485eb91f374c2fbb4532 1 0.9  # Fauteuil moderne design - Modern armchair | Denague | light grey cushions, wood frame; CC Attribution
+coffeetable f440fa9d5c074f3aa6af5902c71d109d 1 1.1  # Giotto-C Coffee Table | Digital_MHC | round wood/marble, vases on top; CC Attribution
+bed b8c16d4b69f64335b46379b119b102b4 0.25 2.2  # Bed | rickmaolly | modern upholstered headboard, grey linen; CC Attribution
+nightstand 65bf302726be4dbdb31fc9394cd83746 1 0.65  # Modern Nightstand | Blaž Mraz | oak/white drawer; CC Attribution
+diningtable f69be2ddeac645faaf49977ef569a606 1 2.0  # Mid Century Teak Dining Table | calebkung | oval teak; CC Attribution
+diningchair afc4b601ed2d434982959be87526909f 1 0.8  # Mid-Century Modern Chair | rcaicedo | walnut, dark seat; CC Attribution
+kitchen 6ad39b0f52ad439ea12cbfdc1a1dd37f 1 3.6  # Kitchen cabinet 1 | ms_Butor | L-shaped light wood cabinets, oven, hob; CC Attribution
+fridge 366f7dfa18744ccf8cee119f26446022 1 1.8  # Modern Fridge | dylanheyes | steel side-by-side; CC Attribution
+barstool 92d1658dde9a41ec93880fea5d77105e 1 0.75  # Japandi Bar Stool | Sketch Studio Mex | light wood; CC Attribution
+pendant 4b3ae3b8744d429a8a4aa1b5b5cb4f7c 1 1.4  # Pendente Mantra 30500 | Homak | linear wooden tube, thin cables; CC Attribution
+floorlamp 31bb553be8ea452d8251cb7d5caa1929 1 1.9  # Floor lamp | JanStano | arc lamp; CC Attribution
+tablelamp 58df7e59e14b4cd29bd9403c6424d4b4 0.58 0.9  # Table Lamp | gorzi | TWO lamps (white and black) side by side; CC Attribution
+piano e8ab5d21696b4926a38439f7bcf72d8d 0.28 2.0  # Grand piano | Chenchanchong | black grand with bench; CC Attribution
+bookshelf e271b784fb9449b78771e21518368ba0 1 1.3  # Bookshelf | FractalSpace | wooden shelf full of books; CC Attribution
+rug 1a5021f8623c4ddeb5eabf7eccb77bc2 1 3.0  # petate, carpet, straw carpet, Straw Rug | tlaloc | woven jute, flat; CC Attribution
+vase 0f58352d377840cdbeef0bd71b24aff6 0.2 0.8  # flowers with the vase | Musaev H.N. | black vase, pink blossom branches; CC Attribution
+plant_monstera cb9396f16eef466cad54761c99f64d50 1 1.1  # Monstera B02 | MozzarellaARC | monstera in stone pot; CC Attribution
+plant_palm 472c3e97f5fc4018a46096d636c89fcc 0.12 1.6  # Areca palm in woven planter - Free 3D Model | Horrd | parlour palm in wicker pot; CC Attribution
+painting f9ef9a2e47984de7861d01735dcb5801 1 2.4  # Abstract Modern Australian Art - 3 Paintings | 3DWALKABOUT | SET of 3 framed abstracts in a row; CC Attribution
+tv f90d4fb91dd34b6791e8d66d00f96591 1 1.45  # Flat Screen Television | HippoStance | flat screen on feet; CC Attribution
+bathtub 1d705b15aa7d4ef8a49eca043691ab29 0.52 1.8  # Freestanding Oval Bathtub - Free CC0 3D Model | Horrd | freestanding on wood blocks; CC Attribution
+sink 6e20541ed8f543b28d2e71aef79b7b5e 1 1.9  # Sink and vanity | Timothy Ahene | wood vanity with mirror and wall cabinet; CC Attribution
+mirror 7d79cb25822645fd95b76ad773a07e45 1 1.7  # Landshapes™ mirror by Daniel Arsham | eltayerkebulan | wavy chrome frame; CC Attribution
+recordplayer 8f443b19960d49f5a1f92fda0551d395 1 0.4  # Record Player | Connor Wassall | teal suitcase turntable; CC Attribution
+candles 56a68205dae649a388c6e3ba04145a9e 1 0.4  # Candles Asset Pack | Em Marshall | six lit pillar candles; CC Attribution
+lounger 0f1e65af8c914b4ab61a6293bc841522 1 2.0  # pool lounge chair with throw-garden | House Doctor | wood lounger, white cushion, towel; CC Attribution
+parasol 35677b15e0d1432295560c05b98af248 0.12 2.8  # Market Umbrella - Free CC0 3D Model | Horrd | cream patio umbrella on base; CC Attribution
+outdoorsofa e8ffe7c914b24d3488cd1636902d72dd 1 1.4  # Outdoor Couch Scan MEDPOLY | sixonetwo | wicker loveseat, blue cushions (scan); CC Attribution
+hammock c5fd4cef873f44f5a31db1fc6a04c572 1 3.2  # Hammock (low poly) | AndreyUEDev | hammock on wooden stand; CC Attribution
+cocktails c466971661f04251b159319b7dcc50a5 1 0.8  # Bar Glasses | Saandy | SET of ~10 clear glasses incl. beer mug, shot; CC Attribution
+shaker 2fbe8ebf76284db0b3c0ffd47e33d597 1 0.25  # Cocktail shaker | Turtle_Flipper | steel cobbler shaker; CC Attribution
+fruitbowl d89f6311cb0c4c37b0bf9cdd1e5abcb3 0.52 0.45  # Fruit bowl collection | vertexgrocer | tray of fruit with pineapple; CC Attribution
+camera 19d8c0bf6c814424a6a0dd54d726e475 1 0.3  # PENTAX K-1 DSLR | tuma_youzyo/T_Y | DSLR, screen flipped out; CC Attribution
+telescope 7220b6283360440fbbf8ccff08e25a7f 1 1.6  # Telescope | Francesco Coldesina | brass/black refractor, wood tripod; CC Attribution
+surfboard 91185ba35ece4a3792bbda7a205c830a 1 2.1  # Surfboard / Tabla de surf | jose908abt | wooden-look board, stands upright; CC Attribution
+yogamat 54e5540a1e1e4df79fd5c6163199ac3c 1 0.75  # Yoga carpet | Kroko.blend | THREE rolled mats; CC Attribution
+guitar a1ad2734fdf14d0b90e90aea8a6c1dad 1 1.05  # Old Acoustic Guitar | Raphael Escamilla | acoustic, upright; CC Attribution
+firepit efd0ac8c5cca46bfaae91b3851b9c75f 1 0.9  # Campfire Wood Survival Warm and Light | digrafstudio | log campfire with ash, add flames; CC Attribution
+lantern b038a211c6ce4fb7ba7688d4d0077ee1 1 0.45  # Yellow Lantern (Sky Lantern) | Just Vy | cube paper sky lantern with flame; CC Attribution
+lanternfloor e9f56aaea13546ad8b889d5ccc47edd8 1 0.5  # Lowpoly moroccan lantern | n-malmberg | pierced brass moroccan lantern; CC Attribution
+tikibar b13d13310ce6436a8e2a27bd81e44797 1 4.0  # TIKI BAR | shirlanne | thatched bar with stools; CC Attribution
+speedboat 0dd451f295d049cea20c17d3ffa87ee3 1 24.0  # Yacht | Sergei | it is a large motor yacht, moor offshore; CC Attribution
+jetski 5091bd9321cc420cabad353e98178c69 1 3.0  # Jet Ski (RWB) | KnightOwl | red/white/blue generic jetski; CC Attribution
+kayak cda3354816af4a0aa1ca5cfee6c5dcd7 0.50 3.2  # Kayak with Paddle | nayangway | orange kayak plus paddle; CC Attribution
+volleyballnet 8e091ebdaa074c8c878bed3e074e8250 1 9.5  # Volleyball net (no texture) | damien59492 | white net and posts; CC Attribution
+towel d33491d3eaf845a78028afa842bf9970 1 1.4  # Towel | andree | group of rolled white towels; CC Attribution
+picnic 92dd13b5d8154d779713bdfcf4497b96 1 0.5  # Wicker Basket (lowpoly) | manic_panic | open wicker picnic case; CC Attribution
+laptop 7d870e900889481395b4a575b9fa8c3e 1 0.33  # Laptop | Aullwen | silver, blank white screen; CC Attribution
+phone 03c75adf5d9a426a9435d20cc76090be 1 0.16  # Smartphone | Rafael Benites de Souza | smartphone; CC Attribution
+microscope 9562226299a045bab13c3d66f8593208 1 0.4  # Microscope | Eugen Vahrushin | white lab microscope; CC Attribution
+aquarium e954de85f1f64c7eb5657c8f644fc066 1 1.2  # Aquarium | lennartburgold | planted tank, stylised-light; CC Attribution
+easel 449501e5ac704151b2f913649617dc7c 1 2.6  # Easel - Мольберт - Easel with painting | Every 3D | THREE easels in a row (painting, bare, blank); CC Attribution
+books d0b76eada5bd495abcdfb2b20e6f7ee6 1 0.45  # Books and magazines | Naira | magazines and art books; CC Attribution
+wineglass ad6a40bbcf50435bbd41411ece4b9dbe 1 0.22  # Red Wine Glass | Rylae Shylna | glass with red wine; CC Attribution
+champagne ffd463104f7f4df79385b2374d8c83a9 1 0.45  # New Year Champagne Bucket - Free CC0 Game Asset | Stuffin3D.com | bottle in steel ice bucket; CC0 Public Domain
+letter b2be990d9e93441d939631c49738f591 1 0.35  # Stamp Envelope | kelvladmail | wax-sealed envelope plus brass seal stamp; CC Attribution
+chest 51a109923dcc4849aa1b5b02c87ce26a 1 0.6  # Medieval Wooden Chest | Dasamura | banded wooden chest; CC Attribution
+daybed 88da32393ae74474921614852384e287 1 2.3  # Cabana Bed | local.yany | bamboo canopy daybed, fringed roof; CC Attribution
+torch 8f9ceeff9f264a2688e7280e0d379c3f 1 1.7  # Outdoor Torch | Duznot | bamboo tiki torch; CC Attribution
+rose 0349673733e84e928ecde063111485e4 1 0.5  # A1f47c0e9cfe_a_bouquet_of_12_red_roses | lucyvm | tied red rose bouquet; CC Attribution
+chocolates 9e47c2674361400cb39bdc9df4cb2489 1 0.3  # Chocolate+Box | eyes360vr | open pink heart box; CC Attribution
+necklace 8bb2ebea4fbd4a3a9b21cba9f5d5fdc8 1 0.25  # Gold necklace / chain | Mckai | gold chain with pendant; CC Attribution
+perfume 7fb074117e104c5280e7360bce962267 1 0.14  # Perfume Bottle | Michaela Blanchfield | pink eau de parfum bottle; CC Attribution
+scooter 5431bb42de5743088c849ba080e7ac33 0.31 1.8  # vespa_HP | fox_amelie | red vintage Vespa; CC Attribution
+sunglasses 00d1cb5aa82745228a3b764c97f867de 1 0.15  # Aviator sunglasses | Kimppo | gold aviators; CC Attribution
+hat 70f9460d373a4c759c125559d4bdbea2 0.20 0.4  # LUFFY'S STRAW HAT -- ONE PIECE | WAKEN00 | straw hat, red band; CC Attribution
+barbottles 7a498a1618774072b3d39fbc51285a56 1 0.54  # Glass bottles | ToxaGrom | four antique rum bottles + corks, no brand names; CC Attribution

@@ -1,0 +1,300 @@
+# Marisol Reyes, 27, Colombian surf teacher. Bright, laughing, physical, honest. Under it: she walked out on a wedding.
+
+== marisol_1 | who=marisol | where=At her surf shack or in the water | when=any time
+marisol (laughing, out of breath): Hey! Careful, you're dripping city all over my beach.
+marisol (teasing, looking you up and down): Shoes. On sand. Ay, mi amor, who hurt you?
+? fire | "Nobody. I saved that for you."
+	marisol (surprised, delighted laugh): Oh! It has teeth! Okay. Okay, I like it.
+	! aff marisol 5
+? wit | "They're emergency shoes. In case of paperwork."
+	marisol (bursting into laughter): Paperwork! No no no, on this island we have two kinds of paper. Napkins, and love letters.
+	! aff marisol 5
+? heart | "I only landed an hour ago. I don't know the rules yet."
+	marisol (warm, softening): There's just one rule. You take them off, and then you breathe out. Go on, I'll wait.
+	! aff marisol 3
+* You take off your shoes. The sand is warm all the way down.
+marisol (pleased, low): There. See? Now you have feet.
+marisol (cheerful): I'm Marisol. Twenty-seven, from Cartagena. I teach surfing until the sun gets tired, and salsa until everybody else does.
+? | "And when do you sleep?"
+	marisol (flirty, amused): Why, are you offering to tuck me in?
+	! aff marisol 2
+? | "Which one are you better at?"
+	marisol (flirty, confident): Surfing, I'm good. Salsa... salsa, I'm dangerous.
+	! aff marisol 2
+marisol (curious, quieter): So you got one of those letters too. No signature, just, come to the island. Weird, no?
+marisol (playful): I thought it was a kidnapping. Then I saw the pool.
+marisol (warm, teasing): Come find me tomorrow in the water. I want to see what you do when something bigger than you says hello.
+
+== marisol_wait
+marisol (cheerful): You again! Give me a little while, corazón, I have salt in places I can't discuss.
+
+== marisol_2 | who=marisol | at=surf_sea | hours=8-14 | where=On the sand by the surf shack | when=8:00 to 14:00 | sms=Waves are small and friendly today. Unlike me. Come, I'll teach you to fall properly 🌊
+! music flirt
+marisol (excited, calling out): You came! Good. Today I teach you the most important thing in surfing.
+? wit | "Looking good while drowning?"
+	marisol (laughing): That's lesson two!
+	! aff marisol 5
+? fire | "How to keep my eyes on the wave and not on you?"
+	marisol (flirty, a slow smile in her voice): Oh, nobody has ever passed that lesson.
+	! aff marisol 5
+? heart | "How not to be afraid of it?"
+	marisol (gentle, sincere): Ah. No. You stay afraid. You just stop letting it drive.
+	! aff marisol 4
+marisol (instructing, playful): Lie down on the board. Here, on the sand. Yes, in front of everybody. Dignity is for people with offices.
+* You lie down. She kneels beside you, and a cool, wet hand settles flat between your shoulder blades.
+marisol (quiet, focused): You're holding your breath.
+? fire | "You're touching me. It seemed polite to notice."
+	marisol (low, caught out, amused): Mmm. Then notice and breathe. I believe in you.
+	! aff marisol 5
+	! charm fire 1
+? heart | "I do that. I didn't know it showed."
+	marisol (soft, honest): It shows. I did it for three years. Nobody told me either.
+	! aff marisol 6
+? wit | "I'm saving it for the drowning lesson."
+	marisol (giggling): Stop! I'm being professional!
+	! aff marisol 4
+marisol (energetic): Okay. When I say up, you go up, one move, like somebody just insulted your mother. Ready? Up!
+* You make it. For one second. Then the board, the beach and your elbow disagree, and she catches you by both arms, laughing.
+marisol (laughing, very close, then slowly quieter): I've got you. I've got... you.
+* Neither of you steps back right away. A drop of sea water runs from her hair down her neck.
+? fire | Keep looking at her.
+	marisol (breathless, low): Careful. I bite, and then I dance.
+	! aff marisol 6
+? heart | "Thank you. For catching me."
+	marisol (soft, surprised): People usually say sorry. Not thank you. I like thank you.
+	! aff marisol 6
+? | Step back and give her room.
+	marisol (warm, amused): A gentle one. Hm. That's rare, you know. Dangerous, and rare.
+	! aff marisol 4
+marisol (bright again, slightly flustered): Same time never! I mean, any time. Go, go, before I make you do push-ups.
+! phone marisol You have a great fall. 10/10. Would catch again 💛
+
+== marisol_3 | who=marisol | at=dance | hours=19-26 | where=On the dance floor of the Tipsy Parrot | when=after 19:00 | sms=Tonight the Tipsy Parrot has a floor, a speaker and me. You bring the hips.
+! wear marisol eve
+! music dance
+marisol (flirty, purring): Look at you, all dressed up in your nervous face.
+marisol (playful): Bianca lent me the speaker. I told her I need to practise. I did not tell her what.
+? fire | "Then stop talking and practise on me."
+	marisol (low, thrilled): Ay. Dios mío. Give me your hand.
+	! aff marisol 6
+? wit | "I should warn you, I dance like a folding chair."
+	marisol (laughing, warm): Good news, corazón, I've opened a lot of folding chairs.
+	! aff marisol 5
+? heart | "I'd like to learn it properly. From you."
+	marisol (touched, soft): Properly. Okay. Then we start with the listening, not the feet.
+	! aff marisol 5
+* She takes your hand and puts it on her back, just above the red of the dress. Her other palm finds yours.
+marisol (close, quiet, sensual): Don't look down. The feet are gossip. Look at me.
+! look marisol 9
+~ if look 0.6
+	marisol (barely a whisper, moved): You... you don't look away. People always look away.
+	! aff marisol 6
+~ else
+	marisol (tender, teasing): You looked at the floor. It's a nice floor. I'm nicer.
+	! aff marisol 2
+marisol (counting softly, smiling): One, two, three... and wait. That's the secret. Everybody rushes the wait.
+! mini dance marisol 1
+~ if mini 0.6
+	marisol (breathless, laughing, thrilled): Where have you been hiding those hips? Under paperwork?!
+	! aff marisol 6
+~ else
+	marisol (breathless, laughing hard): You stepped on me four times! I counted! I have never been stepped on so sincerely.
+	! aff marisol 3
+! act marisol clapping
+* The song ends. You have both forgotten to let go.
+marisol (quiet, uncertain for once): This is the part where I usually make a joke.
+? heart | "You don't have to, with me."
+	marisol (soft, a little shaken): No? ...No. Okay.
+	! aff marisol 6
+? gold fire 6 | Lead her into one last turn, and stop it a breath from her mouth.
+	marisol (gasping, delighted, whispering): Who taught you that?! ...No. Don't tell me. Do it again.
+	! aff marisol 12
+? fire | "Or you could stay exactly this close and not say anything."
+	marisol (whispering, warm): Dangerous. I told you one of us was.
+	! aff marisol 6
+? wit | "I'll do it. A folding chair walks into a bar..."
+	marisol (laughing, leaning her forehead on your shoulder): You idiot. You sweet idiot.
+	! aff marisol 5
+! memory marisol_dance The wait, by Marisol
+marisol (tender, half teasing): Go home. If you stay for one more song I'm going to be in trouble.
+
+== marisol_4 | who=marisol | at=terrace_fire | hours=21-26 | where=By the fire bowl on the villa terrace | when=after 21:00 | sms=Can't sleep. The fire on the terrace is on. No dancing. Just come.
+! wear marisol eve
+! music sad
+marisol (quiet, without a smile): Hi. Sit with me? I'm no fun tonight.
+? heart | "You don't have to be fun."
+	marisol (soft, relieved): You'd be surprised how few people sign that contract.
+	! aff marisol 5
+? | Sit down next to her and say nothing.
+	marisol (after a silence, grateful): Thank you. That was the right one.
+	! aff marisol 6
+? wit | "Good. I'm exhausted from last time."
+	marisol (small tired laugh): Ha. Okay. One point.
+	! aff marisol 3
+marisol (hesitant, honest): Three years ago today, I was in a white dress. Two hundred guests. My mother cried before anything even happened.
+marisol (quietly, painful): And he said, now you'll finally calm down. He said it so nicely. Now you'll finally calm down.
+marisol (breaking a little, almost laughing): So I went to the bathroom, and out of the window, and I took a bus to the sea. In the dress.
+? heart | "You didn't run away. You went home."
+	marisol (moved, tears in her voice): ...Nobody ever said it in that order.
+	! aff marisol 8
+	! charm heart 1
+? fire | "I'd have driven the bus."
+	marisol (laughing through tears): You would! You'd have been a terrible driver! ...Thank you.
+	! aff marisol 6
+? wit | "What did the bus driver say?"
+	marisol (laughing, wiping her eyes): He said, señora, is it one way? And I said, señor, look at me.
+	! aff marisol 6
+marisol (quiet, afraid): The thing is, since then I make everybody laugh, and then I leave first. I'm very good at it. Ask anyone. Well, you can't. I left.
+? heart | "And me?"
+	marisol (whispering, vulnerable): You're a problem. I looked for the window, and I didn't want it.
+	! aff marisol 6
+? gold heart 12 | "Then I'll sit by the window. In case you want company on the way out."
+	marisol (a sob and a laugh at once): You'd come out of the window with me? ...That's it. That's the vow. That was the only one I ever wanted.
+	! aff marisol 14
+? fire | "Try leaving. I'll learn to surf fast enough."
+	marisol (soft laugh, tender): You can't even stand on the sand.
+	! aff marisol 5
+* She leans her head on your shoulder. The fire settles. She smells of smoke and salt.
+marisol (sleepy, tender): Don't tell the others I'm not fun.
+
+== marisol_5 | who=marisol | at=beach_l | hours=17-26 | where=On the beach at sunset | when=from 17:00 | sms=Last lesson. Sunset, on the beach. Bring nothing. Wear whatever you want to get wet.
+! scene beach_l marisol 18.6
+! wear marisol eve
+! music date
+marisol (breathless, happy): You came. I've been practising a sentence for one hour and now it's gone.
+? wit | "Was it in Spanish? Maybe it swam home."
+	marisol (laughing, nervous): It was in Spanish. It was very beautiful. You would have died.
+	! aff marisol 4
+? heart | "Take your time. I'm not going anywhere."
+	marisol (soft): That. That was the sentence. That was supposed to be mine.
+	! aff marisol 6
+? fire | "Then don't use words."
+	marisol (low, burning): Oh, you've learned to surf after all.
+	! aff marisol 5
+marisol (sincere, tender): I leave first. You know that. Every time, before the song ends.
+marisol (whispering, close): I want to hear how one ends.
+! near marisol 0.8
+? | Kiss her.
+	marisol (whispering, smiling): One, two, three... and wait...
+	! kiss marisol kiss_marisol
+	marisol (dazed, laughing softly): Madre mía. The wait was worth it.
+	marisol (happy, tender): You taste like the sea. I've been trying to say that nicely, but that's it. That's the whole poem.
+	! aff marisol 10
+? | "Dance with me instead. Slowly. We have time."
+	marisol (very soft, overwhelmed): You're... giving me the wait back.
+	* You dance with no music, ankle deep in the sea, until the stars come out. At the end she kisses the corner of your mouth, and stays there, smiling.
+	marisol (whispering, in love): Next time you go first. I'll catch you.
+	! aff marisol 10
+
+== marisol_hello_1
+marisol (cheerful): There you are! The sea asked about you. I said you were shy.
+== marisol_hello_2
+marisol (flirty): Mmm, look what the tide brought me.
+== marisol_hello_3
+marisol (playful, warm): Hola, trouble. Did you miss me, or is that just the sun on your face?
+
+== marisol_chat_1
+marisol (enthusiastic): Do you know what I miss from Cartagena? The noise. Here at night it's so quiet I can hear my own opinions.
+? wit | "And? Are they any good?"
+	marisol (laughing): Terrible! They want a dog and a boat!
+	! aff marisol 3
+? heart | "What would you be hearing at home right now?"
+	marisol (nostalgic, warm): My grandmother shouting at a football match. She doesn't even like football. She likes shouting.
+	! aff marisol 3
+== marisol_chat_2
+marisol (confiding, amused): I once taught a bank director to surf. He stood up for one second, cried, and quit his job. His wife sends me Christmas cards. I don't know if they're friendly.
+? fire | "What would I quit, if I stood up?"
+	marisol (flirty, low): Pretending you came here for the pool.
+	! aff marisol 4
+? wit | "You're a menace to the economy."
+	marisol (proud): Thank you. It's on my business card.
+	! aff marisol 3
+== marisol_chat_3
+marisol (thoughtful): People think salsa is about sex. It isn't. It's about being asked a question with a hand, and answering it with your whole body.
+? fire | "So what's your hand asking now?"
+	marisol (delighted, teasing): Whether you ate lunch. ...Fine. Something else as well.
+	! aff marisol 4
+? heart | "And if the answer is no?"
+	marisol (sincere, warm): Then you let go, smile, and buy them a drink. A no is also a dance step. You'd be amazed who never learned it.
+	! aff marisol 4
+== marisol_chat_4
+marisol (grinning): Bianca bet me twenty that you'd fall for me by Friday. I bet on Wednesday.
+? wit | "What do I get if I hold out until Saturday?"
+	marisol (laughing): Lonely, corazón!
+	! aff marisol 4
+? fire | "Ask for your money tonight."
+	marisol (speechless, then giggling): ...I'm going to go and stand in the sea for a minute.
+	! aff marisol 4
+
+== marisol_flirt_1
+? fire | "I had a dream about you. We never got to the surfing part."
+	marisol (gasping, laughing): In broad daylight! With fish listening! ...Go on, was I good?
+	! aff marisol 6
+? wit | "Is that sunburn, or are you happy to see me?"
+	marisol (laughing, caught): It's a very professional tan, thank you, and shut up.
+	! aff marisol 5
+? heart | "You make people feel braver just by standing next to them."
+	marisol (soft, off guard): Oh. ...You can't just say things like that before lunch.
+	! aff marisol 3
+== marisol_flirt_2
+? fire | "Teach me something that isn't on the timetable."
+	marisol (low, playful): Lesson one. Come closer. Lesson two. That's close enough... for now.
+	! aff marisol 6
+? wit | "I think I've got something in my eye. Oh. It's you."
+	marisol (groaning, laughing): No! No! That was so bad I felt it in my knees!
+	! aff marisol 5
+? heart | "I look for you first, wherever I walk in."
+	marisol (quietly pleased): ...I know. I look for you looking.
+	! aff marisol 4
+== marisol_flirt_3
+? fire | "One dance. No floor, no music, right here."
+	marisol (breathy, delighted): Then who's going to stop us when it's over?
+	! aff marisol 6
+? wit | "On a scale from one to ten, you're a hurricane warning."
+	marisol (cackling): Put that on my tombstone!
+	! aff marisol 5
+? heart | "Do you ever get tired of being the sunny one?"
+	marisol (quiet, honest): ...Sometimes. Don't tell. It's nice that you asked.
+	! aff marisol 5
+
+== marisol_gift_love
+marisol (shrieking with joy): For me?! How did you know? Did you ask? You asked! No, don't tell me, let me think you're magic.
+== marisol_gift_like
+marisol (warm, happy): Aw, look at you, bringing me things like a very handsome cat.
+== marisol_gift_meh
+marisol (kind, laughing): It's... so... it's an object! Thank you! I will put it... somewhere.
+== marisol_won
+marisol (breathless, thrilled): Again! No, wait, water. Then again!
+== marisol_lost
+marisol (laughing, affectionate): My toes forgive you. They're signing the papers now.
+== marisol_bye_1
+marisol (flirty): Go on, walk away slowly. I like to check my work.
+== marisol_bye_2
+marisol (bright): Chao, corazón! Don't do anything fun without me.
+== marisol_bark_1
+marisol (humming, then calling): Hey, city! You're walking like a person with a schedule!
+== marisol_bark_2
+marisol (singing softly to herself, happy): La, la la... oh! Were you listening? You were listening.
+== marisol_bark_3
+marisol (cheerful): Drink some water, corazón. And then come back here.
+
+== q_shells_ask | who=marisol | ask=What are you looking for in the sand? | needs=heart marisol 1
+marisol (secretive, excited): Shells. Eight good ones. I'm making a necklace for Lantern Night and I won't say who it's for.
+marisol (playful): You have two hands and nothing to do. You do the maths.
+! quest shells
+
+== q_shells_done | who=marisol | ask=I found your eight shells | after=q_shells_ask | needs=count shell 8
+! take shell
+! take shell
+! take shell
+! take shell
+! take shell
+! take shell
+! take shell
+! take shell
+marisol (overjoyed): Eight! You counted! Look, this one has a little ear inside, listen.
+marisol (shy for once): Okay, turn around. ...I said I wouldn't say who it's for. So I'm not saying anything. I'm just tying it.
+* Her fingers are warm at the back of your neck, and take a little longer than the knot needs.
+marisol (soft, pleased): There. Now everybody can see you belong to the beach.
+! quest shells done
+! aff marisol 10

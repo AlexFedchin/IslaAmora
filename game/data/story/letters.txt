@@ -1,0 +1,59 @@
+# Lucia, 1961. Read by Lucia herself, 89 now, amused and tender.
+
+== letter_1
+* A sheet folded so often it's soft as cloth. Green ink. "14 March 1961."
+lucia (warm, wry, an old woman smiling at her young self): To the man in the lighthouse. They tell me in the village that you don't speak. Good. I speak enough for two. I'm the woman building the house with the red door.
+lucia (playful): You've been watching me carry stones for eleven days. Either come and carry one, or have the decency to look the other way when I swear. Lucia.
+* On the back, in pencil, in another hand: one word. "Which stone?"
+
+== letter_2
+* It's wedged behind the old bench by the lighthouse. "2 April 1961."
+lucia (amused, tender): You carried forty stones and said nine words. I counted. On Sunday I asked you why you keep a light for ships that never say thank you.
+lucia (softly): And you said, they say it by arriving. ...I didn't sleep all night, you terrible man. Who talks like that? Who talks like that, and then goes home?
+* Underneath: "Tonight I'll turn it twice, slowly, at ten. That's me saying good night. Tomás."
+
+== letter_3
+* In a bottle, under the rowboat in the cove, like something out of a film. "19 May 1961."
+lucia (low, delighted, remembering): Somebody has left a bottle of wine, two glasses and a blanket in the cove. I wonder who. I also wonder who taught you to kiss like that, and I'd like to send them flowers.
+lucia (wicked, laughing): The village says a decent woman would be home by nine. I was home by nine. They didn't ask which nine.
+* A dried flower falls out. It still has a little of its red.
+
+== letter_4
+* Under the floor of the gazebo, in a tobacco tin. "30 June 1961."
+lucia (glowing): You built me a roof with no walls, because I told you I hate walls. And then you asked me to dance, and you can't dance, my love. You dance like a wardrobe. I have never been so happy in my life.
+lucia (darker): The men from the harbour came again about the bay. They want to buy it, all of it, for a hotel. I said over my dead body. You said nothing. You had your thinking face on. I know that face.
+
+== letter_5
+* In a crack behind the waterfall, wrapped in oilcloth. "11 August 1961."
+lucia (quiet, ashamed, honest): I was unkind yesterday. You held out a ring, and I said, not yet. I saw what it did to you, and I was too proud to say the rest. So here is the rest.
+lucia (tender, trembling): Not yet, because I'm frightened. Not yet, because nobody has ever stayed. Not yet doesn't mean no. It's the longest yes I have. Keep the ring warm for me.
+
+== letter_6
+* Nailed under the last board of the dock. The ink has run. "3 November 1961."
+lucia (steady at first): They'll tell you there was a storm, and a boat with six men in it who couldn't find the bay. And that the light was burning, and still they couldn't find it, so the keeper rowed out with a lantern, and brought them in behind him.
+lucia (voice giving way): Six men came up this dock. They carried the lantern. ...They'd put it out. I said, light it. I said, for God's sake, somebody light it.
+* The rest of the page is empty.
+
+== letter_7
+* Under a stone on the cliff, where you'd see everything, if you could bear to. "No date."
+lucia (old, calm, very near): He'd bought it, you know. The bay. With everything he had, and he never told me, he just had that face on. The harbour master let it slip years later. The paper is still up there, he said. Under the light. He wanted to give it to you with the ring.
+lucia (a small laugh, a sigh): I've never been up to look. Sixty-odd years I've put flowers on that step, and I couldn't climb the stairs. I thought, what if it's dark up there.
+lucia (warm, clear): So I'm leaving it for somebody braver. Go and look, tesoro. Take someone's hand if you're lucky. And turn it twice, slowly, at ten.
+
+== letters_all
+! fade out 1.4
+* You know now where to go. A door that hasn't been locked since 1961, and then the stairs, in the dark, all hundred and four of them.
+! scene light_top
+! music sad
+* Under the lamp there's a loose board, and under the board a tin box. In it: a deed, 1961, for the whole of the bay, beach to beach. "For Lucia. So nobody can ever build a wall in front of you. T."
+* And a ring box, empty. She'd found that much, then. Somebody had given her the ring.
+* And on top of it all, on paper that's still white, in green ink that's hardly dry:
+lucia (delighted, wry, very much alive): Took you long enough.
+lucia (tender): He had a brother, my Tomás. The brother had a daughter, and the daughter had you. You've got his eyes. I saw it in a photograph and I thought, there's one more who keeps a light on for people who never say thank you.
+lucia (matter-of-fact, warm): I chose the others the same way. Six women who all said "not yet". I'm eighty-nine. I've no more time for subtlety. Be brave, and be quick about it, and let nobody build a hotel. L.
+* You turn the great lamp by hand. Twice, slowly. Down in the village, in a window by the church, somebody with a hand mirror answers: off, and on, and off, and on.
+! flag saved
+! money 100
+! charm heart 3
+! memory letters_light Twice, slowly, at ten
+! phone isadora Who is up at the lighthouse? It turned. Twice. It hasn't turned since I was a child.

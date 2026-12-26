@@ -1,0 +1,277 @@
+# Naomi Baptiste, 30, photographer from Martinique. Velvet, unhurried, sees everything. Under it: she hides behind the camera since a famous picture of her as a muse was sold without her.
+
+== naomi_1 | who=naomi | where=By the lighthouse in the east | when=daytime
+naomi (velvety, unhurried): Don't move. The light has just decided to like you.
+* A shutter clicks. She lowers the camera and looks at you as if you were still inside it.
+? heart | "What did you see?"
+	naomi (soft, intrigued): Somebody who asks that, instead of, can I see it. Mm. Interesting.
+	! aff naomi 5
+? fire | "You could have bought me a drink first."
+	naomi (a low, warm laugh): I never pay in advance.
+	! aff naomi 5
+? wit | "Was my good side in? It's on holiday too."
+	naomi (amused, slow): I found it. It was hiding behind your ear.
+	! aff naomi 4
+naomi (velvety, warm): Naomi Baptiste. From Martinique, by way of Paris, by way of too many airports. Thirty, since April. I'm told it suits me.
+? | "It does."
+	naomi (pleased, low): You said that very quickly.
+	! aff naomi 4
+? | "What do you photograph?"
+	naomi (thoughtful): The second after. Everybody poses for the picture. Then they hear the click, they think it's over... and there they are.
+	! aff naomi 3
+? wit | "May I take one of you?"
+	naomi (gentle, a door closing): No. ...But you asked. Most people just lift their phone.
+	! aff naomi 3
+naomi (quietly, looking out to sea): The keeper's house is empty since sixty-one. But somebody still puts flowers on the step. Fresh ones. I've been trying to catch who.
+naomi (warm, teasing): You walk like you're still listening for your telephone. Come back when you walk like you've lost it.
+
+== naomi_wait
+naomi (velvety, absent): Shh. One moment. That cloud is about to say something.
+
+== naomi_2 | who=naomi | at=lighthouse | hours=8-19 | where=By the lighthouse | when=8:00 to 19:00 | sms=The wind is good today, and I have one frame left on this roll. Come up to the lighthouse. Wear your real face.
+! music flirt
+naomi (velvety, pleased): There it is. The real one. You left it on for me.
+? heart | "It feels less safe than the other."
+	naomi (tender): It is. That's why it's worth a frame.
+	! aff naomi 6
+? fire | "What else would you like me to leave on?"
+	naomi (slow laugh, low): Your curiosity. We'll discuss the rest in better light.
+	! aff naomi 6
+? wit | "I had to look for it. It was under the sunscreen."
+	naomi (amused): Factor fifty. Such caution.
+	! aff naomi 3
+naomi (quiet, instructing): Stand here. Now don't look at the camera. Look at something you want.
+? fire | Look at her.
+	naomi (breath held, very low): ...Oh. That's not... mm. You'll fog my lens.
+	! aff naomi 7
+	! charm fire 1
+? heart | Look at the sea.
+	naomi (softly): You want to stay. You don't know it yet. I have it on film now, so you can't argue.
+	! aff naomi 5
+? wit | Look at the sandwich in her bag.
+	naomi (surprised rich laugh): That's the most honest portrait of my career!
+	! aff naomi 5
+* Click. She comes over, turns your chin a little with one finger, considers it, and doesn't take the finger away at once.
+naomi (velvet, close): Do you know the difference between looking and staring?
+? heart | "Whether you'd mind being caught?"
+	naomi (struck, slow): Whether you'd mind being caught. ...I'm going to steal that. I'll credit you. In very small letters.
+	! aff naomi 7
+? fire | "About three more seconds."
+	naomi (counting under her breath, amused): One... two... You're right. There it goes.
+	! aff naomi 6
+? wit | "A restraining order."
+	naomi (laughing warmly): You've dated photographers.
+	! aff naomi 4
+naomi (soft): Last frame. I won't tell you what it's of.
+! phone naomi I developed the roll. Frame 36 is you, looking. I've put it where I can see it.
+
+== naomi_3 | who=naomi | at=cliff_sit | hours=17-26 | where=On the cliff in the east | when=after 17:00 | sms=Sunset from the cliff. I'm bringing mangoes and no camera. I have not gone anywhere without a camera for nine years. Be kind.
+! wear naomi eve
+! music date
+naomi (velvety, a little unsure): My hands don't know what to do. Look at them. They keep reaching for it.
+? fire | "Give them to me. I'll keep them busy."
+	naomi (a low, surprised breath): ...That was smooth. That was so smooth I almost didn't see you were nervous.
+	! aff naomi 6
+? heart | "What's it like, without it?"
+	naomi (honest, soft): Loud. Everything's so near. You're so near.
+	! aff naomi 6
+? wit | "Here. Hold a mango. Nobody has ever looked lost with a mango."
+	naomi (laughing): My grandmother would have married you on the spot.
+	! aff naomi 5
+* You eat with your hands. The juice runs down her wrist, and she catches it with her mouth, quite unhurried, and sees you see it.
+naomi (velvet, amused): You're staring.
+? fire | "You'd mind being caught?"
+	naomi (low, pleased, slowly): No. ...No, I find I wouldn't.
+	! aff naomi 7
+? heart | "I'm trying to remember it. I haven't got a camera either."
+	naomi (moved): Then you'll have to do it the old way. With the whole body.
+	! aff naomi 7
+? gold fire 8 | Take her wrist, and find out how the mango tastes from there.
+	naomi (breath stopping, velvet and shaken): ...Mon Dieu. Nobody's going to believe the colour of this sunset.
+	! aff naomi 13
+? wit | "At the mango. It's a very lucky mango."
+	naomi (rich laugh): It died happy.
+	! aff naomi 5
+naomi (quiet): When I was a girl my father said, if you want to know someone, watch the sun go down with them and see who talks.
+* So nobody talks. The sun touches the water, spreads, and goes.
+! look naomi 10
+~ if look 0.6
+	naomi (whispering): There. The second after. ...I've been hunting it for nine years, and it was looking back at me.
+	! aff naomi 8
+~ else
+	naomi (gentle, smiling): You blinked. So did I. It's all right, chéri, the sun does it again tomorrow.
+	! aff naomi 3
+! memory naomi_sunset No camera, two mangoes
+naomi (velvety, soft): Walk me back slowly. I want to be in this one a little longer.
+
+== naomi_4 | who=naomi | at=studio | hours=19-26 | where=In the studio upstairs in the villa | when=after 19:00 | sms=There's a picture I have never shown anybody here. Upstairs, in the studio. If you laugh I will understand, and I will never forgive you.
+! wear naomi eve
+! music sad
+naomi (controlled, low): Sit. I'm going to say it to the window, and you're going to let me.
+naomi (quiet, hard): I was twenty-one. I was in love with a man with a very famous eye. He took a picture of me asleep. Only my face. My mouth open, like a child.
+naomi (bitter, soft): I woke up on the side of a building. Fourteen metres high. In four cities. He called it, Mine.
+? heart | "He stole something from you."
+	naomi (a tremor): Yes. People said, but you're so beautiful in it. As if that was the question.
+	! aff naomi 8
+? fire | "Tell me which building. I'm good with ladders."
+	naomi (startled laugh, wet eyes): In Lyon. It's a bank now. ...You'd really go.
+	! aff naomi 6
+? | Let her talk to the window.
+	naomi (after a breath, grateful): You listen like good paper. Everything stays.
+	! aff naomi 7
+naomi (soft, admitting): So I went to the other side of the camera. It's safe there. You see everybody, and nobody can... And then I noticed there isn't one picture of me since. Nine years. As if I'd died.
+? heart | "I've seen you. I'd know you in the dark."
+	naomi (whispering, undone): Say it again and look at me this time. ...Yes. Like that.
+	! aff naomi 9
+	! charm heart 1
+? gold heart 12 | "Nine years. Then I'll start with today: your left hand shakes when you're brave."
+	naomi (a tear, a slow smile): That's a portrait. You've just taken my portrait. ...And I'm still here.
+	! aff naomi 14
+? wit | "So there's no evidence at all? You could be anyone. You could be Gunnar."
+	naomi (laughing, crying a little): Who is Gunnar?! ...No. Don't tell me. Thank you.
+	! aff naomi 6
+? fire | "The world has missed a great deal. I'm trying to catch up."
+	naomi (low, warm again): You're doing well. You're almost up to Tuesday.
+	! aff naomi 7
+* She turns a photograph over on the table and pushes it to you. It's you, by the lighthouse, looking at something you want.
+naomi (tender): I didn't take this. I asked, and you gave it. That's the entire difference. I wanted you to know I know it.
+
+== naomi_5 | who=naomi | at=lighthouse2 | hours=18-26 | where=By the lighthouse | when=after 18:00 | sms=Bring nothing. I'll bring the camera, one frame, and a decision.
+! scene lighthouse2 naomi 19
+! wear naomi eve
+! music date
+naomi (velvety, steady, scared): Here. Take it. No, properly. It won't bite. I might.
+* She puts the camera into your hands, closes your fingers around it, and steps back until the last light has all of her.
+naomi (breath trembling): One frame. My rules. You ask first.
+? heart | "Naomi. May I?"
+	naomi (long breath, a smile opening): ...Yes. Oh. That's all it ever needed to be. Yes.
+	! sound camera_shutter
+	! aff naomi 10
+? fire | "May I look at you first, for a while, without it?"
+	naomi (low, shaky): Mon Dieu. Yes. Take your time. Take all of it.
+	! sound camera_shutter
+	! aff naomi 9
+? wit | "May I? And do you want your good side or your honest one?"
+	naomi (laughing, tearful): They're the same side. You taught me that, you idiot.
+	! sound camera_shutter
+	! aff naomi 8
+! memory naomi_portrait Frame one, taken with permission
+naomi (soft, wondering): It clicked. And I'm still here.
+! near naomi 0.8
+naomi (velvet whisper): Put it down now. This next one isn't for the film.
+? | Put the camera down. Kiss her.
+	naomi (whispering): Slowly. I want to see everything.
+	! kiss naomi kiss_naomi
+	naomi (dazed, warm): Mm. ...The second after. I like the second after.
+	naomi (low, tender): And I like that there's another one after that.
+	! aff naomi 10
+? | "Then let me just look. The old way."
+	* You look. She lets you, all the way down to where nobody poses any more. Then she lays her forehead on your collarbone and laughs, quite silently, with relief.
+	naomi (whispering): Mine, he called it. You never even said the word. ...Ask me tomorrow. I think I'd say, yours.
+	! aff naomi 10
+
+== naomi_hello_1
+naomi (velvety): Mm. There you are. I heard the gulls change the subject.
+== naomi_hello_2
+naomi (warm, slow): Good. The day was missing a foreground.
+== naomi_hello_3
+naomi (low, amused): Bonjour, you. Turn a little to the left. No, no reason. I just enjoy it.
+
+== naomi_chat_1
+naomi (thoughtful): In Martinique, the old women say the sea keeps everything you tell it. So nobody confesses at the beach. They go inland. The mango trees know terrible things.
+? wit | "What do they know about you?"
+	naomi (laughing softly): One of them should be a priest by now.
+	! aff naomi 4
+? heart | "What would you tell the sea?"
+	naomi (quiet): ...That I'm not only passing through. I haven't told anyone that yet. I suppose I just did.
+	! aff naomi 5
+== naomi_chat_2
+naomi (velvety, observing): Freya hums when she thinks nobody's there. Bianca counts bottles when she's sad. Isadora touches that ring. You bite the inside of your cheek when you want to say something.
+? fire | "What do I do when I want to do something?"
+	naomi (slow, pleased): You go very still. Like now.
+	! aff naomi 5
+? heart | "And you? What do you do?"
+	naomi (caught, gentle): ...I tell you about everybody else.
+	! aff naomi 5
+== naomi_chat_3
+naomi (dreamy): There's a green flash, at the very last second of a sunset. I've seen it four times. Never on film. Every time I had the camera up, it hid.
+? heart | "Maybe it's shy."
+	naomi (smiling): Maybe. Or maybe it wants to be asked.
+	! aff naomi 4
+? wit | "Maybe it's got a better agent."
+	naomi (low laugh): Everybody has a better agent.
+	! aff naomi 3
+== naomi_chat_4
+naomi (amused): Bianca asked me to take a picture of her for a dating profile. She made nineteen faces. I used the one where she sneezed.
+? wit | "Did it work?"
+	naomi (deadpan velvet): Two proposals and a vet.
+	! aff naomi 4
+? heart | "That's the second after."
+	naomi (quietly delighted): You were listening.
+	! aff naomi 4
+
+== naomi_flirt_1
+? fire | "I'd like to be the last thing you look at tonight."
+	naomi (a long, low hum): Mm. You'd have to be up very late. ...Or very close.
+	! aff naomi 7
+? heart | "When you look at me, I feel... finished. Like a sentence."
+	naomi (stopped, tender): Chéri. That's the most dangerous thing you've said to me.
+	! aff naomi 6
+? wit | "Do you do passport photos? I'm planning to flee into your arms."
+	naomi (laughing): No smiling, no hats, no arms.
+	! aff naomi 4
+== naomi_flirt_2
+? fire | "Your voice should be sold in bottles. After midnight."
+	naomi (velvet, deliberately lower): Shall I... read you... the instructions?
+	! aff naomi 7
+? heart | "I like how slowly you do everything."
+	naomi (soft, amused): Everything worth doing. Yes.
+	! aff naomi 6
+? wit | "I think you've over-exposed me."
+	naomi (grinning): I could always do it again in the dark.
+	! aff naomi 5
+== naomi_flirt_3
+? fire | "Come closer. I've got something to tell your neck."
+	naomi (breath, half laugh): ...It's listening. Oh, it's really listening.
+	! aff naomi 7
+? heart | "I'd miss you, and I haven't even left yet."
+	naomi (quiet): In French we say it the other way round. Tu me manques. You are missing from me.
+	! aff naomi 6
+? wit | "Blink twice if you fancy me."
+	naomi (dry, blinking audibly in the pause): ...It's the wind.
+	! aff naomi 4
+
+== naomi_gift_love
+naomi (moved, velvety): You didn't buy this. You saw it, and it had my name on it. That's something else entirely.
+== naomi_gift_like
+naomi (warm): Merci. I'll keep it on the windowsill, where the morning can get at it.
+== naomi_gift_meh
+naomi (gentle, amused): Ah. Something to hide my eyes with. You've noticed what I do for a living?
+== naomi_won
+naomi (delighted, low): You have an eye. Don't let it go to your head, it's already in there.
+== naomi_lost
+naomi (kindly, amused): You photographed your thumb. It's a sensitive thumb.
+== naomi_bye_1
+naomi (velvety): Go slowly. I'm still looking.
+== naomi_bye_2
+naomi (soft): À bientôt. That means soon. I mean it as an instruction.
+== naomi_bark_1
+naomi (murmuring): Come on, little cloud. Left. Left. ...Thank you.
+== naomi_bark_2
+naomi (velvety, amused): I have eleven pictures of you walking. You always look at the same window.
+== naomi_bark_3
+naomi (humming low, contented): Mmm, mm. The light's like honey today. Go and stand in it.
+
+== q_portrait_ask | who=naomi | ask=Nobody ever takes a picture of you | needs=heart naomi 2
+naomi (careful, slow): No. Nobody does. ...I'll make you an offer. Beat me on my own photo walk. If your eye is good enough, I'll think about it.
+! quest portrait
+
+== q_portrait_done | who=naomi | ask=About that picture you owe me | after=q_portrait_ask | needs=flag photo_won
+naomi (velvety, thoughtful): You found them all. The heron. The flowers on the step. You waited for things, instead of chasing them.
+naomi (shy, low): So. My hand. You can have my hand. It's a start.
+* She holds it out against the sun, fingers a little open, and the light comes through them red as fruit.
+! sound camera_shutter
+naomi (soft, surprised): ...It's a nice hand, isn't it? I'd forgotten.
+! quest portrait done
+! aff naomi 12
+! money 40

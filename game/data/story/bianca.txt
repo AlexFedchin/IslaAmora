@@ -1,0 +1,301 @@
+# Bianca Valente, 26, Isadora's sister, bartender. Quick, cheeky, wins every bet. Under it: always the little sister; she wants to be taken seriously, once.
+
+== bianca_1 | who=bianca | where=Behind the bar of the Tipsy Parrot | when=afternoon and evening
+bianca (quick, cheeky): Wait, wait, don't tell me. ...Something sour, with a sweet bit you're embarrassed about. That's your drink. That's also your personality.
+? wit | "And you got all that from my shoes?"
+	bianca (delighted): From your eyebrows! The shoes only told me you've been let down by an airline!
+	! aff bianca 5
+? fire | "The sweet bit isn't embarrassed. It's just picky."
+	bianca (whistling, grinning): Ooh. Okay. Get you. Stool's yours.
+	! aff bianca 5
+? heart | "That's oddly accurate. What's yours?"
+	bianca (surprised): Mine? ...Huh. Nobody's ever asked the bartender. I'm going to have to get back to you.
+	! aff bianca 4
+bianca (rattling it off): Bianca. Twenty-six. This is the Tipsy Parrot, that's the parrot, he's called Lawyer, because he repeats everything and charges for it.
+? wit | "Does he do divorces?"
+	bianca (giggling): He's caused two!
+	! aff bianca 4
+? | "You run this place on your own?"
+	bianca (proud, a bit too fast): All of it. The books, the ice, the band. My sister thinks I play shop. I made a profit in May.
+	! aff bianca 4
+bianca (scheming, playful): Okay, new-person bet. I bet you ten coins that by the end of the week you've told me a secret you haven't told anybody.
+? fire | "And what if you tell me one first?"
+	bianca (a beat, then a slow grin): ...Then I'd owe you more than ten coins.
+	! aff bianca 5
+? heart | "I'd have told you for nothing."
+	bianca (caught out, softer): You're not supposed to say that. Now I feel like a crook.
+	! aff bianca 4
+? wit | "The parrot's a witness. Deal."
+	bianca (laughing): Deal, deal! He's going to say that all night now!
+	! aff bianca 4
+bianca (warm, cheeky): First one's on the house. The second one's on you, if you hold it like that.
+
+== bianca_wait
+bianca (hurried, cheerful): Two secs! I've got a blender going and a man with opinions!
+
+== bianca_2 | who=bianca | at=bar_front | hours=16-26 | where=At the Tipsy Parrot | when=after 16:00 | sms=EMERGENCY at the bar. I need a taster. bring lips, for the GLASS. grow up 🍸
+! music flirt
+bianca (excited): You came! Okay. Sit. Three glasses. You tell me what's in them. If you get one wrong you have to answer a question. If you get one right, I do.
+? fire | "And if I get them all wrong on purpose?"
+	bianca (cackling): Then I'm going to find out so much about you by midnight.
+	! aff bianca 5
+? wit | "Is one of them the parrot's?"
+	bianca (snorting): He's on water. He knows what he did.
+	! aff bianca 5
+? heart | "What do you want me to ask you?"
+	bianca (blinking, off beat): ...You can't just open the answer. That's not how games work.
+	! aff bianca 4
+* She lays a bar towel over your eyes and ties it, humming. Something cold touches your lower lip.
+bianca (close, playful, quieter): No peeking. ...You've got very trusting hair, has anybody told you?
+? fire | "You smell better than the drink."
+	bianca (a tiny choke of laughter): That's, that's lime. That's work lime. Shut up and drink.
+	! aff bianca 7
+	! charm fire 1
+? wit | "Notes of ice. Hints of bossiness. Long finish."
+	bianca (laughing hard): Vintage 1999, from the difficult side of the hill!
+	! aff bianca 6
+? heart | "Passion fruit. And something you're proud of."
+	bianca (quietly stunned): ...Pink pepper. I grew it. Nobody ever tastes the pepper.
+	! aff bianca 7
+bianca (soft, for once): Okay, that's a right one. So ask.
+? heart | "What would you do, if nobody called you little for a year?"
+	bianca (a long pause, honest): ...Open one of these with my own name over the door. And invite her. And let her be impressed. God. Just once.
+	! aff bianca 8
+? wit | "How many earrings have you lost?"
+	bianca (reciting, proud): Forty-four. The sea's got a better jewellery box than my sister.
+	! aff bianca 5
+? fire | "Who's the last person you blindfolded?"
+	bianca (cheeky, breathy): You're the first one who didn't hold on to the table.
+	! aff bianca 6
+* The towel comes off. She is much nearer than she needs to be, and she seems to notice it at the same moment you do.
+bianca (flustered, fast): Right! Good! That's science! Everybody back to work! Not you. You can stay.
+! phone bianca lawyer has been saying "trusting hair" for an HOUR
+
+== bianca_3 | who=bianca | at=beach_l | hours=20-26 | where=On the beach by the bar | when=after 20:00 | sms=I'm closing early, which has never happened, don't tell my sister. Beach. I've got a blanket and half a cake and a PLAN.
+! wear bianca eve
+! music date
+bianca (nervous, quick): Okay so the plan was very good and then I ate some of the cake, so now it's a different plan.
+? wit | "I love it when a plan comes with crumbs."
+	bianca (giggling): You've got to stop being nice about my crumbs.
+	! aff bianca 5
+? heart | "You closed early. For this."
+	bianca (shy, for once slowly): ...Yeah. I even turned the sign round. It says open on both sides. I'd never checked.
+	! aff bianca 6
+? fire | "What was the first plan?"
+	bianca (low, cheeky): It was shorter. And had less cake in it.
+	! aff bianca 6
+bianca (playful): Bet you can't make me stop talking for one whole minute. Ten coins. People have tried. Isadora once paid me in shoes.
+? fire | Lay one finger across her lips.
+	* Her eyes go very wide, and then very soft. The sea does the talking.
+	bianca (afterwards, whispering): ...Fifty-eight, fifty-nine. I let you win.
+	! aff bianca 8
+? gold wit 8 | "Fine. I'll do the talking. Bianca Valente, twenty-six, whistles when she's happy, and hasn't noticed she's doing it now."
+	* She stops whistling. She goes red to the tips of her ears. She doesn't say a word for two whole minutes.
+	bianca (weakly): ...Keep the ten coins. Keep the bar. Keep everything.
+	! aff bianca 14
+? heart | "You don't have to stop. I'd miss it."
+	* She opens her mouth, and nothing comes out. It lasts well over a minute.
+	bianca (very small): ...That's cheating. That's the nicest cheating I've ever lost to.
+	! aff bianca 8
+? wit | "Your sister's behind you."
+	bianca (a squeak, then furious laughter): You...! I nearly died! That's the ten coins and you're banned!
+	! aff bianca 6
+! look bianca 9
+~ if look 0.6
+	bianca (barely breathing): I win everything, you know. Cards. Darts. Everything. I've never wanted so badly to lose.
+	! aff bianca 7
+~ else
+	bianca (soft laugh): You got shy! Oh, I love it. I was about to.
+	! aff bianca 3
+! memory bianca_cake Half a cake and a plan
+bianca (warm, sleepy): I'm twenty-six. I've got a bar, and a parrot, and a bank loan. Tell me I'm not somebody's little anything.
+? heart | "You're the biggest thing on this beach."
+	bianca (laughing into her hands): Say it nicer, but yes. Yes. Thank you.
+	! aff bianca 6
+? fire | "I've never once thought of you as little."
+	bianca (looking at you, low): ...No. You really don't look at me like that. I'd noticed.
+	! aff bianca 7
+? wit | "Forty-four earrings. That's an institution."
+	bianca (giggling, touched): Put it on a plaque.
+	! aff bianca 5
+
+== bianca_4 | who=bianca | at=bar_side | hours=20-26 | where=At the Tipsy Parrot, after closing | when=after 20:00 | sms=can you come to the bar. no jokes in this one
+! wear bianca eve
+! music sad
+bianca (flat, not quick at all): I found it in the printer. A contract. She's selling. The house, the beach, this. She's selling my bar, and I had to find it in a printer.
+? heart | "Oh, Bianca. Come here, if you want to."
+	* She stands there one more second, all elbows, and then she does.
+	bianca (muffled, crying): I'm getting mascara on you. I'm billing you for the mascara.
+	! aff bianca 9
+? | "What did she say?"
+	bianca (bitter, small): I didn't ask. I know what she'd say. She'd say, don't worry, piccola. Like I've dropped an ice cream.
+	! aff bianca 6
+? wit | "I know you said no jokes. I'm just standing here, not telling one."
+	bianca (a wet snort): ...It's very loud, you not telling it.
+	! aff bianca 6
+bianca (hurt, honest): She was seventeen when she got me. I was nine, and I bit people. She gave up everything. I know that. She thinks I don't know. So I've been funny. For seventeen years I've been so funny, so she wouldn't think I was sad about it.
+? heart | "You can be sad with me. I won't put it on the bill."
+	bianca (breaking, relieved): ...Okay. Okay. Just for a bit, then.
+	! aff bianca 9
+	! charm heart 1
+? gold heart 12 | "Seventeen years of making sure she was all right. Bianca, you raised her too."
+	bianca (a sound like a small door opening): ...Oh. Oh, no. Oh, I did, didn't I? Nobody ever counted that one. Nobody ever counted mine.
+	! aff bianca 15
+? fire | "I'm angry for you. I'd like to break one of those glasses."
+	bianca (startled, then fierce): The ugly ones. Top shelf. ...Oh my God, that felt amazing.
+	! sound glass_clink -8
+	! aff bianca 8
+? wit | "Seventeen years. That's longer than most comedians."
+	bianca (laughing and crying): I never even got a special!
+	! aff bianca 7
+bianca (wiping her face, steadier): I've got the books. Real ones. If she'd let me look, there's a way. Not all of it. But the bay, and the bar, and the villa as a guest house. I did the numbers. I did them in May.
+? heart | "Show her. Not the jokes. The numbers."
+	bianca (a deep breath, taller): ...As a person. With a folder. God, she won't know where to look.
+	! aff bianca 8
+	! flag bianca_plan
+? fire | "Show me first. I want to see you being brilliant."
+	bianca (blushing, fierce): Page one is about ice. You're going to be so turned on.
+	! aff bianca 8
+	! flag bianca_plan
+bianca (soft, tired): You told me no secret, and I told you all of mine. I owe you ten coins.
+! money 10
+
+== bianca_5 | who=bianca | at=bar_front | hours=19-26 | where=At the Tipsy Parrot | when=after 19:00 | sms=I've worked out my drink. You asked me on the first day. Come and taste it. (this is a line) (it's also a drink)
+! scene bar_front bianca 20.5
+! wear bianca eve
+! music date
+bianca (quick, bright, terrified): So! You asked what my drink was. Nobody asked. It's been going round my head ever since. Here. Don't say anything until you've... just try it.
+* It's cold, and sour, and then it burns, and at the very end, when you've stopped expecting anything, it is sweet.
+? heart | "It's you. It's all of you. Even the pepper."
+	bianca (voice cracking): Even the... yeah. Even the pepper.
+	! aff bianca 7
+? fire | "I'd drink that every night for the rest of my life."
+	bianca (breath catching): You can't say that to a bartender. We take it as a booking.
+	! aff bianca 7
+? wit | "It needs salt."
+	bianca (outrage, then helpless laughter): GET OUT! Get out. No. Come back. Come back here.
+	! aff bianca 7
+bianca (slowing down, soft): I'm not going to bet on this one. I always know what I'll get when I bet. I don't know this. I really, really don't know this.
+bianca (whispering, shy): I'd just like to be asked. Like a grown-up. By you.
+! near bianca 0.8
+? | "Bianca Valente. May I kiss you?"
+	bianca (a tiny, blissful laugh): Oh, that's... full name and everything. Yes. Yes, please, hello, yes.
+	! kiss bianca kiss_bianca
+	bianca (dazed, very slow for once): ...I've got nothing. I've got no joke. Oh no. You broke it.
+	bianca (tender, giggling): Do it again. Maybe that turns it back on.
+	! aff bianca 10
+? | "Bianca Valente. May I have this dance?"
+	* She turns the lamps down, and Lawyer, for the first time in his life, says nothing. She dances on your feet for a while, and then on her own.
+	bianca (whispering, happy): Nobody's going to believe this. I'm not even going to tell them. ...I'm going to tell everyone.
+	! aff bianca 10
+
+== bianca_hello_1
+bianca (cheeky): Oh look, it's my favourite customer. Don't tell the other favourites.
+== bianca_hello_2
+bianca (quick, bright): You! Quick! Lemon or lime? Don't think! ...Interesting. Very interesting.
+== bianca_hello_3
+bianca (flirty, playful): If you came for the drinks, we're out. If you came for the company, she's just put on lip gloss.
+
+== bianca_chat_1
+bianca (gossiping): So Freya came in, right, ordered water, sat there for an hour, and then said, thank you, that was wild. I love her. I'd die for her.
+? wit | "What did you put in the water?"
+	bianca (grinning): A straw! She'd never had the bendy one!
+	! aff bianca 4
+? heart | "She's lucky you let her just sit."
+	bianca (warm): It's half the job. People think it's pouring. It's mostly sitting-near.
+	! aff bianca 4
+== bianca_chat_2
+bianca (animated): Do you want to know Isadora's worst secret? She sings. In the shower. Eurovision. With the hand movements.
+? wit | "Which year?"
+	bianca (whispering gleefully): All of them. In order.
+	! aff bianca 4
+? heart | "You're proud of her."
+	bianca (rolling her eyes, soft): Ugh. Yeah. Don't tell her, she'll have it framed.
+	! aff bianca 4
+== bianca_chat_3
+bianca (sly): I've got a theory about you. You order what you think you should want, and then you stare at what the person next to you's having.
+? fire | "What are you having?"
+	bianca (a beat, thrown): ...Me? I'm having a moment. Give me a second.
+	! aff bianca 5
+? wit | "That's just menus. Menus are frightening."
+	bianca (laughing): I know! Why are they laminated? What do they think we're going to do?
+	! aff bianca 4
+== bianca_chat_4
+bianca (proud, mock casual): I fixed the ice machine. With a hairpin. And violence. Marisol cried.
+? fire | "Competent women are my downfall."
+	bianca (leaning in, husky joke): I also did the plumbing.
+	! aff bianca 5
+? heart | "You could run ten of these."
+	bianca (blinking, quiet): ...You said that as if it was a normal thing to say. Say it again when my sister's around.
+	! aff bianca 5
+
+== bianca_flirt_1
+? wit | "Do you believe in love at first sip?"
+	bianca (groaning, delighted): Oh, that's awful. That's so bad. I'm writing that on the board.
+	! aff bianca 6
+? fire | "What do I have to do to be last one out tonight?"
+	bianca (low, teasing): Help me put the chairs up. ...You thought I'd say something else. So did I.
+	! aff bianca 6
+? heart | "The whole place gets lighter when you laugh."
+	bianca (embarrassed, pleased): That's the disco ball. ...Is it? Really?
+	! aff bianca 4
+== bianca_flirt_2
+? wit | "I'd let you water me down."
+	bianca (gasping): How dare you! In my own bar! I only do you neat!
+	! aff bianca 7
+? fire | "You've got sugar on your lip. No, leave it."
+	bianca (breath, small voice): ...There's no sugar out today.
+	! aff bianca 7
+? heart | "I like who you are when it's quiet."
+	bianca (soft, exposed): Ha. ...Hardly anybody's met her. She's shorter.
+	! aff bianca 5
+== bianca_flirt_3
+? wit | "If I were a cocktail, what would you call me?"
+	bianca (instantly): Bad Idea. Double. ...With a cherry.
+	! aff bianca 6
+? fire | "Shake me or stir me?"
+	bianca (biting back a laugh, flirty): Stir. Slowly. You're the kind that goes cloudy.
+	! aff bianca 7
+? heart | "Can I walk you home after closing?"
+	bianca (melting): It's two hundred metres. ...Could we go the long way?
+	! aff bianca 6
+
+== bianca_gift_love
+bianca (squealing, then sniffling): Shut UP. Shut up! For me? Is there an occasion? I'm the occasion?!
+== bianca_gift_like
+bianca (cheerful): Aww! Behind the bar it goes! Between the good rum and the fire extinguisher!
+== bianca_gift_meh
+bianca (diplomatic, failing): It's very... my sister. It's very my sister! I'll wear it when I'm disappointed in people!
+== bianca_won
+bianca (impressed): Hang on, that's actually good. That's annoyingly good. Do you want a job?
+== bianca_lost
+bianca (cackling): Lawyer won't even drink that! He drinks from the MOP!
+== bianca_bye_1
+bianca (cheeky): Go, go. I'll just be here. Polishing one glass. For three hours.
+== bianca_bye_2
+bianca (sweet, quick): Bye! Miss you! That was fast, wasn't it? I do everything fast! Almost everything!
+== bianca_bark_1
+bianca (sing-song): Happy hour! It's always happy hour! I don't own a clock!
+== bianca_bark_2
+bianca (teasing): You walk like you've forgotten what you came for. It was me. You're welcome.
+== bianca_bark_3
+bianca (scolding, amused): No, Lawyer. No. We do not say that to guests.
+
+== q_menu_ask | who=bianca | ask=Need a hand with the bar? | needs=heart bianca 1
+bianca (scheming, bright): I do, actually. I need a house cocktail for Lantern Night. Something people remember. Get behind here and show me you can pour, and I'll put your name on the board.
+! quest menu
+
+== q_menu_done | who=bianca | ask=About that cocktail with my name on it | after=q_menu_ask | needs=flag cocktails_won
+bianca (theatrical): Ladies, gentlemen, parrots. I give you... The Stranger. Rum, passion fruit, a bit of smoke, and you don't see it coming.
+? wit | "Does it come with emergency shoes?"
+	bianca (giggling): It comes with a warning.
+	! aff bianca 5
+? fire | "You didn't see me coming?"
+	bianca (soft, cheeky): I saw you coming from the ferry. I didn't see you staying.
+	! aff bianca 7
+? heart | "It's the first thing anybody ever named after me."
+	bianca (touched): ...Then I'll chalk it in properly. So it doesn't wash off.
+	! aff bianca 6
+! quest menu done
+! aff bianca 6
+! money 40

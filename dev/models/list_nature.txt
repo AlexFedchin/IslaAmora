@@ -1,0 +1,46 @@
+palm1 26e787f2ff2e4c0fb004c3b0210805a3 1 12  # Coconut Palm | evolveduk | pair of curved leaning trunks with coconuts, alpha fronds
+palm2 fd439b0f82c34497aabb21c68ad2fb34 1 14  # Palm Tree Pack LOWPOLY | evan4129 | PACK: 3 tall straight palms, photo textures
+palm3 00f2b57dd0e844edbeb116034fa471ec 1 5  # Curly Palm | evolveduk | short young palm
+bananaplant 85695b82c7ba4b3497a663616cc3bf25 1 3  # Banana Plant | evolveduk | ragged leaves
+junglepack 2f093afb792742438f0f7ba7eaab90f0 1 14  # Tropical Plants Pack M02P | mozzarellaARC | PACK: palms, ferns, monstera, broadleaf; longest = whole lineup, tallest palm ~8 m
+jungletree1 46f83ec5f6c04abf9d509c1070f67d1e 1 20  # Jungle Tree | kobaltsecond6c7d6150917a4267 | buttress trunk, hanging moss and lianas, slightly stylized
+jungletree2 a9fabfb1742848aa802d7b3df3f34eb3 1 12  # Jungle Tree | kirsula228 | wide broadleaf crown
+frangipani e5b3b9187fb3490e94d699a35c638156 1 4  # Realistic HD Frangipani tree (22/50) | PlantCatalog | extra: pink flowering tree (stands in for bougainvillea)
+fern 93d1f6a261e24b8394d0ea41cf985ef9 1 1.6  # fern grass 02 | POLYSCAN3D | two fern clumps
+monstera_wild 2fa12ba0af5442c9af8f9bead1a7d020 1 1.5  # Tropical Plant monstera deliciosa | evolveduk | unpotted
+birdofparadise be38283b01104c3fb6f14f4080ef233a 1 1.8  # Bird of paradise in sand planter | horrd | has a planter bowl (delete or sink); 133k faces
+hibiscus 805e6e8c0dad4860970a1588827a8c5a 1 2  # Realistic HD Chinese hibiscus (6/20) | PlantCatalog | flowering bush
+tropgrass 422f42f618d342c6958b02613dc57403 1 3  # Grass pack (lowpoly, game-ready) | lolipop_1707 | PACK: many clumps laid out in a grid; tallest ~1 m
+beachgrass d1484537470441b999d37077aeb9b47a 1 1.5  # Dry grass | Pixel-bit | dune grass tuft
+groundcover c98b4c1a15aa447a97cb76df127c1c78 1 3  # Undergrowth pack | lolipop_1707 | PACK: small leafy weeds and dandelions, each ~0.3 m
+vines 4adf9301069143ba8a855a451dc5b476 1 10  # Hanging Plants Pack (LODs) | lolipop_1707 | PACK: many hanging strands ~1-2 m each, includes LOD copies (keep LOD0)
+bamboo a02bf0e3ffe44617ad49daf3cd94fe59 1 7  # bamboo | evolveduk | clump
+rock1 26d9808f1ff64dc2a7e2d27bc9ab6ffe 0.10 4  # Mossy Beach Boulder Photoscan | evan4129 | seaweed-green coastal boulders
+rock2 819908759e4a48928da6c17b7e02f65d 0.10 2.5  # Enchanting Swedish Stone Wilderness | Zeno3D | single mossy boulder
+rock3 bf8c1853b87249219833ba9621f7b120 0.27 3  # Orange Moss Boulder Photoscan | evan4129 | lichen boulder
+cliff1 cceaa2c8a2f04e91953765e47790f02a 0.16 20  # Beach cliff rock face | matousekfoto | layered face
+cliff2 e4bf57abe35f4df3b6f4c0f32507091f 0.074 25  # Sea cliff rock face | axonite | ledges and fallen blocks
+seastack 6b5d8a0c63264f37a46127c7b0b0f3a2 0.2 30  # Mohakatino Beach Sea Stack | afboyes | includes a thin ground plane (sink below water)
+driftwood 95d1087e513e4fb992a27b7b8a05ca9e 0.125 3  # Large Pine Driftwood | crufro | bleached roots on sand
+coconut 48108a3babb04b2e96a38c0925132bae 1 0.3  # Coconut 01 Photogrammetry | scanwow |
+shell1 1ca90c233cfd4fa0bd52077b37efde97 1 0.3  # Horse Conch Shell | jblock |
+shell2 59d8d367e9f34632a78ca82c79605ffa 1 0.12  # Realistic Scallop Shell | noobozkurt | CC0
+starfish 10d31cb05a1844bb89e83ec0827196d9 1 0.2  # Starfish | kodai100 |
+coral c2c99c157764423ebd85371c083a1d39 0.2 0.6  # Coral | tyjajack | single brain coral head, not a pack
+seaweed c9b5ef07047a4b7a90a4ffd6930ec22c 0.17 2  # Scan of Kelp and Seaweed on sand beach | sterlingcrispin | washed-up pile on sand patch
+parrot 0bb61160866b4811bd79b6d11e3d8907 1 1  # Scarlet Macaw | Mehrus | ANIMATED (3); low-poly, simple textures (best CC BY option)
+seagull dc42ffc81c86480e9e7f7752fa134174 1 1.4  # Seagull | Dayvable | ANIMATED flying
+turtle 442372b7f02b4730882d41d959726156 1 1  # Model 53A Flatback Sea Turtle | DigitalLife3D | ANIMATED swim, photoreal
+fish 62ccf83b35c744d7b5ffb7be80d4ea99 1 3  # Animated Swimming Tropical Fish School Loop | LasquetiSpice | PACK: school, ANIMATED; longest = school extent
+crab 280863886fee409ab3c8168f07caa89f 1 0.15  # Dancing Crab Uca Mjoebergi | ostapblendercg | ANIMATED fiddler crab
+dolphin c24dc835a6aa4d3c827450513525cdb8 0.21 2.5  # Dolphin | Alex_Pfe | ANIMATED, rigged (check decimation keeps skin)
+butterfly 80f8d9a6dadc411e89ca366cb0cfb0d9 1 0.12  # Animated Flying Fluttering Butterfly Loop | LasquetiSpice | ANIMATED
+ray 4d615971858940f38703a1f1ffb370be 1 2.5  # Eagle stingray | kenchoo | ANIMATED (eagle ray; no good CC BY manta)
+lighthouse 464af883421f4ac68ede2605f4f1407b 1 18  # Lighthouse | KarlDufresne | white-grey stone tower, standalone
+gazebo 6f28ba1217874858b86e11effd5c588f 0.41 6  # Classic Domed Garden Gazebo / Rotunda | LanaGre | pink marble rotunda
+statue 2f3fa0e1a80b4e8cb9854a00c217dc28 0.08 2  # Statue of woman (Venus/Aphrodite) | Migosworkshop | draped classical figure
+rowboat a9ce4ca0cac14f448c72bb94ad193437 1 4  # Old Boat | donnichols | weathered green rowboat
+footbridge fad4dce3ee1541e38b5186a0bc163549 1 4  # Simple Wooden Bridge | Memorie | small arched bridge with rails
+bench 1ddafec2fda5430697aaf403b3deba96 1 2  # Street Bench | donnichols | curved slat bench
+cat aec25699660043a29595f9572149d1e8 1 0.8  # An Animated Cat | Evil_Katz | ANIMATED black cat
+rubberduck f1de4fc390db4266a509b9739350512a 1 0.12  # Rubber duck | ikki_3d |

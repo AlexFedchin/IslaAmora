@@ -1,0 +1,300 @@
+# Isadora Valente, 34, Italian, owner of the villa. Silk and control. Under it: she's selling because she can't pay, and she has told no one; she wrote none of the invitations, and is afraid of who did.
+
+== isadora_1 | who=isadora | where=At the villa: the terrace, the library or the living room | when=daytime and evening
+isadora (silky, composed): You are the seventh. I was told to expect a seventh, and I was not told by whom. I dislike that. I have decided not to dislike you.
+? wit | "I'm flattered. What was the vote?"
+	isadora (a pause, dry amusement): Unanimous. I was the only one present.
+	! aff isadora 5
+? heart | "I can leave, if it's easier for you."
+	isadora (reassessing, softer): No. ...No. How unusual, to be offered that. Stay.
+	! aff isadora 5
+? fire | "Give me until dinner. You'll like me."
+	isadora (cool, one eyebrow in her voice): Dinner is at half past seven. You have been given less time by better people.
+	! aff isadora 3
+isadora (silky): Isadora Valente. The house is mine, for the moment. Thirty-four, since you are too polite to ask, and unmarried, since you are not too polite to look at the ring.
+? wit | "I was looking at the hand. The ring got in the way."
+	isadora (a very small laugh, surprised): ...Oh. Very good. That was very good.
+	! aff isadora 6
+? heart | "It looks old. And looked after."
+	isadora (quiet): It was my grandmother's friend's. It has outlived every promise made with it.
+	! aff isadora 4
+? | "It's a beautiful house."
+	isadora (gentle, a shadow): Yes. People always say house. It's a very expensive way of keeping a light on.
+	! aff isadora 3
+isadora (graceful): Your room is upstairs, the bed faces the sea. Nobody here will wake you, nobody will ask what you do for a living, and nobody locks a door. Those are all the rules. I've found one needs very few, if one picks good people.
+isadora (silky, almost teasing): I did not pick you. So I shall be watching.
+
+== isadora_wait
+isadora (composed): Forgive me, I'm in the middle of a very dull conversation with a very large number. Later.
+
+== isadora_2 | who=isadora | at=terrace_rail | hours=17-26 | where=On the villa terrace | when=after 17:00 | sms=I am opening a bottle that has waited longer than either of us. The terrace, at your leisure. My leisure is now. I.V.
+! wear isadora eve
+! music flirt
+isadora (silky, warm): You came at once. How refreshing. Most people try to seem busy.
+? wit | "I had a very important lie down. I cancelled it."
+	isadora (amused): Then I'm in debt to your pillow.
+	! aff isadora 5
+? heart | "You asked. I wanted to."
+	isadora (disarmed, soft): Four words, and none of them wearing a tie. I'm out of practice.
+	! aff isadora 6
+? fire | "When a woman like you says now, I run."
+	isadora (low, slow): Walk. I like to watch things arrive.
+	! aff isadora 5
+* She pours with one hand, the other quite still on the rail. The wine smells of plums and old wood.
+isadora (teaching, sensual): You don't drink it yet. First you let it breathe. Then you let it know that you noticed. Then, a very little, on the tongue. And you wait.
+? fire | "Are we still talking about the wine?"
+	isadora (silky, a slow smile): We were never talking about the wine, tesoro.
+	! aff isadora 6
+	! charm fire 1
+? wit | "I usually drink from a box with a tap."
+	isadora (exquisitely pained): I shall pretend that was a poem.
+	! aff isadora 5
+? heart | Do it exactly as she said.
+	isadora (quietly pleased): ...Yes. You take instruction beautifully. That's far rarer than taking charge.
+	! aff isadora 6
+isadora (thoughtful): Everyone who comes here wants to tell me something. The house does that. What nobody ever does is ask.
+? heart | "Then I'll ask. Are you happy here, Isadora?"
+	isadora (very still, then low): ...What a terrible question. On such a nice evening. ...I'm careful here. It resembles it, from a distance.
+	! aff isadora 8
+	! charm heart 1
+? wit | "All right. Beatles or Stones?"
+	isadora (a real laugh, quickly covered): Mina. Obviously. You may stay another day.
+	! aff isadora 7
+? fire | "What do you wear when nobody's visiting?"
+	isadora (silky, unbothered): Reading glasses. You'd never recover.
+	! aff isadora 5
+isadora (soft, setting down the glass): You've let me finish every sentence. I'd forgotten how long they are. Good night. Take the rest of the bottle, and take your time.
+! phone isadora You left your glass on the railing. I have not moved it. I don't know why I'm telling you.
+
+== isadora_3 | who=isadora | at=balcony | hours=20-26 | where=On her balcony, upstairs in the villa | when=after 20:00 | sms=I play chess against a man in Trieste, by post, and I am losing. Come and distract me. The balcony, after eight.
+! wear isadora eve
+! music date
+isadora (silky, looking at the board): I have been about to lose for eleven days. He's very patient. I suspect he's courting me.
+? wit | "Move the horse. Horses are romantic."
+	isadora (looks, and is silent): ...That is actually the move. How dare you.
+	! aff isadora 7
+? fire | "He's got the post. I've got tonight."
+	isadora (low laugh): And you play very fast.
+	! aff isadora 5
+? gold wit 8 | "Write to him: 'My king has been captured. Regards.' And come and be captured."
+	isadora (stunned, then a low, enchanted laugh): In all my life nobody has ever... I shall need a stamp. I shall need to sit down.
+	! aff isadora 13
+? heart | "What happens if you lose?"
+	isadora (soft): Nothing. We begin again. It's the only thing in my life of which that's true.
+	! aff isadora 6
+* She turns the board towards you and sits, not opposite, but beside you, so that you both face the same army.
+isadora (low, curious): A wager. If you win, I answer any question you like. If I win, you don't look away until I tell you to.
+? fire | Lose on purpose. Quickly.
+	isadora (delighted, scandalised): That was the most shameless queen sacrifice I have ever seen in my life.
+	! aff isadora 7
+? wit | "What if it's a draw?"
+	isadora (silky): Then we do both. In no particular order.
+	! aff isadora 6
+? heart | "I'd have done that for nothing."
+	isadora (struck, quiet): I know. That's why I dressed it up as a bet. One of us needed the excuse.
+	! aff isadora 7
+! look isadora 10
+~ if look 0.6
+	isadora (unsteady, very low): ...Enough. No. I mean, that's... I'm the one who does that to people.
+	! aff isadora 8
+~ else
+	isadora (soft triumph, tender): There. You looked at my mouth. I'll let you off. I was hoping.
+	! aff isadora 4
+isadora (after a breath, quietly): And your question? I pay my debts.
+? heart | "When did you last do something only because you wanted to?"
+	isadora (almost inaudible): ...I invited you to the balcony.
+	! aff isadora 7
+? wit | "Does the man in Trieste know about the horse?"
+	isadora (laughing, truly): He will on Tuesday. He'll be devastated.
+	! aff isadora 5
+? fire | "What would you like to do right now?"
+	isadora (silky, controlled with effort): That, tesoro, isn't a question. It's a match, and I live in a house full of curtains.
+	! aff isadora 6
+! memory isadora_chess Knight to somewhere reckless
+isadora (warm): Go. While I'm still the hostess.
+
+== isadora_4 | who=isadora | at=desk | hours=20-26 | where=In the library, at the desk | when=after 20:00 | sms=You asked once if I was happy, and I gave you a clever answer. I would like to correct it. The library.
+! wear isadora eve
+! music sad
+isadora (composed, too composed): Sit, please. I'm going to say this in the correct order, or I won't say it.
+isadora (flat, precise): The villa is sold. On the seventh, at noon, a man with a very white smile brings a pen. There'll be a hotel. Two hundred rooms. They're going to pave the lagoon.
+? heart | "You've been carrying that on your own."
+	isadora (a crack, quickly closed): I've been carrying it well. That was rather the point.
+	! aff isadora 8
+? wit | "Can we push him in the pool?"
+	isadora (startled laugh, near tears): I have thought about it in some detail.
+	! aff isadora 6
+? fire | "Then let me stand next to you when he comes. In something intimidating."
+	isadora (soft, touched): You own nothing intimidating. ...But I'd like the standing.
+	! aff isadora 7
+isadora (quiet, bitter): I put in everything. My father's money, then mine, then money I didn't have. Because when Bianca was nine and our parents were gone, I told her there'd always be one place where the light is on.
+isadora (voice failing): And I can't look at her and say it's going out. I can host forty people with a fever. I can't do that.
+? heart | "She's twenty-six. She might want to help you hold it."
+	isadora (shaken): ...She's nine. In my head she's always nine. Oh, how stupid. How unfair to her.
+	! aff isadora 9
+	! charm heart 1
+? | Take her hand. The one with the ring.
+	isadora (a breath, holding on): Nobody's touched that hand in years. They kiss the air beside it.
+	! aff isadora 8
+? gold heart 12 | "You promised her a light, not a house. It's you. It's always been you."
+	isadora (hand over her mouth, a long time): ...You've no idea what you've just put down for me. You've no idea how long I've been carrying it upstairs.
+	! aff isadora 15
+? wit | "You could tell her in a cocktail. Something bitter with an umbrella."
+	isadora (weeping a little, laughing): She'd say it needed salt.
+	! aff isadora 7
+isadora (wiping her eyes, wondering): And I didn't send the invitations. You should know that. Six women and you. Somebody wrote to every one of us in the same green ink, as though they were... laying a table. I thought it was the buyer. Now I'm not so sure.
+~ if letters 3
+	? heart | "Green ink. Like Lucia's letters."
+		isadora (stunned whisper): ...Lucia's been dead for years. Hasn't she? She gave me this ring herself. She put it on my hand and said, not yet.
+		! aff isadora 6
+	? | Keep it to yourself for now.
+		* You think of the envelopes, and say nothing. Not until you're sure.
+isadora (low, tired, tender): Would you stay until I've put the lamps out? You needn't talk. It's only that it's a large house.
+
+== isadora_5 | who=isadora | at=piano | hours=19-26 | where=In the living room, at the piano | when=after 19:00 | sms=The house is empty, the piano is open, and I find I'm not tired. Come down. I.V.
+! scene piano isadora 22
+! wear isadora eve
+! music date
+isadora (silky, but lighter, almost shy): I've sent everybody to the bar. I told them I had a headache. I've never in my life felt so well.
+? wit | "It's going round. I've got the same headache."
+	isadora (laughing softly): Then we should lie... we should sit down. Listen to me. I've forgotten how to speak.
+	! aff isadora 7
+? heart | "And Bianca? Have you talked to her?"
+	~ if flag bianca_plan
+		isadora (moved): Magnificent. She brought a folder. When did she become magnificent? I must have been busy with the curtains.
+	~ else
+		isadora (nervous, soft): I'm telling her. I've rehearsed it on the cat, and he was very fair about it.
+	! aff isadora 6
+? fire | "You sent everybody away. For me."
+	isadora (low, direct): Yes. I'm told one is allowed to want things. I'm trying it with something small first. ...You aren't small. I lied.
+	! aff isadora 6
+* She takes off the ring, looks at it, and lays it on the black lid of the piano. It makes a very small sound.
+isadora (quiet, bare): I've always arranged everything. The light, the music, who sits where. I haven't arranged this. I have no idea what happens next, and my heart is making the most undignified noise.
+? heart | "Let it. I like the noise."
+	isadora (whispering, a wet laugh): Then you'd better come closer. It carries badly.
+	! aff isadora 6
+? fire | "Do you want me to take over for once?"
+	isadora (breathless, wondering): ...Yes. Please. How extraordinary. Yes, please.
+	! aff isadora 7
+? wit | "What happens next is usually Mina."
+	isadora (melting): Oh, you listened. You wicked thing. You listened.
+	! aff isadora 7
+! near isadora 0.8
+? | Kiss her.
+	isadora (a whisper against your cheek): Slowly. I've waited longer than the wine.
+	! kiss isadora kiss_isadora
+	isadora (dazed, silky, in pieces): Mm. ...I had a sentence prepared for afterwards. It's completely gone.
+	isadora (tender, wicked): Fetch it for me. I believe you left it on my mouth.
+	! aff isadora 10
+? | "Dance with me. You don't have to lead."
+	* She puts her cheek against yours, and lets the whole weight of the house slide off her shoulders, one room at a time.
+	isadora (whispering, wondering): So this is what it's like. Being the guest.
+	isadora (soft, certain): Don't bring me back yet.
+	! aff isadora 10
+
+== isadora_hello_1
+isadora (silky): Ah. I was hoping the footsteps were yours.
+== isadora_hello_2
+isadora (warm, composed): Good day. You're looking less like a suitcase.
+== isadora_hello_3
+isadora (low, amused): Tesoro. You have the expression of somebody about to be charming. Proceed.
+
+== isadora_chat_1
+isadora (dry): I once seated an ambassador next to a man he'd had arrested. By the dessert they were singing. It's all in the candles.
+? wit | "Who did you seat me next to?"
+	isadora (silky): Trouble. On both sides. I wanted to see what you'd do.
+	! aff isadora 5
+? heart | "You like looking after people."
+	isadora (after a moment): I like it when it looks as if nobody did. ...You're not supposed to see the wires.
+	! aff isadora 5
+== isadora_chat_2
+isadora (nostalgic): Lucia built the first house on this hill with her own hands, in 1961. The village said, a woman alone, she'll be gone by winter. She painted the door red so they'd see it from the harbour.
+? heart | "What was she like?"
+	isadora (tender): Like weather. You dressed for her. She taught me that a closed door is only a wall with regrets.
+	! aff isadora 5
+? wit | "I'd have been terrified of her."
+	isadora (fond laugh): Everybody was. She'd have liked you. She'd have made you carry something.
+	! aff isadora 4
+== isadora_chat_3
+isadora (amused, exasperated): Bianca has told the whole island that I iron my bikinis.
+? wit | "Do you?"
+	isadora (icy, then breaking into a laugh): ...Steam. There's a difference.
+	! aff isadora 5
+? fire | "I'd need to inspect the creases."
+	isadora (cool, a flicker of heat): I'm sure you would. The inspection office is closed. Try again on Thursday.
+	! aff isadora 4
+== isadora_chat_4
+isadora (reflective): When I was twenty I wanted to be a diver. The high board. That one second where nothing holds you, and nobody needs you.
+? heart | "The pool's right there."
+	isadora (stopped): ...It is, isn't it. It's been right there for eleven years.
+	! aff isadora 6
+? wit | "I give you nine point five for the wanting."
+	isadora (smiling): And the missing half?
+	! aff isadora 4
+
+== isadora_flirt_1
+? wit | "I tried to resist you, but I hadn't booked."
+	isadora (a delighted silence): We do keep a small table for walk-ins.
+	! aff isadora 6
+? heart | "The room gets quiet when you come in. So do I. For other reasons."
+	isadora (soft): You must warn me before you do that. I was holding a glass.
+	! aff isadora 6
+? fire | "How does that dress open?"
+	isadora (cool, silky): With patience, wit, and an invitation. You have one of the three.
+	! aff isadora 1
+== isadora_flirt_2
+? wit | "Is it true you never raise your voice? What would I have to do?"
+	isadora (low, almost a purr): Something very good. Slowly. ...I withdraw that. No. I don't.
+	! aff isadora 7
+? heart | "I like the moment before you smile. You decide on it."
+	isadora (caught, warm): Not always. That last one got out by itself.
+	! aff isadora 6
+? fire | "You've got me wrapped around your finger."
+	isadora (silky): It's quite crowded, that finger. But I'll have the others leave.
+	! aff isadora 4
+== isadora_flirt_3
+? wit | "I'd like to file a complaint. The hostess is distracting."
+	isadora (mock formal): I'll have her punished. She'll be made to sit beside you.
+	! aff isadora 6
+? heart | "You're allowed to be tired with me."
+	isadora (long breath, unarmed): ...Say that again tonight, when I've taken my shoes off.
+	! aff isadora 7
+? fire | "One night. No hostess, no guest."
+	isadora (low, unhurried): One? How modest of you.
+	! aff isadora 5
+
+== isadora_gift_love
+isadora (truly moved, silky voice unsteady): How... You noticed. People give me candles. You noticed.
+== isadora_gift_like
+isadora (gracious, warm): How thoughtful. No, I mean that. I'm told I say it without meaning it.
+== isadora_gift_meh
+isadora (exquisitely polite): How... rustic. I shall have it... placed.
+== isadora_won
+isadora (breathless, composed again a second late): Well. ...I'd like it noted that I had something in my eye.
+== isadora_lost
+isadora (soft victory): Nobody does it the first time. Nobody's done it the second, either. Do try again.
+== isadora_bye_1
+isadora (silky): Until later. That was not a pleasantry. That was a booking.
+== isadora_bye_2
+isadora (warm): Go and be young somewhere. And then come back and tell me about it.
+== isadora_bark_1
+isadora (murmuring, dry): Two hundred rooms. ...And not one of them with a red door.
+== isadora_bark_2
+isadora (gracious, amused): The pool is that way. The trouble is everywhere else.
+== isadora_bark_3
+isadora (quiet, to herself): The light is lovely today. Somebody ought to be told.
+
+== q_isa_dive | who=isadora | ask=About that diving board | needs=heart isadora 3
+isadora (silky, guarded): I mentioned that once. In passing. In a weak moment.
+? wit | "I brought a scorecard."
+	isadora (laughing despite herself): You're impossible. ...Turn around. No. Don't turn around. I want a witness.
+	! aff isadora 6
+? heart | "Nobody needs you for the next minute. I checked."
+	isadora (a silence, then very quietly): ...Hold my ring.
+	! aff isadora 8
+* She steps out of her shoes, walks to the edge of the pool as if to greet an ambassador, and goes in, in the dress, without a splash.
+! sound splash
+* When she comes up she isn't composed at all. She's twenty, and screaming with laughter.
+isadora (gasping, laughing): It's freezing! Oh, it's freezing! Why did nobody tell me it was freezing! For eleven years!
+! aff isadora 8
+! charm wit 1

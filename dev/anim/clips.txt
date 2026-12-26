@@ -1,0 +1,44 @@
+# The clips the game plays: set, Mesh2Motion clip name, flags.
+#   loop repeats   loco a walk or run: repeats, speed measured from the planted foot   still keep it on the spot
+human idle-subtle loop
+human idle-a loop
+human idle-foldarms loop
+human idle-talking loop
+human idle-listening loop
+human idle-rail loop
+human idle-talkingphone loop
+human idle-shakeoff
+human walk loco
+human walk-female loco
+human walk-relaxed loco
+human walk-happy loco
+human jog loco
+human run-female loco
+human sitting-idle loop
+human sitting-talking loop
+human sit-ground-idle loop
+human greeting
+human head-nod
+human yes
+human reject
+human confused
+human clapping loop
+human cheer-one-arms
+human cheer-two-arms
+human victory
+human dance-body-roll loop still
+human dance-charleston loop still
+human dance-reach-hip loop still
+human dance-simple loop still
+human dance-arm-pump loop still
+human guitar-playing loop
+human singing loop still
+human pickup-table loop
+human interact loop
+human kneel loop
+human consume
+human meditate loop
+human swim-idle loop
+human turn-left-90
+human turn-right-90
+human pick-up

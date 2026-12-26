@@ -1,0 +1,316 @@
+# Scarlett Voss, 29, London rock singer in hiding. Husky, slow, bites. Under it: she lost the thread of why she sang; stage fright after her brother's last voicemail went unanswered.
+
+== scarlett_1 | who=scarlett | where=In the music room of the villa | when=in the afternoon and evening
+scarlett (husky, bored, not turning round): If you're here for an autograph, I died. Tragic. Swimming pool.
+? fire | "Shame. I came to ask if you wanted trouble."
+	scarlett (slow, interested): ...Well. The dead do rise.
+	! aff scarlett 5
+? heart | "I don't want anything. I heard you playing and forgot to walk on."
+	scarlett (caught off guard, quieter): Huh. That's... annoyingly nice.
+	! aff scarlett 5
+? wit | "You look good for it. Is it the chlorine?"
+	scarlett (short husky laugh): It's the spite, darling. Keeps the skin tight.
+	! aff scarlett 4
+scarlett (husky, dry): Scarlett Voss. Twenty-nine. Yes, that one. No, I'm not going to sing it.
+? | "I wasn't going to ask."
+	scarlett (suspicious, amused): Everyone's going to ask. You're just better at waiting.
+	! aff scarlett 3
+? | "Sing what?"
+	scarlett (a real laugh, delighted): Oh, you're either very cool or very old. Don't tell me which.
+	! aff scarlett 4
+* She plays three notes, stops, and puts her palm on the strings as if to shut somebody's mouth.
+scarlett (low, guarded): I left forty thousand people standing in the rain in the middle of a chorus. The internet has eleven theories. My favourite is the one with the aliens.
+? heart | "You don't owe me a twelfth one."
+	scarlett (quiet, looking at you properly for the first time): No. I don't. ...Sit down before I change my mind about you.
+	! aff scarlett 6
+? fire | "What would it take to get you to finish the chorus?"
+	scarlett (husky, slow smile): More than a face. Though it's a strong opening bid.
+	! aff scarlett 5
+? wit | "Were they friendly aliens?"
+	scarlett (deadpan): They wanted an encore.
+	! aff scarlett 4
+scarlett (lazy, teasing): House rules. Don't touch the black guitar, don't call me babe, and don't fall in love with me before Thursday. I've got things on.
+
+== scarlett_wait
+scarlett (husky, flat): Not now, sunshine. I'm in the middle of not writing a song.
+
+== scarlett_2 | who=scarlett | at=roof | hours=19-26 | where=On the roof terrace of the villa | when=after 19:00 | sms=Roof. Now-ish. Bring something cold and don't bring a personality, I've got enough for two. S.
+! music flirt
+scarlett (husky, pleased, hiding it): You're late. I mean, I didn't say a time. But I felt it.
+? fire | "You missed me. Say it."
+	scarlett (low, dangerous): Make me.
+	! aff scarlett 6
+	! charm fire 1
+? wit | "I had to leave the personality in reception. They wanted a deposit."
+	scarlett (laughing through her nose): They'd better. It's worth at least a tenner.
+	! aff scarlett 4
+? heart | "I brought you something cold. And a quiet evening, if you want one."
+	scarlett (softer): ...Yeah. Actually. I might want one of those.
+	! aff scarlett 5
+* The whole island lies below you like a dropped necklace. She drinks, and hands you the bottle without wiping it.
+scarlett (slow, provoking): Let's play a game. One question, one true answer. Whoever lies has to do what the other one says.
+? fire | "I'll lie straight away, then."
+	scarlett (delighted, husky): Oh, you're awful. You're absolutely awful. Stay there.
+	! aff scarlett 6
+? heart | "I'd rather tell you the truth."
+	scarlett (quiet): God. You would, too. You're a bloody menace.
+	! aff scarlett 5
+? wit | "Is this the bit in the film where they lock the roof door?"
+	scarlett (dry): It's already locked. ...I'm joking. It's just stuck.
+	! aff scarlett 4
+scarlett (curious, low): All right. Who was the last person you wanted to kiss, and didn't?
+? fire | "Give me ten minutes and I'll tell you if it's still true."
+	scarlett (breath catching, husky laugh): ...Nine and a half, now.
+	! aff scarlett 7
+? heart | "Somebody I should have been braver with."
+	scarlett (honest, low): Yeah. That's always the one, isn't it.
+	! aff scarlett 6
+? wit | "Gunnar. The crab. There was a moment."
+	scarlett (laughing helplessly): You're not normal. Thank Christ.
+	! aff scarlett 4
+? | "My turn. Same question."
+	scarlett (slow, looking at your mouth): I'm looking at my answer. Ask me something harder.
+	! aff scarlett 6
+scarlett (abruptly soft, looking away): I'm good at this bit, you know. The roof. The voice. It's the next morning I've never learned the chords for.
+scarlett (husky, wry): Go to bed. Alone, tragically. I want to see if you come back when I'm not performing.
+! phone scarlett For the record it was nine minutes and I was counting.
+
+== scarlett_3 | who=scarlett | at=guitar_room | hours=17-26 | where=In the music room of the villa | when=after 17:00 | sms=I've got four chords and nobody to blame them on. Music room.
+! wear scarlett eve
+! music mystery
+scarlett (nervous, covering it with a drawl): Right. Don't make a face. Don't clap. If you cry I'll throw a plectrum at you.
+? heart | "I'll just listen."
+	scarlett (quiet): Nobody just listens. ...Go on then. Be the first.
+	! aff scarlett 6
+? fire | "Can I at least stare?"
+	scarlett (husky): I'd be insulted if you didn't.
+	! aff scarlett 5
+? wit | "What if I sneeze?"
+	scarlett (dry): Then it's a live recording.
+	! aff scarlett 4
+scarlett (low, focused): It hasn't got words yet. It's got a hole where the words go. Play it back to me. Follow my hands.
+! mini song scarlett 1
+~ if mini 0.6
+	scarlett (stunned, husky): You heard it. You actually heard where it was going. Do you know how long I've been in here with that?
+	! aff scarlett 7
+~ else
+	scarlett (laughing, fond): That was horrible. That was so horrible it gave me an idea. Stay exactly that bad.
+	! aff scarlett 4
+* She moves along the bench. There's room for you now, if you don't mind sitting close. She doesn't seem to mind.
+scarlett (close, almost whispering): I hum it when I can't sleep. Which is always. Which lately has been a bit your fault.
+? fire | "Good. I'd hate to be the only one awake."
+	scarlett (husky, a slow exhale): Careful. The walls here are glass, and I've got no self-control.
+	! aff scarlett 7
+? heart | "What keeps you awake?"
+	scarlett (honest, low): The bit before the chorus. You know. When it could still be anything.
+	! aff scarlett 6
+? gold fire 8 | "Then stop humming. Come and not sleep somewhere I can hear you."
+	scarlett (sharp breath, wrecked laugh): ...I've written eleven number ones, and that's better than any of them. You absolute bastard.
+	! aff scarlett 13
+? wit | "I accept no liability for insomnia."
+	scarlett (smiling): It'll be in the small print. Under your name.
+	! aff scarlett 4
+! look scarlett 9
+~ if look 0.6
+	scarlett (rough whisper): Forty thousand people used to look at me. Not one of them ever looked like that.
+	! aff scarlett 7
+~ else
+	scarlett (soft, teasing): Lost your nerve, sunshine? S'all right. Lost mine in front of a much bigger crowd.
+	! aff scarlett 2
+! memory scarlett_song Four chords, no words
+scarlett (husky, tender): Same time tomorrow. I'll have a word by then. Maybe two.
+
+== scarlett_4 | who=scarlett | at=roof_side | hours=20-26 | where=On the roof terrace | when=after 20:00 | sms=Not a game tonight. I'd like to tell somebody the twelfth theory.
+! wear scarlett eve
+! music sad
+scarlett (hoarse, small): I nearly didn't text. I wrote it, and then I put the phone in a plant.
+? heart | "I'm glad you got it out again."
+	scarlett (shaky breath): Yeah. It's got soil in the speaker now. So if I ring and it sounds like a grave, that's why.
+	! aff scarlett 5
+? wit | "How's the plant taking it?"
+	scarlett (tiny laugh): Badly. It's read everything.
+	! aff scarlett 5
+? | Just sit down beside her.
+	scarlett (quiet, grateful): ...You're getting good at that.
+	! aff scarlett 5
+scarlett (slow, painful): I had a brother. Danny. He bought me that guitar, the black one, off a bloke in a car park. Said, that's stolen, so you'd better be worth it.
+scarlett (voice breaking): That night, before I went on, he rang. I saw it. I saw his name, and I thought, after. I'll ring him after.
+scarlett (barely audible): And then in the second chorus somebody held up a sign that said, Danny would be proud. Because they knew. The whole front row knew before I did.
+* The sea goes on, far below. She isn't crying. It's worse than that.
+? heart | Hold out your hand, and wait.
+	* She looks at it for a long time. Then she takes it, hard, like a railing.
+	scarlett (whispering): Don't say anything clever.
+	! aff scarlett 10
+	! charm heart 1
+? heart | "What did he say? In the message?"
+	scarlett (tears, a cracked laugh): I've never played it. Fourteen months. Isn't that pathetic? It's nineteen seconds long.
+	! aff scarlett 9
+? gold heart 12 | "He rang to hear you, and he did. You were already singing."
+	scarlett (breaking, long): ...Say that again tomorrow. And the day after. I'll be needing that for quite a while.
+	! aff scarlett 15
+? | "I'm so sorry, Scarlett."
+	scarlett (hoarse): Everyone's sorry. You're the first one who's here.
+	! aff scarlett 7
+scarlett (deciding, trembling): Would you... if I press it, would you just stay where you are?
+* Nineteen seconds. A man's voice, a pub behind him, laughing. "Scar! Break a leg, you miserable cow. I'm in row twelve on Saturday. Sing the sad one. No, sing the good one. Love you. Bye. Bye. Bye."
+scarlett (sobbing and laughing at once): Sing the good one. You absolute... you absolute git.
+? heart | "He's right. It's a good one. I've heard it."
+	scarlett (whispering, holding on): ...Then I'd better write the bloody words.
+	! aff scarlett 8
+? | Say nothing. Hold on.
+	scarlett (after a long breath, spent and soft): Thank you. For not being forty thousand people.
+	! aff scarlett 8
+
+== scarlett_5 | who=scarlett | at=piano_lean | hours=19-26 | where=In the music room | when=after 19:00 | sms=It's got words. You're not going to like it. You're going to love it. Come and be smug.
+! scene piano_lean scarlett 21
+! wear scarlett eve
+! music date
+scarlett (husky, nervous): I've played stadiums. I've thrown up behind amps in nineteen countries. And I've never been as scared as I am of one person next to a piano.
+? fire | "Then come here and be scared up close."
+	scarlett (low, shaky laugh): God, you're trouble. I'm so relieved.
+	! aff scarlett 6
+? heart | "I'm not here for the song. You know that."
+	scarlett (very quiet): ...I know. That's the scary bit.
+	! aff scarlett 7
+? wit | "I could move further away. Row twelve?"
+	scarlett (laughing, eyes wet): Don't you dare. Don't you bloody dare.
+	! aff scarlett 6
+scarlett (singing very softly, almost speaking): You came in with the tide, and you didn't ask for the chorus. You just sat there, and waited, till I was more than the noise.
+scarlett (hoarse, exposed): That's you, that. In case you're slow.
+! near scarlett 0.8
+scarlett (husky whisper): I've got nothing smart left. You've had it all. So either you kiss me, or I start on the drum solo.
+? | Kiss her before the drum solo.
+	scarlett (a breath, a smile): Oh, thank God...
+	! kiss scarlett kiss_scarlett
+	scarlett (dazed, rough): Bloody hell. That's going to need a bridge.
+	scarlett (tender, wicked): Again. From the top. With feeling.
+	! aff scarlett 10
+? | "Play it again first. I want to remember all of it."
+	scarlett (undone, whispering): You're the only person who's ever asked me for the slow version.
+	* She plays it to the end. This time there is a chorus. Then she leans over the last chord, and kisses you on the cheek, right at the edge of your mouth, and leaves her face there.
+	scarlett (whispering, warm): I finished one. Danny, you git, I finished one.
+	! aff scarlett 10
+
+== scarlett_hello_1
+scarlett (husky, lazy): Well, look what crawled out of the sunshine.
+== scarlett_hello_2
+scarlett (dry, warm underneath): You again. I was about to be bored. Good timing.
+== scarlett_hello_3
+scarlett (low, flirty): Morning. Or whatever it is. I go by eyeliner.
+
+== scarlett_chat_1
+scarlett (wry): Bianca keeps putting my records on in the bar to annoy me. It's working. I was very shouty at twenty-two.
+? wit | "What were you shouting about?"
+	scarlett (laughing): Boys. The council. Mostly the council.
+	! aff scarlett 3
+? heart | "I bet somebody needed the shouting."
+	scarlett (quiet, touched): Got letters, yeah. One girl had it played at her graduation. I kept that one.
+	! aff scarlett 4
+== scarlett_chat_2
+scarlett (thoughtful, husky): You know what nobody tells you about being famous? You never get to be the one who walks into a room and falls for a stranger. You're always the stranger.
+? fire | "Then let's swap. I'll sit. You walk in."
+	scarlett (delighted, low): Ha. ...Give me a minute. I want to do the hips.
+	! aff scarlett 5
+? heart | "And here?"
+	scarlett (soft): Here you asked me if the aliens were friendly.
+	! aff scarlett 4
+== scarlett_chat_3
+scarlett (deadpan): I tried yoga with Isadora. She said, let go of your thoughts. I said, love, they've got a contract.
+? wit | "What does yours say about overtime?"
+	scarlett (laughing): Double time after midnight.
+	! aff scarlett 3
+? heart | "What do they say, when they're loudest?"
+	scarlett (honest, low): Row twelve. ...You wouldn't get it yet. I might tell you.
+	! aff scarlett 4
+== scarlett_chat_4
+scarlett (teasing, slow): Go on then. Guess what the tattoo behind my knee says.
+? wit | "This way up?"
+	scarlett (cackling): Oh, I wish! It says Dany. One N. Bloke couldn't spell. It was a big year.
+	! aff scarlett 5
+? fire | "I'd rather find out by getting it wrong a few times."
+	scarlett (husky, impressed): That's the best wrong answer I've had since customs.
+	! aff scarlett 5
+
+== scarlett_flirt_1
+? fire | "You've got a mouth like a warning label."
+	scarlett (low, thrilled): And you've got the look of somebody who never reads them.
+	! aff scarlett 6
+? heart | "Your voice does something to a room. Even when you're only complaining."
+	scarlett (quietly pleased): Especially when I'm complaining. ...Say it again though.
+	! aff scarlett 5
+? wit | "Is that leather, or are you just tough to get out of?"
+	scarlett (snorting): It's vintage. So's the joke.
+	! aff scarlett 3
+== scarlett_flirt_2
+? fire | "Tell me to go away. Slowly. In that voice."
+	scarlett (husky whisper): Go... away... oh, for God's sake. Come here.
+	! aff scarlett 7
+? heart | "I like you best without the drawl."
+	scarlett (caught, soft): ...Nobody's supposed to know it comes off.
+	! aff scarlett 6
+? wit | "I'm your biggest fan. By weight, mostly after breakfast."
+	scarlett (laughing): Security!
+	! aff scarlett 3
+== scarlett_flirt_3
+? fire | "I thought about the roof. All of it. Twice."
+	scarlett (slow, wicked): Only twice? I'll have to give you a better roof.
+	! aff scarlett 6
+? heart | "What would you sing, if nobody ever heard it?"
+	scarlett (long pause, tender): ...Something with your stupid face in it. Now leave me alone, I'm blushing in a minor key.
+	! aff scarlett 6
+? wit | "Do you take requests?"
+	scarlett (dry): I take bribes.
+	! aff scarlett 4
+
+== scarlett_gift_love
+scarlett (speechless, husky): You... where did you even find... Right. That's not fair. That's cheating, that is. Thank you.
+== scarlett_gift_like
+scarlett (gruff, pleased): For me? You soppy thing. Give it here.
+== scarlett_gift_meh
+scarlett (dry): Is it... from the ground? Did you find this on the ground? ...It's sweet. In a crow sort of way.
+== scarlett_won
+scarlett (breathless grin): Don't tell anyone I'm smiling. I've got a brand.
+== scarlett_lost
+scarlett (laughing, husky): That was punk. That was genuinely, properly punk.
+== scarlett_bye_1
+scarlett (low): Off you go. Don't look back, it only encourages me.
+== scarlett_bye_2
+scarlett (husky, soft): Laters, sunshine. ...You can come later. That's what laters means.
+== scarlett_bark_1
+scarlett (muttering, sung under her breath): Something, something, tide... no. Rubbish. Something, something, you.
+== scarlett_bark_2
+scarlett (lazy): Oi. Nice walk.
+== scarlett_bark_3
+scarlett (husky, dry): It's too bright out here. Who do I speak to?
+
+== q_notebook_ask | who=scarlett | ask=Have you lost something? | needs=heart scarlett 1
+scarlett (tense, pretending not to be): My notebook. Black, falling apart. It's got every song in it I never let anyone hear, so, you know. No pressure.
+scarlett (gruff): I was by the waterfall. If you find it, you don't read it. I'll know. You'll have a look on you.
+! quest notebook
+
+== q_found_notebook | who=nobody
+* A black notebook, swollen with damp. It has fallen open on its face, the way things do when they want to be read.
+? | Close it without looking.
+	* You close it. The cover says, in silver pen: IF FOUND, BURN. And below that, smaller: please don't.
+	! flag notebook_honest
+? | Read one line. Only one.
+	* "I'm loudest when there's nobody I want to hear me." You close it quickly, but you've got a look on you now.
+! flag notebook
+
+== q_notebook_done | who=scarlett | ask=I found your notebook | after=q_notebook_ask | needs=flag notebook
+scarlett (hoarse, relieved): Oh, thank... Give it. Give it here. Did you read it?
+~ if flag notebook_honest
+	? | "No."
+		scarlett (searching your face, then soft): ...No. You didn't. Bloody hell. You didn't.
+		scarlett (husky, shy): Page forty. When you're ready. You're allowed page forty.
+		! aff scarlett 14
+~ else
+	? heart | "One line. I'm sorry. It was a very good line."
+		scarlett (long silence, then a slow breath): ...You told me. You could've lied, and you told me. All right. All right, sunshine. One line.
+		! aff scarlett 9
+	? | "No."
+		scarlett (cool, hurt): You've got the look on you. I did say. ...Thanks for bringing it back.
+		! aff scarlett -4
+! quest notebook done
+! give vinyl
+* She presses a record into your hands on the way past, an old pressing with her own name spelled wrong. "Swap," she says.

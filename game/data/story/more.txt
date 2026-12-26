@@ -1,0 +1,223 @@
+# More small talk and flirting, so that a week has no repeats.
+
+== marisol_chat_5
+marisol (grinning): I asked Isadora what she's afraid of. She said, a wrinkled tablecloth. I said, no, for real. She said, Marisol, that was for real.
+? wit | "And what are you afraid of?"
+	marisol (quick, then honest): Shoes. Offices. Being the one who loves more. ...Shoes, mostly.
+	! aff marisol 4
+? heart | "She was joking. A little."
+	marisol (thoughtful, warm): A little. You see people, you know that? It's very annoying. Don't stop.
+	! aff marisol 4
+== marisol_chat_6
+marisol (dreamy): If they gave me this beach, I'd have a school. For the ones who think they're too old, or too fat, or too scared. No mirrors. Only waves.
+? heart | "I'd be your first student. I already am."
+	marisol (moved, laughing): My worst student! My favourite! Those are always the same person.
+	! aff marisol 5
+? fire | "And private lessons?"
+	marisol (low, delighted): For those there's a waiting list. It's one person long. You're standing in it.
+	! aff marisol 5
+== marisol_flirt_4
+? fire | "You've got salt on your shoulder. I could take care of that."
+	marisol (a slow breath, smiling): You could. You could take a long time over it, too.
+	! aff marisol 7
+? wit | "I tried counting sheep last night. They all had surfboards."
+	marisol (cackling): Were they good? Better than you?
+	! aff marisol 5
+? heart | "Everything's a bit more awake when you're in it."
+	marisol (quiet, shining): ...Okay. That one I'm keeping. That one goes in my pocket.
+	! aff marisol 5
+== marisol_flirt_5
+? fire | "Say something in Spanish. Slowly. I don't need to understand it."
+	marisol (very low, unhurried): Quédate conmigo... hasta que se apague el sol. ...I said the weather's nice.
+	! aff marisol 8
+? wit | "What's Spanish for 'help, I'm in trouble'?"
+	marisol (laughing): Marisol!
+	! aff marisol 6
+? heart | "I hope you know you don't have to dazzle me."
+	marisol (soft, blinking): ...What do I do with my hands, then?
+	! aff marisol 5
+
+== freya_chat_5
+freya (confiding, amused): Greta's learned to open the lid from the inside. She doesn't leave. She only wants me to know that she could.
+? heart | "That's the best kind of staying."
+	freya (struck): ...It is. I've been thinking of it as a security problem. It's a compliment.
+	! aff freya 5
+? wit | "I do that with parties."
+	freya (soft laugh): So do I! We should not leave together some time.
+	! aff freya 5
+== freya_chat_6
+freya (shy, amused): Bianca has made a list of my good qualities, for morale. Number four is "elbows". I've been looking at them all day.
+? fire | "She's right. I've got a few numbers to add."
+	freya (blushing, breathless): In... in what order? No. Don't tell me. Tell me later, with dimmer lighting.
+	! aff freya 4
+? wit | "What was number three?"
+	freya (deadpan): "Not a murderer (probably)."
+	! aff freya 5
+== freya_flirt_4
+? heart | "What does it look like, when an octopus is in love?"
+	freya (quiet, warm): They hold out one arm. Just the one. As far as it goes. ...And they wait, to see if somebody touches the end of it.
+	! aff freya 7
+? wit | "Do you come here often? Asking for a crab."
+	freya (giggling): Tell him I'm seeing somebody. Tell him it's early days, but the data look promising.
+	! aff freya 6
+? fire | "I like it when you get your reading voice."
+	freya (flustered, pleased): My... I have a reading voice? ...Chapter one.
+	! aff freya 5
+== freya_flirt_5
+? heart | Hold out one arm. As far as it goes. Wait.
+	freya (a long, trembling breath): ...You remembered. Oh, you remembered. There. I've got the end of it.
+	! aff freya 8
+? wit | "Your eyes are like the sea. Forty percent unexplored."
+	freya (laughing brightly): Over seventy, actually! ...You're welcome to apply for a permit.
+	! aff freya 7
+? fire | "Give me one good reason not to steal you for the afternoon."
+	freya (thinking, wondering): I can't... I honestly can't find one. That's never happened before.
+	! aff freya 5
+
+== scarlett_chat_5
+scarlett (husky, amused): Naomi asked if she could take my picture. I said, which side? She said, the one that's lying. I've been thinking about it for two days.
+? heart | "And which side is that?"
+	scarlett (quiet): The one that's always laughing first. ...Don't tell her I worked it out.
+	! aff scarlett 5
+? wit | "Both. For balance."
+	scarlett (snorting): Bugger off. ...No, sit down. Bugger off in a minute.
+	! aff scarlett 4
+== scarlett_chat_6
+scarlett (wistful, dry): First gig I ever played, eleven people. One of them was a dog. Best night of my life. I've been trying to get back to eleven ever since.
+? heart | "There's seven of us. And a parrot, and a crab."
+	scarlett (slow smile, softened): ...That's nine. Hang on. That's nearly it, that is.
+	! aff scarlett 6
+? fire | "I'd like to try and be the other ten."
+	scarlett (low laugh): You'd have to do the dog as well. ...I'd let you, though.
+	! aff scarlett 5
+== scarlett_flirt_4
+? fire | "I bet you can't say one nice thing to me with a straight face."
+	scarlett (long pause, low, dead serious): You're the only thing on this island I'd walk back on stage for. ...Was my face straight? I couldn't feel it.
+	! aff scarlett 8
+? heart | "I like the quiet you've got between two lines."
+	scarlett (husky, caught): Most people talk in it. ...You just wait there, with your bloody eyes.
+	! aff scarlett 6
+? wit | "Is it true rock stars trash hotel rooms? Mine could do with it."
+	scarlett (wicked): I'll throw a cushion. I'm nearly thirty.
+	! aff scarlett 4
+== scarlett_flirt_5
+? fire | "Bite me."
+	scarlett (delighted, purring): Oh, darling. I thought you'd never read the sign.
+	! aff scarlett 8
+? heart | "Sing me the shopping list. I'd still come."
+	scarlett (softly, half singing): Milk... eggs... and somebody who stays... bread. ...Damn. That's got legs, that has.
+	! aff scarlett 7
+? wit | "On a scale of one to eleven?"
+	scarlett (grinning): This one goes to you.
+	! aff scarlett 5
+
+== naomi_chat_5
+naomi (velvety, thoughtful): I've been to sixty-one countries. I can tell you what the light was like in every one of them. I can't tell you the name of one person who waved goodbye.
+? heart | "I'd wave. I'd be terrible at it. I'd wave for hours."
+	naomi (tender, amused): You'd still be a dot, waving. ...I think I'd turn the boat round.
+	! aff naomi 6
+? wit | "Sixty-two is just this terrace, then."
+	naomi (low laugh): Sixty-two has the best coffee, and the most dangerous locals.
+	! aff naomi 4
+== naomi_chat_6
+naomi (slow, curious): Tell me something. When you were a child, what did you look at, when you were supposed to be asleep?
+? heart | "The strip of light under the door."
+	naomi (very soft): Mm. Me too. That's where I learned everything. Somebody's still awake. Somebody's there.
+	! aff naomi 6
+? fire | "I'll show you what I look at now, when I'm supposed to be asleep."
+	naomi (warm, amused hum): You have it with you? ...Ah. Yes. You're doing it.
+	! aff naomi 6
+== naomi_flirt_4
+? fire | "What would you photograph, if I didn't move for an hour?"
+	naomi (low, unhurried): The first minute, all of you. The last fifty-nine, your mouth, trying not to smile.
+	! aff naomi 8
+? heart | "I think I've started to see things slower. That's you."
+	naomi (moved, velvety): Chéri. People have given me prizes. Nobody ever gave me that.
+	! aff naomi 7
+? wit | "I'm ready for my close-up."
+	naomi (stepping nearer, amused): Are you? ...No. No, you're not. Look, you've gone pink.
+	! aff naomi 5
+== naomi_flirt_5
+? fire | "Turn off the light, and tell me what you remember of me."
+	naomi (a whisper, very close): Everything. In the right order. ...That's the trouble.
+	! aff naomi 8
+? heart | "Come and be in the picture for once."
+	naomi (caught, soft): ...Is there room? ...Move over a little, then.
+	! aff naomi 7
+? wit | "Say cheese."
+	naomi (with infinite French contempt, then laughing): I will name you eleven cheeses, and you'll have to sit down for the last one.
+	! aff naomi 5
+
+== isadora_chat_5
+isadora (dry): Scarlett has asked me whether the piano is "for playing or for looking". I said that depends on who's leaning on it.
+? wit | "I should warn you, I lean beautifully."
+	isadora (silky, amused): I had noticed. The piano has noticed. It's gone slightly out of tune.
+	! aff isadora 6
+? heart | "Do you play for anybody?"
+	isadora (quietly): For the house. At two in the morning. It's a very polite audience.
+	! aff isadora 5
+== isadora_chat_6
+isadora (musing): There's a rule for good dinners. Never seat two people together who've already decided about each other.
+? fire | "Where would you seat us?"
+	isadora (a pause, low): ...In different countries, evidently. It's far too late for a table.
+	! aff isadora 5
+? wit | "What if one's still pretending to read the menu?"
+	isadora (caught, delighted): The menu is extremely interesting. ...I haven't turned the page in some time.
+	! aff isadora 7
+== isadora_flirt_4
+? wit | "You're overdressed. For the terrace, I mean. And for my composure."
+	isadora (a surprised, warm laugh): Your composure should have booked something with a jacket.
+	! aff isadora 7
+? heart | "When you laugh, really laugh, you put your hand on the nearest thing. I'd like to be it."
+	isadora (still, then barely audible): ...Stand a little closer, then. I believe I'm about to find something funny.
+	! aff isadora 8
+? fire | "Tell me what you want. In one word."
+	isadora (silky, almost steady): Time. ...That was a lie. That was the elegant word.
+	! aff isadora 6
+== isadora_flirt_5
+? wit | "I'd like to see the manager. I've lost my heart somewhere on the premises."
+	isadora (gravely, eyes bright): It's been handed in. The hostess has it. She's being quite unreasonable about giving it back.
+	! aff isadora 8
+? heart | "I don't need the best table. I'd just like the one where you sit down too."
+	isadora (undone, soft): Nobody ever asks where I sit. ...I'd have to have one made.
+	! aff isadora 8
+? fire | "Take off one thing. The ring, for example."
+	isadora (a slow breath, very low): ...You do realise that's the only thing I'm wearing that matters.
+	! aff isadora 6
+
+== bianca_chat_5
+bianca (conspiratorial): I do voices for the bottles. When it's quiet. The gin's very posh. The rum's seen things. The vermouth's in love with the gin, but he only sees her on Fridays.
+? wit | "Does the gin know?"
+	bianca (delighted, hushed): She KNOWS. She's waiting for him to say something in a clean glass.
+	! aff bianca 5
+? heart | "I'd listen to that on the radio."
+	bianca (pink, pleased): You'd be the only one. ...That'd be all right, actually. One's a good number.
+	! aff bianca 5
+== bianca_chat_6
+bianca (quieter): When I was small I used to fall asleep under the bar in my aunt's place. All those legs. Everybody laughing up there. I thought, that's heaven. It's just other people's shoes and somebody singing.
+? heart | "And now you're the one making it for somebody else."
+	bianca (caught, voice small): ...Oh. ...Don't do that before opening, my eyeliner's cheap.
+	! aff bianca 6
+? fire | "There's room for two under this one?"
+	bianca (breathy laugh): I measured. ...For, um. For stock.
+	! aff bianca 6
+== bianca_flirt_4
+? wit | "I'm writing you a review. Five stars. Service was a bit handsy."
+	bianca (outraged glee): I brushed your ARM! Once! ...Twice! It's a narrow bar!
+	! aff bianca 7
+? fire | "What's the strongest thing you've got?"
+	bianca (leaning in, low): Eye contact. ...See? You're already swaying.
+	! aff bianca 7
+? heart | "You make everybody feel like a regular."
+	bianca (soft, honest): Everybody's a regular. You I'd keep the lights on for.
+	! aff bianca 6
+== bianca_flirt_5
+? wit | "Lawyer told me you talk about me."
+	bianca (horrified): He's LYING. He's a parrot. What did he say? In which tone?
+	! aff bianca 7
+? fire | "Ten coins says you kiss me before the week's out."
+	bianca (a squeak, then slyly): ...That's a stupid bet. I'd win either way.
+	! aff bianca 8
+? heart | "Can I just stand here a bit? No reason."
+	bianca (melting, quiet): ...That's the best reason anybody's had all day.
+	! aff bianca 6

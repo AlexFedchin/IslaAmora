@@ -1,0 +1,289 @@
+# Dr Freya Lindqvist, 31, Swedish marine biologist. Dry, shy, precise, secretly funny and passionate. Under it: she has always been "too much" about the sea and "not enough" about people.
+
+== freya_1 | who=freya | where=At the tide pools or her lab in the west | when=daytime
+freya (soft, without looking up): Please don't move your left foot.
+* You look down. A tiny crab is sitting on your toe, both claws raised.
+freya (dry, serious): That's Gunnar. He's undefeated.
+? wit | "I surrender. What are his terms?"
+	freya (a surprised little laugh): Unconditional, I'm afraid. And half a shrimp.
+	! aff freya 5
+? heart | "He's beautiful. Is he all right?"
+	freya (looking up, warmed): He is now. Most people scream. Or try to put him on their heads.
+	! aff freya 5
+? fire | "Is this how you meet all your men and women? With a bodyguard?"
+	freya (flustered, very dry): Statistically, yes. He's had more success than I have.
+	! aff freya 3
+freya (awkward, polite): I'm Freya. Doctor Lindqvist, if you're from the university. Thirty-one, if you're from the census.
+? | "Neither. I'm from the ten o'clock boat."
+	freya (shy, amused): Ah. The invasive species. Isadora warned us.
+	! aff freya 3
+? | "What are you studying?"
+	freya (lighting up, faster): Octopuses. Well, one octopus. She's called Greta, she solves puzzles, and she steals my pens, and I think she's lonely. ...Sorry. I'm told I should ask people about their journey.
+	! aff freya 4
+freya (sincere, shy): How was your journey?
+? heart | "Long. This is the best part so far."
+	freya (quiet, blushing audibly): Oh. ...That's not on the list of normal answers. I'll need a new column.
+	! aff freya 4
+? wit | "Less puzzling than Greta's, I'd say."
+	freya (soft laugh): You'd be surprised. She took the ferry.
+	! aff freya 4
+freya (gentle): The tide turns at eleven. If you ever want to see the small world, come early. It closes.
+
+== freya_wait
+freya (soft, apologetic): Sorry, I'm in the middle of counting. If I lose the number I have to start again from the first barnacle.
+
+== freya_2 | who=freya | at=pools | hours=8-13 | where=At the tide pools in the west | when=8:00 to 13:00 | sms=Low tide at 9. There is something in pool four that I would like to show someone. You are someone.
+! music flirt
+freya (whispering, excited): You came. Quickly, kneel here. No, slower. Shadows frighten them.
+* She takes your wrist, quite matter-of-factly, and lowers your hand towards the water until your fingertips touch it.
+freya (whispering): Now wait. Don't chase. Everything worth meeting in the sea comes to you, if you hold still.
+? heart | Hold still.
+	freya (very soft): ...You're good at this. Hardly anyone is good at this.
+	! aff freya 6
+? wit | "Is this also your technique with people?"
+	freya (dry whisper): Yes. It works considerably worse. They walk off.
+	! aff freya 5
+? fire | "I'm holding still. You can come closer too."
+	freya (a pause, flustered): I'm... technically already within range.
+	! aff freya 4
+* A small orange arm unrolls from under a stone, hesitates, and curls once around your finger.
+freya (breathless with joy): Greta. Oh, she likes you. She's tasting you. They taste with their skin, did you know? With every arm. Everything they touch, they also taste.
+? fire | "Imagine shaking hands."
+	freya (a scandalised giggle): I have. More than once. In a conference hotel. I had to go for a walk.
+	! aff freya 6
+	! charm fire 1
+? heart | "So she can never pretend she wasn't touched."
+	freya (struck, quiet): No. She can't. ...I've written forty papers about her and I never put it like that.
+	! aff freya 7
+? wit | "What do I taste of?"
+	freya (scientific, amused): Sunscreen, panic and, I'd say, coffee. She's had worse.
+	! aff freya 5
+freya (shy, honest): I do go on. Tell me when to stop, people usually do a thing with their eyebrows.
+? heart | "Don't stop. I came for the going on."
+	freya (moved, barely audible): ...Then I'll need to sit down for a moment.
+	! aff freya 7
+? wit | "My eyebrows are on your side."
+	freya (laughing softly): They are, actually. I've been monitoring them.
+	! aff freya 5
+freya (small smile in her voice): She's let go. She only holds on that long when she wants to remember.
+! phone freya Greta took my pen and drew a line. I choose to believe it's you.
+
+== freya_3 | who=freya | at=dock_side | hours=20-26 | where=At the end of the dock | when=after 20:00 | sms=No moon until late, so the bay will glow tonight. This is not a metaphor. Dock, after dark? Bring a towel. That is not a metaphor either.
+! wear freya eve
+! music night
+freya (nervous, soft): You're here. I put on a dress. It's a scientific control.
+? fire | "The control is destroying the experiment."
+	freya (small gasp, laughing): That's... that's quite good. I have to write that down, and I have nowhere to keep a pen.
+	! aff freya 6
+? heart | "You look lovely. And you look nervous. Me too."
+	freya (relieved, warm): You too? Oh, thank goodness. Then the results are symmetrical.
+	! aff freya 6
+? wit | "And what's the hypothesis?"
+	freya (dry, brave): That you'd come. It's been confirmed. I'm rather overwhelmed by the data.
+	! aff freya 5
+freya (whispering): Now. Put your hand in the water, and move it.
+* You reach down from the boards. The dark water breaks into blue sparks around your fingers, and every ripple writes a line of light.
+freya (awed, tender): Plankton. Each of them is smaller than a full stop. They only shine when something disturbs them.
+? heart | "Like some people."
+	freya (quiet, looking at you): ...I was going to say that. I'd rehearsed it. You said it better, because you meant it about me.
+	! aff freya 8
+? fire | "Then let's disturb them. Come swimming."
+	freya (half shocked, half delighted): At night? In a dress? ...Put your feet in first. We'll negotiate.
+	! aff freya 6
+? gold wit 8 | "Smaller than a full stop. So all night long the sea is saying: and another thing..."
+	freya (a silence, then helpless, bright laughter): Oh, that's perfect! That's going on the door of the lab! Under it I'll write your name, and the date, and the water temperature!
+	! aff freya 13
+? wit | "So the ocean is basically a very big, touchy nightclub."
+	freya (laughing out loud): Twelve years of research! In one sentence!
+	! aff freya 5
+* You sit side by side with your feet in the stars. After a while her shoulder touches yours. She doesn't apologise for it.
+freya (quiet, vulnerable): I measured it, you know. The usual distance between me and other people. It's about a metre and a half.
+! look freya 9
+~ if look 0.6
+	freya (whispering, wondering): You're at nine centimetres. And I'm not counting barnacles.
+	! aff freya 6
+~ else
+	freya (soft, forgiving): You looked at the water. It's all right. It's very good water.
+	! aff freya 2
+! memory freya_glow Blue fire, with Freya
+freya (tender): Stay a little. We don't have to be interesting.
+
+== freya_4 | who=freya | at=library | hours=20-26 | where=In the villa library | when=after 20:00 | sms=I've had a letter. I don't know who else to tell. Library.
+! wear freya eve
+! music sad
+freya (tense, controlled): They've offered me the institute in Bergen. Director. Forty people, a building, a pension.
+freya (quietly): Everyone I have ever met would say congratulations.
+? heart | "I'd rather ask how you feel."
+	freya (exhales, shaky): Like Greta. In a very good aquarium.
+	! aff freya 7
+? wit | "Does the building have an ocean in it?"
+	freya (weak laugh): It has a view of one. From the car park.
+	! aff freya 5
+? | "Congratulations?"
+	freya (sad, dry): Yes. That's the word. It has eleven letters and I can't find myself in any of them. It's fifteen, actually. You see the state I'm in.
+	! aff freya 3
+freya (honest, hurting): My last... he said living with me was like living with a radio tuned to the seabed. He wasn't cruel. He just turned it down a little more every year.
+freya (small, breaking): And then I was so quiet that he said there was nothing there.
+? heart | "I like the station. Turn it up."
+	freya (tears, a helpless laugh): ...You can't say things like that to a Swede. We have no procedure for it.
+	! aff freya 9
+? fire | "He was a fool, and I'm grateful, because now you're here with me."
+	freya (startled, warm, shy): That's outrageous. Say it again more slowly.
+	! aff freya 7
+? gold heart 12 | "He turned you down so he could hear himself. I'd turn myself down to hear you."
+	freya (completely still, then a whisper): I'm going to need that in writing. I'd like to have it, for the days when I forget.
+	! aff freya 14
+? wit | "Radios can't steal pens. I checked."
+	freya (laughing, wiping her eyes): No. That's true. That's peer reviewed.
+	! aff freya 6
+freya (determined, soft): I want to stay here. I want to be paid badly and know the name of every crab. Is that a life?
+? heart | "It's the most alive thing anybody has said to me this year."
+	freya (whispering, sure): Then I'll write to Bergen in the morning. ...Would you sit here while I don't decide anything else tonight?
+	! aff freya 6
+? | "What does the scientist say?"
+	freya (soft smile): The scientist says the sample is one, and it's happy. That's not proof. But it's a beginning.
+	! aff freya 6
+
+== freya_5 | who=freya | at=dock_end | hours=17-26 | where=At the end of the dock | when=from 17:00 | sms=I have formulated a question. It's a yes or no question. Dock. Please come before I add footnotes.
+! scene dock_end freya 18.9
+! wear freya eve
+! music date
+freya (nervous, fast): I have a question, and I've cut it from four pages to one line. Please don't be kind, just be accurate.
+? heart | "I promise. Accurate."
+	freya (breath, courage): Good. Yes. Thank you.
+	! aff freya 5
+? wit | "Will there be a graph?"
+	freya (a nervous laugh): There was a graph. I threw it in the sea. Greta has it now.
+	! aff freya 5
+? fire | "Yes."
+	freya (stunned, laughing): I haven't asked it yet!
+	! aff freya 6
+freya (very soft, brave): Everything I've ever loved, I've loved by holding still and waiting for it to come to me.
+freya (whispering, trembling a little): This once, I'd like to be the one who comes closer. May I?
+! near freya 0.8
+? | "Yes. Come here."
+	freya (a whisper, smiling): Observation ends. ...Oh dear. I'm going to shut up now.
+	! kiss freya kiss_freya
+	freya (dazed, honest): Oh. Oh, that's not at all like the literature.
+	freya (laughing softly, happy): I should like to repeat it. For accuracy. Many, many times.
+	! aff freya 10
+? | Hold still, and let her come to you.
+	* She comes the way the shy things in the tide pool come. A little. A pause. Then all at once, and her forehead rests against yours.
+	freya (whispering, wondering): You remembered. You held still.
+	freya (very tender): I'm not going to let go for a while. That's how you know I want to remember.
+	! aff freya 10
+
+== freya_hello_1
+freya (soft, pleased): Hello. I was just thinking about you. In a, in a neutral way.
+== freya_hello_2
+freya (dry): Ah. My favourite vertebrate.
+== freya_hello_3
+freya (shy, warm): Hello. You've got sand on your nose. It's an improvement, somehow.
+
+== freya_chat_1
+freya (animated): Did you know an octopus has three hearts, and two of them stop when it swims? So it prefers to walk. It would rather be slow than heartbroken.
+? heart | "That's the saddest beautiful thing I've heard."
+	freya (soft): I know. I tell it at parties. I'm not invited to many parties.
+	! aff freya 4
+? wit | "I know people with one heart who manage the same."
+	freya (quiet laugh): Yes. I've dated them.
+	! aff freya 4
+== freya_chat_2
+freya (confiding): I practise small talk in the mirror. Good morning. Weather. Weather, again. Then I tell the mirror about deep sea worms and it's over.
+? heart | "Tell me about the worms."
+	freya (touched, happy): They glow. They live in the dark their entire life, and they still dress up. Isn't that wonderful?
+	! aff freya 5
+? wit | "The mirror sounds like a snob."
+	freya (amused): It is. It's from Milan.
+	! aff freya 4
+== freya_chat_3
+freya (thoughtful): Marisol offered to teach me to dance. I said I'd like to see the risk assessment.
+? wit | "I've met the risk. It's assessed. It's high."
+	freya (laughing): I thought so. She looked at my shoes the way surgeons look at things.
+	! aff freya 4
+? fire | "I'd pay to see you dance."
+	freya (blushing, quiet): I do dance. At night, in the lab. Greta has seen it. She changed colour.
+	! aff freya 4
+== freya_chat_4
+freya (curious, sincere): May I ask something unscientific? What did you want to be when you were seven?
+? heart | "Somebody who gets asked that question by the right person."
+	freya (soft, disarmed): ...That's cheating. That's very effective cheating.
+	! aff freya 5
+? wit | "Eight."
+	freya (delighted laugh): And you did it! On schedule!
+	! aff freya 5
+
+== freya_flirt_1
+? heart | "I could listen to you explain a stone."
+	freya (quiet, glowing): This one's basalt. It's sixty million years old, and it's never had a nicer day.
+	! aff freya 6
+? wit | "Are you a full moon? Because I'm having a high tide."
+	freya (shocked, giggling): That's gravitationally correct! And terrible! And correct!
+	! aff freya 5
+? fire | "Take the glasses you're not wearing off slowly, Doctor."
+	freya (flustered, breathless): I... I'd have to go and get some first.
+	! aff freya 3
+== freya_flirt_2
+? heart | "You go quiet when you're happy. I've noticed."
+	freya (caught, tender): Nobody's ever noticed which quiet it was.
+	! aff freya 6
+? wit | "I'd let you tag me and release me."
+	freya (dry, daring): I could tag you. I'm less sure about the release.
+	! aff freya 6
+? fire | "I've been wondering what your hair looks like loose. In the morning."
+	freya (small gasp, pleased): Like seaweed after a storm. ...You'd be warned in advance.
+	! aff freya 4
+== freya_flirt_3
+? heart | "The best part of my day is on your side of the island."
+	freya (whispering): It's only four hundred metres. I measured. It felt further before.
+	! aff freya 6
+? wit | "Is it hot in the lab, or is it the company?"
+	freya (deadpan, then smiling): It's the pump. ...It's a little bit the company.
+	! aff freya 5
+? fire | "Come here, Doctor. I think I need examining."
+	freya (laughing helplessly): I'm a doctor of molluscs! ...Where does it hurt?
+	! aff freya 5
+
+== freya_gift_love
+freya (breathless, moved): Oh. Oh, that's... do you know what this is? You do. You chose it. I'm going to label it with your name.
+== freya_gift_like
+freya (shy, warm): For me? Thank you. I'll put it where I can see it from the microscope.
+== freya_gift_meh
+freya (polite, struggling): How... kind. I'm sure somebody knows exactly what one does with it.
+== freya_won
+freya (delighted): You found them all! Most people see a saucepan.
+== freya_lost
+freya (kindly amused): That was a very original sky. I might publish it.
+== freya_bye_1
+freya (soft): Goodbye. Or, not goodbye. Until the next low tide.
+== freya_bye_2
+freya (shy): You can come back, you know. At any time. I'm very easy to interrupt, if it's you.
+== freya_bark_1
+freya (murmuring to herself): Forty-one, forty-two... no, Gunnar, you've been counted.
+== freya_bark_2
+freya (soft, surprised): Oh! Hello. I didn't hear you. I was under water, mentally.
+== freya_bark_3
+freya (gently): Look, there, a turtle. No, there. No... it was a rock. It was a good rock.
+
+== q_turtles_ask | who=freya | ask=You look worried | needs=heart freya 2
+freya (worried, hushed): There's a turtle nest in the secret cove, by the old rowboat. It's due any night, and I can't be there and in the lab at once.
+freya (hopeful): If you happened to be there after dark. No torch. Just someone who holds still.
+! quest turtles
+
+== q_nest | who=nobody
+* The sand by the rowboat is moving.
+* A flipper no longer than your thumb comes out, then a cross little face, then twenty of them, all at once, like a held breath let go.
+? heart | Lie down in the sand, and shade them from the lamps.
+	* They row past your nose towards the pale line of the surf. One stops, considers you, and goes around.
+	! charm heart 2
+? wit | "Left, everyone. Mind the driftwood."
+	* They ignore you completely. But they do go left.
+	! charm wit 2
+* The last one reaches the water. Somewhere behind you, very quietly, somebody is crying for joy.
+! put freya cove
+freya (whispering, in tears): Twenty-three. I counted twenty-three. I ran the whole way.
+freya (soft, overcome): One in a thousand comes back here to nest. Thirty years from now. I'll be sixty-one. ...Will you remind me?
+! flag turtles
+! quest turtles done
+! aff freya 12
+! money 30

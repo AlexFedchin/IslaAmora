@@ -1,0 +1,55 @@
+# Isla Amora: project rules
+
+A first-person 3D romance game made with Godot 4.7. The design is in `docs/DESIGN.md`; how it is built is in `docs/DEVELOPMENT.md`.
+
+## Content line (fixed)
+- Everyone the player can flirt with is an adult; their age is stated in the game (25 or older).
+- Flirty, sensual, romantic, teasing: yes. Nudity, sexual acts or sexualised camera work, shown or described: no. Intimate scenes end on a kiss or a look, then fade to black.
+- Consent is part of the writing: a "no" is respected, and pushing costs affection.
+
+## Git
+- Commit after every finished change, on `main`. Push only if a remote named `origin` exists.
+- Never commit secrets. Keep large downloads and generated files out of git (see `.gitignore`).
+- No single file over 95 MB (GitHub's limit is 100 MB).
+
+## Delegation (saves tokens)
+The main session plans, decides, debugs, reviews and commits. Use the agents in `.claude/agents/` without asking:
+- `scout` (Haiku): questions that need more than about 300 lines of reading.
+- `tester` (Sonnet): checks that need several runs or more than about six images.
+- `model-scout` (Sonnet): every Sketchfab search.
+- `builder` (Sonnet): large or repetitive edits that can be fully specified.
+
+Rules:
+- Do it yourself if it takes one or two small tool calls, or if explaining it is as long as doing it.
+- Never repeat an agent's work to check it. Review the diff, or the one image or line that matters.
+- Give each agent the goal, the files and how to tell it's done.
+- Run independent agents in parallel in the background. Never run two that edit the same files.
+- If an agent fails twice, do it yourself.
+- Subagents never commit or push; this overrides the Git section.
+- Look at several screenshots as one sheet (`python dev/contact.py <folder>`), and open full size only where detail matters.
+
+## Models and textures
+- Take models from Sketchfab (CC0 or CC BY only; check the licence of each). Model something yourself only if you can't find it. The villa itself is built in code.
+- The variable is `SKETCHFAB_TOKEN`. Never print or commit it.
+- Use real PBR textures from ambientCG for everything built in code.
+- Credit what you add in `CREDITS.md` (`python dev/credits.py`).
+
+## Sounds and music
+- Freesound API key: the variable `FREESOUND_KEY`. Never print or commit it. Use only the API; don't scrape the site.
+  If the shell doesn't have it: `powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('FREESOUND_KEY','User')"`.
+- More recordings: the user's SFX library in `F:/Музыка/SFX` (Sonniss zips). Don't synthesize a sound unless no real one exists.
+- Use real music found online (CC0 / CC BY), not AI-generated: warm, tropical, sensual.
+
+## Testing
+- Run every game test so that the user can't see or hear anything: no window, no sound.
+- Logic: run Godot with `--headless`, with `-- --selftest` after it.
+- Screenshots: `python dev/hidden.py --shots=<absolute folder>`. Headless Godot can't render images, so this runs the game on a hidden Windows desktop with audio off.
+- Never launch `Play.cmd` or the game normally to test.
+
+## Animations
+- Clips come from Mesh2Motion (CC0). To use another one: add its name to `dev/anim/clips.txt`, run `python dev/anim/bake.py` (writes `game/assets/anim/human.bin`), and play it with `motion.idle()`, `go()` or `act()` (`motion.gd`).
+
+## Adding models
+1. Add a name and Sketchfab uid to `dev/models/list_villa.txt`.
+2. `python dev/models/fetch.py`, then `python dev/models/process.py`, then `play.ps1 -ImportOnly`. Sketchfab allows about 15 downloads every few minutes.
+3. Look at it, place it, then run `python dev/credits.py`.

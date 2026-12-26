@@ -1,0 +1,30 @@
+# Large downloads
+/engine/
+/tools/
+
+# Godot
+.godot/
+*.tmp
+
+# Generated
+/shots/
+/logs/
+/voice/takes/
+/voice/cand/
+/build/
+__pycache__/
+*.pyc
+*.log
+
+# Secrets and local settings
+/.claude/settings.local.json
+.venv/
+.env*
+
+# Textures Godot takes out of the models when importing
+/game/assets/m/*.png
+/game/assets/m/*.jpg
+/game/assets/m/*.webp
+/game/assets/m/*.png.import
+/game/assets/m/*.jpg.import
+/game/assets/m/*.webp.import

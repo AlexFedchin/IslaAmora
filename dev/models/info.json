@@ -1,0 +1,922 @@
+{
+ "sofa": {
+  "uid": "1d09094be7fc4e809841992d8801f217",
+  "title": "Sofa 3 | 3DX",
+  "author": "Snowism",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/sofa-3-3dx-1d09094be7fc4e809841992d8801f217",
+  "faces": 131056
+ },
+ "armchair": {
+  "uid": "6b457224b3e0485eb91f374c2fbb4532",
+  "title": "Fauteuil moderne design - Modern armchair",
+  "author": "Denague",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/fauteuil-moderne-design-modern-armchair-6b457224b3e0485eb91f374c2fbb4532",
+  "faces": 28212
+ },
+ "coffeetable": {
+  "uid": "f440fa9d5c074f3aa6af5902c71d109d",
+  "title": "Giotto-C Coffee Table",
+  "author": "Digital_MHC",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/giotto-c-coffee-table-f440fa9d5c074f3aa6af5902c71d109d",
+  "faces": 20840
+ },
+ "bed": {
+  "uid": "b8c16d4b69f64335b46379b119b102b4",
+  "title": "Bed",
+  "author": "rickmaolly",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/bed-b8c16d4b69f64335b46379b119b102b4",
+  "faces": 161010
+ },
+ "nightstand": {
+  "uid": "65bf302726be4dbdb31fc9394cd83746",
+  "title": "Modern Nightstand",
+  "author": "Blaž Mraz",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/modern-nightstand-65bf302726be4dbdb31fc9394cd83746",
+  "faces": 1484
+ },
+ "diningtable": {
+  "uid": "f69be2ddeac645faaf49977ef569a606",
+  "title": "Mid Century Teak Dining Table",
+  "author": "calebkung",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/mid-century-teak-dining-table-f69be2ddeac645faaf49977ef569a606",
+  "faces": 9942
+ },
+ "diningchair": {
+  "uid": "afc4b601ed2d434982959be87526909f",
+  "title": "Mid-Century Modern Chair",
+  "author": "rcaicedo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/mid-century-modern-chair-afc4b601ed2d434982959be87526909f",
+  "faces": 1232
+ },
+ "kitchen": {
+  "uid": "6ad39b0f52ad439ea12cbfdc1a1dd37f",
+  "title": "Kitchen cabinet 1",
+  "author": "ms_Butor",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/kitchen-cabinet-1-6ad39b0f52ad439ea12cbfdc1a1dd37f",
+  "faces": 4712
+ },
+ "fridge": {
+  "uid": "366f7dfa18744ccf8cee119f26446022",
+  "title": "Modern Fridge",
+  "author": "dylanheyes",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/modern-fridge-366f7dfa18744ccf8cee119f26446022",
+  "faces": 17779
+ },
+ "barstool": {
+  "uid": "92d1658dde9a41ec93880fea5d77105e",
+  "title": "Japandi Bar Stool",
+  "author": "Sketch Studio Mex",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/japandi-bar-stool-92d1658dde9a41ec93880fea5d77105e",
+  "faces": 29372
+ },
+ "pendant": {
+  "uid": "4b3ae3b8744d429a8a4aa1b5b5cb4f7c",
+  "title": "Pendente Mantra 30500",
+  "author": "Homak",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/pendente-mantra-30500-4b3ae3b8744d429a8a4aa1b5b5cb4f7c",
+  "faces": 10026
+ },
+ "floorlamp": {
+  "uid": "31bb553be8ea452d8251cb7d5caa1929",
+  "title": "Floor lamp",
+  "author": "JanStano",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/floor-lamp-31bb553be8ea452d8251cb7d5caa1929",
+  "faces": 3260
+ },
+ "tablelamp": {
+  "uid": "58df7e59e14b4cd29bd9403c6424d4b4",
+  "title": "Table Lamp",
+  "author": "gorzi",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/table-lamp-58df7e59e14b4cd29bd9403c6424d4b4",
+  "faces": 68848
+ },
+ "piano": {
+  "uid": "e8ab5d21696b4926a38439f7bcf72d8d",
+  "title": "Grand piano",
+  "author": "Chenchanchong",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/grand-piano-e8ab5d21696b4926a38439f7bcf72d8d",
+  "faces": 141829
+ },
+ "bookshelf": {
+  "uid": "e271b784fb9449b78771e21518368ba0",
+  "title": "Bookshelf",
+  "author": "FractalSpace",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/bookshelf-e271b784fb9449b78771e21518368ba0",
+  "faces": 1622
+ },
+ "rug": {
+  "uid": "1a5021f8623c4ddeb5eabf7eccb77bc2",
+  "title": "petate, carpet, straw carpet, Straw Rug",
+  "author": "tlaloc",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/petate-carpet-straw-carpet-straw-rug-1a5021f8623c4ddeb5eabf7eccb77bc2",
+  "faces": 1040
+ },
+ "vase": {
+  "uid": "0f58352d377840cdbeef0bd71b24aff6",
+  "title": "flowers with the vase",
+  "author": "Musaev H.N.",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/flowers-with-the-vase-0f58352d377840cdbeef0bd71b24aff6",
+  "faces": 83452
+ },
+ "plant_monstera": {
+  "uid": "cb9396f16eef466cad54761c99f64d50",
+  "title": "Monstera B02",
+  "author": "MozzarellaARC",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/monstera-b02-cb9396f16eef466cad54761c99f64d50",
+  "faces": 8704
+ },
+ "plant_palm": {
+  "uid": "472c3e97f5fc4018a46096d636c89fcc",
+  "title": "Areca palm in woven planter - Free 3D Model",
+  "author": "Horrd",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/areca-palm-in-woven-planter-free-3d-model-472c3e97f5fc4018a46096d636c89fcc",
+  "faces": 171428
+ },
+ "painting": {
+  "uid": "f9ef9a2e47984de7861d01735dcb5801",
+  "title": "Abstract Modern Australian Art - 3 Paintings",
+  "author": "3DWALKABOUT",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/abstract-modern-australian-art-3-paintings-f9ef9a2e47984de7861d01735dcb5801",
+  "faces": 2412
+ },
+ "tv": {
+  "uid": "f90d4fb91dd34b6791e8d66d00f96591",
+  "title": "Flat Screen Television",
+  "author": "HippoStance",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/flat-screen-television-f90d4fb91dd34b6791e8d66d00f96591",
+  "faces": 2706
+ },
+ "bathtub": {
+  "uid": "1d705b15aa7d4ef8a49eca043691ab29",
+  "title": "Freestanding Oval Bathtub - Free CC0 3D Model",
+  "author": "Horrd",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/freestanding-oval-bathtub-free-cc0-3d-model-1d705b15aa7d4ef8a49eca043691ab29",
+  "faces": 76320
+ },
+ "sink": {
+  "uid": "6e20541ed8f543b28d2e71aef79b7b5e",
+  "title": "Sink and vanity",
+  "author": "Timothy Ahene",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/sink-and-vanity-6e20541ed8f543b28d2e71aef79b7b5e",
+  "faces": 8032
+ },
+ "mirror": {
+  "uid": "7d79cb25822645fd95b76ad773a07e45",
+  "title": "Landshapes™ mirror by Daniel Arsham",
+  "author": "eltayerkebulan",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/landshapestm-mirror-by-daniel-arsham-7d79cb25822645fd95b76ad773a07e45",
+  "faces": 5998
+ },
+ "recordplayer": {
+  "uid": "8f443b19960d49f5a1f92fda0551d395",
+  "title": "Record Player",
+  "author": "Connor Wassall",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/record-player-8f443b19960d49f5a1f92fda0551d395",
+  "faces": 6708
+ },
+ "candles": {
+  "uid": "56a68205dae649a388c6e3ba04145a9e",
+  "title": "Candles Asset Pack",
+  "author": "Em Marshall",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/candles-asset-pack-56a68205dae649a388c6e3ba04145a9e",
+  "faces": 31444
+ },
+ "lounger": {
+  "uid": "0f1e65af8c914b4ab61a6293bc841522",
+  "title": "pool lounge chair with throw-garden",
+  "author": "House Doctor",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/pool-lounge-chair-with-throw-garden-0f1e65af8c914b4ab61a6293bc841522",
+  "faces": 20160
+ },
+ "parasol": {
+  "uid": "35677b15e0d1432295560c05b98af248",
+  "title": "Market Umbrella - Free CC0 3D Model",
+  "author": "Horrd",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/market-umbrella-free-cc0-3d-model-35677b15e0d1432295560c05b98af248",
+  "faces": 115424
+ },
+ "outdoorsofa": {
+  "uid": "e8ffe7c914b24d3488cd1636902d72dd",
+  "title": "Outdoor Couch Scan MEDPOLY",
+  "author": "sixonetwo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/outdoor-couch-scan-medpoly-e8ffe7c914b24d3488cd1636902d72dd",
+  "faces": 18288
+ },
+ "hammock": {
+  "uid": "c5fd4cef873f44f5a31db1fc6a04c572",
+  "title": "Hammock (low poly)",
+  "author": "AndreyUEDev",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/hammock-low-poly-c5fd4cef873f44f5a31db1fc6a04c572",
+  "faces": 4180
+ },
+ "cocktails": {
+  "uid": "c466971661f04251b159319b7dcc50a5",
+  "title": "Bar Glasses",
+  "author": "Saandy",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/bar-glasses-c466971661f04251b159319b7dcc50a5",
+  "faces": 43698
+ },
+ "shaker": {
+  "uid": "2fbe8ebf76284db0b3c0ffd47e33d597",
+  "title": "Cocktail shaker",
+  "author": "Turtle_Flipper",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/cocktail-shaker-2fbe8ebf76284db0b3c0ffd47e33d597",
+  "faces": 13328
+ },
+ "bottles": {
+  "uid": "6fecf16e12cd42b7870a1ee83397e56b",
+  "title": "Whiskey & Liquor Bottles Pack (19종 양주 병)",
+  "author": "jjj0605",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/whiskey-liquor-bottles-pack-19-6fecf16e12cd42b7870a1ee83397e56b",
+  "faces": 31104
+ },
+ "fruitbowl": {
+  "uid": "d89f6311cb0c4c37b0bf9cdd1e5abcb3",
+  "title": "Fruit bowl collection",
+  "author": "vertexgrocer",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/fruit-bowl-collection-d89f6311cb0c4c37b0bf9cdd1e5abcb3",
+  "faces": 76665
+ },
+ "camera": {
+  "uid": "19d8c0bf6c814424a6a0dd54d726e475",
+  "title": "PENTAX K-1 DSLR",
+  "author": "tuma_youzyo/T_Y",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/pentax-k-1-dslr-19d8c0bf6c814424a6a0dd54d726e475",
+  "faces": 17740
+ },
+ "telescope": {
+  "uid": "7220b6283360440fbbf8ccff08e25a7f",
+  "title": "Telescope",
+  "author": "Francesco Coldesina",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/telescope-7220b6283360440fbbf8ccff08e25a7f",
+  "faces": 17533
+ },
+ "surfboard": {
+  "uid": "91185ba35ece4a3792bbda7a205c830a",
+  "title": "Surfboard / Tabla de surf",
+  "author": "jose908abt",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/surfboard-tabla-de-surf-91185ba35ece4a3792bbda7a205c830a",
+  "faces": 7744
+ },
+ "yogamat": {
+  "uid": "54e5540a1e1e4df79fd5c6163199ac3c",
+  "title": "Yoga carpet",
+  "author": "Kroko.blend",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/yoga-carpet-54e5540a1e1e4df79fd5c6163199ac3c",
+  "faces": 24288
+ },
+ "guitar": {
+  "uid": "a1ad2734fdf14d0b90e90aea8a6c1dad",
+  "title": "Old Acoustic Guitar",
+  "author": "Raphael Escamilla",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/old-acoustic-guitar-a1ad2734fdf14d0b90e90aea8a6c1dad",
+  "faces": 12462
+ },
+ "firepit": {
+  "uid": "efd0ac8c5cca46bfaae91b3851b9c75f",
+  "title": "Campfire Wood Survival Warm and Light",
+  "author": "digrafstudio",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/campfire-wood-survival-warm-and-light-efd0ac8c5cca46bfaae91b3851b9c75f",
+  "faces": 34080
+ },
+ "lantern": {
+  "uid": "b038a211c6ce4fb7ba7688d4d0077ee1",
+  "title": "Yellow Lantern (Sky Lantern)",
+  "author": "Just Vy",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/yellow-lantern-sky-lantern-b038a211c6ce4fb7ba7688d4d0077ee1",
+  "faces": 1050
+ },
+ "lanternfloor": {
+  "uid": "e9f56aaea13546ad8b889d5ccc47edd8",
+  "title": "Lowpoly moroccan lantern",
+  "author": "n-malmberg",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/lowpoly-moroccan-lantern-e9f56aaea13546ad8b889d5ccc47edd8",
+  "faces": 384
+ },
+ "tikibar": {
+  "uid": "b13d13310ce6436a8e2a27bd81e44797",
+  "title": "TIKI BAR",
+  "author": "shirlanne",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/tiki-bar-b13d13310ce6436a8e2a27bd81e44797",
+  "faces": 19306
+ },
+ "speedboat": {
+  "uid": "0dd451f295d049cea20c17d3ffa87ee3",
+  "title": "Yacht",
+  "author": "Sergei",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/yacht-0dd451f295d049cea20c17d3ffa87ee3",
+  "faces": 8534
+ },
+ "jetski": {
+  "uid": "5091bd9321cc420cabad353e98178c69",
+  "title": "Jet Ski (RWB)",
+  "author": "KnightOwl",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/jet-ski-rwb-5091bd9321cc420cabad353e98178c69",
+  "faces": 36730
+ },
+ "kayak": {
+  "uid": "cda3354816af4a0aa1ca5cfee6c5dcd7",
+  "title": "Kayak with Paddle",
+  "author": "nayangway",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/kayak-with-paddle-cda3354816af4a0aa1ca5cfee6c5dcd7",
+  "faces": 79658
+ },
+ "volleyballnet": {
+  "uid": "8e091ebdaa074c8c878bed3e074e8250",
+  "title": "Volleyball net (no texture)",
+  "author": "damien59492",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/volleyball-net-no-texture-8e091ebdaa074c8c878bed3e074e8250",
+  "faces": 14192
+ },
+ "towel": {
+  "uid": "d33491d3eaf845a78028afa842bf9970",
+  "title": "Towel",
+  "author": "andree",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/towel-d33491d3eaf845a78028afa842bf9970",
+  "faces": 8404
+ },
+ "picnic": {
+  "uid": "92dd13b5d8154d779713bdfcf4497b96",
+  "title": "Wicker Basket (lowpoly)",
+  "author": "manic_panic",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/wicker-basket-lowpoly-92dd13b5d8154d779713bdfcf4497b96",
+  "faces": 3211
+ },
+ "laptop": {
+  "uid": "7d870e900889481395b4a575b9fa8c3e",
+  "title": "Laptop",
+  "author": "Aullwen",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e",
+  "faces": 8322
+ },
+ "phone": {
+  "uid": "03c75adf5d9a426a9435d20cc76090be",
+  "title": "Smartphone",
+  "author": "Rafael Benites de Souza",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/smartphone-03c75adf5d9a426a9435d20cc76090be",
+  "faces": 878
+ },
+ "microscope": {
+  "uid": "9562226299a045bab13c3d66f8593208",
+  "title": "Microscope",
+  "author": "Eugen Vahrushin",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/microscope-9562226299a045bab13c3d66f8593208",
+  "faces": 11643
+ },
+ "aquarium": {
+  "uid": "e954de85f1f64c7eb5657c8f644fc066",
+  "title": "Aquarium",
+  "author": "lennartburgold",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/aquarium-e954de85f1f64c7eb5657c8f644fc066",
+  "faces": 1956
+ },
+ "easel": {
+  "uid": "449501e5ac704151b2f913649617dc7c",
+  "title": "Easel | Мольберт | Easel with painting",
+  "author": "Every 3D",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/easel-easel-with-painting-449501e5ac704151b2f913649617dc7c",
+  "faces": 4780
+ },
+ "books": {
+  "uid": "d0b76eada5bd495abcdfb2b20e6f7ee6",
+  "title": "Books and magazines",
+  "author": "Naira",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/books-and-magazines-d0b76eada5bd495abcdfb2b20e6f7ee6",
+  "faces": 2188
+ },
+ "wineglass": {
+  "uid": "ad6a40bbcf50435bbd41411ece4b9dbe",
+  "title": "Red Wine Glass",
+  "author": "Rylae Shylna",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/red-wine-glass-ad6a40bbcf50435bbd41411ece4b9dbe",
+  "faces": 3328
+ },
+ "champagne": {
+  "uid": "ffd463104f7f4df79385b2374d8c83a9",
+  "title": "New Year Champagne Bucket - Free CC0 Game Asset",
+  "author": "Stuffin3D.com",
+  "licence": "CC0 Public Domain",
+  "url": "https://sketchfab.com/3d-models/new-year-champagne-bucket-free-cc0-game-asset-ffd463104f7f4df79385b2374d8c83a9",
+  "faces": 29765
+ },
+ "letter": {
+  "uid": "b2be990d9e93441d939631c49738f591",
+  "title": "Stamp Envelope",
+  "author": "kelvladmail",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/stamp-envelope-b2be990d9e93441d939631c49738f591",
+  "faces": 3263
+ },
+ "chest": {
+  "uid": "51a109923dcc4849aa1b5b02c87ce26a",
+  "title": "Medieval Wooden Chest",
+  "author": "Dasamura",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/medieval-wooden-chest-51a109923dcc4849aa1b5b02c87ce26a",
+  "faces": 5648
+ },
+ "daybed": {
+  "uid": "88da32393ae74474921614852384e287",
+  "title": "Cabana Bed",
+  "author": "local.yany",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/cabana-bed-88da32393ae74474921614852384e287",
+  "faces": 22136
+ },
+ "torch": {
+  "uid": "8f9ceeff9f264a2688e7280e0d379c3f",
+  "title": "Outdoor Torch",
+  "author": "Duznot",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/outdoor-torch-8f9ceeff9f264a2688e7280e0d379c3f",
+  "faces": 498
+ },
+ "rose": {
+  "uid": "0349673733e84e928ecde063111485e4",
+  "title": "A1f47c0e9cfe_a_bouquet_of_12_red_roses",
+  "author": "lucyvm",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/a1f47c0e9cfe-a-bouquet-of-12-red-roses-0349673733e84e928ecde063111485e4",
+  "faces": 49016
+ },
+ "chocolates": {
+  "uid": "9e47c2674361400cb39bdc9df4cb2489",
+  "title": "Chocolate+Box",
+  "author": "eyes360vr",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/chocolatebox-9e47c2674361400cb39bdc9df4cb2489",
+  "faces": 8853
+ },
+ "necklace": {
+  "uid": "8bb2ebea4fbd4a3a9b21cba9f5d5fdc8",
+  "title": "Gold necklace / chain",
+  "author": "Mckai",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/gold-necklace-chain-8bb2ebea4fbd4a3a9b21cba9f5d5fdc8",
+  "faces": 26304
+ },
+ "perfume": {
+  "uid": "7fb074117e104c5280e7360bce962267",
+  "title": "Perfume Bottle",
+  "author": "Michaela Blanchfield",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/perfume-bottle-7fb074117e104c5280e7360bce962267",
+  "faces": 23648
+ },
+ "scooter": {
+  "uid": "5431bb42de5743088c849ba080e7ac33",
+  "title": "vespa_HP",
+  "author": "fox_amelie",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/vespa-hp-5431bb42de5743088c849ba080e7ac33",
+  "faces": 130887
+ },
+ "sunglasses": {
+  "uid": "00d1cb5aa82745228a3b764c97f867de",
+  "title": "Aviator sunglasses",
+  "author": "Kimppo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/aviator-sunglasses-00d1cb5aa82745228a3b764c97f867de",
+  "faces": 55168
+ },
+ "hat": {
+  "uid": "70f9460d373a4c759c125559d4bdbea2",
+  "title": "LUFFY'S STRAW HAT || ONE PIECE",
+  "author": "WAKEN00",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/luffys-straw-hat-one-piece-70f9460d373a4c759c125559d4bdbea2",
+  "faces": 197760
+ },
+ "palm1": {
+  "uid": "26e787f2ff2e4c0fb004c3b0210805a3",
+  "title": "Coconut Palm",
+  "author": "evolveduk",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/coconut-palm-26e787f2ff2e4c0fb004c3b0210805a3",
+  "faces": 7432
+ },
+ "palm2": {
+  "uid": "fd439b0f82c34497aabb21c68ad2fb34",
+  "title": "Palm Tree Pack LOWPOLY",
+  "author": "sixonetwo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/palm-tree-pack-lowpoly-fd439b0f82c34497aabb21c68ad2fb34",
+  "faces": 8921
+ },
+ "palm3": {
+  "uid": "00f2b57dd0e844edbeb116034fa471ec",
+  "title": "Curly Palm",
+  "author": "evolveduk",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/curly-palm-00f2b57dd0e844edbeb116034fa471ec",
+  "faces": 4532
+ },
+ "bananaplant": {
+  "uid": "85695b82c7ba4b3497a663616cc3bf25",
+  "title": "Banana Plant",
+  "author": "evolveduk",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/banana-plant-85695b82c7ba4b3497a663616cc3bf25",
+  "faces": 4402
+ },
+ "junglepack": {
+  "uid": "2f093afb792742438f0f7ba7eaab90f0",
+  "title": "Tropical Plants Pack M02P",
+  "author": "MozzarellaARC",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/tropical-plants-pack-m02p-2f093afb792742438f0f7ba7eaab90f0",
+  "faces": 46575
+ },
+ "jungletree1": {
+  "uid": "46f83ec5f6c04abf9d509c1070f67d1e",
+  "title": "Jungle Tree",
+  "author": "kobaltsecond6c7d6150917a4267",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/jungle-tree-46f83ec5f6c04abf9d509c1070f67d1e",
+  "faces": 30720
+ },
+ "jungletree2": {
+  "uid": "a9fabfb1742848aa802d7b3df3f34eb3",
+  "title": "Jungle Tree",
+  "author": "KirillSeO",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/jungle-tree-a9fabfb1742848aa802d7b3df3f34eb3",
+  "faces": 13724
+ },
+ "frangipani": {
+  "uid": "e5b3b9187fb3490e94d699a35c638156",
+  "title": "Realistic HD Frangipani tree (22/50)",
+  "author": "PlantCatalog",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/realistic-hd-frangipani-tree-2250-e5b3b9187fb3490e94d699a35c638156",
+  "faces": 48556
+ },
+ "fern": {
+  "uid": "93d1f6a261e24b8394d0ea41cf985ef9",
+  "title": "fern grass 02",
+  "author": "POLYSCAN",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/fern-grass-02-93d1f6a261e24b8394d0ea41cf985ef9",
+  "faces": 2128
+ },
+ "monstera_wild": {
+  "uid": "2fa12ba0af5442c9af8f9bead1a7d020",
+  "title": "Tropical Plant monstera deliciosa",
+  "author": "evolveduk",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/tropical-plant-monstera-deliciosa-2fa12ba0af5442c9af8f9bead1a7d020",
+  "faces": 1716
+ },
+ "birdofparadise": {
+  "uid": "be38283b01104c3fb6f14f4080ef233a",
+  "title": "Bird of paradise in sand planter - Free 3D Model",
+  "author": "Horrd",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/bird-of-paradise-in-sand-planter-free-3d-model-be38283b01104c3fb6f14f4080ef233a",
+  "faces": 133534
+ },
+ "hibiscus": {
+  "uid": "805e6e8c0dad4860970a1588827a8c5a",
+  "title": "Realistic HD Chinese hibiscus (6/20)",
+  "author": "PlantCatalog",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/realistic-hd-chinese-hibiscus-620-805e6e8c0dad4860970a1588827a8c5a",
+  "faces": 13616
+ },
+ "tropgrass": {
+  "uid": "422f42f618d342c6958b02613dc57403",
+  "title": "Grass pack (lowpoly, game-ready)",
+  "author": "LOLIPOP",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/grass-pack-lowpoly-game-ready-422f42f618d342c6958b02613dc57403",
+  "faces": 543
+ },
+ "beachgrass": {
+  "uid": "d1484537470441b999d37077aeb9b47a",
+  "title": "Dry grass",
+  "author": "Pixel-bit",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/dry-grass-d1484537470441b999d37077aeb9b47a",
+  "faces": 112
+ },
+ "groundcover": {
+  "uid": "c98b4c1a15aa447a97cb76df127c1c78",
+  "title": "Undergrowth pack (lowpoly, game-ready)",
+  "author": "LOLIPOP",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/undergrowth-pack-lowpoly-game-ready-c98b4c1a15aa447a97cb76df127c1c78",
+  "faces": 842
+ },
+ "vines": {
+  "uid": "4adf9301069143ba8a855a451dc5b476",
+  "title": "Hanging Plants Pack (LODs, game-ready)",
+  "author": "LOLIPOP",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/hanging-plants-pack-lods-game-ready-4adf9301069143ba8a855a451dc5b476",
+  "faces": 154402
+ },
+ "bamboo": {
+  "uid": "a02bf0e3ffe44617ad49daf3cd94fe59",
+  "title": "bamboo",
+  "author": "evolveduk",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/bamboo-a02bf0e3ffe44617ad49daf3cd94fe59",
+  "faces": 2180
+ },
+ "rock1": {
+  "uid": "26d9808f1ff64dc2a7e2d27bc9ab6ffe",
+  "title": "Mossy Beach Boulder Photoscan",
+  "author": "sixonetwo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/mossy-beach-boulder-photoscan-26d9808f1ff64dc2a7e2d27bc9ab6ffe",
+  "faces": 72588
+ },
+ "rock2": {
+  "uid": "819908759e4a48928da6c17b7e02f65d",
+  "title": "Enchanting Swedish Stone Wilderness",
+  "author": "Zenosart",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/enchanting-swedish-stone-wilderness-819908759e4a48928da6c17b7e02f65d",
+  "faces": 69996
+ },
+ "rock3": {
+  "uid": "bf8c1853b87249219833ba9621f7b120",
+  "title": "Orange Moss Boulder Photoscan",
+  "author": "sixonetwo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/orange-moss-boulder-photoscan-bf8c1853b87249219833ba9621f7b120",
+  "faces": 23188
+ },
+ "cliff1": {
+  "uid": "cceaa2c8a2f04e91953765e47790f02a",
+  "title": "Beach cliff rock face",
+  "author": "matousekfoto",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/beach-cliff-rock-face-cceaa2c8a2f04e91953765e47790f02a",
+  "faces": 248999
+ },
+ "cliff2": {
+  "uid": "e4bf57abe35f4df3b6f4c0f32507091f",
+  "title": "Sea cliff rock face",
+  "author": "axonite",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/sea-cliff-rock-face-e4bf57abe35f4df3b6f4c0f32507091f",
+  "faces": 538480
+ },
+ "seastack": {
+  "uid": "6b5d8a0c63264f37a46127c7b0b0f3a2",
+  "title": "Mohakatino Beach Sea Stack",
+  "author": "afboyes",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/mohakatino-beach-sea-stack-6b5d8a0c63264f37a46127c7b0b0f3a2",
+  "faces": 201964
+ },
+ "driftwood": {
+  "uid": "95d1087e513e4fb992a27b7b8a05ca9e",
+  "title": "Large Pine Driftwood (Pacific Northwest)",
+  "author": "Crew Froebel",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/large-pine-driftwood-pacific-northwest-95d1087e513e4fb992a27b7b8a05ca9e",
+  "faces": 320171
+ },
+ "coconut": {
+  "uid": "48108a3babb04b2e96a38c0925132bae",
+  "title": "Coconut 01 — Photogrammetry 3D Scan",
+  "author": "ScanWOW.com - Free 3D Scans",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/coconut-01-photogrammetry-3d-scan-48108a3babb04b2e96a38c0925132bae",
+  "faces": 6188
+ },
+ "shell1": {
+  "uid": "1ca90c233cfd4fa0bd52077b37efde97",
+  "title": "Horse Conch Shell",
+  "author": "jblock",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/horse-conch-shell-1ca90c233cfd4fa0bd52077b37efde97",
+  "faces": 15000
+ },
+ "shell2": {
+  "uid": "59d8d367e9f34632a78ca82c79605ffa",
+  "title": "Realistic Scallop Shell",
+  "author": "Stuffin3D.com",
+  "licence": "CC0 Public Domain",
+  "url": "https://sketchfab.com/3d-models/realistic-scallop-shell-59d8d367e9f34632a78ca82c79605ffa",
+  "faces": 29946
+ },
+ "starfish": {
+  "uid": "10d31cb05a1844bb89e83ec0827196d9",
+  "title": "Starfish",
+  "author": "kodai100",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/starfish-10d31cb05a1844bb89e83ec0827196d9",
+  "faces": 16664
+ },
+ "coral": {
+  "uid": "c2c99c157764423ebd85371c083a1d39",
+  "title": "Coral",
+  "author": "Tyler Jackson",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/coral-c2c99c157764423ebd85371c083a1d39",
+  "faces": 200000
+ },
+ "seaweed": {
+  "uid": "c9b5ef07047a4b7a90a4ffd6930ec22c",
+  "title": "Scan of Kelp and Seaweed on sand beach",
+  "author": "sterlingcrispin",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/scan-of-kelp-and-seaweed-on-sand-beach-c9b5ef07047a4b7a90a4ffd6930ec22c",
+  "faces": 241581
+ },
+ "parrot": {
+  "uid": "0bb61160866b4811bd79b6d11e3d8907",
+  "title": "Scarlet Macaw",
+  "author": "Mateus Schwaab",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/scarlet-macaw-0bb61160866b4811bd79b6d11e3d8907",
+  "faces": 1136
+ },
+ "seagull": {
+  "uid": "dc42ffc81c86480e9e7f7752fa134174",
+  "title": "Seagull",
+  "author": "Dayvable",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/seagull-dc42ffc81c86480e9e7f7752fa134174",
+  "faces": 4352
+ },
+ "turtle": {
+  "uid": "442372b7f02b4730882d41d959726156",
+  "title": "Model 53A - Flatback Sea Turtle",
+  "author": "DigitalLife3D",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/model-53a-flatback-sea-turtle-442372b7f02b4730882d41d959726156",
+  "faces": 34736
+ },
+ "fish": {
+  "uid": "62ccf83b35c744d7b5ffb7be80d4ea99",
+  "title": "Animated Swimming Tropical Fish School Loop",
+  "author": "LasquetiSpice",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/animated-swimming-tropical-fish-school-loop-62ccf83b35c744d7b5ffb7be80d4ea99",
+  "faces": 8932
+ },
+ "crab": {
+  "uid": "280863886fee409ab3c8168f07caa89f",
+  "title": "Dancing Crab - Uca Mjoebergi",
+  "author": "Bohdan Lvov",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/dancing-crab-uca-mjoebergi-280863886fee409ab3c8168f07caa89f",
+  "faces": 3084
+ },
+ "dolphin": {
+  "uid": "c24dc835a6aa4d3c827450513525cdb8",
+  "title": "Dolphin",
+  "author": "Alex_Pfe",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/dolphin-c24dc835a6aa4d3c827450513525cdb8",
+  "faces": 188492
+ },
+ "butterfly": {
+  "uid": "80f8d9a6dadc411e89ca366cb0cfb0d9",
+  "title": "Animated Flying Fluttering Butterfly Loop",
+  "author": "LasquetiSpice",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/animated-flying-fluttering-butterfly-loop-80f8d9a6dadc411e89ca366cb0cfb0d9",
+  "faces": 9356
+ },
+ "ray": {
+  "uid": "4d615971858940f38703a1f1ffb370be",
+  "title": "Eagle stingray",
+  "author": "kenchoo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/eagle-stingray-4d615971858940f38703a1f1ffb370be",
+  "faces": 13122
+ },
+ "lighthouse": {
+  "uid": "464af883421f4ac68ede2605f4f1407b",
+  "title": "Lighthouse",
+  "author": "KarlDufresne",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/lighthouse-464af883421f4ac68ede2605f4f1407b",
+  "faces": 3740
+ },
+ "gazebo": {
+  "uid": "6f28ba1217874858b86e11effd5c588f",
+  "title": "Classic Domed Garden Gazebo / Rotunda",
+  "author": "LanaGre",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/classic-domed-garden-gazebo-rotunda-6f28ba1217874858b86e11effd5c588f",
+  "faces": 96836
+ },
+ "statue": {
+  "uid": "2f3fa0e1a80b4e8cb9854a00c217dc28",
+  "title": "Statue of woman (possibly Venus / Aphrodite)",
+  "author": "Migo's Workshop",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/statue-of-woman-possibly-venus-aphrodite-2f3fa0e1a80b4e8cb9854a00c217dc28",
+  "faces": 499998
+ },
+ "rowboat": {
+  "uid": "a9ce4ca0cac14f448c72bb94ad193437",
+  "title": "Old Boat",
+  "author": "donnichols",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/old-boat-a9ce4ca0cac14f448c72bb94ad193437",
+  "faces": 8358
+ },
+ "footbridge": {
+  "uid": "fad4dce3ee1541e38b5186a0bc163549",
+  "title": "Simple Wooden Bridge",
+  "author": "Memorie",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/simple-wooden-bridge-fad4dce3ee1541e38b5186a0bc163549",
+  "faces": 924
+ },
+ "bench": {
+  "uid": "1ddafec2fda5430697aaf403b3deba96",
+  "title": "Street Bench",
+  "author": "donnichols",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/street-bench-1ddafec2fda5430697aaf403b3deba96",
+  "faces": 13076
+ },
+ "cat": {
+  "uid": "aec25699660043a29595f9572149d1e8",
+  "title": "An Animated Cat",
+  "author": "Evil_Katz",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/an-animated-cat-aec25699660043a29595f9572149d1e8",
+  "faces": 7372
+ },
+ "rubberduck": {
+  "uid": "f1de4fc390db4266a509b9739350512a",
+  "title": "Rubber duck",
+  "author": "Ikki_3d",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/rubber-duck-f1de4fc390db4266a509b9739350512a",
+  "faces": 3534
+ },
+ "barbottles": {
+  "uid": "7a498a1618774072b3d39fbc51285a56",
+  "title": "Glass bottles",
+  "author": "ToxaGrom",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/glass-bottles-7a498a1618774072b3d39fbc51285a56",
+  "faces": 3244
+ }
+}

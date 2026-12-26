@@ -1,0 +1,58 @@
+[gd_resource type="AudioBusLayout" load_steps=5 format=3]
+
+[sub_resource type="AudioEffectHardLimiter" id="lim"]
+ceiling_db = -0.5
+
+[sub_resource type="AudioEffectReverb" id="rev"]
+room_size = 0.35
+damping = 0.6
+wet = 0.06
+hipass = 0.2
+
+[sub_resource type="AudioEffectLowPassFilter" id="lp"]
+cutoff_hz = 20000.0
+
+[sub_resource type="AudioEffectReverb" id="rev2"]
+room_size = 0.25
+damping = 0.7
+wet = 0.05
+
+[resource]
+bus/0/effect/0/effect = SubResource("lim")
+bus/0/effect/0/enabled = true
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("lp")
+bus/1/effect/0/enabled = true
+bus/2/name = &"Sfx"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("rev")
+bus/2/effect/0/enabled = true
+bus/3/name = &"Ambience"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/4/name = &"Voice"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 2.0
+bus/4/send = &"Master"
+bus/4/effect/0/effect = SubResource("rev2")
+bus/4/effect/0/enabled = true
+bus/5/name = &"Ui"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = -4.0
+bus/5/send = &"Master"

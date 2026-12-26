@@ -1,0 +1,615 @@
+# The week: arrival, the mornings, the six evenings.
+
+== intro
+! music sunset
+! scene dock_end
+! view -34 9 40 60
+* The boat drops you, your bag, and your entire former life on the end of a wooden dock.
+* In your pocket: a card with no signature. Green ink.
+you: "Come to Isla Amora. Seven days. Bring nothing you'd miss."
+* You were going to throw it away. It has been in your pocket for three weeks.
+! put bianca dock_side
+! on bianca 40
+bianca (calling out, cheeky): Oi! New one! You're the seventh! We had a bet on whether you were real!
+? wit | "Who won?"
+	bianca (grinning): Me. I always win. Lucky for you, you're real. Mostly shoulders, but real.
+	! aff bianca 3
+? fire | "Do I look real enough?"
+	bianca (whistles, laughing): I'd have to check. Later. I'm carrying ice.
+	! aff bianca 3
+? heart | "Did you get a card too?"
+	bianca (quick, a flicker of seriousness): We all did. Same green ink. Nobody knows who from. Creepy or romantic? Pick one. I keep changing my mind.
+	! aff bianca 3
+bianca (rattling it off): Okay, tour! Villa's up the hill, it's all glass, you can't miss it, birds can't either. Bar's on the left, that's me. Everything else is sea.
+bianca (cheeky, listing on her fingers): There's six of us. A surfer, a scientist, a rock star, a photographer, my sister, and the pretty one. Hi.
+bianca (warm): Toast on the terrace at half past seven. My sister does a speech. Go and say hello to people before then. Nobody bites. Well. Ask Scarlett.
+* She walks off with the ice, singing. The island breathes out, warm, all over you.
+! hide bianca
+! title Seven days
+
+== invitation
+* Thick paper. Green ink, a hand that learned to write before you were born.
+you: "Come to Isla Amora. Seven days. Bring nothing you'd miss."
+* On the back, very small: "You have his eyes. I should like to see what you do with them."
+
+== mirror
+* You look at yourself. The island has been at you already: some sun, some salt, a face with less in it.
+? fire | Practise a smile that means trouble.
+	* It means trouble. You put it away for later.
+? heart | "It's all right to want something, you know."
+	* Your reflection takes a moment, and then nods.
+? wit | "You come here often?"
+	* You do, as it happens. Twice a day. With a toothbrush.
+
+== mail_2
+marisol: Good morning new person!! The sea is awake and so are your legs. Beach. Today. 🌊
+bianca: ok so everyone liked you. EVERYONE. it was a bit much. I had to go and stand in the fridge
+isadora: Breakfast is on the terrace until somebody eats it. I.V.
+
+== mail_3
+bianca: BONFIRE TONIGHT. half past eight. there will be a game. there will be regret
+scarlett: Whatever Bianca tells you about the game, I've never done any of it.
+
+== mail_4
+freya: There is a meteor shower this evening. The best place is the end of the dock, at half past nine. I've made a sign-up sheet. You're already on it.
+naomi: Sleep a little in the afternoon. Tonight is a night for wide open eyes.
+
+== mail_5
+marisol: SALSA TONIGHT!!! Half past eight at the Parrot. If you say you don't dance, I will come and get you, and I'm very strong 💃
+isadora: I'm told I'm expected to dance this evening. Please have a medical emergency around nine.
+
+== mail_6
+isadora: The barometer has fallen further than I've ever seen it. I want everybody in the living room by six. That's not an invitation. I.V.
+freya: The crabs have all gone inland. I've told Gunnar to follow the evacuation plan. Please be careful today.
+
+== mail_7
+marisol: The sea is flat like nothing happened. Like a man who knows he was wrong.
+naomi: Tonight we light the lanterns. In Martinique you never light one alone, unless you mean it.
+bianca: it's TONIGHT. eight o'clock. beach. wear something you want to be remembered in. ask whoever you want to ask. you know who. (is it me)
+
+# ------------------------------------------------------------------ day 1
+== ev1
+! scene toast all 19.6
+! music date
+* Seven glasses. The sun is lying on the sea like something spilled.
+! on isadora 40
+isadora (silky, raising her voice only slightly): Good evening. I'm Isadora, this is my house, and I'd like to begin with a confession. I did not invite any of you.
+! on scarlett 40
+scarlett (husky, dry): Best opening line I've ever heard. Shame I'm retired.
+! on marisol 40
+marisol (delighted): So it's a mystery! I love it! Which one of us is the murderer?
+! on freya 42
+freya (soft, thinking aloud): Statistically it's the host.
+! on isadora 38
+isadora (dry, amused): Thank you, Doctor.
+! on naomi 40
+naomi (velvety): Somebody chose seven people who had all stopped somewhere. A surfer who ran. A singer who stopped singing. That isn't an accident. That's a composition.
+! on bianca 40
+bianca (cheerful): Or it's a pyramid scheme. Anyway! The seventh one's here! Speech! Speech!
+* They all turn. Six faces, twelve bare shoulders, one sunset. You've had job interviews that were easier.
+? fire | "I came for seven days. Looking at you all, I'm going to need a doctor and a longer visa."
+	marisol (whooping): Ay! Somebody woke up!
+	scarlett (husky, impressed): All right. The seventh one can stay.
+	! aff marisol 4
+	! aff scarlett 4
+	! aff bianca 2
+? heart | "I nearly threw the card away. I'm very glad I'm bad at throwing things away."
+	naomi (soft): Mm. Keep that one, somebody.
+	freya (quietly, to herself): I nearly did, too.
+	! aff naomi 4
+	! aff freya 4
+	! aff isadora 2
+? wit | "I was told there'd be nothing here I'd miss. I'd like to report an error."
+	isadora (a small, surprised laugh): ...Oh, that was rather good.
+	bianca (triumphant): I told you! I told you all, eyebrows!
+	! aff isadora 4
+	! aff bianca 4
+	! aff marisol 2
+! on isadora 38
+isadora (silky, lifting her glass): Then, to the person with the green ink. Whoever you are. You have either excellent taste, or terrible intentions.
+! sound glass_clink
+! on scarlett 40
+scarlett (low): Why not both?
+* Everyone drinks. Somebody's bare foot finds yours under the table, apologises, and stays a second too long. When you look up, six women are looking at the sea.
+! on bianca 40
+bianca (stage whisper): There's a letter in the library desk, by the way. Old one. Nobody can get it open without feeling guilty. You've got a guilty face. Give it a go.
+! memory ev1_toast The first evening
+! quest letters
+! fade out 1.0
+* Later the lamps come on one by one. You could go on exploring. You could also just stand here a while, and be somebody who came.
+! hour 20.6
+! fade in 1.0
+
+# ------------------------------------------------------------------ day 3
+== ev3
+! scene fire all 21
+! music party
+* The fire is high, the bottle is going round, and Bianca has a look on her face that has ended friendships.
+! on bianca 40
+bianca (gleeful): Never have I ever! Rules! If you've done it, you drink. If you lie, Lawyer will know. I start. Never have I ever... kissed somebody I'd only known for a day.
+! sound glass_clink
+* Marisol drinks. Scarlett drinks, and holds up two fingers, then three. Isadora looks at the fire, and, very slowly, drinks.
+! on bianca 40
+bianca (shrieking): ISADORA!
+! on isadora 38
+isadora (serene): It was a very long day.
+? fire | Drink. Then say: "It's not too late to make it two."
+	marisol (cackling): Look at this one! The week isn't even half finished!
+	! aff marisol 4
+	! aff scarlett 2
+? heart | Don't drink. "I've wanted to. Around day three."
+	naomi (a low hum): Mm. And which day is it today?
+	! aff naomi 4
+	! aff freya 2
+? wit | Drink. "It was a cat. It counts."
+	freya (laughing into her cup): It counts. I'll allow it.
+	! aff freya 4
+	! aff bianca 2
+! on marisol 40
+marisol (wicked, joyful): Me, me! Never have I ever... been caught swimming without a swimsuit!
+* Silence. Then Dr Freya Lindqvist, in the firelight, with great dignity, drinks.
+! on freya 40
+freya (very quiet, very dry): It was for science. ...There was a boat. There was a school class on the boat.
+* It takes some minutes until anybody can speak.
+! on naomi 40
+naomi (velvety, unhurried): Never have I ever... written a song about somebody at this fire.
+! on scarlett 38
+scarlett (husky, trapped): That's targeted. That's a targeted question, that.
+* She looks at the bottle for a while, and she doesn't look at you, and she drinks.
+~ if aff scarlett 24
+	! aff scarlett 5
+	scarlett (low, defiant): It rhymes with trouble. That's all you're getting.
+~ else
+	scarlett (deadpan): It's about Gunnar. He's got presence.
+! on freya 40
+freya (bravely): My turn. Never have I ever... thought about kissing somebody who is sitting here. Right now.
+* The fire cracks. Nobody breathes. And then, one after the other, without looking at each other at all, six women drink.
+! on bianca 40
+bianca (hoarse whisper): Well, that got quiet.
+? fire | Drink. Slowly. Look round the whole circle.
+	! aff marisol 3
+	! aff scarlett 3
+	! aff bianca 3
+	! aff naomi 3
+	scarlett (rough, laughing): Oh, that's not fair. That's artillery.
+? heart | Drink, and look at only one of them.
+	? | Marisol
+		! on marisol 34
+		marisol (soft, for once): ...Ay. Okay. I saw that.
+		! aff marisol 8
+	? | Freya
+		! on freya 34
+		freya (barely audible): I asked the question. I hadn't planned for an answer.
+		! aff freya 8
+	? | Scarlett
+		! on scarlett 34
+		scarlett (husky, low): Stop that. ...I said stop, I didn't say look away.
+		! aff scarlett 8
+	? | Naomi
+		! on naomi 34
+		naomi (velvet, slow): I felt that from here. Like a flash.
+		! aff naomi 8
+	? | Isadora
+		! on isadora 34
+		isadora (silky, half a tone lower): ...How very direct. How very, very direct.
+		! aff isadora 8
+	? | Bianca
+		! on bianca 34
+		bianca (small, stunned): Me? You're... okay. Okay. Somebody else say something.
+		! aff bianca 8
+? wit | "Could the scientist define kissing?"
+	freya (flustered, giggling): There's... there's a diagram...
+	isadora (dry): There's always a diagram.
+	! aff freya 5
+	! aff isadora 4
+! on scarlett 40
+scarlett (husky, warm): Your go, seventh. Finish us off.
+? fire | "Never have I ever wanted an island to have fewer beds."
+	bianca (howling): I'm DEAD. I'm dead. Bury me with the ice.
+	! aff bianca 4
+	! aff scarlett 4
+? heart | "Never have I ever felt this much at home with people I met on Monday."
+	* Nobody makes a joke. Marisol puts her head on Freya's shoulder. Isadora looks for a long time at her sister. Everybody drinks.
+	! aff isadora 4
+	! aff naomi 4
+	! aff freya 3
+	! aff marisol 3
+? gold fire 6 | "Never have I ever kissed all six people at a fire goodnight. ...On the hand. For now."
+	* You get up, and you do it properly, one hand after the other, all the way round. By the time you reach the sixth, nobody's drinking and nobody's laughing.
+	! on isadora 38
+	isadora (faintly): Well. That's the etiquette dealt with.
+	! aff marisol 5
+	! aff scarlett 5
+	! aff naomi 5
+	! aff isadora 5
+	! aff freya 5
+	! aff bianca 5
+? wit | "Never have I ever ironed a bikini."
+	isadora (outraged, laughing): BIANCA!
+	bianca (running already): It's STEAM! She says it's STEAM!
+	! aff isadora 5
+	! aff bianca 5
+! memory ev3_fire Never have I ever
+* The fire burns down to something you can sit close to. One by one they go, trailing blankets and sand and perfume. Somebody, passing behind you, runs a hand once through your hair.
+* You don't turn round to see who. That's the best part.
+! hour 23
+
+# ------------------------------------------------------------------ day 4
+== ev4
+! scene dockseat all 21.6
+! music night
+* No lamps tonight. Freya has forbidden them. You sit along the edge of the boards, feet over the water, warm on both sides, and the sky does what it does when nobody's selling anything.
+! view -60 60 150 62
+freya (whispering, happy): They're only dust, you know. Some of them smaller than a grain of rice. All that light, from something that small, just because it finally ran into something.
+naomi (velvety, in the dark): Nobody take a picture.
+marisol (whisper-shouting): THERE! Did you see it?! There!
+scarlett (husky, lazy): You're meant to wish quietly, love.
+isadora (soft): I've run out of small wishes. How inconvenient.
+bianca (small voice in the dark): I wish it'd stay like this. ...Was that out loud?
+* Nobody says anything. You could move over a little, and share a blanket. With whom?
+? | Marisol
+	! scene dock_sit marisol
+	marisol (whispering, warm): Hey. Shh. Listen to my heart, it's dancing. I've wished four times already. I'm greedy.
+	? heart | "What for?"
+		marisol (whispering): Three for my family. And one that just sat down next to me. So... that was quick.
+		! aff marisol 8
+	? fire | "Save the fifth one. You may not need it."
+		marisol (a slow, warm laugh): Ay. The sea made you brave.
+		! aff marisol 8
+? | Freya
+	! scene dock_sit freya
+	freya (whispering): You chose the lecture seat. ...That one was from Perseus. That one too. And that one, I think, was for us.
+	? heart | Find her hand on the boards.
+		freya (a tiny breath, then steady): ...I'm going to leave it there. So you know. It's on purpose.
+		! aff freya 9
+	? wit | "Is wishing scientific?"
+		freya (whispering, dry): No. I've done nine. All the same one. For the sample size.
+		! aff freya 8
+? | Scarlett
+	! scene dock_sit scarlett
+	scarlett (husky whisper): Budge up. ...I used to have a light show that cost two million quid. It was rubbish. Look at that.
+	? fire | "I'm looking."
+		scarlett (low, amused): That's not the sky, sunshine. ...Don't stop, though.
+		! aff scarlett 8
+	? heart | "Did you make a wish?"
+		scarlett (quiet, rough): I asked for the end of a song. Ask me in a day or two.
+		! aff scarlett 8
+? | Naomi
+	! scene dock_sit naomi
+	naomi (velvety whisper): Close your eyes a second. Now open them. You see? It's better, when it's lost you for a moment.
+	? heart | "That works with people too."
+		naomi (soft): Yes. I've been doing it all evening.
+		! aff naomi 8
+	? fire | "I'd rather not lose you, even for a second."
+		naomi (a slow exhale): ...Then keep them open, chéri. I'm here.
+		! aff naomi 8
+? | Isadora
+	! scene dock_sit isadora
+	isadora (whispering, almost laughing): I'm sitting on wood. In silk. With wet feet. If you tell anyone, I shall deny it in four languages.
+	? wit | "What would you say in the fourth?"
+		isadora (low): Stay where you are. ...It's all I know. It has always been enough.
+		! aff isadora 8
+	? heart | "You look younger with wet feet."
+		isadora (disarmed, soft): It's the first time today that nothing's been leaning on me. ...You may.
+		! aff isadora 8
+? | Bianca
+	! scene dock_sit bianca
+	bianca (whispering very fast): I was hoping you'd, I mean, hi, I kept the space, I told Marisol it was wet.
+	? wit | "Was it?"
+		bianca (whispering, giggling): It is now, I spilled something so it wouldn't be a lie.
+		! aff bianca 8
+	? heart | "I heard your wish. It was a good one."
+		bianca (very quiet): ...You could help with it. If you wanted. Being like this.
+		! aff bianca 8
+! view -60 70 150 58
+* A long one goes over, slow and green, right across the bay, and everybody makes the same sound at once.
+! memory ev4_stars Falling stars
+! hour 23.2
+
+# ------------------------------------------------------------------ day 5
+== ev5
+! scene salsa all 20.6
+! music party
+* The Tipsy Parrot has strings of light in its rafters, and something in its speakers that gets into your knees without asking.
+! on marisol 42
+marisol (shouting over the music, radiant): Bienvenidos! Tonight nobody's shy! If you're shy, drink! If you're drunk, dance! If you're Isadora, take off the shoes!
+! on isadora 40
+isadora (icy, then sighing): ...Hold these.
+! on bianca 40
+bianca (cheeky): Rule of the house! The seventh has to pick a partner for the first dance! The rest of us get to be horribly jealous and drink for free!
+* They line up along the bar, trying to look as if they weren't lining up.
+? | Offer Marisol your hand.
+	! on marisol 36
+	marisol (thrilled, low): You could've picked an easy one. Good. I'd have been insulted.
+	! mini dance marisol 3
+	! aff marisol 8
+	marisol (breathless): You're not a folding chair any more, corazón. You're a whole living room.
+? | Offer Freya your hand.
+	! on freya 36
+	freya (panicked, delighted): Me? I've brought a list of reasons, and I... I seem to have dropped it.
+	! mini dance freya 2
+	! aff freya 9
+	freya (breathless, amazed): I stopped counting! Halfway through! I didn't know I could!
+? | Offer Scarlett your hand.
+	! on scarlett 36
+	scarlett (husky): I don't dance. I loom rhythmically. ...Go on, then.
+	! mini dance scarlett 2
+	! aff scarlett 8
+	scarlett (breathless, rough laugh): If there's footage of that, I'm buying it, and burning it. After I've watched it.
+? | Offer Naomi your hand.
+	! on naomi 36
+	naomi (velvety, slow smile): Zouk is slower than salsa. You stand closer. I thought you should be warned.
+	! mini dance naomi 2
+	! aff naomi 8
+	naomi (low, warm): Mm. You waited for the beat. Most people chase it.
+? | Offer Isadora your hand.
+	! on isadora 36
+	isadora (barefoot, quiet): I told you to have a medical emergency. ...This will do.
+	! mini dance isadora 2
+	! aff isadora 8
+	isadora (breathless, glowing): I haven't been dizzy since 2009. How marvellous. How completely marvellous.
+? | Offer Bianca your hand.
+	! on bianca 36
+	bianca (squeak): I was just hosting! I wasn't, that wasn't a hint! ...It was a hint. It was all hint.
+	! mini dance bianca 2
+	! aff bianca 9
+	bianca (panting, radiant): Everybody saw that, right? ISADORA, did you see that?
+~ if mini 0.6
+	* The whole bar claps. Lawyer says something in Italian that makes Isadora cover her mouth.
+	! charm fire 2
+~ else
+	* You step on several people, including yourself. The whole bar claps anyway, and rather louder.
+	! charm wit 2
+! on scarlett 40
+scarlett (husky, grinning): Right. Everybody. Drums. Tables count.
+* And then it stops being a dance with one person, and becomes the kind of night with no edges: Freya on a bar stool conducting, Naomi with her eyes closed, Isadora barefoot and laughing in the arms of her little sister.
+! on naomi 40
+naomi (velvety, close to your ear): Look at them. That's the second after. ...Somebody knew. Whoever wrote those cards, knew.
+! memory ev5_salsa Salsa night
+* You walk home along the tide line with your shoes in your hand and a rhythm in your hips that hasn't been told it's over.
+! hour 23.8
+
+# ------------------------------------------------------------------ day 6
+== ev6
+! storm 1 now
+! scene living all 18.2
+! music mystery
+* By six the sky is the colour of a bruise. The palms are bending over as if they'd dropped something.
+! on isadora 40
+isadora (tense, composed): Shutters. Candles. Baths filled. Bianca, stop filming it.
+! on bianca 40
+bianca (tense, quieter): She's not even scared of it. She's scared of something. Look at her hands.
+* Thunder, right over the house. And in the silence after it, Isadora puts down a tray, and it isn't quite steady.
+! on isadora 36
+isadora (bare, controlled): I was going to wait until after the lanterns. But one shouldn't lie to people in a storm. The villa is sold. A man comes tomorrow with a pen. There will be a hotel.
+! on marisol 40
+marisol (stunned): No. The beach?
+! on freya 40
+freya (whispering): The lagoon. The turtles. The... all of it?
+! on isadora 36
+isadora (voice breaking): All of it. I'm so sorry. I tried to keep a light on, and I couldn't.
+~ if flag bianca_plan
+	* Nobody moves. Then Bianca goes to her bag and takes out a folder. It has tabs.
+	! on bianca 36
+	bianca (shaking, clear): I know. I found it. And I'm not going to make a joke. A guest house. Eight rooms. The lab pays rent, Marisol teaches, Naomi does the pictures. It carries itself by the second year. If nobody owns the bay above our heads, it works. I've checked it four times.
+	! on isadora 34
+	isadora (very quiet, seeing her): ...You did this?
+	bianca (tears, chin up): In May.
+	isadora (undone): In May. ...Oh, Bianca. Not piccola. Bianca.
+	! aff bianca 6
+	! aff isadora 6
+~ else
+	! on bianca 36
+	bianca (very small): You could've told me. I'm twenty-six. You could've just told me.
+	! on isadora 34
+	isadora (barely): I know. I know that now.
+~ if letters 7
+	? heart | Put the tin box on the table.
+		* You put the tin box from the lighthouse on the table. Isadora reads the deed once. Then once more, out loud. Then she can't read any more, and Naomi reads the rest.
+		! on isadora 32
+		isadora (crying openly, laughing): The bay. It isn't his to buy. It never was. That man has bought a house with no sea.
+		marisol (screaming): WE HAVE A SEA!
+		! flag told_deed
+		! aff isadora 10
+		! aff bianca 6
+		! aff marisol 4
+		! aff freya 6
+		! aff naomi 4
+		! aff scarlett 4
+? heart | "We've still got tonight. All of us. Let's not spend it losing."
+	scarlett (husky, warm): Hear, hear. Who's got wine?
+	! aff scarlett 4
+	! aff isadora 4
+? fire | "Then we give this house one hell of a last storm."
+	marisol (fierce): YES. Candles! Everybody!
+	! aff marisol 4
+	! aff scarlett 3
+? wit | "Has anyone told Gunnar? He's got tenure."
+	freya (a sob that turns into a laugh): He'll fight it. He'll fight all of them.
+	! aff freya 5
+	! aff bianca 3
+! sound thunder
+! power off
+* The lights go. All at once, all over the island. Somebody shrieks. It was Scarlett, and it will never be mentioned again.
+isadora (in the dark, calm at last): Candles are in the second drawer. Everybody take one. And... stay close to somebody, would you? I think that's what tonight is for.
+* Small flames wander off through the big dark house. One of them stops, and waits for you.
+~ if closest marisol
+	-> candle_marisol
+~ if closest freya
+	-> candle_freya
+~ if closest scarlett
+	-> candle_scarlett
+~ if closest naomi
+	-> candle_naomi
+~ if closest isadora
+	-> candle_isadora
+~ if closest bianca
+	-> candle_bianca
+
+== candle_marisol
+! scene living_window marisol 21
+! music date
+marisol (whispering, unusually small): Don't laugh. I love the sea, but I don't love it when it shouts. When I was little I hid in the wardrobe with my grandmother. She sang against it.
+? heart | "Then sing me what she sang."
+	marisol (singing softly, trembling, then steadier): Duerme, duerme, mi amor... el mar está cansado... ...It works. It still works.
+	! aff marisol 9
+? fire | "Come here. Dance against it."
+	marisol (breath, a smile returning): With no music? ...The rain. The rain's got a clave. Listen.
+	! aff marisol 9
+? wit | "There's a big wardrobe upstairs."
+	marisol (laughing, close): Would you fit in it? With me? ...We'd have to breathe in turns.
+	! aff marisol 8
+* You stay by the window with one blanket and one candle. Each time the sky goes white she counts out loud, in Spanish, and each time she gets a little further, and leans a little more.
+marisol (sleepy, warm): It's going away. ...You're not.
+-> candle_out
+
+== candle_freya
+! scene library freya 21
+! music date
+freya (whispering, excited): Four seconds. That's one point four kilometres. Five. It's leaving. I always count. If you can measure it, it can't quite eat you.
+? heart | "And what do you do with the things you can't measure?"
+	freya (long pause, soft): ...I put on a dress, and go to the dock.
+	! aff freya 9
+? wit | "How far away am I?"
+	freya (whispering): I can hear you breathe. At this range, it's a rounding error.
+	! aff freya 9
+? fire | "Come nearer. For the measurement."
+	freya (a tiny laugh, close): That's how accidents happen in laboratories. ...Yes. All right.
+	! aff freya 8
+* She reads to you by the candle, from a book about the deep sea, with all the voices. At the anglerfish she has to stop, because you're both laughing too much.
+freya (quiet, wondering): I've never read aloud to anybody who stayed until the index.
+-> candle_out
+
+== candle_scarlett
+! scene guitar_room scarlett 21
+! music date
+scarlett (husky whisper): No amps, no lights, no crowd. This is what it was like at the start. My brother's bedroom, and a candle, because we'd not paid the meter.
+? heart | "Play it like that, then. Like nobody's paid the meter."
+	scarlett (very soft): ...Yeah. Come here, then. You've got to sit close, or it doesn't count.
+	! aff scarlett 9
+? fire | "Was that you who screamed?"
+	scarlett (menacing, very near): You heard nothing. You'll take it to your grave. I can arrange it to be tonight.
+	! aff scarlett 8
+? wit | "I'd like to request something quiet, by somebody loud."
+	scarlett (chuckling low): Cheeky sod. ...One loud person, being quiet. Coming up.
+	! aff scarlett 8
+* She plays so softly the rain is louder. Her shoulder moves against yours with every change of chord, and she doesn't look at her hands once.
+scarlett (barely voiced): If the roof goes, I'm fine with that. I just want that on record.
+-> candle_out
+
+== candle_naomi
+! scene studio naomi 21
+! music date
+naomi (velvety, very quiet): One candle. A painter's light. Everyone's beautiful at this distance, even the furniture.
+? fire | "And me?"
+	naomi (slow, close): You, I'd have to examine. ...Hold still. No. That's not for the picture. Just hold still.
+	! aff naomi 9
+? heart | "Then look as long as you want. I won't pose."
+	naomi (soft, moved): No. You've stopped doing that. I noticed the exact day.
+	! aff naomi 9
+? wit | "Especially the lamp. I've had my eye on that lamp."
+	naomi (low laughter): It's spoken for.
+	! aff naomi 7
+* She draws you with her finger, not on paper, only in the air, slowly, a hand's breadth from your face. Forehead. Nose. Mouth. At the mouth she takes the longest.
+naomi (whispering): There. Developed.
+-> candle_out
+
+== candle_isadora
+! scene piano isadora 21
+! music date
+isadora (whispering, unlaced): It's quite dark. Nobody can see whether I'm being gracious. ...I believe I shall stop, for an hour.
+? heart | "Stop for as long as you like."
+	isadora (long shaky breath): Oh. ...Oh, that's heavy, when one puts it down. Did you know?
+	! aff isadora 9
+? wit | "I'll tell people you were gracious throughout."
+	isadora (laughing quietly in the dark): You're a scandalously good liar. Come and sit on this side.
+	! aff isadora 9
+? fire | "What does Isadora do for an hour, when she's stopped?"
+	isadora (low, close to your ear): ...She takes the pins out of her hair. That's all. ...That's very nearly all.
+	! aff isadora 8
+* She plays with one hand, something slow, wrong notes and all. The other one has found yours on the bench, and has clearly no intention of giving it back.
+isadora (soft): Let it rain. I've cancelled everything.
+-> candle_out
+
+== candle_bianca
+! scene kitchen bianca 21
+! music date
+bianca (whispering): I made a fort. Don't judge. It's got cushions, and three kinds of cheese, and structural integrity.
+? wit | "Is there a password?"
+	bianca (whispering seriously): It's "Bianca is right". You have to say it slowly.
+	! aff bianca 8
+? heart | "I'd like to live here."
+	bianca (soft laugh): Rent's a grape a month. ...I would, too. I'd live here. I don't mean the fort.
+	! aff bianca 9
+? fire | "Small, this fort."
+	bianca (breathy, cheeky): I built it for one and a half. I had, um. I had a feeling.
+	! aff bianca 9
+* The storm goes round and round the house like a dog. In here there's one candle, and her cold feet, which she has quite openly put on you.
+bianca (sleepy, tiny): You know what's stupid? It's the worst day ever, and I'm having the best time.
+-> candle_out
+
+== candle_out
+! fade out 1.4
+* Some time in the night, the rain simply stops, like somebody who has said what they came to say.
+! storm 0
+! power on
+! hour 24.5
+! fade in 1.2
+
+# ------------------------------------------------------------------ day 7
+== ev7
+! storm 0 now
+! scene beach_l all 20.2
+! lanterns
+! music date
+* Overnight the storm has washed the island clean. The whole beach is hung with light, and there are paper lanterns in the sand, waiting for names.
+~ if flag saved
+	! on isadora 38
+	isadora (glowing, silky, laughing under it): He came at noon, with the pen. I showed him the deed. He read it three times, and then he asked where the sea was in his contract. I said, precisely.
+	! on bianca 38
+	bianca (ecstatic): She said PRECISELY! I'm having it TATTOOED!
+	marisol (cheering): We stay! Everybody stays! The crab stays!
+	freya (laughing, tearful): He's been told. He's insufferable.
+~ else
+	! on isadora 38
+	isadora (gentle, brave): He came at noon, with the pen. I've asked him for one more night, and he was gracious about it. So. It's ours until the morning. Let's be shamelessly happy in it.
+	! on scarlett 38
+	scarlett (husky, thick): Bloody hell, Isadora. All right. Shamelessly.
+	! on bianca 38
+	bianca (small, warm): Wherever we go, I'm bringing the parrot.
+! on naomi 38
+naomi (velvety): You write a name inside. Or a wish. Or nothing, if you're brave. Then you light it with somebody, and let it go. That's all. It's very simple. It's the hardest thing I know.
+! on marisol 38
+marisol (tender, teasing): And you, seventh? Whose lantern are you lighting? No pressure. We're only all looking.
+* Six lanterns. Six faces, warm in the light. You came here with nothing you'd miss.
+? if heart marisol 4 | Take Marisol's hand.
+	! with marisol
+	! on marisol 34
+	marisol (whispering, shining): Me? ...I had my running shoes ready. Just in case. I'm throwing them in the sea.
+? if heart freya 4 | Go to Freya.
+	! with freya
+	! on freya 34
+	freya (breathless): I'd calculated the odds. I'm very, very glad I'm bad at it.
+? if heart scarlett 4 | Hold out a match to Scarlett.
+	! with scarlett
+	! on scarlett 34
+	scarlett (husky, soft): You sure? I snore, I sulk, and I'm about to be extremely happy. ...All right. Strike it.
+? if heart naomi 4 | Look at Naomi, and don't look away.
+	! with naomi
+	! on naomi 34
+	naomi (velvety, trembling): ...Ah. There you are. I've been waiting for that one all week.
+? if heart isadora 4 | Offer Isadora your arm.
+	! with isadora
+	! on isadora 34
+	isadora (softly, no silk at all): In front of everybody? ...Yes. In front of everybody. Good.
+? if heart bianca 4 | Say Bianca's full name.
+	! with bianca
+	! on bianca 34
+	bianca (hands over her mouth, squeaking): You asked me! Properly! In front of my SISTER!
+? | "I'd like to light one with all of you."
+	! with
+	* They look at each other. Then somebody laughs, and six hands reach for the same match.
+? | Take a lantern, and walk down to the water on your own.
+	! with
+	! flag alone
+	* They let you go. Nobody asks. That's how you know they're friends.

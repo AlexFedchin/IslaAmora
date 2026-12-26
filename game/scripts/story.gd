@@ -1,0 +1,321 @@
+class_name Story
+extends Node
+## Reads data/story/*.txt and plays scenes.
+##
+##   == id | key=value | …        a scene; keys are used by game.gd (who, at, hours, day, aff)
+##   marisol (laughing): Text      a voiced line; the words in brackets direct the actress
+##   * Text                        narration        you: Text      what you say (not voiced)
+##   ? fire | Text                 a choice; what follows from it is indented below. Tags: fire heart wit, or nothing.
+##   ? gold wit 3 | Text           a choice that needs charm 3
+##   ? if heart freya 4 | Text     a choice that is only there when the test is true
+##   ~ if flag x / ~ if not flag x / ~ if aff marisol 40 / ~ if look 0.6 / ~ if item rose / ~ else
+##   ! command …                   see _do()
+##   -> id                         go on with another scene
+## Indentation is tabs.
+
+var scenes := {}                 # id -> {meta, body}
+var speaking := ""               # who the camera is on
+var last_look := 0.0
+var last_mini := 0.0
+var playing := false
+var _stop := false
+var fast := false                # self-test: no waiting, first or random choices
+var trace: Array[String] = []
+
+func read_all() -> void:
+	for f in DirAccess.get_files_at("res://data/story"):
+		if f.ends_with(".txt"):
+			read(FileAccess.get_file_as_string("res://data/story/" + f), f)
+
+func read(text: String, file: String) -> void:
+	var cur := ""
+	var lines: Array = []
+	for l in (text + "\n== end_of_file").split("\n"):
+		l = l.replace("\r", "")
+		if l.begins_with("== "):
+			if cur != "":
+				var i := [0]
+				scenes[cur]["body"] = _block(lines, i, 0, file)
+			var p := l.substr(3).split("|")
+			cur = p[0].strip_edges()
+			if cur == "end_of_file":
+				return
+			var meta := {}
+			for k in p.slice(1):
+				meta[k.get_slice("=", 0).strip_edges()] = k.get_slice("=", 1).strip_edges()
+			scenes[cur] = {"meta": meta, "body": [], "file": file}
+			lines = []
+		elif l.strip_edges() != "" and not l.strip_edges().begins_with("#"):
+			lines.append(l)
+
+static func _depth(l: String) -> int:
+	var n := 0
+	while n < l.length() and l[n] == "\t":
+		n += 1
+	return n
+
+var _rx: RegEx
+func _block(lines: Array, i: Array, depth: int, file: String) -> Array:
+	if _rx == null:
+		_rx = RegEx.create_from_string("^(\\w+)(?: \\(([^)]*)\\))?: (.*)$")
+	var out := []
+	while i[0] < lines.size():
+		var l: String = lines[i[0]]
+		var d := _depth(l)
+		if d < depth:
+			break
+		if d > depth:
+			push_error("%s: too deep: %s" % [file, l])
+			i[0] += 1
+			continue
+		l = l.strip_edges()
+		i[0] += 1
+		if l.begins_with("? "):
+			var p := l.substr(2).split("|", true, 1)
+			var head := (p[0].strip_edges() if p.size() > 1 else "").split(" ", false)
+			var c := {"text": p[p.size() - 1].strip_edges(), "tag": "", "need": 0, "test": PackedStringArray(), "body": _block(lines, i, depth + 1, file)}
+			if head.size() and head[0] == "if":
+				c["test"] = head.slice(1)
+			elif head.size() and head[0] == "gold":
+				c["tag"] = head[1]
+				c["need"] = int(head[2])
+			elif head.size():
+				c["tag"] = head[0]
+			if out.size() and out[-1]["k"] == "menu":
+				out[-1]["options"].append(c)
+			else:
+				out.append({"k": "menu", "options": [c]})
+		elif l.begins_with("~ if "):
+			out.append({"k": "if", "test": l.substr(5).split(" ", false), "yes": _block(lines, i, depth + 1, file), "no": []})
+		elif l == "~ else":
+			out[-1]["no"] = _block(lines, i, depth + 1, file)
+		elif l.begins_with("! "):
+			out.append({"k": "do", "a": l.substr(2).split(" ", false)})
+		elif l.begins_with("-> "):
+			out.append({"k": "goto", "to": l.substr(3).strip_edges()})
+		elif l.begins_with("* "):
+			out.append({"k": "say", "who": "", "text": l.substr(2), "how": ""})
+		else:
+			var m := _rx.search(l)
+			if m == null:
+				push_error("%s: what is this: %s" % [file, l])
+				continue
+			out.append({"k": "say", "who": m.get_string(1), "how": m.get_string(2), "text": m.get_string(3)})
+	return out
+
+func meta(id: String) -> Dictionary:
+	return scenes[id]["meta"] if scenes.has(id) else {}
+
+# --------------------------------------------------------------- playing
+func run(id: String) -> void:
+	if not scenes.has(id):
+		push_warning("no scene " + id)
+		return
+	trace.append(id)
+	playing = true
+	_stop = false
+	await _play(scenes[id]["body"])
+	playing = false
+
+func _play(body: Array) -> void:
+	for n in body:
+		if _stop:
+			return
+		match n["k"]:
+			"say":
+				await _say(n)
+			"menu":
+				await _menu(n["options"])
+			"if":
+				await _play(n["yes"] if _test(n["test"]) else n["no"])
+			"do":
+				await _do(n["a"])
+			"goto":
+				if n["to"] == "end":
+					_stop = true
+				elif scenes.has(n["to"]):
+					trace.append(n["to"])
+					await _play(scenes[n["to"]]["body"])
+				else:
+					push_error("no scene " + n["to"])
+
+func _test(t: PackedStringArray) -> bool:
+	if t[0] == "not":
+		return not _test(t.slice(1))
+	match t[0]:
+		"flag":
+			return Game.s["flags"].has(t[1])
+		"aff":
+			return Game.s["aff"][t[1]] >= int(t[2])
+		"heart":
+			return Game.s["hearts"][t[1]] >= int(t[2])
+		"look":
+			return last_look >= float(t[1])
+		"mini":
+			return last_mini >= float(t[1])
+		"item":
+			return Game.s["bag"].get(t[1], 0) > 0
+		"letters":
+			return Game.s["letters"].size() >= int(t[1])
+		"charm":
+			return Game.s["charm"][t[1]] >= int(t[2])
+		"money":
+			return Game.s["money"] >= int(t[1])
+		"day":
+			return Game.s["day"] >= int(t[1])
+		"closest":
+			return Game.closest() == t[1]
+		"with":
+			return Game.s.get("with", "") == t[1]
+	push_error("unknown test " + " ".join(t))
+	return false
+
+func _say(n: Dictionary) -> void:
+	var who: String = n["who"]
+	var text: String = n["text"]
+	if who == "":
+		await Game.ui.narrate(text)
+		return
+	if who == "you":
+		await Game.ui.say("You", Color(0.93, 0.89, 0.82), text, 0.0)
+		return
+	var w: Woman = Game.women.get(who)
+	if w and w.visible:
+		if speaking != who:
+			speaking = who
+			Game.player.attend(w, 42.0)
+		w.face = mood_of(n["how"], w.face)
+		w.talking = true
+		if randf() < 0.45 and text.length() > 40 and w.speed < 0.1 and w.stand_clip in ["idle-subtle", "idle-a", "idle-listening", "idle-foldarms", "idle-talking"]:
+			w.gesture("idle-talking")
+	var len := Voice.say(who, text)
+	var c: Dictionary = Game.WOMEN.get(who, {"name": "Lucia", "color": Color(0.80, 0.90, 0.78)})
+	await Game.ui.say(c["name"], c["color"], text, len)
+	if w:
+		w.talking = false
+	Voice.stop()
+
+## The face that goes with a stage direction.
+static func mood_of(how: String, now: String) -> String:
+	how = how.to_lower()
+	var map := {"laugh": "laugh", "giggl": "laugh", "grin": "grin", "excited": "grin", "delight": "grin", "cheer": "grin", "teas": "smirk", "smirk": "smirk", "sly": "smirk", "dry": "smirk", "amused": "smirk",
+		"flirt": "flirt", "seduc": "flirt", "purr": "flirt", "low": "flirt", "sultry": "flirt", "husky": "flirt", "playful": "flirt", "wicked": "flirt",
+		"shy": "shy", "nervous": "shy", "embarrass": "shy", "fluster": "shy", "sad": "sad", "hurt": "sad", "broken": "sad", "tear": "sad", "whisper": "dreamy", "breath": "dreamy", "dream": "dreamy",
+		"tender": "soft", "soft": "soft", "gentle": "soft", "warm": "smile", "smil": "smile", "happy": "smile", "surpris": "surprised", "gasp": "surprised", "angry": "cross", "annoy": "cross", "cold": "serious", "serious": "serious", "quiet": "soft", "sigh": "soft"}
+	for k in map:
+		if k in how:
+			return map[k]
+	return now if how == "" else "calm"
+
+func _menu(options: Array) -> void:
+	var open := []
+	options = options.filter(func(o: Dictionary) -> bool: return o["test"].is_empty() or _test(o["test"]))
+	for o in options:
+		open.append({"text": o["text"], "tag": o["tag"], "need": o["need"], "locked": o["need"] > 0 and Game.s["charm"].get(o["tag"], 0) < o["need"]})
+	var i: int = await Game.ui.choose(open)
+	var o: Dictionary = options[i]
+	if o["tag"] in ["fire", "heart", "wit"]:
+		Game.add_charm(o["tag"], 2 if o["need"] > 0 else 1)
+	await _play(o["body"])
+
+func _do(a: PackedStringArray) -> void:
+	var rest := " ".join(a.slice(1))
+	var w: Woman = Game.women.get(a[1]) if a.size() > 1 else null
+	match a[0]:
+		"aff":
+			Game.add_aff(a[1], int(a[2]))
+		"charm":
+			Game.add_charm(a[1], int(a[2]))
+		"face":
+			if w: w.face = a[2]
+			elif speaking != "": Game.women[speaking].face = a[1]
+		"act":
+			if w: w.act(a[2])
+			elif speaking != "": Game.women[speaking].act(a[1])
+		"pose":
+			if w: w.stand(a[2])
+		"nod":
+			if w: w.nod()
+		"shy":
+			if w: w.shy_eyes = float(a[2])
+		"wear":
+			if w: w.wear(a[2])
+		"on":                            # look at somebody else
+			if w:
+				speaking = a[1]
+				Game.player.attend(w, float(a[2]) if a.size() > 2 else 42.0)
+		"off":
+			speaking = ""
+			Game.player.attend(null)
+		"view":                          # look at a place: view x y z [fov]
+			speaking = ""
+			Game.player.attend(Vector3(float(a[1]), float(a[2]), float(a[3])), float(a[4]) if a.size() > 4 else 55.0)
+		"scene":                         # scene mark who,who [hour]: everyone goes there, through black
+			await Game.stage(a[1], a[2] if a.size() > 2 else "", float(a[3]) if a.size() > 3 else -1.0)
+		"put":                           # put who mark
+			Game.put_at(a[1], a[2])
+		"hide":
+			if w: w.visible = false
+		"wait":
+			await Game.wait(float(a[1]))
+		"fade":
+			await Game.ui.fade(a[1] == "out", float(a[2]) if a.size() > 2 else 0.8)
+		"music":
+			Sfx.hold = rest
+			Sfx.music(rest)
+		"sound":
+			Sfx.play(a[1], float(a[2]) if a.size() > 2 else 0.0)
+		"flag":
+			Game.s["flags"][a[1]] = true
+		"unflag":
+			Game.s["flags"].erase(a[1])
+		"give":
+			Game.give(a[1], int(a[2]) if a.size() > 2 else 1)
+		"take":
+			Game.give(a[1], -1)
+		"money":
+			Game.add_money(int(a[1]))
+		"letter":
+			await Game.find_letter(int(a[1]))
+		"quest":
+			Game.quest(a[1], a[2] if a.size() > 2 else "on")
+		"phone":
+			Game.message(a[1], " ".join(a.slice(2)))
+		"look":                          # look who seconds
+			last_look = await Game.the_look(a[1], float(a[2]) if a.size() > 2 else 9.0)
+		"mini":                          # mini kind [args]
+			last_mini = await Game.play_mini(a[1], {"who": a[2] if a.size() > 2 else speaking, "level": int(a[3]) if a.size() > 3 else 1})
+		"kiss":
+			await Game.kiss(a[1], rest.get_slice(" ", 1) if a.size() > 2 else "")
+		"memory":
+			await Game.memory(a[1], " ".join(a.slice(2)))
+		"close":
+			Game.player.attend(Game.women[speaking] if speaking != "" else null, float(a[1]))
+		"near":                          # step closer: near who metres
+			Game.come_near(a[1], float(a[2]))
+		"sit":
+			Game.player.seated = float(a[1])
+		"storm":
+			World.me.set_storm(float(a[1]), a.size() > 2)
+		"power":
+			World.me.power = a[1] == "on"
+			World.me.light_lamps()
+		"shower":
+			World.me.shower = float(a[1])
+			World.me.set_hour(World.me.hour)
+		"hour":
+			Game.set_hour(float(a[1]))
+		"lanterns":
+			World.me.places.lantern_night()
+		"fireworks":
+			Game.fireworks(int(a[1]))
+		"title":
+			await Game.ui.card(rest, "")
+		"ending":
+			Game.s["ending"] = a[1]
+		"with":
+			Game.s["with"] = a[1] if a.size() > 1 else ""
+		"end":
+			_stop = true
+		_:
+			push_error("unknown command " + " ".join(a))

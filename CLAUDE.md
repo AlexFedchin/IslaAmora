@@ -50,7 +50,7 @@ Rules:
 After every change the player can see, make an artifact page with before/after sliders of real screenshots, and give the user the link.
 1. Views (camera, hour, people) are in `game/dev/beside.gd`: add one for each changed thing.
 2. `python dev/beside.py <commit before the change> <folder outside the project> [view,view]` photographs both versions from the same spots.
-3. Save the pairs as `<id>-before.jpg` and `<id>-after.jpg` (same size, cropped at most, never retouched). Write a `page.json` with intro, foot and views (id, title, text, before, after, `half` for two in a row; the last one is `build/beside/2026-12-26.json`).
+3. Save the pairs as `<id>-before.jpg` and `<id>-after.jpg` (same size, cropped at most, never retouched). Write a `page.json` with intro, foot and views (id, title, text, before, after, `half` for two in a row; `gallery` for a set of faces; the last one is `build/beside/2026-12-26-details.json`).
 4. `python dev/beside_page.py page.json <pictures> build/beside/<date>`, then publish that folder as a new artifact with `publish_files`.
 5. Look at every pair first: nobody cut off or standing in furniture, no closed eyes, and the texts say only what the pictures show.
 

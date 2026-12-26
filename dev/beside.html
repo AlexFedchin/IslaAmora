@@ -30,6 +30,10 @@ article{display:grid;gap:12px;align-content:start}
 .ba input:focus-visible~i::after{outline:3px solid #0b2f36;outline-offset:3px}
 .ba b{position:absolute;bottom:12px;padding:3px 11px;font-weight:500;font-size:15px;color:#fff;background:#07282ecc;pointer-events:none}
 .ba b.l{left:12px}.ba b.r{right:12px}
+figure{margin:0;display:grid;gap:5px;align-content:start;font-size:15px}.one img{display:block;width:100%;height:auto}
+.faces{display:grid;gap:14px 10px;grid-template-columns:repeat(6,minmax(0,1fr))}.who{display:grid;gap:12px}
+.who h3{margin:0;font:400 23px/1.1 Marcellus,Georgia,serif}
+@media(max-width:900px){.faces{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:520px){.faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
 footer{background:var(--sea);color:#fff;padding-block:28px}
 </style>
 </head>
@@ -48,13 +52,16 @@ const PAGE = /*PAGE*/{}/*END*/;
 const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const slider = v => `<img src="img/${v.id}-before.jpg" width="${v.w}" height="${v.h}" alt="Before: ${esc(v.before)}"><img src="img/${v.id}-after.jpg" alt="After: ${esc(v.after)}"><input type="range" id="s-${v.id}" min="0" max="100" step="0.5" value="50" aria-label="Compare before and after: ${esc(v.title)}"><i></i><b class="l">Before</b><b class="r">After</b>`;
 const words = v => `<h2>${esc(v.title)}</h2><p>${esc(v.text)}</p>`;
-const card = v => `<article><div class="ba">${slider(v)}</div>${words(v)}</article>`;
+const card = v => `<article>${v.before ? `<div class="ba">${slider(v)}</div>` : `<div class="one"><img src="img/${v.id}-after.jpg" width="${v.w}" height="${v.h}" alt="${esc(v.after)}"></div>`}${words(v)}</article>`;
+// Faces: img/faces-<who>.jpg, all moods in one row
+const G = PAGE.gallery;
+const faces = G ? `<section class="band"><div class="in"><div><h2>${esc(G.title)}</h2><p>${esc(G.text)}</p></div>${G.who.map(([w, name]) => `<div class="who"><h3>${esc(name)}</h3><div class="faces">${G.moods.map(([m, t], i) => `<figure><div class="face" role="img" aria-label="${esc(name)}: ${esc(t)}" style="aspect-ratio:${G.w}/${G.h};background:url(img/faces-${w}.jpg) ${100 * i / (G.moods.length - 1)}% 0/${100 * G.moods.length}% 100%"></div><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></div>`).join('')}</div></section>` : '';
 document.getElementById('intro').textContent = PAGE.intro;
 document.getElementById('foot').textContent = PAGE.foot;
 document.getElementById('hero').innerHTML = slider(PAGE.views[0]);
 const rest = PAGE.views.slice(1), rows = [];
 for (let i = 0; i < rest.length;) { const n = rest[i].half ? 2 : 1; rows.push(rest.slice(i, i + n)); i += n; }
-document.getElementById('main').innerHTML = `<section class="band"><div class="in"><article>${words(PAGE.views[0])}</article></div></section>` +
+document.getElementById('main').innerHTML = `<section class="band"><div class="in"><article>${words(PAGE.views[0])}</article></div></section>` + faces +
 	rows.map((r, i) => `<section class="band${i % 2 ? '' : ' tile'}"><div class="in"><div class="${r.length > 1 ? 'two' : ''}">${r.map(card).join('')}</div></div></section>`).join('');
 for (const s of document.querySelectorAll('.ba input')) s.addEventListener('input', () => s.parentNode.style.setProperty('--x', s.value + '%'));
 }

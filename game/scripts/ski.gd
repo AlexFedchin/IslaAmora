@@ -28,6 +28,8 @@ var _spray: Array[CPUParticles3D] = []
 var _marks: Array[Node3D] = []
 var _arms: Array = []
 var _beam: MeshInstance3D
+var _wake: MeshInstance3D
+var _run := 0.0
 var _msg := ""
 var _msg_left := 0.0
 signal over
@@ -75,6 +77,7 @@ static func ride(id := "") -> void:
 
 func _ready() -> void:
 	name = "Ski"
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF      # it is moved every frame
 	hull = body.duplicate()
 	hull.rotation = Vector3(0, PI, 0)            # the model looks the other way
 	hull.position = Vector3.ZERO
@@ -130,6 +133,18 @@ func _ready() -> void:
 	for s in [-1.0, 1.0]:
 		_spray.append(_foam(Vector3(0.50 * s, 0.32, 0.3), Vector3(2.2 * s, 1.9, 1.0), 220))
 	_spray.append(_foam(Vector3(0, 0.32, 1.5), Vector3(0, 2.6, 2.6), 260))
+	_wake = MeshInstance3D.new()                 # foam behind you, on the water
+	var pl := PlaneMesh.new()
+	pl.size = Vector2(3.4, 9.0)
+	var wm := ShaderMaterial.new()
+	wm.shader = load("res://shaders/wake.gdshader")
+	wm.set_shader_parameter("foam_t", Mats.noise("foam"))
+	wm.render_priority = 10
+	pl.material = wm
+	_wake.mesh = pl
+	_wake.top_level = true
+	_wake.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_wake)
 	_snd = AudioStreamPlayer.new()
 	var st: AudioStreamOggVorbis = load("res://assets/sfx/boat_engine.ogg").duplicate()
 	st.loop = true
@@ -224,6 +239,7 @@ func _foam(at: Vector3, v: Vector3, n: int) -> CPUParticles3D:
 	var fade := Gradient.new()
 	fade.colors = [Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.0)]
 	p.color_ramp = fade
+	p.extra_cull_margin = 60.0
 	add_child(p)
 	return p
 
@@ -315,8 +331,14 @@ func _process(dt: float) -> void:
 	_snd.pitch_scale = lerpf(0.75, 1.65, k) * (1.18 if air else 1.0)
 	_snd.volume_db = lerpf(-19.0, -8.0, k)
 	for i in 3:
-		_spray[i].emitting = speed > 3.0 and not air
+		if _spray[i].emitting != (speed > 3.0 and not air):      # (setting it again starts them over)
+			_spray[i].emitting = not _spray[i].emitting
 		_spray[i].speed_scale = lerpf(0.8, 1.5, k)
+	_run += speed * dt
+	_wake.global_transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(pos.x, 0.16, pos.z) - Basis(Vector3.UP, yaw) * Vector3.FORWARD * 6.3)
+	var fm := (_wake.mesh as PlaneMesh).material as ShaderMaterial
+	fm.set_shader_parameter("run", _run)
+	fm.set_shader_parameter("power", smoothstep(2.0, 13.0, speed) * (0.35 if air else 1.0))
 	var goal := ring[next % N]
 	_beam.global_position = goal + Vector3(0, 13, 0)
 	var to := goal - pos

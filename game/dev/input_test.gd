@@ -128,6 +128,8 @@ func talks() -> void:
 					break
 			var saw: Dictionary = Game.player.target
 			check(saw.get("id", "") == id, "%s: E talks to her (%s)" % [id, saw.get("text", "nothing")])
+			if saw.get("id", "") != id:
+				print("[input]     she: visible %s at %s, you: at %s free %s riding %s, mode %s, searching %s, beside %s" % [w.visible, w.global_position, Game.player.global_position, Game.player.free, Game.player.riding, Game.mode, Game.heat.searching, Game.heat.beside])
 			await tap(KEY_E)
 			await secs(1.0)
 			var said := 0
@@ -158,6 +160,15 @@ func talks() -> void:
 					said += 1
 					await tap(KEY_SPACE)
 				await secs(0.15)
+			if Game.player.riding:               # she said yes to the jet ski: E brings you back
+				await secs(3.0)                  # (E does nothing in the first moment)
+				await tap(KEY_E)
+				for k in 40:
+					if not Game.player.riding and Game.mode == "play" and not Game.story.playing:
+						break
+					await secs(1.0)
+					await tap(KEY_SPACE)
+				check(not Game.player.riding, id + ": E ends the jet ski ride")
 			check(Game.mode == "play" and not Game.story.playing, "%s round %d: free again after %d lines, answers %s, %d games" % [id, round_, said, picks, games])
 			if Game.mode != "play":
 				print("[input] mode ", Game.mode, " choices ", Game.ui.choices.get_child_count())

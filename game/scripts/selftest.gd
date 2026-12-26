@@ -419,6 +419,8 @@ func _heat(folder: String, one: String) -> void:
 	if one in ["", "photo"]:
 		Game.set_mode("play")
 		Game.put_at("bianca", "surf_sea")
+		for i in Game.IDS:
+			Game.women[i].visible = i == "bianca"
 		Game.women["bianca"].visible = true
 		var b: Woman = Game.women["bianca"]
 		Game.player.place(b.global_position - b.global_basis.z * 2.4 + Vector3(0.6, 0.1, 0))

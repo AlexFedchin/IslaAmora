@@ -3,10 +3,16 @@
     python dev/beside.py <old commit> <folder> [view,view]      -> <folder>/before/*.jpg and <folder>/after/*.jpg
 
 The old version goes into <folder>/old as a git worktree (its first import takes some minutes) and stays there for the next time;
-`git worktree remove --force <folder>/old` takes it away. The folder must be outside the project. Views: game/dev/beside.gd.
+`python dev/beside.py --clean <folder>` takes it away. NEVER run `git worktree remove` on it yourself: old/engine is a link to the project's engine
+folder, and git deletes what is behind the link. The folder must be outside the project. Views: game/dev/beside.gd.
 """
 import os, pathlib, shutil, subprocess, sys
 R = pathlib.Path(__file__).resolve().parent.parent
+if sys.argv[1] == "--clean":
+    old = pathlib.Path(sys.argv[2]).resolve() / "old"; link = old / "engine"
+    if os.path.lexists(link): os.rmdir(link)          # takes away the link only; fails on a real folder with files in it
+    if os.path.lexists(link): sys.exit("the link is still there, nothing removed")
+    subprocess.run(["git", "-C", str(R), "worktree", "remove", "--force", str(old)], check=True); sys.exit()
 rev, out = sys.argv[1], pathlib.Path(sys.argv[2]).resolve(); only = [f"--only={sys.argv[3]}"] if len(sys.argv) > 3 else []
 old = out / "old"
 if not old.exists():

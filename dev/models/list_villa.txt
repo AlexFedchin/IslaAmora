@@ -105,3 +105,17 @@ canvases 7b95b958ada44c499dc19bb08a8bc198 1 2.0  # Canvas Painting v1.1 | LadyLi
 softbox 771d351d2329444fab348909ebfd160b 1 1.9  # Simple Studio Light | AleixoAlonso | CC Attribution
 brushpot 3f7a4128f3ee47c68b7e78e2e9f458fe 0.4 0.24  # Brush pot | zhenxinfrozen | CC Attribution
 pillowbasket 71aa7653f4234514a9431ab9fb464a27 1 0.7  # Pillows in a Basket | see info.json | wicker, two pillows, a throw; CC Attribution
+# the kitchen
+copperpots 851f78fc9a994cd5a1c392ce28c9e414 0.5 1.0  # Copper Pots and Pans | SecretImbecile | three pots and a pan; CC Attribution
+knifeblock 838c5fbd4ec34f23abae67d89c91f8a0 1 0.35  # Kitchen Knives Block | WillAdams | wood, black handles; CC Attribution
+cuttingboard 9d45f15fb21f4fc89118b2631eec5fda 1 0.45  # Cutting Board Asset | klessgyzen | paddle board; CC Attribution
+mokapot 963c5f8b81c045fcab90387bf3aa5143 1 0.22  # Moka Pot | KWojcik | aluminium; CC Attribution
+dinnerware d49b409a69dc451cad98643e5abad901 1 0.6  # White and Glossy Dinner Ware | H0ndredEx | stacks of bowls, plates, mugs; CC Attribution
+basil 66923d135a1c4cb7814358cbdb80fda6 0.6 0.3  # Basil plant | ellievaskali | terracotta pot; CC Attribution
+jars f5383b6b32eb4439b874473b6d52df0c 1 0.3  # Glass Jar with Marble Lid 2.0 | ingamestudio | three, empty; CC Attribution
+orchid bc524d74402c4977be4ad4c5fa50e322 0.7 0.6  # Flowers In Pink Vase | renviros | orchid in a blush pot; CC Attribution
+lemons 5a4cb10227924fab97ce5ce188a5024b 0.5 0.3  # HQ Lemon scan | alexey_ra | four of them; CC Attribution
+kitchenstuff 5fa5c4bb089c4dbf80b5ad1a847726a8 0.7 0.8  # Kitchen Stuff | dm3V | oil cruets, boards, tins; CC Attribution
+palevases a2c3319dd4664490bf306e511c181c5d 1 0.45  # Whitewashed Terracotta Vase | hoaisonsp | two, ribbed; CC Attribution
+tulips 80187f09dc43403ca8916d3618149579 0.5 0.6  # Pots and vase with flowers | naira001 | white ring vase with tulips, two blue pots; CC Attribution
+utensils 4373130bc33c442eb5ed4a0bca818eaf 1 0.9  # Kitchen Utensils | nkilstrup | a kit laid out: spoons, rails; CC Attribution

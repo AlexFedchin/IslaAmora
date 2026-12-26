@@ -22,11 +22,11 @@ var w: World
 func build() -> void:
 	name = "Villa"
 	w = World.me
-	plaster = Mats.pbr("Plaster001", 2.4, Color(0.97, 0.955, 0.93), {"spec": 0.12})
-	stone = Mats.pbr("Bricks075A", 2.2, Color(0.95, 0.90, 0.82))
-	wood = Mats.pbr("Wood066", 1.6, Color(0.92, 0.74, 0.56))
+	plaster = Mats.wild("Plaster001", 2.4, Color(0.97, 0.955, 0.93), {"spec": 0.12, "vary": 0.05})
+	stone = Mats.wild("Bricks075A", 1.7, Color(0.95, 0.90, 0.82))
+	wood = Mats.wild("Wood066", 1.6, Color(0.98, 0.80, 0.62), {"still": 1, "sat": 0.30, "light": 2.3, "vary": 0.10})          # walnut; by itself the picture is red as wine
 	slat = Mats.pbr("Planks012", 1.8, Color(0.98, 0.80, 0.60), {"spec": 0.15})
-	trav = Mats.pbr("Travertine009", 2.4, Color(1.0, 0.97, 0.92), {"rough": 0.75})
+	trav = Mats.wild("Travertine009", 2.4, Color(1.0, 0.97, 0.92), {"rough": 0.75, "vary": 0.07})
 	oak = Mats.pbr("WoodFloor051", 2.0, Color(0.96, 0.86, 0.74), {"rough": 0.8})
 	dark = Mats.flat(Color(0.045, 0.045, 0.05), 0.4, 0.6)
 	trim = Mats.flat(Color(0.90, 0.885, 0.85), 0.45)
@@ -184,7 +184,7 @@ func _poolside() -> void:
 	mark("party_you", Vector3(1.9, F, 8.4), 82, "idle-subtle")
 
 func _terrace() -> void:
-	var deck := Mats.pbr("Travertine009", 1.8, Color(0.96, 0.92, 0.85), {"rough": 0.95})
+	var deck := Mats.wild("Travertine009", 1.8, Color(0.96, 0.92, 0.85), {"rough": 0.95, "vary": 0.10})
 	var azul := Mats.pbr("Tiles101", 1.2, Color(0.75, 1.0, 1.0), {"rough": 0.6})
 	box(Vector3(-20, 4.5, 2), Vector3(20, F, 9), deck)
 	box(Vector3(-20, 4.5, 9), Vector3(-14, F, 19), deck)
@@ -465,12 +465,79 @@ func _kitchen() -> void:
 	put("bread", Vector3(11.75, F + 0.98, -7.2), 70, {"flat": true})
 	put("coffee", Vector3(9.8, F + 0.98, -6.85), 160, {"flat": true})
 	put("succulent", Vector3(13.05, F + 0.98, -6.75), 0, {"flat": true, "size": 0.26})
-	put("pearcrate", Vector3(15.35, F, -7.0), 80, {"flat": true})
+	put("pearcrate", Vector3(15.45, F, -6.2), 80, {"flat": true})
 	put("cactuspot", Vector3(9.0, F + 1.10, -11.93), 0, {"flat": true, "size": 0.24})
-	put("wineglass", Vector3(10.85, F + 0.76, -1.6), 0, {"flat": true})
 	put("plant_palm", Vector3(15.1, F, 1.1), 40, {"size": 1.9, "slim": 0.4})
+	_cooking()
 	mark("kitchen", Vector3(11.0, F, -7.56), 180, "idle-rail", Vector3(0, 0, 2.95))
 	mark("dining", Vector3(8.6, F, -1.6), 90, "idle-a")
+
+## What people who cook leave standing about: pots on the hob, a coffee corner under two shelves, the table laid.
+func _cooking() -> void:
+	var small := func(n: String, at: Vector3, yaw := 0.0, size := 0.0, only := []) -> Node3D:
+		var o := {"flat": true}
+		if size > 0.0:
+			o["size"] = size
+		if not only.is_empty():
+			o["only"] = only
+		return put(n, at, yaw, o)
+	# along the back wall; the hob is at x 14.2 to 14.9, the sink at 13.2 to 14.1
+	var top := F + 0.975
+	small.call("copperpots", Vector3(14.52, F + 0.99, -11.12), 118, 0.62, ["Pot/", "Handle/"])
+	small.call("knifeblock", Vector3(15.12, top, -11.28), 165, 0.33)
+	small.call("kitchenstuff", Vector3(15.50, top, -11.36), 0, 0.34, ["CutBoard1", "CutBoard2"])
+	small.call("kitchenstuff", Vector3(12.98, top, -11.34), 0, 0.30, ["OilBottle1", "OilBottle2"])
+	small.call("jars", Vector3(12.42, top, -11.20), 30, 0.30)
+	var pot := Vector3(14.02, top, -11.34)                     # wooden spoons in a crock
+	cyl(pot, 0.052, 0.15, Mats.flat(Color(0.74, 0.66, 0.54), 0.55), false, 0.058)
+	cyl(pot + Vector3(0, 0.1501, 0), 0.050, 0.001, Mats.flat(Color(0.12, 0.09, 0.07), 0.9), false)
+	for i in 4:
+		var s: Node3D = small.call("utensils", pot + Vector3(0, 0.10, 0), i * 90.0 + 25.0, 0.29, [["Object_16", "Object_18", "Object_22", "Object_14"][i]])
+		s.basis = Basis(Vector3.UP, deg_to_rad(i * 90.0 + 25.0)) * Basis(Vector3.RIGHT, deg_to_rad(-78.0))
+	small.call("basil", Vector3(9.75, F + 1.10, -11.93), 20, 0.27)
+	small.call("basil", Vector3(10.15, F + 1.10, -11.93), 140, 0.22)
+	put("plant_palm", Vector3(7.85, F, -11.1), 80, {"size": 2.1, "slim": 0.4})
+	# on the island
+	small.call("cuttingboard", Vector3(10.35, F + 0.98, -7.38), 80, 0.42)
+	small.call("lemons", Vector3(10.33, F + 0.999, -7.38), 40, 0.21)
+	small.call("tulips", Vector3(11.10, F + 0.98, -6.92), 60, 0.42, ["Object_17", "Object_18", "Object_19", "Object_20"])
+	# the coffee corner: a low cupboard, two shelves over it
+	cabinet(Vector3(15.38, F, -9.7), Vector3(15.84, F + 0.90, -6.9), wood, "-x", 5)
+	for y in [1.42, 1.84]:
+		box(Vector3(15.58, F + y - 0.035, -9.5), Vector3(15.85, F + y, -7.5), wood, false)
+	var c := F + 0.90
+	small.call("mokapot", Vector3(15.62, c, -9.35), -60, 0.23)
+	small.call("coffee", Vector3(15.56, c, -9.02), 40)
+	small.call("coffee", Vector3(15.66, c, -8.78), 200)
+	small.call("kitchenstuff", Vector3(15.68, c, -8.42), -90, 0.19, ["GrainCan"])
+	small.call("fruitbowl", Vector3(15.60, c, -7.85), 100, 0.36)
+	small.call("orchid", Vector3(15.62, c, -7.15), 30, 0.66)
+	var s1 := F + 1.42
+	for i in 7:
+		small.call("dinnerware", Vector3(15.71, s1 + i * 0.013, -9.28), i * 40.0, 0.25, ["Plate 1_001"])
+	for i in 6:
+		small.call("dinnerware", Vector3(15.71, s1 + i * 0.012, -8.98), i * 40.0, 0.20, ["Plate 2_002"])
+	for i in 3:
+		small.call("dinnerware", Vector3(15.71, s1 + i * 0.030, -8.72), i * 70.0, 0.16, ["Bowl_001"])
+	for i in 4:
+		small.call("dinnerware", Vector3(15.71, s1, -8.42 + i * 0.13), -70.0 + i * 25.0, 0.115, ["Cup_001"])
+	small.call("kitchenstuff", Vector3(15.71, s1, -7.72), -90, 0.16, ["PumpkinVase"])
+	var s2 := F + 1.84
+	small.call("palevases", Vector3(15.72, s2, -9.15), 45, 0.33)
+	small.call("books", Vector3(15.72, s2, -8.55), 90, 0.30)
+	small.call("succulent", Vector3(15.70, s2, -8.10), 0, 0.22)
+	small.call("kitchenstuff", Vector3(15.71, s2, -7.72), -90, 0.17, ["AcornVase"])
+	art(Vector3(15.84, F + 1.75, -5.55), -90, "abstract_3", 1.15)
+	w.lamp(Vector3(15.2, F + 2.35, -8.5), WARM, 0.8, 3.2)
+	# the table
+	put("rug", Vector3(11.4, F + 0.005, -1.8), 90, {"size": 3.7, "flat": true})
+	pendant(Vector3(11.4, F + 1.80, -1.8), 0.62)
+	for i in 3:
+		for side in [-1.0, 1.0]:
+			var p := Vector3(10.7 + i * 0.7, F + 0.76, -1.8 + side * 0.30)
+			small.call("dinnerware", p, 0, 0.25, ["Plate 1_001"])
+			small.call("dinnerware", p + Vector3(0, 0.014, 0), 90, 0.15, ["Bowl_001"])
+			small.call("wineglass", p + Vector3(0.17 * -side, 0, -side * 0.10), 0)
 
 ## A woven shade on a cord, a bulb inside.
 func pendant(p: Vector3, size: float) -> void:
@@ -511,7 +578,10 @@ func _music() -> void:
 	box(Vector3(-15.7, F, -4.89), Vector3(-7.2, F + 1.0, -4.85), slat, false)
 	put("rug", Vector3(-9.9, F + 0.005, -1.3), 0, {"size": 4.0, "flat": true})
 	put("piano", Vector3(-12.8, F, -2.6), 0, {"size": 2.1, "slim": 0.8})
-	put("guitar", Vector3(-7.45, F, -4.4), -60, {"flat": true})
+	var g := put("guitar", Vector3(-7.45, F, -4.4), -60, {"flat": true})
+	g.add_to_group("her_guitar")
+	for mi: MeshInstance3D in g.find_children("*", "MeshInstance3D", true, false):
+		Woman.black_guitar(mi)
 	put("armchair", Vector3(-9.2, F, -3.9), -30)
 	put("floorlamp", Vector3(-15.0, F, -4.2), 60, {"size": 1.95, "slim": 0.2})
 	put("plant_monstera", Vector3(-15.1, F, 1.1), 0, {"size": 1.4, "slim": 0.4})
@@ -533,7 +603,7 @@ func _music() -> void:
 func _library() -> void:
 	for i in 4:
 		put("bookshelf", Vector3(-14.4 + i * 1.85, F, -5.4), 180, {"size": 2.3})
-	var walnut := Mats.pbr("Wood066", 1.4, Color(0.62, 0.42, 0.29))         # the desk: a top on slim legs, drawers on the left
+	var walnut := Mats.wild("Wood066", 1.4, Color(0.90, 0.72, 0.55), {"still": 1, "sat": 0.30, "light": 1.5})         # the desk: a top on slim legs, drawers on the left
 	box(Vector3(-13.6, F + 0.695, -10.2), Vector3(-11.0, F + 0.735, -9.0), walnut)
 	for x in [-13.5, -11.1]:
 		for z in [-10.1, -9.1]:

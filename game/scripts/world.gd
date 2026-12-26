@@ -111,6 +111,7 @@ func _ground() -> void:
 	m.set_shader_parameter("heights", _hmap)
 	m.set_shader_parameter("mask", ImageTexture.create_from_image(mi))
 	m.set_shader_parameter("noise", Mats.noise("rgb"))
+	m.set_shader_parameter("patches", Mats.noise("rgb"))
 	for k in {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock030", "path": "Ground054"}.keys():
 		var t: String = {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock030", "path": "Ground054"}[k]
 		m.set_shader_parameter(k + "_c", Mats.tex(t))

@@ -166,7 +166,7 @@ func leave() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if mode == "play" and not test:
+		if mode in ["play", "dev"] and not test:
 			save_game(0)
 		leave()
 
@@ -274,7 +274,7 @@ func _half_hour() -> void:
 	changed.emit()
 
 func _ambience() -> void:
-	var p := player.eye() if mode != "title" else get_viewport().get_camera_3d().global_position
+	var p := player.eye() if mode not in ["title", "dev"] else get_viewport().get_camera_3d().global_position
 	if world.under:
 		Sfx.ambience({"underwater": 0.9})
 		return

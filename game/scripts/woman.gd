@@ -82,6 +82,8 @@ func _ready() -> void:
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		mi.extra_cull_margin = 0.6
 		mi.lod_bias = 2.0
+		if mi.name == "teeth":
+			mi.mesh = _mouth(mi.mesh)
 		for s in mi.mesh.get_surface_count():
 			_dress(mi, s)
 		if mi.mesh.get_blend_shape_count() > 0:
@@ -128,6 +130,11 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		return
 	m = m.duplicate()
 	var part := str(mi.name)
+	if part == "eyes":
+		mi.set_surface_override_material(s, _eye(m))
+		return
+	if part == "brows":             # hair, on a mesh of its own that goes with the forehead
+		part = "hair"
 	var n := (part + " " + m.resource_name).to_lower()
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	if "skin" in n or (part == "head"):
@@ -162,14 +169,16 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		m.metallic_texture = null
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.metallic_specular = 0.1
-	elif part == "eyes":
-		m.metallic = 0.0
-		m.roughness = 0.10
-		m.metallic_specular = 0.45
 	elif part == "teeth":
-		m.metallic = 0.0
-		m.metallic_texture = null
-		m.roughness = 0.35
+		var pink := "tongue" in n or n.ends_with(" mouth")
+		var t := ShaderMaterial.new()
+		t.shader = load("res://shaders/mouth.gdshader")
+		t.set_shader_parameter("albedo", m.albedo_texture)
+		t.set_shader_parameter("tint", m.albedo_color * (Color(0.62, 0.40, 0.36) if pink else Color(1.0, 0.96, 0.90)))
+		t.set_shader_parameter("sun", 0.02 if pink else 0.12)
+		t.set_shader_parameter("wet", 0.15 if pink else 0.35)
+		mi.set_surface_override_material(s, t)
+		return
 	else:
 		m.metallic_texture = null
 		m.metallic = 0.0
@@ -182,12 +191,59 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		m.rim_enabled = true
 		m.rim = 0.10
 		m.rim_tint = 0.6
+		if id == "scarlett" and part.begins_with("day_"):           # black, but cloth and leather, not a hole in the picture
+			m.albedo_color = m.albedo_color * Color(1.9, 1.9, 2.0)
+			m.rim = 0.35
+			m.grow = true                                           # the dress stays under the jacket when she bends
+			m.grow_amount = -0.005 if part == "day_slip" else 0.007
 	mi.set_surface_override_material(s, m)
 	var what := "skin" if ("skin" in n or part == "head") else ("hair" if part == "hair" else ("cloth" if part.begins_with("swim_") else ""))
 	if what != "":
 		_mats.append([m, what, m.roughness, m.albedo_color, m.metallic_specular])
 		if m.next_pass is BaseMaterial3D:
 			_mats.append([m.next_pass, what, m.roughness, m.albedo_color, m.metallic_specular])
+
+## The teeth with the shadow of the lips and cheeks painted in: the further back and the lower, the darker. Lit evenly, the side ones look like fangs.
+static var _mouths := {}
+func _mouth(from: ArrayMesh) -> ArrayMesh:
+	if _mouths.has(id):
+		return _mouths[id]
+	var out := ArrayMesh.new()
+	for s in from.get_surface_count():
+		var arr := from.surface_get_arrays(s)
+		var mat := from.surface_get_material(s)
+		var n := mat.resource_name.to_lower()
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var box := AABB(v[0], Vector3.ZERO)
+		for q in v:
+			box = box.expand(q)
+		var c := PackedColorArray()
+		c.resize(v.size())
+		for i in v.size():
+			var k := 1.0 - 0.88 * smoothstep(0.007, 0.024, v[i].z - box.position.z)      # she faces -z
+			if "lower" in n or n.ends_with("teeth") and not "upper" in n and v[i].y < box.position.y + box.size.y * 0.35:
+				k *= 0.45
+			c[i] = Color(k, k, k)
+		arr[Mesh.ARRAY_COLOR] = c
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, from.surface_get_format(s) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+		out.surface_set_material(s, mat)
+	_mouths[id] = out
+	return out
+
+## Where the iris is in each one's picture: its middle, radius, the pupil's share; "two": both eyes side by side.
+const EYES := {
+	"scarlett": {"two": true, "middle": Vector2(0.249, 0.74), "iris": 0.060, "pupil": 0.40},
+	"isadora": {"two": true, "middle": Vector2(0.25, 0.75), "iris": 0.108, "pupil": 0.38, "grow": 1.0, "shine": 0.16},
+	"bianca": {"two": true, "middle": Vector2(0.25, 0.75), "iris": 0.108, "pupil": 0.38, "grow": 1.0, "shine": 0.16},
+	"naomi": {"iris": 0.122, "pupil": 0.38, "colour": Color(0.80, 0.52, 0.32)},          # painted in grey: hers are brown
+}
+func _eye(m: BaseMaterial3D) -> ShaderMaterial:
+	var e := ShaderMaterial.new()
+	e.shader = load("res://shaders/eye.gdshader")
+	e.set_shader_parameter("albedo", m.albedo_texture)
+	for k in EYES.get(id, {}):
+		e.set_shader_parameter(k, EYES[id][k])
+	return e
 
 ## Fresh out of the water: skin shines, hair is dark and heavy.
 func _soak(dt: float) -> void:
@@ -221,7 +277,7 @@ func afloat() -> bool:
 	return swimming or stand_clip.begins_with("float") or stand_clip.begins_with("edge") or stand_clip.begins_with("swim") or stand_clip == "water-stand"
 
 ## Relaxed fingers: curled a little, less towards the index. `grip`: how much more the left ones close, round the neck of a guitar.
-func _fingers(grip := 0.0) -> void:
+func _fingers(grip := 0.0, right := 0.0) -> void:
 	for s in ["L", "R"]:
 		var wrist := skel.get_bone_global_rest(skel.find_bone(s + "_Hand")).origin
 		var a := skel.get_bone_global_rest(skel.find_bone(s + "_Index1")).origin
@@ -236,7 +292,7 @@ func _fingers(grip := 0.0) -> void:
 			for i in [1, 2, 3]:
 				var bi := skel.find_bone("%s_%s%d" % [s, f, i])
 				if bi >= 0:
-					skel.set_bone_pose_rotation(bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion() * Quaternion(axis, (k[f] + (grip if s == "L" else 0.0)) * (0.75 if i == 1 else 1.0)))
+					skel.set_bone_pose_rotation(bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion() * Quaternion(axis, (k[f] + (grip if s == "L" else right)) * (0.75 if i == 1 else 1.0)))
 
 # ----------------------------------------------------------------- moving
 ## Poses that were made for these bodies (dev/anim/poses.py) or that lie in the water: nothing is corrected.
@@ -412,6 +468,7 @@ func animate(dt: float) -> void:
 	motion.lift = lerpf(motion.lift, SETTLE.get(stand_clip, 0.0) if speed <= 0.12 and not swimming else 0.0, 1.0 - exp(-dt * 5.0) if dt > 0.0 else 1.0)
 	motion.step(dt)
 	_plant(dt)
+	_play(dt)
 	for j in ORDER:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
@@ -614,7 +671,6 @@ func nod(k := 0.16) -> void:
 	_nod = -k
 
 func _face(dt: float) -> void:
-	_play(dt)
 	features.step(dt, face, talking, look_at_me != null, clampf(-_ep * 1.1, 0.0, 0.4))
 	if _jaw >= 0:
 		skel.set_bone_pose_rotation(_jaw, skel.get_bone_rest(_jaw).basis.get_rotation_quaternion() * Quaternion(Vector3.RIGHT, -features.jaw))
@@ -622,27 +678,206 @@ func _face(dt: float) -> void:
 		skel.set_bone_pose_rotation(e, skel.get_bone_rest(e).basis.get_rotation_quaternion() * Quaternion(Vector3.UP, _ey) * Quaternion(Vector3.RIGHT, _ep))
 var _easy := 1.0
 
-## A guitar in her arms while she plays: the neck runs to her left hand, the right one is over the strings.
-func _play(_dt: float) -> void:
+## A guitar on a strap while she plays. The clip gives the body; the instrument rests against her (measured once, from her own mesh and
+## clothes), goes with her chest, and both arms are led to it: the right hand over the strings, the left round the neck.
+const G_SIZE := 0.95
+const G_FACE := 0.044                 # the strings, in front of the guitar's middle
+const G_UP := Vector3(-0.905, 0.36, -0.12)      # where the neck points: her left, a little up and forward
+var _g := Transform3D.IDENTITY       # guitar -> body, in the rest pose
+var _g_for := ""
+var _strum := 0.0
+var _fret := 0.72
+var _fret_to := 0.72
+var _fret_left := 1.5
+func _play(dt: float) -> void:
 	var on := motion.clip == "guitar-playing" and speed <= 0.12
 	if not on:
 		if held:
 			held.queue_free()
 			held = null
 			_fingers()
+			get_tree().call_group("her_guitar", "show")
 		return
 	if held == null:
-		held = Props.make("guitar", {"size": 0.98})
-		_fingers(0.45)
+		held = Props.make("guitar", {"size": G_SIZE})
 		add_child(held)
+		_g_for = ""
+		_fingers(0.80, 0.30)
+		get_tree().call_group("her_guitar", "hide")          # the one that leans by the wall is this one
 		for mi: MeshInstance3D in held.find_children("*", "MeshInstance3D", true, false):
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	var back := global_transform.affine_inverse() * skel.global_transform
-	var r: Vector3 = back * skel.get_bone_global_pose(_bone["handR"]).origin
-	var l: Vector3 = back * skel.get_bone_global_pose(_bone["handL"]).origin
-	r -= Vector3.FORWARD * 0.10                 # the body of the guitar is behind her right hand,
-	l -= Vector3.FORWARD * 0.015                # the neck lies in the palm of the left one
-	var up := (l - r).normalized()
-	var front := (Vector3.FORWARD - up * Vector3.FORWARD.dot(up)).normalized()       # its face looks where she looks
-	var b := Basis(up.cross(front), up, front).orthonormalized()
-	held.transform = Transform3D(b, r - up * 0.30)
+			black_guitar(mi)
+	if _g_for != outfit:
+		_g_for = outfit
+		_fit_guitar()
+	var x := motion.x
+	var chest: Transform3D = x["chest"]
+	held.transform = chest * _g
+	# --- the hands: easy strokes down and up, a pause now and then; the left one changes chords
+	_strum += dt * (1.0 + 0.25 * sin(_t * 0.31))
+	var bar := fmod(_strum, 2.4) / 2.4
+	var stroke := sin(bar * TAU * 4.0) * (0.35 + 0.65 * smoothstep(0.0, 0.15, bar) * (1.0 - smoothstep(0.80, 0.95, bar)))
+	_fret_left -= dt
+	if _fret_left <= 0.0:
+		_fret_left = [1.2, 2.4, 2.4, 3.6].pick_random()
+		_fret_to = [0.68, 0.72, 0.76, 0.79].pick_random()
+	_fret = lerpf(_fret, _fret_to, 1.0 - exp(-dt * 7.0))
+	var g := held.transform
+	_reach("R", g, Vector3(-0.098 + 0.026 * stroke, 0.262, G_FACE + 0.050), Vector3(0.86, 0.46, -0.20 + 0.06 * stroke), Vector3(-0.12, -0.15, -1.0), Vector3(0.80, -0.62, -0.42))
+	_reach("L", g, Vector3(0.078, _fret * G_SIZE, 0.004), Vector3(-0.50, 0.10, 0.86), Vector3(-0.86, 0.0, -0.50), Vector3(-0.55, -0.80, 0.05))
+
+static func black_guitar(mi: MeshInstance3D) -> void:
+	for i in mi.mesh.get_surface_count():
+		var m := mi.get_active_material(i) as BaseMaterial3D
+		if m and m.resource_name == "body":              # "Don't touch the black guitar."
+			m = m.duplicate()
+			m.albedo_color = Color(0.26, 0.40, 0.66)            # dark lacquer; the grain still shows, or it is a hole in her black dress
+			m.clearcoat_enabled = true
+			m.clearcoat = 0.8
+			m.clearcoat_roughness = 0.12
+			m.roughness_texture = null
+			m.roughness = 0.38
+			m.metallic_texture = null
+			m.metallic = 0.0
+			mi.set_surface_override_material(i, m)
+
+## An arm to a place on the guitar. `at` the wrist, `fwd` the way the hand points, `palm` the way the palm looks (all in the guitar's space);
+## `pole`: the elbow's side, in the body's.
+func _reach(s: String, g: Transform3D, at: Vector3, fwd: Vector3, palm: Vector3, pole: Vector3) -> void:
+	var x := motion.x
+	var a: Vector3 = (x["arm" + s] as Transform3D) * (_rest["arm" + s] as Vector3)
+	var b: Vector3 = (x["fore" + s] as Transform3D) * (_rest["fore" + s] as Vector3)
+	var c: Vector3 = (x["hand" + s] as Transform3D) * (_rest["hand" + s] as Vector3)
+	var l1 := a.distance_to(b)
+	var l2 := b.distance_to(c)
+	var goal := g * at
+	var to := goal - a
+	var d := clampf(to.length(), absf(l1 - l2) + 0.02, (l1 + l2) * 0.998)
+	var u := to.normalized()
+	var side := (pole - u * pole.dot(u)).normalized()
+	var ca := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
+	var elbow := a + u * l1 * ca + side * l1 * sqrt(1.0 - ca * ca)
+	var wrist := a + u * d
+	x["arm" + s] = _about(Quaternion((b - a).normalized(), (elbow - a).normalized()), a, a) * (x["arm" + s] as Transform3D)
+	# the hand: from how it lies in the model to how it should lie
+	var f0 := _hand_axes(s)
+	var f := (g.basis * fwd).normalized()
+	var p := g.basis * palm
+	p = (p - f * p.dot(f)).normalized()
+	var hand := Basis(f, p, f.cross(p)) * f0.transposed()
+	# the forearm: along the bone, turned about itself half as far as the hand
+	var bone0: Vector3 = ((_rest["hand" + s] as Vector3) - (_rest["fore" + s] as Vector3)).normalized()
+	var dir := (wrist - elbow).normalized()
+	var swing := Quaternion(((x["fore" + s] as Transform3D).basis * bone0).normalized(), dir) * (x["fore" + s] as Transform3D).basis.get_rotation_quaternion()
+	var rel := hand.get_rotation_quaternion() * swing.inverse()
+	if rel.w < 0.0:
+		rel = -rel
+	var turn := 2.0 * atan2(Vector3(rel.x, rel.y, rel.z).dot(dir), rel.w)
+	swing = Quaternion(dir, turn * 0.55) * swing
+	x["fore" + s] = _about(swing, _rest["fore" + s], elbow)
+	x["hand" + s] = _about(hand.get_rotation_quaternion(), _rest["hand" + s], wrist)
+
+## The hand in the rest pose: where it points, where the palm looks, and the third axis.
+func _hand_axes(s: String) -> Basis:
+	var wrist: Vector3 = _rest["hand" + s]
+	var a := skel.get_bone_global_rest(skel.find_bone(s + "_Index1")).origin
+	var b := skel.get_bone_global_rest(skel.find_bone(s + "_Pinky1")).origin
+	var fwd := ((a + b) * 0.5 - wrist).normalized()
+	var across := a - b
+	across = (across - fwd * across.dot(fwd)).normalized()
+	var palm := across.cross(fwd) if s == "R" else fwd.cross(across)
+	return Basis(fwd, palm, fwd.cross(palm))
+
+## Lays the guitar against her and the strap round her, from the points of what she wears (rest pose).
+func _fit_guitar() -> void:
+	var pts := PackedVector3Array()
+	var chest: Vector3 = _rest["chest"]
+	for n: String in _parts:
+		var mi: MeshInstance3D = _parts[n]
+		if not mi.visible or not (n.begins_with("day_") or n.begins_with("eve_") or n.begins_with("swim_") or n.begins_with("body_")):
+			continue
+		for i in mi.mesh.get_surface_count():
+			for v: Vector3 in mi.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+				if absf(v.x) < 0.21 and v.y > chest.y - 0.40 and v.y < chest.y + 0.36:
+					pts.append(v)
+	var up := G_UP.normalized()
+	var front := Vector3(0.0, 0.16, -1.0)            # its face tilts up a little, to her
+	front = (front - up * front.dot(up)).normalized()
+	var b := Basis(up.cross(front), up, front)
+	var hip: Vector3 = _rest["hips"]
+	var o := Vector3(0.0, hip.y + 0.13, 0.0) - up * 0.27 * G_SIZE + Vector3(0.035, 0, 0)          # the sound hole in front of her
+	var out := -INF
+	for v in pts:
+		var q := b.transposed() * (v - o)
+		if absf(q.x) < 0.17 and q.y > 0.03 and q.y < 0.45:
+			out = maxf(out, q.z)
+	if out == -INF:
+		out = 0.12
+	o += front * (out - 0.012 + 0.054 * G_SIZE)
+	var rest := Transform3D(b, o)
+	_g = rest
+	for c in held.get_children():
+		if c.name == "strap":
+			c.free()
+	# the strap: from the end pin round her back, over the left shoulder, to the heel of the neck
+	var pin := rest * Vector3(0, 0.0, -0.01)
+	var heel_ := rest * Vector3(-0.03, 0.47 * G_SIZE, -0.045)
+	var sh: Vector3 = (_rest["neck"] as Vector3).lerp(_rest["armL"], 0.52)
+	var dirn := (Vector3(sh.x, sh.y, 0) - Vector3(pin.x, pin.y, 0)).normalized()        # up along the strap, seen from behind
+	var nrm := dirn.cross(Vector3.BACK).normalized()                                    # the strap's plane holds dirn and z
+	var mid := Vector3(pin.x, pin.y, chest.z)
+	# pulled tight round her, a strap is the hull of the slice it goes through
+	var slice := PackedVector2Array([Vector2((pin - mid).dot(dirn), pin.z - mid.z), Vector2((heel_ - mid).dot(dirn), heel_.z - mid.z)])
+	for v in pts:
+		var q := v - mid
+		if absf(q.dot(nrm)) < 0.024 and q.dot(dirn) > 0.0:
+			slice.append(Vector2(q.dot(dirn), q.z))
+	var hull := Geometry2D.convex_hull(slice)
+	hull.remove_at(hull.size() - 1)
+	var i0 := 0
+	var i1 := 0
+	for i in hull.size():
+		if hull[i].distance_to(slice[0]) < hull[i0].distance_to(slice[0]):
+			i0 = i
+		if hull[i].distance_to(slice[1]) < hull[i1].distance_to(slice[1]):
+			i1 = i
+	var go := 1 if hull[(i0 + 1) % hull.size()].y > hull[(i0 + hull.size() - 1) % hull.size()].y else -1        # round the back
+	var chain := PackedVector2Array([slice[0]])
+	var j := i0
+	while true:
+		j = posmod(j + go, hull.size())
+		if j == i1 or j == i0:
+			break
+		chain.append(hull[j])
+	chain.append(slice[1])
+	var line := PackedVector3Array()                  # every 2.5 cm, corners softened
+	for i in chain.size() - 1:
+		var steps := maxi(1, int(chain[i].distance_to(chain[i + 1]) / 0.025))
+		for k in steps:
+			var q := chain[i].lerp(chain[i + 1], float(k) / steps)
+			line.append(mid + dirn * q.x + Vector3.BACK * q.y)
+	line.append(heel_)
+	for pass_ in 3:
+		for i in range(1, line.size() - 1):
+			line[i] = line[i] * 0.5 + (line[i - 1] + line[i + 1]) * 0.25
+	mid = mid + dirn * 0.25
+	for i in range(2, line.size() - 2):
+		line[i] += (line[i] - mid).normalized() * 0.019
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in line.size():
+		var t := (line[mini(i + 1, line.size() - 1)] - line[maxi(i - 1, 0)]).normalized()
+		var outw := (line[i] - mid).normalized()
+		outw = (outw - t * outw.dot(t)).normalized()
+		var wide := t.cross(outw) * 0.021 * clampf(minf(i, line.size() - 1 - i) / 2.0, 0.4, 1.0)
+		for e in [-1.0, 1.0]:
+			st.set_normal(outw)
+			st.add_vertex(rest.affine_inverse() * (line[i] + wide * e))
+	var strap := MeshInstance3D.new()
+	strap.name = "strap"
+	strap.mesh = st.commit()
+	var m := Mats.flat(Color(0.46, 0.27, 0.14), 0.62).duplicate() as StandardMaterial3D
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	strap.material_override = m
+	strap.layers |= LAYER
+	held.add_child(strap)

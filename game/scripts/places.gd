@@ -587,7 +587,7 @@ func _lagoon() -> void:
 	w.lamp(Vector3(b.x + 0.5, 10.4, b.z - 11.0), Color(0.45, 0.8, 1.0), 2.6, 12.0, {"fire": true, "fog": 1.2, "far": 80.0})
 	put("picnic", g(b.x + 17.5, b.z + 9.0), 200, {"flat": true})
 	# the cliff in real rock: pieces side by side, on both sides of the fall
-	for cl in [[-13.2, -13.4, 16, 20.0], [13.6, -13.4, -14, 20.0], [-21.5, -4.0, 66, 14.0], [22.0, -4.5, -64, 14.0]]:
+	for cl in [[-13.2, -13.4, 16, 20.0], [13.6, -13.4, -14, 20.0], [-21.5, -4.0, 66, 14.0], [22.0, -4.5, -64, 14.0], [15.6, -8.4, -40, 18.0], [12.6, -11.4, 150, 14.0], [-18.4, -9.6, 42, 17.0], [9.8, -14.6, 170, 15.0]]:
 		var c := put("cliff1", Vector3(b.x + cl[0], 8.0, b.z + cl[1]), cl[2], {"size": cl[3], "flat": true, "far": 260.0})
 		tame(c, 0.0, -1.0, Color(0.80, 0.78, 0.68))
 		c.name = "cliff"

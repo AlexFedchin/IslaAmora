@@ -430,5 +430,5 @@ def build(name):
     OUT.mkdir(parents=True, exist_ok=True); W.save(OUT / f"{name}.glb"); print("  ", round((OUT / f"{name}.glb").stat().st_size / 1e6, 1), "MB")
 
 if __name__ == "__main__":
-    import swim                                              # her swimsuit, cut from the same body
-    for n in sys.argv[1:] or CAST: build(n); swim.dress(n)
+    import faces, swim                                       # brows that move, and her swimsuit, cut from the same body
+    for n in sys.argv[1:] or CAST: build(n); faces.brows(n); swim.dress(n)

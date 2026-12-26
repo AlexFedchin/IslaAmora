@@ -1,6 +1,6 @@
 extends Node
 ## Plays the minigames and menus with simulated keys and mouse, headless.
-##   APPDATA=<empty folder> godot --headless --path game res://dev/input_test.tscn -- --t=menus|talks|dance|cocktails|photo|stars|song
+##   APPDATA=<empty folder> godot --headless --path game res://dev/input_test.tscn -- --t=menus|talks|fly|dance|cocktails|photo|stars|song
 ## Needs a throwaway APPDATA: it writes saves and settings.
 
 const WHO := {"dance": "marisol", "cocktails": "bianca", "photo": "naomi", "stars": "freya", "song": "scarlett"}
@@ -32,6 +32,8 @@ func _ready() -> void:
 		await menus()
 	elif what == "talks":
 		await talks()
+	elif what == "fly":
+		await fly()
 	else:
 		await minis(what)
 	print("[input] %s: %s" % [what, "FAILED %d %s" % [fails.size(), fails] if fails.size() else "all good"])
@@ -292,6 +294,48 @@ func free_roam() -> void:
 		check(Game.mode == "play", "stars closes with %s" % OS.get_keycode_string(k))
 		check(uses[0] == before, "closing with %s uses nothing" % OS.get_keycode_string(k))
 		check(Game.player.global_position.y < y + 0.1, "closing with %s does not jump" % OS.get_keycode_string(k))
+
+## Developer mode, with real keys.
+func fly() -> void:
+	Game.main.menu.hide_all()
+	Game.fresh()
+	await Game.enter(false)
+	await secs(0.5)
+	var d: DevMode = Game.main.find_child("DevMode", false, false)
+	Settings.v["dev"] = false
+	await tap(KEY_F3)
+	check(not d.on, "F3 does nothing while the option is off")
+	Settings.v["dev"] = true
+	var home := Game.player.global_position
+	var hour: float = Game.s["hour"]
+	await tap(KEY_F3)
+	check(d.on and Game.mode == "dev" and get_viewport().get_camera_3d() == d.cam, "F3 flies")
+	var a := d.cam.global_position
+	key(KEY_W, true)
+	key(KEY_SHIFT, true)
+	key(KEY_E, true)
+	await secs(1.5)
+	key(KEY_W, false)
+	key(KEY_SHIFT, false)
+	key(KEY_E, false)
+	check(d.cam.global_position.distance_to(a) > 15.0 and d.cam.global_position.y > a.y + 5.0, "W, Shift and E fly on, up and through the roof")
+	check(Game.player.global_position.distance_to(home) < 0.2, "your body stays")
+	await tap(KEY_BRACKETRIGHT)
+	await tap(KEY_R)
+	await tap(KEY_5)
+	var l := Game.world.spot("lagoon")
+	check(Vector2(d.cam.global_position.x - l.x, d.cam.global_position.z - l.z).length() < 30.0, "5 goes to the lagoon")
+	await tap(KEY_TAB)
+	check(Game.mode == "dev", "no phone in the air")
+	await tap(KEY_ESCAPE)
+	check(not d.on and Game.mode == "play" and Game.main.menu._stack.is_empty(), "Esc comes back, without the pause menu")
+	check(absf(float(Game.s["hour"]) - hour) < 0.1 and Game.player.global_position.distance_to(home) < 0.5, "same hour, same place")
+	check(get_viewport().get_camera_3d() == Game.player.cam, "through your own eyes")
+	await tap(KEY_F3)
+	await tap(KEY_2)
+	await tap(KEY_ENTER)
+	await secs(1.5)
+	check(Game.mode == "play" and Game.player.global_position.distance_to(home) > 30.0 and (Game.player.is_on_floor() or Game.player.swim), "Enter stands you where you flew")
 
 # ------------------------------------------------------------------- bots
 ## A person: 250 ms to react to news, some spread on anything timed.

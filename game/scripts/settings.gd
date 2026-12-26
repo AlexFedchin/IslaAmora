@@ -10,7 +10,7 @@ var v := {
 	"vsync": true,
 	"master": 1.0, "music": 0.62, "sfx": 0.85, "voice": 1.0, "ambience": 0.8,
 	"mouse": 1.0, "invert": false, "fov": 78.0,
-	"text_speed": 1.0, "auto": false, "subtitle_size": 1.0, "bob": true,
+	"text_speed": 1.0, "auto": false, "subtitle_size": 1.0, "bob": true, "dev": false,
 }
 const PATH := "user://settings.json"
 var testing := false         # tests never change the window or the options file

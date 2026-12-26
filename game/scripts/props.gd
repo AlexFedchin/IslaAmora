@@ -22,6 +22,16 @@ static func raw(n: String) -> Node3D:
 		return root
 	return (_scenes[n] as PackedScene).instantiate()
 
+## Black or mirror-like as the model came: [colour, roughness, metal]. In a room there is little to mirror, so bare metal is a black hole.
+const FIX := {
+	"vase": {"Material_34": [Color(0.80, 0.76, 0.68), 0.35, 0.0]},                     # cream glaze
+	"coffeetable": {"Ceramic": [Color(0.40, 0.49, 0.42), 0.32, 0.0], "Nickel": [Color(0.72, 0.58, 0.36), 0.35, 0.5]},      # sage
+	"tablelamp": {"ceramic_black": [Color(0.55, 0.33, 0.22), 0.5, 0.0], "fabric_black": [Color(0.80, 0.73, 0.62), 0.9, 0.0], "chrom": [Color(0.6, 0.5, 0.36), 0.35, 0.5]},
+	"copperpots": {"Copper": [Color(0.78, 0.40, 0.25), 0.28, 0.55], "Aluminium": [Color(0.72, 0.70, 0.67), 0.35, 0.5], "Cast_Iron": [Color(0.10, 0.10, 0.10), 0.6, 0.2]},
+	"mokapot": {"": [Color(0.66, 0.66, 0.67), 0.33, 0.5]},
+	"yogamat": {"Material": [Color(0.22, 0.38, 0.38), 0.9, 0.0]},
+	"floorlamp": {"Metal": [Color(0.42, 0.33, 0.20), 0.4, 0.5]},
+}
 const NOT_LAMPS := ["slippers", "cocktails", "hat", "necklace"]
 ## Many scans come without shading, so they shine at night. They take the light like everything else. (The meshes are shared: once per model.)
 static func _honest(n: String, root: Node3D) -> void:
@@ -35,6 +45,16 @@ static func _honest(n: String, root: Node3D) -> void:
 				m.metallic = 0.0
 				m.metallic_specular = 0.25
 				m.roughness = 0.92
+			elif m.metallic > 0.9 and m.metallic_texture == null and m.albedo_texture != null:
+				m.metallic = 0.0              # nobody said it was metal: glTF's default. Bread and turtles came out dark
+			for k: String in FIX.get(n, {}):
+				if m.resource_name.begins_with(k):
+					m.albedo_texture = null
+					m.albedo_color = FIX[n][k][0]
+					m.roughness_texture = null
+					m.roughness = FIX[n][k][1]
+					m.metallic_texture = null
+					m.metallic = FIX[n][k][2]
 			if n in NOT_LAMPS:
 				m.emission_enabled = false
 

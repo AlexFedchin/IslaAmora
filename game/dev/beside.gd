@@ -48,6 +48,26 @@ const VIEWS := {
 	"p_steps": {"people": [["isadora", "swim", "pool_steps"]], "cam": "2.90,=9.83,13.00", "to": "4.33,=8.95,10.51", "hour": 14.0, "fov": 50},
 	"p_bar": {"cam": "-35.6,=4.3,62.6", "to": "-38.3,=3.5,60.6", "hour": 12.0, "fov": 50, "people": [["bianca", "day", "bar"]]},
 	"p_kit": {"cam": "8.2,=10.3,-8.3", "to": "11,=9.8,-7.8", "hour": 12.0, "fov": 50, "people": [["bianca", "day", "kitchen"]]},
+	# details, 26 December: d_ things, f_ faces
+	"d_kit": {"cam": "7.8,=10.9,-3.2", "to": "13,=10,-8", "hour": 12.0, "fov": 70},
+	"d_kit_n": {"cam": "7.8,=10.9,-3.2", "to": "13,=10,-8", "hour": 21.0, "fov": 70},
+	"d_shelf": {"cam": "13.7,=10.5,-8.2", "to": "16,=10.3,-8.3", "hour": 12.0, "fov": 65},
+	"d_din": {"cam": "9.2,=10.5,0.6", "to": "11.5,=9.8,-1.8", "hour": 12.0, "fov": 55},
+	"d_cof": {"cam": "0.6,=10.3,-2.8", "to": "-1.2,=9.4,-4.8", "hour": 12.0, "fov": 50},
+	"d_guitar": {"people": [["scarlett", "day", "guitar_room"]], "cam": "-8.93,=10.25,-3.4", "to": "-9.70,=9.96,-1.03", "hour": 14.0, "fov": 40},
+	"d_cliff": {"cam": "-50,3,-68", "to": "-66,8,-95", "hour": 12.0, "fov": 60},
+	"d_wall": {"cam": "-26,=10.5,-2", "to": "-16,=11,-3", "hour": 15.0, "fov": 70},
+	"d_lawn": {"cam": "0,20,50", "to": "0,0,22", "hour": 10.0, "fov": 70},
+	"d_sand": {"cam": "30,14,90", "to": "0,0,68", "hour": 9.0, "fov": 70},
+	"f_marisol_laugh": {"people": [["marisol", "day", "idle-foldarms", "laugh"]], "hour": 10.0, "fov": 17, "close": "marisol"},
+	"f_marisol_cross": {"people": [["marisol", "day", "idle-foldarms", "cross"]], "hour": 10.0, "fov": 17, "close": "marisol"},
+	"f_freya_sad": {"people": [["freya", "day", "idle-foldarms", "sad"]], "hour": 10.0, "fov": 17, "close": "freya"},
+	"f_freya_shy": {"people": [["freya", "day", "idle-foldarms", "shy"]], "hour": 10.0, "fov": 17, "close": "freya"},
+	"f_scarlett_calm": {"people": [["scarlett", "day", "idle-foldarms", "calm"]], "hour": 10.0, "fov": 17, "close": "scarlett"},
+	"f_naomi_smile": {"people": [["naomi", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "naomi"},
+	"f_isadora_flirt": {"people": [["isadora", "day", "idle-foldarms", "flirt"]], "hour": 10.0, "fov": 17, "close": "isadora"},
+	"f_bianca_grin": {"people": [["bianca", "day", "idle-foldarms", "grin"]], "hour": 10.0, "fov": 17, "close": "bianca"},
+	"f_speak": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "freya", "say": 1.0},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 var w: World
@@ -122,6 +142,8 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 		cam.look_at(e + Vector3(0, -0.035, 0))
 	for p in who:
 		p.look_at_me = cam.global_position
+		if v.has("close"):
+			p.features._next_blink = 99.0
 	for i in 100:
 		await get_tree().process_frame
 	if v.has("react") and who[0].has_method("react"):

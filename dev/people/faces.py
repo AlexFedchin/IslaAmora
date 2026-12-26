@@ -37,5 +37,21 @@ def faces(name):
         p["targets"] = T; mesh["extras"] = {"targetNames": list(B.SHAPES)}; mesh["weights"] = [0.0] * len(T)
     compact(W); W.save(path); print("== faces", name, len(B.SHAPES), "expressions", round(path.stat().st_size / 1e6, 1), "MB")
 
+BROWS = "hair_Female_Angled"
+def brows(name):
+    """Two of them have eyebrows of real hair, a mesh of its own. It has to go with the skin under it, or a frown swallows it."""
+    path = B.OUT / f"{name}.glb"; W = swim.Reopen(path); W.save(path); g = B.Glb(path); mats = [m["name"] for m in g.j["materials"]]
+    hair = next(m for m in W.j["meshes"] if m["name"] == "hair"); own = [p for p in hair["primitives"] if mats[p["material"]].startswith(BROWS)]
+    if not own: return
+    head = next(m for m in W.j["meshes"] if m["name"] == "head")["primitives"][0]; hv = g.acc(head["attributes"]["POSITION"]).astype(float); tree = B.cKDTree(hv)
+    D = [g.acc(t["POSITION"]).astype(float) for t in head["targets"]]
+    for p in own:
+        d, i = tree.query(g.acc(p["attributes"]["POSITION"]).astype(float), k=6); w = 1 / (d + 1e-4); w /= w.sum(1, keepdims=True)
+        p["targets"] = [{"POSITION": W.acc((x[i] * w[:, :, None]).sum(1), "VEC3", 5126, 34962, True)} for x in D]
+    hair["primitives"] = [p for p in hair["primitives"] if p not in own]; names = list(B.SHAPES)
+    W.j["meshes"].append({"name": "brows", "primitives": own, "extras": {"targetNames": names}, "weights": [0.0] * len(names)})
+    at = next(n for n in W.j["nodes"] if n.get("name") == "hair"); W.j["nodes"].append({**at, "name": "brows", "mesh": len(W.j["meshes"]) - 1}); W.j["nodes"][0]["children"].append(len(W.j["nodes"]) - 1)
+    W.save(path); print("   brows go with her forehead:", sum(len(g.acc(p["attributes"]["POSITION"])) for p in own), "points")
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or B.CAST: faces(n); swim.dress(n)
+    for n in sys.argv[1:] or B.CAST: faces(n); brows(n); swim.dress(n)

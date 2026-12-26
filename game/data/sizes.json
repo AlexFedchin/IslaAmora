@@ -150,5 +150,18 @@
 "canvases": 2.0,
 "softbox": 1.9,
 "brushpot": 0.24,
-"pillowbasket": 0.7
+"pillowbasket": 0.7,
+"copperpots": 1.0,
+"knifeblock": 0.35,
+"cuttingboard": 0.45,
+"mokapot": 0.22,
+"dinnerware": 0.6,
+"basil": 0.3,
+"jars": 0.3,
+"orchid": 0.6,
+"lemons": 0.3,
+"kitchenstuff": 0.8,
+"palevases": 0.45,
+"tulips": 0.6,
+"utensils": 0.9
 }

@@ -35,6 +35,29 @@ static func pbr(n: String, m := 2.0, tint := Color.WHITE, o := {}) -> StandardMa
 	_pbr[key] = k
 	return k
 
+## The same for large natural surfaces (shaders/surface.gdshader): the picture never lines up with itself. `m`: metres per picture's height; the picture
+## keeps its shape. "still": repeat it as it is (boards); "sat": how much of its own colour; "vary": lighter and darker areas.
+static func wild(n: String, m := 2.0, tint := Color.WHITE, o := {}) -> ShaderMaterial:
+	var key := "wild %s %s %s %s" % [n, m, tint, o]
+	if _pbr.has(key):
+		return _pbr[key]
+	var k := ShaderMaterial.new()
+	k.shader = load("res://shaders/surface.gdshader")
+	var t := tex(n)
+	k.set_shader_parameter("colour", t)
+	k.set_shader_parameter("bumps", tex(n, "NormalGL"))
+	k.set_shader_parameter("rough_t", tex(n, "Roughness"))
+	k.set_shader_parameter("patches", noise("rgb"))
+	k.set_shader_parameter("size", Vector2(m * t.get_width() / t.get_height(), m))
+	var c := tint.srgb_to_linear()
+	k.set_shader_parameter("tint", Vector3(c.r, c.g, c.b) * float(o.get("light", 1.0)))
+	k.set_shader_parameter("wild", not o.has("still"))
+	for p in {"sat": 1.0, "vary": 0.16, "rough": 1.0, "spec": 0.5, "bump": 1.0}:
+		if o.has(p):
+			k.set_shader_parameter(p, float(o[p]))
+	_pbr[key] = k
+	return k
+
 static func flat(c: Color, rough := 0.6, metal := 0.0) -> StandardMaterial3D:
 	var key := "flat %s %s %s" % [c, rough, metal]
 	if not _pbr.has(key):

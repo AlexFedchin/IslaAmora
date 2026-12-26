@@ -18,6 +18,7 @@ func _ready() -> void:
 	Game.mode = "load"
 	menu = Menu.new()
 	add_child(menu)
+	add_child(DevMode.new())
 	menu.loading(0.0, "Setting the table")
 	await get_tree().process_frame
 	await get_tree().process_frame

@@ -440,6 +440,12 @@ func cabinet(a: Vector3, b: Vector3, m: Material, front: String, doors := 3, top
 		else:
 			box(Vector3(s0, a.y + 0.09, face), Vector3(s1, b.y - 0.045, face + out * 0.018), m, false)
 			box(Vector3(h - 0.006, b.y - 0.22, face + out * 0.018), Vector3(h + 0.006, b.y - 0.10, face + out * 0.036), brass, false)
+	if on_x:                              # and the back: a cupboard in the middle of a room is seen from there
+		var bx: float = a.x if out > 0.0 else b.x
+		box(Vector3(bx - 0.006, a.y + 0.08, a.z), Vector3(bx + 0.006, b.y - 0.035, b.z), m, false)
+	else:
+		var bz: float = a.z if out > 0.0 else b.z
+		box(Vector3(a.x, a.y + 0.08, bz - 0.006), Vector3(b.x, b.y - 0.035, bz + 0.006), m, false)
 	for q in [a, b]:                      # the ends in wood too
 		if on_x:
 			box(Vector3(a.x, a.y + 0.08, q.z - 0.004), Vector3(b.x, b.y - 0.035, q.z + 0.004), m, false)

@@ -64,4 +64,5 @@ static func _page(body: VBoxContainer, i: int) -> void:
 			_switch(body, "Head bob", "bob")
 			_slide(body, "Text speed", "text_speed", 0.5, 3.0, 0.1, times)
 			_switch(body, "Auto-advance dialogue", "auto")
+			_switch(body, "Developer mode (F3 to fly)", "dev")
 			_slide(body, "Subtitle size", "subtitle_size", 0.8, 1.4, 0.05, pct)

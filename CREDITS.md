@@ -28,6 +28,7 @@ Most were simplified and had their textures reduced.
 
 | Title | Author | Licence | Link |
 |---|---|---|---|
+| 3DDecember 2021 - Copper Pots and Pans | Jack Kelly | CC BY 4.0 | https://sketchfab.com/3d-models/3ddecember-2021-copper-pots-and-pans-851f78fc9a994cd5a1c392ce28c9e414 |
 | A1f47c0e9cfe_a_bouquet_of_12_red_roses | lucyvm | CC BY 4.0 | https://sketchfab.com/3d-models/a1f47c0e9cfe-a-bouquet-of-12-red-roses-0349673733e84e928ecde063111485e4 |
 | Abstract Modern Australian Art - 3 Paintings | 3DWALKABOUT | CC BY 4.0 | https://sketchfab.com/3d-models/abstract-modern-australian-art-3-paintings-f9ef9a2e47984de7861d01735dcb5801 |
 | An Animated Cat | Evil_Katz | CC BY 4.0 | https://sketchfab.com/3d-models/an-animated-cat-aec25699660043a29595f9572149d1e8 |
@@ -40,6 +41,7 @@ Most were simplified and had their textures reduced.
 | bamboo | evolveduk | CC BY 4.0 | https://sketchfab.com/3d-models/bamboo-a02bf0e3ffe44617ad49daf3cd94fe59 |
 | Banana Plant | evolveduk | CC BY 4.0 | https://sketchfab.com/3d-models/banana-plant-85695b82c7ba4b3497a663616cc3bf25 |
 | Bar Glasses | Saandy | CC BY 4.0 | https://sketchfab.com/3d-models/bar-glasses-c466971661f04251b159319b7dcc50a5 |
+| Basil plant | ellievaskali | CC BY 4.0 | https://sketchfab.com/3d-models/basil-plant-66923d135a1c4cb7814358cbdb80fda6 |
 | bathroom accesories | gorzi | CC BY 4.0 | https://sketchfab.com/3d-models/bathroom-accesories-1103528bef074721a5a54d1a60ea56ab |
 | Beach Ball | DittyDos | CC BY 4.0 | https://sketchfab.com/3d-models/beach-ball-781a720be007432a8bf9caa60c13de12 |
 | Beach cliff rock face | matousekfoto | CC BY 4.0 | https://sketchfab.com/3d-models/beach-cliff-rock-face-cceaa2c8a2f04e91953765e47790f02a |
@@ -64,6 +66,7 @@ Most were simplified and had their textures reduced.
 | Crate of Pears (Game Ready / 4K PBR) | Meerschaum Digital | CC BY 4.0 | https://sketchfab.com/3d-models/crate-of-pears-game-ready-4k-pbr-f4c3ab39ce8b429082a6f0f598e6b2cf |
 | Cup of Coffee | JoeDev | CC BY 4.0 | https://sketchfab.com/3d-models/cup-of-coffee-294c5f6a0dc94b808340c0b6654bcae5 |
 | Curly Palm | evolveduk | CC BY 4.0 | https://sketchfab.com/3d-models/curly-palm-00f2b57dd0e844edbeb116034fa471ec |
+| Cutting Board Asset | Kless | CC BY 4.0 | https://sketchfab.com/3d-models/cutting-board-asset-9d45f15fb21f4fc89118b2631eec5fda |
 | Dancing Crab - Uca Mjoebergi | Bohdan Lvov | CC BY 4.0 | https://sketchfab.com/3d-models/dancing-crab-uca-mjoebergi-280863886fee409ab3c8168f07caa89f |
 | Dolphin | Alex_Pfe | CC BY 4.0 | https://sketchfab.com/3d-models/dolphin-c24dc835a6aa4d3c827450513525cdb8 |
 | Dry grass | Pixel-bit | CC BY 4.0 | https://sketchfab.com/3d-models/dry-grass-d1484537470441b999d37077aeb9b47a |
@@ -76,6 +79,7 @@ Most were simplified and had their textures reduced.
 | Flat Screen Television | HippoStance | CC BY 4.0 | https://sketchfab.com/3d-models/flat-screen-television-f90d4fb91dd34b6791e8d66d00f96591 |
 | Floor lamp | JanStano | CC BY 4.0 | https://sketchfab.com/3d-models/floor-lamp-31bb553be8ea452d8251cb7d5caa1929 |
 | Flower pot with succulent plants | fuinur | CC BY 4.0 | https://sketchfab.com/3d-models/flower-pot-with-succulent-plants-acce0c2e1e5b4986b4ff18198eb90e3e |
+| Flowers In Pink Vase | Ren Viro Store | CC BY 4.0 | https://sketchfab.com/3d-models/flowers-in-pink-vase-bc524d74402c4977be4ad4c5fa50e322 |
 | flowers with the vase | Musaev H.N. | CC BY 4.0 | https://sketchfab.com/3d-models/flowers-with-the-vase-0f58352d377840cdbeef0bd71b24aff6 |
 | Folded Towel Set | paikfest | CC BY 4.0 | https://sketchfab.com/3d-models/folded-towel-set-e19a76c4c94a4412be6e858fa8e14716 |
 | Freestanding Oval Bathtub - Free CC0 3D Model | Horrd | CC BY 4.0 | https://sketchfab.com/3d-models/freestanding-oval-bathtub-free-cc0-3d-model-1d705b15aa7d4ef8a49eca043691ab29 |
@@ -84,6 +88,7 @@ Most were simplified and had their textures reduced.
 | Game Ready / Free Inflatable Rings | Saritasa | CC BY 4.0 | https://sketchfab.com/3d-models/game-ready-free-inflatable-rings-9633089fbcf5436db6ec4442a71f02c0 |
 | Giotto-C Coffee Table | Digital_MHC | CC BY 4.0 | https://sketchfab.com/3d-models/giotto-c-coffee-table-f440fa9d5c074f3aa6af5902c71d109d |
 | Glass bottles | ToxaGrom | CC BY 4.0 | https://sketchfab.com/3d-models/glass-bottles-7a498a1618774072b3d39fbc51285a56 |
+| Glass Jar with Marble Lid 2.0 | InGameStudio | CC BY 4.0 | https://sketchfab.com/3d-models/glass-jar-with-marble-lid-20-f5383b6b32eb4439b874473b6d52df0c |
 | Gold necklace / chain | Mckai | CC BY 4.0 | https://sketchfab.com/3d-models/gold-necklace-chain-8bb2ebea4fbd4a3a9b21cba9f5d5fdc8 |
 | Grand piano | Chenchanchong | CC BY 4.0 | https://sketchfab.com/3d-models/grand-piano-e8ab5d21696b4926a38439f7bcf72d8d |
 | Grass pack (lowpoly, game-ready) | LOLIPOP | CC BY 4.0 | https://sketchfab.com/3d-models/grass-pack-lowpoly-game-ready-422f42f618d342c6958b02613dc57403 |
@@ -92,12 +97,17 @@ Most were simplified and had their textures reduced.
 | Havaianas women flip flop | newmag2207 | CC BY 4.0 | https://sketchfab.com/3d-models/havaianas-women-flip-flop-b2753207df404006932e60aff1f6da3c |
 | Horse Conch Shell | jblock | CC BY 4.0 | https://sketchfab.com/3d-models/horse-conch-shell-1ca90c233cfd4fa0bd52077b37efde97 |
 | house slippers | headless_christ | CC BY 4.0 | https://sketchfab.com/3d-models/house-slippers-ac25fc96e7ff4c138d8503b1072b7ea3 |
+| HQ Lemon scan / Game-ready asset/ Free | Photogrammetry Guy | CC BY 4.0 | https://sketchfab.com/3d-models/hq-lemon-scan-game-ready-asset-free-5a4cb10227924fab97ce5ce188a5024b |
 | Japandi Bar Stool | Sketch Studio Mex | CC BY 4.0 | https://sketchfab.com/3d-models/japandi-bar-stool-92d1658dde9a41ec93880fea5d77105e |
 | Jet Ski (RWB) | KnightOwl | CC BY 4.0 | https://sketchfab.com/3d-models/jet-ski-rwb-5091bd9321cc420cabad353e98178c69 |
 | Jungle Tree | kobaltsecond6c7d6150917a4267 | CC BY 4.0 | https://sketchfab.com/3d-models/jungle-tree-46f83ec5f6c04abf9d509c1070f67d1e |
 | Jungle Tree | KirillSeO | CC BY 4.0 | https://sketchfab.com/3d-models/jungle-tree-a9fabfb1742848aa802d7b3df3f34eb3 |
 | Kayak with Paddle | nayangway | CC BY 4.0 | https://sketchfab.com/3d-models/kayak-with-paddle-cda3354816af4a0aa1ca5cfee6c5dcd7 |
 | Kitchen cabinet 1 | ms_Butor | CC BY 4.0 | https://sketchfab.com/3d-models/kitchen-cabinet-1-6ad39b0f52ad439ea12cbfdc1a1dd37f |
+| Kitchen Knives Block | Will Adams | CC BY 4.0 | https://sketchfab.com/3d-models/kitchen-knives-block-838c5fbd4ec34f23abae67d89c91f8a0 |
+| Kitchen Project: White and Glossy Dinner Ware | H0ndred | CC BY 4.0 | https://sketchfab.com/3d-models/kitchen-project-white-and-glossy-dinner-ware-d49b409a69dc451cad98643e5abad901 |
+| Kitchen Stuff | dm3V | CC BY 4.0 | https://sketchfab.com/3d-models/kitchen-stuff-5fa5c4bb089c4dbf80b5ad1a847726a8 |
+| Kitchen Utensils | Nicolai Kilstrup | CC BY 4.0 | https://sketchfab.com/3d-models/kitchen-utensils-4373130bc33c442eb5ed4a0bca818eaf |
 | Landshapes™ mirror by Daniel Arsham | eltayerkebulan | CC BY 4.0 | https://sketchfab.com/3d-models/landshapestm-mirror-by-daniel-arsham-7d79cb25822645fd95b76ad773a07e45 |
 | Laptop | Aullwen | CC BY 4.0 | https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e |
 | Large Pine Driftwood (Pacific Northwest) | Crew Froebel | CC BY 4.0 | https://sketchfab.com/3d-models/large-pine-driftwood-pacific-northwest-95d1087e513e4fb992a27b7b8a05ca9e |
@@ -116,6 +126,7 @@ Most were simplified and had their textures reduced.
 | Modern Fridge | dylanheyes | CC BY 4.0 | https://sketchfab.com/3d-models/modern-fridge-366f7dfa18744ccf8cee119f26446022 |
 | Modern Nightstand | Blaž Mraz | CC BY 4.0 | https://sketchfab.com/3d-models/modern-nightstand-65bf302726be4dbdb31fc9394cd83746 |
 | Mohakatino Beach Sea Stack | afboyes | CC BY 4.0 | https://sketchfab.com/3d-models/mohakatino-beach-sea-stack-6b5d8a0c63264f37a46127c7b0b0f3a2 |
+| Moka Pot | Kuba "Volant" Wójcik | CC BY 4.0 | https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143 |
 | Monstera B02 | MozzarellaARC | CC BY 4.0 | https://sketchfab.com/3d-models/monstera-b02-cb9396f16eef466cad54761c99f64d50 |
 | Mossy Beach Boulder Photoscan | sixonetwo | CC BY 4.0 | https://sketchfab.com/3d-models/mossy-beach-boulder-photoscan-26d9808f1ff64dc2a7e2d27bc9ab6ffe |
 | Muwanga Round Coffee Table | Muwanga Mohammed | CC BY 4.0 | https://sketchfab.com/3d-models/muwanga-round-coffee-table-8acb845af20b45b3b967ff7341628121 |
@@ -133,6 +144,7 @@ Most were simplified and had their textures reduced.
 | petate, carpet, straw carpet, Straw Rug | tlaloc | CC BY 4.0 | https://sketchfab.com/3d-models/petate-carpet-straw-carpet-straw-rug-1a5021f8623c4ddeb5eabf7eccb77bc2 |
 | Pillows in a Basket | Visthétique | CC BY 4.0 | https://sketchfab.com/3d-models/pillows-in-a-basket-71aa7653f4234514a9431ab9fb464a27 |
 | pool lounge chair with throw-garden | House Doctor | CC BY 4.0 | https://sketchfab.com/3d-models/pool-lounge-chair-with-throw-garden-0f1e65af8c914b4ab61a6293bc841522 |
+| Pots and vase with flowers | Naira | CC BY 4.0 | https://sketchfab.com/3d-models/pots-and-vase-with-flowers-80187f09dc43403ca8916d3618149579 |
 | Rattan Tote Bag (EMP (SBH) 27E) | eeelabvisual | CC BY 4.0 | https://sketchfab.com/3d-models/rattan-tote-bag-emp-sbh-27e-961d44f110fb4aa8bc9b912edf32b176 |
 | Realistic HD Chinese hibiscus (6/20) | PlantCatalog | CC BY 4.0 | https://sketchfab.com/3d-models/realistic-hd-chinese-hibiscus-620-805e6e8c0dad4860970a1588827a8c5a |
 | Realistic HD Frangipani tree (22/50) | PlantCatalog | CC BY 4.0 | https://sketchfab.com/3d-models/realistic-hd-frangipani-tree-2250-e5b3b9187fb3490e94d699a35c638156 |
@@ -172,6 +184,7 @@ Most were simplified and had their textures reduced.
 | Volleyball net (no texture) | damien59492 | CC BY 4.0 | https://sketchfab.com/3d-models/volleyball-net-no-texture-8e091ebdaa074c8c878bed3e074e8250 |
 | Water Lily (Nymphaea Odorata) | Valery.Li | CC BY 4.0 | https://sketchfab.com/3d-models/water-lily-nymphaea-odorata-4c793ce129424a1aa8e05aef5838e269 |
 | Welcome Mat / Crafted by jerovdl | Jerovdl | CC BY 4.0 | https://sketchfab.com/3d-models/welcome-mat-crafted-by-jerovdl-0abe07dff25c45398459b1c95129d640 |
+| Whitewashed Terracotta Vase SE | hoaisonsp | CC BY 4.0 | https://sketchfab.com/3d-models/whitewashed-terracotta-vase-se-a2c3319dd4664490bf306e511c181c5d |
 | Wicker Basket (lowpoly) | manic_panic | CC BY 4.0 | https://sketchfab.com/3d-models/wicker-basket-lowpoly-92dd13b5d8154d779713bdfcf4497b96 |
 | Wooden Barrel (game ready asset) | Aparicio Silva 3D | CC BY 4.0 | https://sketchfab.com/3d-models/wooden-barrel-game-ready-asset-327709ad4fb84207bfc38d388a946163 |
 | Woodpile (game ready asset) | Aparicio Silva 3D | CC BY 4.0 | https://sketchfab.com/3d-models/woodpile-game-ready-asset-fcd5d5993be64ca38ef8ae2926574874 |

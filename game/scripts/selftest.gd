@@ -231,6 +231,19 @@ func shots(folder: String, what: PackedStringArray) -> void:
 		for w in what:
 			await tour(folder, w.trim_prefix("scene:"))
 		return
+	if "fly" in what:                                         # developer mode
+		Game.fresh()
+		await Game.enter(false)
+		Settings.v["dev"] = true
+		var d: DevMode = main.find_child("DevMode", false, false)
+		await frames(60)
+		d.start()
+		for i in [4, 0]:
+			d.jump(i)
+			await frames(90)
+			await snap(folder, "fly%d" % i)
+		d.stop()
+		return
 	if what.size() and what[0].begins_with("mark:"):          # mark:<name>:<who>[:hour] - as you see her there, and from the side
 		Game.fresh()
 		Game.s["event"] = true

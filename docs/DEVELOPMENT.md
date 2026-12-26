@@ -15,6 +15,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 | `player.gd`, `woman.gd`, `motion.gd` | you, the women, their movement. `WAYS` in `woman.gd`: how each of them stands and walks |
 | `face.gd` | their faces: moods, short reactions, each one's own habits (`HER`), and the lip tracks |
 | `world.gd`, `villa.gd`, `places.gd`, `life.gd`, `build.gd`, `props.gd`, `mats.gd`, `flame.gd` | the island |
+| `dev.gd` (`DevMode`) | developer mode: Settings > Game > Developer mode, then F3 flies through everything. The keys are on the screen while you fly |
 | `sfx.gd` (`Sfx`), `voice.gd` (`Voice`), `settings.gd` (`Settings`) | sound, speech, options |
 | `selftest.gd` | tests |
 
@@ -25,11 +26,11 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - `bash dev/check.sh` parses every script.
 - `engine/Godot_*console.exe --headless --path game -- --selftest` plays the story with random choices.
 - The same with `--fixed-fps 60` before `--path` and `--selftest --walk` walks every path, up to everything that can be used, and out of the water, with the real controls. Run it after moving furniture or walls.
-- `game/dev/input_test.gd` plays the menus, conversations and minigames with real key presses and clicks (how to run it is at its top). Run it after changing `ui.gd`, `menu*.gd` or a minigame: the self-test doesn't press buttons.
+- `game/dev/input_test.gd` plays the menus, conversations and minigames with real key presses and clicks (how to run it is at its top; `--t=fly` is developer mode). Run it after changing `ui.gd`, `menu*.gd` or a minigame: the self-test doesn't press buttons.
 - Godot 4.7.2 may crash while quitting after a long run; the `[test]` line printed before that counts.
 - `python dev/hidden.py --shots=C:/abs/folder --what=menus` (or `minis`, `mini:dance`, `scene:marisol_2,scene:ev7` for story scenes) takes pictures; the log is `dev/hidden.log` (set `IA_LOG` to use another). `python dev/tile.py <folder> <out.jpg>` puts them on one sheet.
 - `--what=mark:<mark>:<who or all>[:hour],…` photographs a place in use, once from your eyes and once from the side.
-- `python dev/hidden.py engine:res://dev/talk.tscn --out=…` takes close-ups: `--moods=`, `--react=`, or while she speaks. `python dev/sheet.py <folder> <out.jpg>` puts pictures side by side.
+- `python dev/hidden.py engine:res://dev/talk.tscn --out=…` takes close-ups: `--moods=`, `--react=`, or while she speaks (`--sea=1`: with the sea behind her). `python dev/sheet.py <folder> <out.jpg>` puts pictures side by side.
 - `python dev/hidden.py engine:res://dev/view.tscn --out=…` photographs places, `res://dev/cast.tscn` the women.
 - `python dev/hidden.py "engine:res://dev/audit.tscn" --what=float,overlap,plants,women` measures the whole island: things in the air, things through each other, plants lifted, under water or inside something, and how far each part of a woman's body is from what she sits, lies or leans on. Read it with `grep "\[audit\]"` in the log. `--only=<marks>`, `--who=<id>`. What it finds is a hint, not a verdict: lamps hang and yachts float.
 - `python dev/hidden.py "engine:res://dev/look.tscn" --list=<list.json> --out=<folder>` photographs any spots or marks; the format is at the top of `look.gd`. Look at night too: that is when a model that shines by itself shows.
@@ -44,6 +45,11 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - Poses no library has (sunbathing, floating, arms on the pool's edge, hands behind her back): `dev/anim/poses.py`, one small function each; `bake.py` adds them.
 - After moving a building: `--what=clear` in `audit.tscn` writes the footprints to `dev/world/built.json`, then run `island.py`, so that no plant grows through it. `island.py` puts plants on the finished ground and leaves out those in the water, on paths and in buildings.
 - Models: `Props` puts them on y = 0 by their real points (`true_bounds.py` for whole models, measured on loading when only parts are used) and gives scans without shading a normal material.
+- A model that comes out black or wrong: `Props.FIX` gives parts of it another colour, roughness or metal. A textured material that calls itself pure metal without a metal texture is treated as not metal.
+- Large surfaces never repeat: use `Mats.wild(...)` (`surface.gdshader`) for walls, floors and rock, and `wild.gdshaderinc` in a shader of your own. It lays the texture in patches, each shifted by its own amount. Tiles and boards that must line up keep an ordinary material.
+- Eyes have `eye.gdshader` (`EYES` in `woman.gd`: where the iris is in each one's picture), teeth and mouth `mouth.gdshader` (`_mouth()` paints the shadow of the lips in). Separate eyebrows (Marisol, Freya) are the mesh `brows`, made by `faces.py`; they follow the forehead.
+- Moods (`MOODS` in `face.gd`): look at all six after a change. Too much jaw, both brows up or wide eyes is what turns creepy.
+- The guitar: `_fit_guitar()` rests it against her own mesh, `_play()` then puts both hands on it with `_reach()` after the pose is done.
 - Light: `World.lamp()` for the light, `glow()` for a bulb's material, `World.halo()` for the soft shine around it; `lantern_at()`, `string_lights()` and `bollard()` do all three. Bloom is weak by day and full at night (`light_lamps()`).
 - Release: `powershell -File dev/release/build.ps1` makes `build/IslaAmora/IslaAmora.exe`, a zip and an installer. Test it hidden: `IA_EXE=build/IslaAmora/game/IslaAmoraGame.exe python dev/hidden.py`.
 

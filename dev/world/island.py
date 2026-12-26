@@ -63,6 +63,11 @@ def noise(size, octaves=4, seed=0, n=N):
         out += amp * nd.zoom(g, n / (k - 1), order=3)[:n, :n]; amp *= .5
     return out / out.std()
 
+# how far around itself a plant touches the ground, at scale 1 (roots, clumps): it stands as low as the lowest ground there
+FOOT = {"palm1": .55, "palm2": .5, "palm3": .45, "jungletree1": 1.7, "jungletree2": 1.0, "frangipani": .3, "bananaplant": .45, "bamboo": .9,
+        "monstera_wild": .35, "fern": .3, "hibiscus": .3, "beachgrass": .45, "grass_tall": .15, "grass_low": .15}
+LAGOON = 9.55           # its water
+
 def curve(a, b, k):
     """A path bends a little between its ends."""
     a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); m = max(2, int(L / 1.0))
@@ -129,6 +134,25 @@ def main():
     # under the house and the terrace the ground lies lower, so no floor touches it
     house = ((np.abs(X) <= 15) & (Z >= -11) & (Z <= 3)) | ((np.abs(X) <= 19) & (Z >= 3) & (Z <= 18))
     H[house] = np.minimum(H[house], 5.6)
+    H0, pd0 = H.copy(), pd      # the plants are sown on this and set down on the finished ground, so they keep their places
+    # the path round the lagoon stays on its bank
+    e = "lagoon lagoon_w"; a, b = (np.array(NODES[n], float) for n in e.split())
+    t = np.linspace(0, 1, 48); lines[e] = a + (b - a) * t[:, None] + np.array([.05, 1.0]) * (np.sin(t * np.pi) * 9.4)[:, None]
+    P = np.zeros_like(P)
+    for L in lines.values():
+        for t in np.linspace(0, 1, 5)[:-1]:
+            q = np.round((L[:-1] * (1 - t) + L[1:] * t + S / 2) * 2).astype(int); P[q[:, 1], q[:, 0]] = 1
+    pd = nd.distance_transform_edt(P == 0) / 2
+    k = (1 - ss(1.4, 5, pd[::2, ::2]))[:N, :N] * (np.hypot(X + 65, Z + 60) < 24)
+    for _ in range(3):
+        H = H * (1 - k) + nd.gaussian_filter(H, 4) * k
+    near = np.hypot((X - lx) / 1.15, Z - lz)
+    bank = 1 - ss(20, 27, near); q = H - LAGOON          # a clear edge instead of a film of water over half the bank
+    H = H + .36 * np.tanh(q * 4.5) * bank
+    south = Z > lz - 6
+    H = np.where(south & (near < 27), np.maximum(H, LAGOON - .5 - np.maximum(0, 12 - near) * .8 + ss(11.5, 15.5, near) * .85 + ss(15, 17.5, near) * .1), H)
+    pad(142.0, 146.0, -94.5, -88.5, 22.6, 4)            # where they stand on the rim above the sea
+    pad(-114.5, -111.5, -115.5, -112.5, 1.72, 2.6)      # the daybed at the cove
     H.astype("<f4").tofile(OUT / "island_h.bin")
     # ---- what covers the ground (twice as fine): R sand, G lawn, B path
     big = lambda a, o=1: nd.zoom(a, (2 * N - 1) / N, order=o)
@@ -140,11 +164,14 @@ def main():
     lawn = np.maximum(lawn, 1 - ss(12, 18, np.hypot(X2 - 58, Z2 + 30) + nz))
     lawn = np.maximum(lawn, 1 - ss(12, 20, np.hypot(X2 - 122, Z2 + 90) + nz * 2))
     lawn = np.maximum(lawn, .9 - ss(8, 14, np.hypot(X2 - 128, Z2 - 9) + nz * 2)) * (1 - sand)
+    near2 = np.hypot((X2 - lx) / 1.15, Z2 - lz)
+    sand = np.maximum(sand, ss(10.12, 9.86, H2 + nz * .05) * (1 - ss(20, 25, near2)))      # the lagoon has a sandy bed and rim
     path = 1 - ss(.75, 1.7, pd + nz * .16)
     path *= 1 - sand * .75
     mask = np.stack([sand, np.clip(lawn, 0, 1), path], -1)
     Image.fromarray((mask * 255).astype("u1")).save(OUT / "island_mask.bin", "PNG")
     # ---- plants
+    Hn, pdn, H, pd = H, pd, H0, pd0
     gy, gx = np.gradient(H); slope = np.hypot(gx, gy)
     at = lambda a, x, z: nd.map_coordinates(a, [[z + S / 2], [x + S / 2]], order=1)[0]
     clear = [("bar", 11), ("surf", 11), ("lab", 11), ("gazebo", 9), ("lighthouse", 9), ("cliff", 9), ("bonfire", 13), ("cove", 9), ("dock", 9), ("beach", 9), ("lagoon", 18)]
@@ -192,10 +219,29 @@ def main():
     sow("beachgrass", 30000, 1.4, lambda x, z, h, d, s, b: .7 if b > .4 and 1.5 < h < 3.4 else 0, .6, 1.3)
     sow("grass_tall", 60000, .5, lambda x, z, h, d, s, b: 0 if h < 2.0 or s > .9 else (0 if lawnish(x, z) else .55), .7, 1.4, keep=False, pathgap=1.0)
     sow("grass_low", 60000, .5, lambda x, z, h, d, s, b: 0 if h < 2.2 or s > .9 else (.0 if abs(x) < 26 and -20 < z < 24 else .5), .6, 1.2, keep=False, pathgap=1.0)
+    # ---- set down on the finished ground; nothing grows in the water, on a path, under a floor or in a wall
+    H, pd = Hn, pdn
+    gy, gx = np.gradient(H); slope = np.hypot(gx, gy)
+    built = ROOT / "dev/world/built.json"        # where things stand: game/dev/audit.tscn --what=clear
+    built = np.array(json.loads(built.read_text())) if built.exists() else np.zeros((0, 4))
+    ring = np.array([(np.cos(a) * f, np.sin(a) * f) for f in (.5, 1.0) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)] + [(0, 0)])
+    for n, rows in plants.items():
+        kept, wet, inside = [], 0, 0
+        for x, y, z, yaw, sc in rows:
+            small = n in ("fern", "monstera_wild", "hibiscus", "beachgrass", "grass_tall", "grass_low", "bananaplant")
+            if n == "rock":
+                if at(slope, x, z) > 1.1 or np.hypot(x - 144, z + 91.5) < 5 or nd.map_coordinates(pd, [[(z + S / 2) * 2], [(x + S / 2) * 2]], order=1)[0] < 2.2: continue
+                kept.append((x, at(H, x, z), z, yaw, sc)); continue
+            foot = FOOT[n] * sc; low = min(at(H, x + a * foot, z + b * foot) for a, b in ring)
+            if np.hypot((x - lx) / 1.15, z - lz) < 26 and low < LAGOON + (.14 if small else .3): wet += 1; continue
+            m = .28 if small else .55
+            if len(built) and np.any((built[:, 0] - m < x) & (x < built[:, 2] + m) & (built[:, 1] - m < z) & (z < built[:, 3] + m)): inside += 1; continue
+            if nd.map_coordinates(pd, [[(z + S / 2) * 2], [(x + S / 2) * 2]], order=1)[0] < 1.0: continue
+            kept.append((x, max(low - .03, at(H, x, z) - 1.1), z, yaw, sc))
+        print(f"{n:14} {len(rows)} -> {len(kept)}  (water {wet}, buildings {inside})"); plants[n] = kept
     blob, index = b"", {}
     for n, rows in plants.items():
         index[n] = [len(blob) // 20, len(rows)]; blob += np.array(rows, "<f4").reshape(-1, 5).tobytes()
-        print(f"{n:14} {len(rows)}")
     (OUT / "island_plants.bin").write_bytes(blob)
     ground = {n: round(float(at(H, *p)), 2) for n, p in SPOTS.items()}
     steep = max((float(np.abs(np.diff([at(H, *p) for p in L])).max()), e) for e, L in lines.items())

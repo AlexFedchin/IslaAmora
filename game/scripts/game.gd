@@ -398,6 +398,7 @@ func _send(id: String, now := false) -> void:
 		w.change(on, now or not w.visible)
 		w.visible = true
 		w.jump_to(k["at"], k["yaw"], k["clip"])
+		w.down = k.get("down", 0.0)
 		w.laps = k.get("laps", [])
 	else:
 		w.change(on)
@@ -407,6 +408,7 @@ func _send(id: String, now := false) -> void:
 			w.global_position = k["at"]
 			w.set_yaw(k["yaw"])
 			w.laps = k.get("laps", [])
+			w.down = k.get("down", 0.0)
 			w.stand(k["clip"]))
 
 func evening() -> String:
@@ -424,6 +426,7 @@ func put_at(id: String, m: String) -> void:
 		women[id].wear(evening())
 	women[id].reach = k.get("far", 0.0)
 	women[id].jump_to(k["at"], k["yaw"], k["clip"])
+	women[id].down = k.get("down", 0.0)
 	women[id].look_at_me = player.cam
 	_mark[id] = "?"
 

@@ -9,6 +9,7 @@ uniform sampler2D rock_c : source_color, filter_linear_mipmap_anisotropic; unifo
 uniform sampler2D path_c : source_color, filter_linear_mipmap_anisotropic; uniform sampler2D path_n; uniform sampler2D path_r;
 uniform sampler2D noise : filter_linear_mipmap;
 global uniform float wet;
+uniform vec3 lagoon = vec3(-62.0, 9.55, -78.0);
 const float SIZE = 512.0;
 varying vec3 wp;
 varying vec3 wn;
@@ -63,15 +64,19 @@ void fragment() {
 		vec2 a = abs(n.x) > abs(n.z) ? wp.zy : wp.xy;
 		vec3 rc = mix(texture(rock_c, a * 0.16).rgb, texture(rock_c, p * 0.16).rgb, b.y);
 		rc *= 0.75 + 0.5 * texture(rock_c, a * 0.031).rgb.g;
+		rc *= vec3(1.55, 1.46, 1.32) * (0.8 + 0.4 * nz.g);                    // warm grey stone, darker in the wet
 		rc = mix(rc, rc * vec3(0.62, 0.78, 0.45), smoothstep(0.45, 0.75, nz.b) * 0.7);
+		rc *= mix(0.62, 1.0, smoothstep(0.0, 1.2, abs(wp.y - lagoon.y) + 2.0 * step(28.0, distance(p, lagoon.xz))));
 		c = mix(c, rc, rock);
 		nm = mix(nm, texture(rock_n, abs(n.y) > 0.75 ? p * 0.16 : a * 0.16).rgb, rock);
 		r = mix(r, texture(rock_r, a * 0.16).r, rock);
 	}
 	// wet where the sea just was, darker below it
 	float tide = smoothstep(0.75 + fine * 0.3, 0.12, wp.y);
+	float rim = smoothstep(lagoon.y + 0.16 + fine * 0.1, lagoon.y + 0.02, wp.y) * step(distance(p, lagoon.xz), 27.0);
+	tide = max(tide, rim);
 	c *= mix(1.0, 0.58, tide);
-	r = mix(r, 0.16, tide * smoothstep(-0.5, 0.2, wp.y) * (1.0 - rock * 0.5));
+	r = mix(r, 0.16, tide * (1.0 - rim) * smoothstep(-0.5, 0.2, wp.y) * (1.0 - rock * 0.5));
 	float rain = wet * smoothstep(0.7, 0.95, n.y);
 	c *= mix(1.0, 0.66, rain);
 	r = mix(r, 0.22, rain * smoothstep(0.35, 0.6, nz.g));

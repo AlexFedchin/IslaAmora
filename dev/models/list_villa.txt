@@ -74,3 +74,34 @@ snorkel 6552ed7809cb4eaca6fd3c987165adbb 1 0.45  # Scuba Goggles And Snorkel | m
 sunscreen 4cad884dbd454a5e964a6d4c2d7bbe91 1 0.19  # Sunscreen Bottle | niarax | fictional Venus Cream; CC Attribution
 towelfolded e19a76c4c94a4412be6e858fa8e14716 1 0.5  # Folded Towel Set | paikfest | two folded towels; CC Attribution
 coolbox 2d02192c6be8434f9bb74de4e8a67ca4 1 0.6  # Cooler Box | ponchoguy | blue, lid open, empty; CC Attribution
+# the polishing pass: things that make a place lived in
+log c9145fe203b54ebe85422b01fe539575 1 1.35  # Old oak log | incg5764 | to sit on round the bonfire; CC Attribution
+firewood fcd5d5993be64ca38ef8ae2926574874 1 0.9  # Woodpile | apariciosilva3D | CC Attribution
+signpost 493bcedc8b344a38a9a67587b14bfcff 1 2.3  # Signpost | tetiana_denysenko | three blank boards, a tuft of grass at its foot; CC Attribution
+waterlily 4c793ce129424a1aa8e05aef5838e269 0.4 2.2  # Water Lily (Nymphaea Odorata) | Valery.Li | pads and flowers on long stems; CC Attribution
+lifering b8fb44d8be5f48b2b44d6721c19ace24 1 0.75  # Lifebuoy | Gerhald | with a wall bracket; CC Attribution
+ropecoil e6fe8fedd3d04b1dac3e32e0dd515cbb 0.6 0.6  # Coiled Rope 2 | TepidGames | CC Attribution
+pearcrate f4c3ab39ce8b429082a6f0f598e6b2cf 1 0.5  # Crate of Pears | meerschaumdigital | CC Attribution
+barrel 327709ad4fb84207bfc38d388a946163 1 0.95  # Wooden Barrel | apariciosilva3D | CC Attribution
+flipflops b2753207df404006932e60aff1f6da3c 0.25 0.27  # flip flops | newmag2207 | CC Attribution
+beachbag 961d44f110fb4aa8bc9b912edf32b176 1 0.62  # Rattan Tote Bag | eeelabvisual | CC Attribution
+sandcastle 0379b3c84e7944dab7537a0799375ee4 1 0.8  # Sand castle - Day 19 | patrakeevasveta | CC Attribution
+lobsterpot 70315bbed83040ddb011e0ae398fee73 1 0.8  # Lobster Pot | dariiiii | CC Attribution
+cattail 00cf5598ba274050b784b8a4beb00f03 1 1.8  # Cattail | hakujin | three clumps and a row of blades; CC Attribution
+cushions 878f83e2a54f4f2d994062ee4d3695e3 0.4 1.1  # Throw Pillows | oyugi | three linen ones; CC Attribution
+pouf 96d9b96de16c4099aa21b282026c9297 0.6 0.5  # Leather Puff | rickmaolly | CC Attribution
+throwblanket 06963f2b245143da90a0ad3fedc055c5 1 2.0  # low poly blankets kit | shapespark | two draped throws on a white block; CC Attribution
+coffee 294c5f6a0dc94b808340c0b6654bcae5 0.5 0.16  # Cup of Coffee | JoeDev | cup, saucer, spoon; CC Attribution
+openbook 2fc707e68e2d490cbb900fb212e04bc5 1 0.36  # Antique old opened book | take_model | CC Attribution
+cactuspot 8e97041b8fd04e7e8f3279b116ed0f24 1 0.28  # Cactus In Pot | thesteollier | CC Attribution
+succulent acce0c2e1e5b4986b4ff18198eb90e3e 0.3 0.32  # Flower pot with succulents | fuinur | CC Attribution
+bread 5171af696ac744d9b40f3ec8b47bf491 1 0.42  # French Bread | jessrosedraw | on a board; CC Attribution
+slippers ac25fc96e7ff4c138d8503b1072b7ea3 1 0.28  # house slippers | headless_christ | CC Attribution
+doormat 0abe07dff25c45398459b1c95129d640 1 0.9  # Welcome Mat | Jerovdl | CC Attribution
+bathset 1103528bef074721a5a54d1a60ea56ab 0.5 0.45  # bathroom accesories | gorzi90 | bamboo: dish, pump, cup, brush; CC Attribution
+sidetable 8acb845af20b45b3b967ff7341628121 1 0.5  # Muwanga Round Coffee Table | muwanga | CC Attribution
+rattanlamp fbe65646f78d449ca5d30314b396f535 0.5 2.0  # Woven Bamboo Sphere Pendant Light | AT_DariusIulian | long cord; CC Attribution
+canvases 7b95b958ada44c499dc19bb08a8bc198 1 2.0  # Canvas Painting v1.1 | LadyLionStudios | four, two seen from the back; CC Attribution
+softbox 771d351d2329444fab348909ebfd160b 1 1.9  # Simple Studio Light | AleixoAlonso | CC Attribution
+brushpot 3f7a4128f3ee47c68b7e78e2e9f458fe 0.4 0.24  # Brush pot | zhenxinfrozen | CC Attribution
+pillowbasket 71aa7653f4234514a9431ab9fb464a27 1 0.7  # Pillows in a Basket | see info.json | wicker, two pillows, a throw; CC Attribution

@@ -78,6 +78,7 @@ func build() -> void:
 	add_child(life)
 	life.build()
 	_weather()
+	_shine()
 	for m: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):      # anything that sways would have the lamps redraw their shadows every frame
 		if _sways(m):
 			m.layers = 2
@@ -110,8 +111,8 @@ func _ground() -> void:
 	m.set_shader_parameter("heights", _hmap)
 	m.set_shader_parameter("mask", ImageTexture.create_from_image(mi))
 	m.set_shader_parameter("noise", Mats.noise("rgb"))
-	for k in {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock035", "path": "Ground054"}.keys():
-		var t: String = {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock035", "path": "Ground054"}[k]
+	for k in {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock030", "path": "Ground054"}.keys():
+		var t: String = {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock030", "path": "Ground054"}[k]
 		m.set_shader_parameter(k + "_c", Mats.tex(t))
 		m.set_shader_parameter(k + "_n", Mats.tex(t, "NormalGL"))
 		m.set_shader_parameter(k + "_r", Mats.tex(t, "Roughness"))
@@ -287,10 +288,11 @@ func _sky() -> void:
 	env.ssao_intensity = 1.6
 	env.ssil_enabled = false
 	env.glow_enabled = true
-	env.glow_intensity = 0.55
-	env.glow_bloom = 0.04
-	env.glow_hdr_threshold = 1.1
-	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN          # soft light does nothing against a dark sky
+	env.glow_bloom = 0.0
+	env.glow_hdr_luminance_cap = 8.0
+	for l: Array in [[1, 0.0], [2, 0.5], [3, 0.9], [4, 0.8], [5, 0.5], [6, 0.2], [7, 0.0]]:
+		env.set_glow_level(l[0] - 1, l[1])
 	env.fog_enabled = true
 	env.fog_aerial_perspective = 0.5
 	env.fog_sky_affect = 0.0
@@ -420,6 +422,10 @@ func light_lamps() -> void:
 		var e: float = l[1] * on * (1.0 if power or l[2] else 0.0)
 		(l[0] as Light3D).light_energy = e
 		(l[0] as Light3D).visible = e > 0.01
+	env.glow_intensity = lerpf(0.30, 0.85, on)                         # by day only the sparks on the water, at night every lamp
+	env.glow_hdr_threshold = lerpf(1.8, 0.95, on)
+	for fire: bool in _halo_m:
+		(_halo_m[fire] as ShaderMaterial).set_shader_parameter("on", on * (1.0 if power or fire else 0.0))
 	for l in glows:
 		(l[0] as StandardMaterial3D).emission_energy_multiplier = l[1] * on * (1.0 if power or l[2] else 0.0)
 
@@ -449,6 +455,39 @@ func lamp(at: Vector3, c: Color, energy: float, reach: float, o := {}) -> Light3
 	if not o.get("always", false):
 		lamps.append([l, energy, o.get("fire", false)])
 	return l
+
+## A soft shine at a lamp. They are gathered while building and drawn together: electric ones, and fires.
+var _halos := {false: [], true: []}
+var _halo_m := {}
+func halo(at: Vector3, size: float, c: Color, e := 0.25, fire := false) -> void:
+	_halos[fire].append([at, size, Color(c.r, c.g, c.b, e)])
+
+func _shine() -> void:
+	for fire: bool in _halos:
+		var list: Array = _halos[fire]
+		if list.is_empty():
+			continue
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/halo.gdshader")
+		m.set_shader_parameter("flicker", 1.0 if fire else 0.0)
+		_halo_m[fire] = m
+		var q := QuadMesh.new()
+		q.material = m
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = q
+		mm.instance_count = list.size()
+		for i in list.size():
+			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * float(list[i][1])), list[i][0]))
+			mm.set_instance_color(i, list[i][2])
+		var g := MultiMeshInstance3D.new()
+		g.multimesh = mm
+		g.name = "Halos"
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		g.extra_cull_margin = 4.0
+		add_child(g)
 
 # ------------------------------------------------------------------ weather
 func set_storm(v: float, now := false) -> void:
@@ -613,8 +652,6 @@ func scatter(mesh: Mesh, xs: Array, reach := 0.0, cell := 64.0) -> MultiMeshInst
 	if reach > 0.0:
 		g.visibility_range_end = reach + cell * 0.5
 		g.visibility_range_end_margin = 6.0
-		if reach < 40.0:
-			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(g)
 	return g
 
@@ -632,9 +669,16 @@ func _rocks(blob: PackedFloat32Array, at: int, count: int) -> void:
 	var xs := [[], [], []]
 	for i in count:
 		var o := (at + i) * 5
-		xs[i % 3].append(Transform3D(Basis(Vector3.UP, blob[o + 3]).scaled(Vector3.ONE * blob[o + 4]), Vector3(blob[o], blob[o + 1], blob[o + 2])))
+		xs[i % 3].append(on_slope(blob[o], blob[o + 2], blob[o + 3], blob[o + 4], [1.05, 1.6, 0.9][i % 3] * 0.30 * blob[o + 4]))
 	for k in 3:
 		place_rocks(kinds[k][0], kinds[k][1], xs[k])
+
+## A stone that lies as the ground lies and is sunk into it a little, more on steep ground.
+func on_slope(x: float, z: float, yaw: float, s: float, sink: float) -> Transform3D:
+	var e := 0.9 * s + 0.2
+	var n := Vector3(height(x - e, z) - height(x + e, z), 2.0 * e, height(x, z - e) - height(x, z + e)).normalized()
+	var tilt := Basis(Quaternion(Vector3.UP, n))
+	return Transform3D(tilt * Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), Vector3(x, height(x, z), z) - n * sink * (1.0 + 1.2 * (1.0 - n.y)))
 
 var _rock := {}
 func place_rocks(n: String, size: float, xs: Array) -> void:

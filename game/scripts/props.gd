@@ -17,9 +17,29 @@ static func sizes() -> Dictionary:
 static func raw(n: String) -> Node3D:
 	if not _scenes.has(n):
 		_scenes[n] = load("res://assets/m/%s.glb" % n)
+		var root := (_scenes[n] as PackedScene).instantiate() as Node3D
+		_honest(n, root)
+		return root
 	return (_scenes[n] as PackedScene).instantiate()
 
-static func bounds(root: Node3D) -> AABB:
+const NOT_LAMPS := ["slippers", "cocktails", "hat", "necklace"]
+## Many scans come without shading, so they shine at night. They take the light like everything else. (The meshes are shared: once per model.)
+static func _honest(n: String, root: Node3D) -> void:
+	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(i) as BaseMaterial3D
+			if m == null:
+				continue
+			if m.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+				m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+				m.metallic = 0.0
+				m.metallic_specular = 0.25
+				m.roughness = 0.92
+			if n in NOT_LAMPS:
+				m.emission_enabled = false
+
+## `tight`: around the points themselves; a turned part's own box is too big, and the thing would float.
+static func bounds(root: Node3D, tight := false) -> AABB:
 	var out := AABB()
 	var first := true
 	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
@@ -31,11 +51,19 @@ static func bounds(root: Node3D) -> AABB:
 			x = (p as Node3D).transform * x
 			p = p.get_parent()
 		var b := x * mi.get_aabb()
+		if tight and mi.skin == null:
+			var lo := Vector3.INF
+			var hi := -Vector3.INF
+			for s in mi.mesh.get_surface_count():
+				for v in x * (mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+					lo = lo.min(v)
+					hi = hi.max(v)
+			b = AABB(lo, hi - lo)
 		out = b if first else out.merge(b)
 		first = false
 	return out
 
-## `only`: keep just the nodes whose name contains one of these; `size`: another longest side.
+## `only`: keep just the nodes whose name contains one of these; `size`: another longest side; `tall`: exactly this high, whatever its width.
 static func make(n: String, o := {}) -> Node3D:
 	var root := raw(n)
 	for c in root.find_children("*", "Light3D", true, false) + root.find_children("*", "Camera3D", true, false):
@@ -51,7 +79,7 @@ static func make(n: String, o := {}) -> Node3D:
 			if not keep:
 				mi.visible = false
 				mi.queue_free()
-	var key := n + str(only) + str(drop)
+	var key := n if only.is_empty() and drop.is_empty() else n + str(only) + str(drop) + str(o.has("loose"))
 	if not _boxes.has(key):
 		if _exact.is_empty():
 			_exact = JSON.parse_string(FileAccess.get_file_as_string("res://data/boxes.json"))
@@ -60,7 +88,7 @@ static func make(n: String, o := {}) -> Node3D:
 			var lo := Vector3(e[0][0], e[0][1], e[0][2])
 			_boxes[key] = AABB(lo, Vector3(e[1][0], e[1][1], e[1][2]) - lo)
 		else:
-			_boxes[key] = bounds(root)
+			_boxes[key] = bounds(root, key != n and not o.has("loose"))
 	var b: AABB = _boxes[key]
 	var want: float = o.get("size", sizes().get(n, 1.0))
 	var s := want / maxf(0.0001, maxf(b.size.x, maxf(b.size.y, b.size.z)))
@@ -69,12 +97,16 @@ static func make(n: String, o := {}) -> Node3D:
 	hold.set_meta("size", b.size * s)
 	root.scale = root.scale * s
 	root.position = -Vector3(b.get_center().x, b.position.y, b.get_center().z) * s + root.position * s
+	if o.has("tall"):
+		var k := float(o["tall"]) / (b.size.y * s)
+		root.transform = Transform3D(Basis.from_scale(Vector3(1, k, 1)), Vector3.ZERO) * root.transform
+		hold.set_meta("size", Vector3(b.size.x * s, o["tall"], b.size.z * s))
 	hold.add_child(root)
 	return hold
 
 ## The meshes of a model baked into one ArrayMesh per material set, for MultiMeshes.
 static func merged(n: String, o := {}) -> ArrayMesh:
-	var hold := make(n, o)
+	var hold := make(n, o.merged({"loose": true}))
 	var st := {}
 	var mats := {}
 	for mi: MeshInstance3D in hold.find_children("*", "MeshInstance3D", true, false):
@@ -92,7 +124,17 @@ static func merged(n: String, o := {}) -> ArrayMesh:
 				st[id] = SurfaceTool.new()
 				(st[id] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 				mats[id] = m
-			(st[id] as SurfaceTool).append_from(mi.mesh, i, x)
+			var src := mi.mesh
+			var ix: PackedInt32Array = src.surface_get_arrays(i)[Mesh.ARRAY_INDEX]
+			if ix.size() % 3:                     # a model with a broken last triangle
+				var a := src.surface_get_arrays(i)
+				ix.resize(ix.size() - ix.size() % 3)
+				a[Mesh.ARRAY_INDEX] = ix
+				var am := ArrayMesh.new()
+				am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+				(st[id] as SurfaceTool).append_from(am, 0, x)
+				continue
+			(st[id] as SurfaceTool).append_from(src, i, x)
 	var out := ArrayMesh.new()
 	for id in st:
 		(st[id] as SurfaceTool).set_material(mats[id])

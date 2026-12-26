@@ -7,7 +7,7 @@ const WARM := Color(1.0, 0.72, 0.42)
 var w: World
 var wood: Material
 var old: Material
-var rope: Material
+var hemp: Material
 var white: Material
 var thatch: Material
 var lanterns: Array[Node3D] = []
@@ -16,8 +16,8 @@ func build() -> void:
 	name = "Places"
 	w = World.me
 	wood = Mats.pbr("Planks012", 1.6, Color(0.80, 0.62, 0.45))
-	old = Mats.pbr("Planks012", 1.4, Color(0.62, 0.56, 0.50))
-	rope = Mats.pbr("Rope001", 0.4, Color(0.9, 0.8, 0.62))
+	old = Mats.pbr("Planks012", 1.4, Color(0.86, 0.77, 0.67))
+	hemp = Mats.pbr("Rope001", 0.4, Color(0.9, 0.8, 0.62))
 	white = Mats.pbr("Planks012", 1.8, Color(0.90, 0.90, 0.87), {"paint": 1})
 	thatch = Mats.pbr("Rope001", 0.7, Color(0.78, 0.62, 0.38))
 	for f in [_bar, _bonfire, _surf, _dock, _lab, _lagoon, _gazebo, _lighthouse, _cliff, _cove, _paths, _shore]:
@@ -48,6 +48,7 @@ func fire(at: Vector3, size: float, o := {}) -> Flame:
 	var f := Flame.make(size, o)
 	f.position = at
 	add_child(f)
+	w.halo(at + Vector3(0, 0.36 * size, 0), 1.5 * size + 0.5, Color(1.0, 0.52, 0.20), 0.30, true)
 	return f
 
 func torch(x: float, z: float, h := 1.8) -> void:
@@ -60,23 +61,28 @@ func glow(c: Color, e: float) -> StandardMaterial3D:
 	w.glows.append([m, e, false])
 	return m
 
-var _bulb: StandardMaterial3D
-func bulbs(a: Vector3, b: Vector3, n: int, sag := 0.5) -> void:
-	if _bulb == null:
-		_bulb = glow(Color(1.0, 0.72, 0.38), 7.0)
-	for k in n:
-		var t := float(k) / (n - 1)
-		var s := SphereMesh.new()
-		s.radius = 0.04
-		s.height = 0.08
-		s.radial_segments = 8
-		s.rings = 4
-		s.material = _bulb
-		var m := MeshInstance3D.new()
-		m.mesh = s
-		m.position = a.lerp(b, t) - Vector3(0, sin(t * PI) * sag, 0)
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(m)
+## A cup hook lamp on a cord: a woven shade with a bulb in it.
+func hanging(p: Vector3, cord: float) -> void:
+	cyl(p + Vector3(0, 0.18, 0), 0.006, cord, Mats.flat(Color(0.05, 0.04, 0.035), 0.8), false)
+	cyl(p, 0.13, 0.18, thatch, false, 0.035).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var bulb := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.04
+	sm.height = 0.08
+	sm.radial_segments = 12
+	sm.rings = 6
+	sm.material = _warm()
+	bulb.mesh = sm
+	bulb.position = p + Vector3(0, 0.01, 0)
+	bulb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(bulb)
+	w.halo(p, 0.8, Color(1.0, 0.66, 0.32), 0.24)
+
+var _warm_m: StandardMaterial3D
+func _warm() -> StandardMaterial3D:
+	if _warm_m == null:
+		_warm_m = glow(WARM, 4.0)
+	return _warm_m
 
 ## Platform on posts, level at y.
 func deck(x0: float, z0: float, x1: float, z1: float, y: float, m: Material = null) -> void:
@@ -89,6 +95,26 @@ func deck(x0: float, z0: float, x1: float, z1: float, y: float, m: Material = nu
 			var z := lerpf(z0 + 0.12, z1 - 0.12, float(k) / (nz - 1))
 			var h := w.height(x, z) - 0.6
 			box(Vector3(x - 0.08, h, z - 0.08), Vector3(x + 0.08, y - 0.12, z + 0.08), old, false)
+	for k in nz:                                 # beams from post to post, and a board round the edge
+		var z := lerpf(z0 + 0.12, z1 - 0.12, float(k) / (nz - 1))
+		box(Vector3(x0 + 0.03, y - 0.27, z - 0.05), Vector3(x1 - 0.03, y - 0.12, z + 0.05), old, false)
+	var e: Material = m if m else wood
+	box(Vector3(x0 - 0.03, y - 0.19, z0 - 0.03), Vector3(x1 + 0.03, y - 0.012, z0), e, false)
+	box(Vector3(x0 - 0.03, y - 0.19, z1), Vector3(x1 + 0.03, y - 0.012, z1 + 0.03), e, false)
+	box(Vector3(x0 - 0.03, y - 0.19, z0), Vector3(x0, y - 0.012, z1), e, false)
+	box(Vector3(x1, y - 0.19, z0), Vector3(x1 + 0.03, y - 0.012, z1), e, false)
+
+## Something leaning: `lean` tips its top towards the +z side of its own yaw.
+func lean(n: String, at: Vector3, yaw: float, by: float, o := {}) -> Node3D:
+	var q := put(n, at, yaw, {"flat": true}.merged(o))
+	q.basis = q.basis * Basis(Vector3.RIGHT, by)
+	return q
+
+## A life ring on a post or a wall that faces `yaw`.
+func life_ring(at: Vector3, yaw: float) -> void:
+	var q := tame(put("lifering", Vector3.ZERO, 0, {"flat": true, "size": 0.68}), 0.0, 0.6)
+	q.basis = Basis(Vector3.UP, deg_to_rad(yaw)) * Basis(Vector3.RIGHT, -PI * 0.5)
+	q.position = at
 
 func _bar() -> void:
 	var b := w.spot("bar")
@@ -107,25 +133,43 @@ func _bar() -> void:
 		put("barbottles", Vector3(b.x - 1.42 + i * 0.6, y + 1.10, b.z - 3.0), 90 if i % 2 else 270, {"flat": true})
 		if i != 2:
 			put("barbottles", Vector3(b.x - 1.38 + i * 0.6, y + 1.62, b.z - 3.0), 270 if i % 2 else 90, {"flat": true})
-	put("cocktails", Vector3(b.x + 1.6, y + 1.14, b.z - 0.55), 0, {"size": 0.7, "flat": true})
-	put("shaker", Vector3(b.x + 0.9, y + 1.14, b.z - 0.7), 0, {"flat": true})
-	put("fruitbowl", Vector3(b.x - 1.8, y + 1.14, b.z - 0.6), 0, {"flat": true})
-	put("surfboard", Vector3(b.x - 5.9, y, b.z - 4.0), 25, {"flat": true})
+	var top := y + 0.97                          # the counter
+	put("cocktails", Vector3(b.x + 1.15, top, b.z - 1.28), 90, {"size": 0.55, "flat": true})
+	put("shaker", Vector3(b.x + 0.55, top, b.z - 1.36), 0, {"flat": true})
+	put("fruitbowl", Vector3(b.x - 1.55, top, b.z - 1.28), 0, {"flat": true})
+	put("succulent", Vector3(b.x + 1.62, top, b.z - 1.42), 40, {"flat": true, "size": 0.24})
+	put("cocktails", Vector3(b.x - 0.95, top, b.z - 1.2), 20, {"only": ["Highball"], "size": 0.16, "flat": true})
+	lean("surfboard", Vector3(b.x - 6.0, y - 0.03, b.z - 4.12), 200, 0.10)
+	put("barrel", Vector3(b.x - 4.7, y, b.z - 3.7), 20)
+	put("pearcrate", Vector3(b.x - 4.7, y + 0.945, b.z - 3.7), 35, {"flat": true})
+	put("barrel", Vector3(b.x - 5.0, y, b.z - 2.75), 130, {"size": 0.8})
+	lantern_at(Vector3(b.x - 5.0, y + 0.795, b.z - 2.75), 20, 0.34, 0.6, 4.0)
+	put("firewood", Vector3(b.x + 2.9, y, b.z - 3.9), 90, {"size": 0.7})
+	put("pouf", Vector3(b.x + 5.7, y, b.z - 3.7), 20)
+	put("pouf", Vector3(b.x + 5.75, y, b.z - 2.3), 70)
+	put("sidetable", Vector3(b.x + 5.75, y, b.z - 3.0), 10, {"size": 0.46})
+	lantern_at(Vector3(b.x + 5.75, y + 0.455, b.z - 3.0), 0, 0.26, 0.6, 3.5)
+	put("ropecoil", Vector3(b.x - 5.7, y, b.z + 2.9), 0, {"flat": true})
+	put("cactuspot", Vector3(b.x + 5.9, y, b.z + 3.1), 30, {"flat": true, "size": 0.45})
+	put("flipflops", Vector3(b.x + 2.2, y, b.z + 3.2), 160, {"flat": true})
 	text3("the Tipsy Parrot", Vector3(b.x, y + 3.05, b.z + 0.62), 0, 0.5, Color(1.0, 0.82, 0.5), "res://assets/ui/hand.ttf")
 	for s in [-1.0, 1.0]:
-		bulbs(Vector3(b.x + s * 6.3, y + 3.0, b.z - 4.3), Vector3(b.x + s * 6.3, y + 3.0, b.z + 3.5), 12)
-		bulbs(Vector3(b.x + s * 6.3, y + 3.0, b.z + 3.5), Vector3(b.x + s * 1.2, y + 3.3, b.z + 0.8), 10)
+		string_lights(Vector3(b.x + s * 6.3, y + 3.0, b.z - 4.35), Vector3(b.x + s * 6.3, y + 3.0, b.z + 3.45), 0.45)
+		string_lights(Vector3(b.x + s * 6.3, y + 3.0, b.z + 3.45), Vector3(b.x + s * 2.6, y + 3.0, b.z + 0.35), 0.35)
 		for z in [-4.35, 3.45]:
 			cyl(Vector3(b.x + s * 6.3, y, b.z + z), 0.06, 3.05, old)
-	for x in [-1.6, 0.4, 2.0]:
-		cyl(Vector3(b.x + x, y + 2.15, b.z - 1.0), 0.10, 0.2, glow(WARM, 3.0), false, 0.05)
+			cyl(Vector3(b.x + s * 6.3, y + 3.05, b.z + z), 0.075, 0.05, old, false, 0.03)
+			cyl(Vector3(b.x + s * 6.3, y, b.z + z), 0.09, 0.10, old, false, 0.075)
+	string_lights(Vector3(b.x - 6.3, y + 3.0, b.z + 3.45), Vector3(b.x + 6.3, y + 3.0, b.z + 3.45), 0.5)
+	for x in [-1.6, 0.0, 1.6]:
+		hanging(Vector3(b.x + x, y + 2.05, b.z - 1.0), 1.2)
 	w.lamp(Vector3(b.x, y + 2.1, b.z - 1.4), WARM, 2.4, 8.0, {"shadow": true})
 	w.lamp(Vector3(b.x, y + 2.6, b.z + 2.4), Color(1.0, 0.6, 0.35), 1.7, 9.0)
 	w.lamp(Vector3(b.x - 4.8, y + 2.4, b.z), Color(1.0, 0.35, 0.5), 1.1, 6.0)
 	w.lamp(Vector3(b.x + 4.8, y + 2.4, b.z), Color(0.35, 0.8, 1.0), 0.9, 6.0)
 	torch(b.x - 4.0, b.z + 6.0)
 	torch(b.x + 4.0, b.z + 6.0)
-	mark("bar", Vector3(b.x - 0.3, y, b.z - 1.75), 180, "idle-rail", Vector3(0, 0, 2.15))
+	mark("bar", Vector3(b.x - 0.3, y, b.z - 1.36), 180, "idle-rail", Vector3(0, 0, 2.15))
 	mark("bar_front", Vector3(b.x + 3.4, y, b.z + 1.4), 200, "idle-subtle")
 	mark("bar_side", Vector3(b.x - 3.8, y, b.z + 1.2), 160, "idle-a")
 	for i in 6:
@@ -139,22 +183,29 @@ func _bonfire() -> void:
 	var b := w.spot("bonfire")
 	put("firepit", g(b.x, b.z, 0.02), 0, {"size": 1.25, "slim": 0.7})
 	w.set_meta("bonfire", fire(g(b.x, b.z, 0.12), 1.7))
-	var log_ := Mats.pbr("Planks012", 0.7, Color(0.62, 0.52, 0.42), {"spec": 0.15})
 	for i in 8:                              # a log to sit on for everybody
-		var a := deg_to_rad(-165.0 + i * 41.0)
-		var p := g(b.x + sin(a) * 2.75, b.z + cos(a) * 2.75)
-		var c := cyl(p, 0.24, 1.25, log_, false)
-		c.position = p + Vector3(0, 0.2, 0)
-		c.rotation = Vector3(0, a, PI / 2)
-		col(c.position, Vector3(1.25, 0.45, 0.45), Basis(Vector3.UP, a))
+		var a := deg_to_rad(-143.5 + i * 41.0)
+		var r := 2.75
+		var ends := [g(b.x + sin(a) * r + cos(a) * 0.6, b.z + cos(a) * r - sin(a) * 0.6), g(b.x + sin(a) * r - cos(a) * 0.6, b.z + cos(a) * r + sin(a) * 0.6)]
+		var l := put("log", (ends[0] + ends[1]) * 0.5 - Vector3(0, 0.05, 0), rad_to_deg(a) + 90.0 + (180.0 if i % 2 else 0.0), {"size": 1.5 + 0.03 * (i % 3), "far": 160.0, "slim": 0.78})
+		l.basis = Basis(Vector3(cos(a), 0, -sin(a)).cross(Vector3.UP).normalized(), atan2((ends[0] as Vector3).y - (ends[1] as Vector3).y, 1.2)) * l.basis
+	put("firewood", g(b.x + 5.0, b.z - 2.6, -0.02), 40)
+	put("coolbox", g(b.x - 4.3, b.z - 1.9, -0.01), 60, {"flat": true})
+	put("barbottles", g(b.x - 4.3, b.z - 1.9, 0.05), 60, {"flat": true, "size": 0.42})
+	put("pillowbasket", g(b.x - 4.4, b.z + 1.2, -0.02), 100, {"flat": true})
+	put("flipflops", g(b.x + 1.9, b.z + 3.9, 0.0), 210, {"flat": true})
+	lantern_at(g(b.x - 3.9, b.z + 2.1), 20, 0.42)
+	lantern_at(g(b.x + 4.1, b.z + 0.9), 80, 0.42)
 	for i in 8:
-		var a := deg_to_rad(-165.0 + i * 41.0)
-		mark("fire%d" % i, g(b.x + sin(a) * 2.42, b.z + cos(a) * 2.42), rad_to_deg(a), "sitting-idle")
+		var a := deg_to_rad(-143.5 + i * 41.0)
+		mark("fire%d" % i, g(b.x + sin(a) * 2.42, b.z + cos(a) * 2.42), rad_to_deg(a), "sitting-idle", Vector3.INF, {"down": 0.02})
 	ring("circle", Vector3(b.x - 24.0, 0, b.z + 1.6), 0.0, 2.7)
 	mark("beach_l", g(b.x - 24.0, b.z + 4.5), 180, "idle-subtle", Vector3(0.9, 0, -1.0))
 	for i in 6:
 		mark("beach_l%d" % i, g(b.x - 29.5 + i * 2.2, b.z + 4.0 + (i % 2) * 1.2), 180, "idle-subtle", Vector3(0.8, 0, -1.1))
-	put("guitar", g(b.x + 3.1, b.z - 1.6), 30, {"flat": true})
+	var ga := deg_to_rad(143.5)              # the guitar leans on the last log
+	lean("guitar", g(b.x + sin(ga) * 3.28, b.z + cos(ga) * 3.28, -0.02), 143.5 + 180.0, 0.30)
+	put("signpost", g(b.x - 9.6, b.z - 8.2, -0.06), 20, {"slim": 0.2})
 	for p in [Vector2(-7, -3), Vector2(7, -3), Vector2(-6, 5), Vector2(6.5, 5)]:
 		torch(b.x + p.x, b.z + p.y)
 
@@ -162,30 +213,80 @@ func _surf() -> void:
 	var b := w.spot("surf")
 	var y := b.y + 0.3
 	deck(b.x - 4, b.z - 4, b.x + 4, b.z + 3, y, white)
-	wall(Vector3(b.x - 4, y, b.z - 4), Vector3(b.x + 4, y + 2.8, b.z - 4), 0.12, Mats.pbr("Planks012", 1.6, Color(0.16, 0.56, 0.58), {"paint": 1}), [[b.x - 1.2, b.x + 1.2, y + 1.0, y + 2.0]])
-	wall(Vector3(b.x + 4, y, b.z - 4), Vector3(b.x + 4, y + 2.8, b.z + 0.4), 0.12, Mats.pbr("Planks012", 1.6, Color(0.16, 0.56, 0.58), {"paint": 1}))
+	var sea_blue := Mats.pbr("Planks012", 1.6, Color(0.16, 0.56, 0.58), {"paint": 1})
+	wall(Vector3(b.x - 4, y, b.z - 4), Vector3(b.x + 4, y + 2.8, b.z - 4), 0.12, sea_blue, [[b.x - 0.2, b.x + 1.9, y + 1.0, y + 2.0]], white)
+	wall(Vector3(b.x + 4, y, b.z - 4), Vector3(b.x + 4, y + 2.8, b.z + 0.4), 0.12, sea_blue, [], white)
+	for q in [Vector2(-4, -4), Vector2(4, -4), Vector2(4, 0.4)]:         # corner posts
+		box(Vector3(b.x + q.x - 0.08, y, b.z + q.y - 0.08), Vector3(b.x + q.x + 0.08, y + 2.8, b.z + q.y + 0.08), white, false)
+	for z: float in [-0.055, 0.055]:                                     # the hatch: a frame and a shelf to lean on
+		box(Vector3(b.x - 0.28, y + 1.0, b.z - 4 + z - 0.02), Vector3(b.x - 0.2, y + 2.08, b.z - 4 + z + 0.02), white, false)
+		box(Vector3(b.x + 1.9, y + 1.0, b.z - 4 + z - 0.02), Vector3(b.x + 1.98, y + 2.08, b.z - 4 + z + 0.02), white, false)
+		box(Vector3(b.x - 0.2, y + 2.0, b.z - 4 + z - 0.02), Vector3(b.x + 1.9, y + 2.08, b.z - 4 + z + 0.02), white, false)
+	box(Vector3(b.x - 0.3, y + 0.96, b.z - 4.06), Vector3(b.x + 2.0, y + 1.004, b.z - 3.66), old, false)
 	for x in [-3.9, 3.9]:
-		cyl(Vector3(b.x + x, y, b.z + 2.8), 0.07, 2.7, old)
-	var r := box(Vector3(b.x - 4.7, y + 2.8, b.z - 4.7), Vector3(b.x + 4.7, y + 2.95, b.z + 3.9), thatch)
-	r.rotation.x = deg_to_rad(3.0)
+		cyl(Vector3(b.x + x, y, b.z + 2.8), 0.07, 2.66, old)
+		cyl(Vector3(b.x + x, y, b.z + 2.8), 0.10, 0.12, old, false, 0.08)
+		for k in 5:
+			cyl(Vector3(b.x + x, y + 1.9 + k * 0.035, b.z + 2.8), 0.078, 0.032, hemp, false)
+	# the roof: beams, rafters, and palm thatch that hangs over the edge
+	var roof := Node3D.new()
+	roof.position = Vector3(b.x, y + 2.8, b.z - 0.4)
+	roof.rotation.x = deg_to_rad(3.0)
+	add_child(roof)
+	var part := func(p: Vector3, size: Vector3, m: Material, tip := 0.0) -> void:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = size
+		bm.material = m
+		mi.mesh = bm
+		mi.position = p
+		mi.rotation.x = tip
+		roof.add_child(mi)
+	for z in [-3.62, -0.2, 3.2]:
+		part.call(Vector3(0, -0.02, z), Vector3(9.0, 0.14, 0.12), old)
+	for k in 9:
+		part.call(Vector3(-4.3 + k * 1.075, 0.10, 0), Vector3(0.07, 0.11, 8.5), old)
+	for k in 6:                                  # laid in rows, each over the next, the upper ones at the back
+		part.call(Vector3(0, 0.245 - k * 0.004, -3.6 + k * 1.45), Vector3(9.4 + 0.05 * (k % 2), 0.12, 1.75), thatch, 0.045)
+	part.call(Vector3(0, 0.12, 4.42), Vector3(9.44, 0.24, 0.07), thatch, -0.15)
+	part.call(Vector3(0, 0.14, -4.42), Vector3(9.44, 0.24, 0.07), thatch, 0.15)
+	for sx in [-1.0, 1.0]:
+		part.call(Vector3(sx * 4.70, 0.15, 0), Vector3(0.07, 0.24, 8.7), thatch)
+	col(Vector3(b.x, y + 3.0, b.z - 0.4), Vector3(9.4, 0.15, 8.6), Basis(Vector3.RIGHT, deg_to_rad(3.0)))
+	box(Vector3(b.x - 3.75, y, b.z - 3.52), Vector3(b.x - 0.45, y + 0.07, b.z - 3.46), old, false)      # what the boards stand against
+	box(Vector3(b.x - 3.75, y + 1.42, b.z - 3.94), Vector3(b.x - 0.45, y + 1.48, b.z - 3.86), old, false)
 	for i in 5:
-		var s := put("surfboard", Vector3(b.x - 3.2 + i * 0.75, y + 0.02, b.z - 3.7), 0, {"flat": true, "size": 2.0 + 0.12 * (i % 3)})
-		s.rotation.x = -0.12
+		var s := lean("surfboard", Vector3(b.x - 3.4 + i * 0.66, y - 0.02, b.z - 3.70), 0, -0.07, {"size": 2.0 + 0.12 * (i % 3)})
 		if i % 2 == 1:
 			var m := (s.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_active_material(0).duplicate() as StandardMaterial3D
 			m.albedo_color = [Color(0.6, 1.0, 1.0), Color(1.0, 0.75, 0.6)][i / 2 % 2]
 			paint(s, m)
 	steps(Vector3(b.x - 4.9, w.height(b.x - 4.9, b.z + 0.8) - 0.02, b.z + 0.8), Vector3(b.x - 4.0, y, b.z + 0.8), 1.8, white, true)
 	put("hammock", Vector3(b.x + 1.6, y, b.z + 0.3), 90, {"size": 2.6, "slim": 0.6})
-	put("towel", Vector3(b.x - 3.4, y, b.z + 0.4), 90, {"size": 0.9, "flat": true})
+	put("pearcrate", Vector3(b.x + 3.55, y, b.z - 1.2), 8, {"size": 0.62})
+	put("towelfolded", Vector3(b.x + 3.55, y + 0.44, b.z - 1.2), 96, {"flat": true, "size": 0.42})
+	put("towelfolded", Vector3(b.x + 3.56, y + 0.575, b.z - 1.19), 88, {"flat": true, "size": 0.40})
+	put("barrel", Vector3(b.x + 3.45, y, b.z - 0.25), 0, {"size": 0.8})
+	lantern_at(Vector3(b.x + 3.45, y + 0.795, b.z - 0.25), 40, 0.34, 0.6, 4.0)
+	life_ring(Vector3(b.x + 3.90, y + 1.75, b.z - 1.7), -90)
+	put("ropecoil", Vector3(b.x + 3.45, y, b.z - 3.5), 0, {"flat": true, "size": 0.5})
+	put("beachbag", Vector3(b.x - 3.55, y, b.z - 0.7), 60, {"flat": true, "size": 0.55})
+	put("flipflops", Vector3(b.x - 3.45, y, b.z + 1.95), 250, {"flat": true})
+	put("flipflops", Vector3(b.x - 3.4, y, b.z + 2.35), 265, {"flat": true, "size": 0.24})
+	put("pouf", Vector3(b.x + 0.3, y, b.z + 2.0), 30, {"size": 0.5})
+	put("snorkel", Vector3(b.x + 1.55, y + 1.004, b.z - 3.84), 90, {"flat": true})
+	put("cactuspot", Vector3(b.x + 0.02, y + 1.004, b.z - 3.86), 10, {"flat": true, "size": 0.22})
+	put("doormat", Vector3(b.x - 3.55, y + 0.002, b.z + 0.8), 90, {"flat": true, "size": 0.8})
 	put("yogamat", Vector3(b.x + 3.4, y, b.z - 2.6), 0, {"flat": true})
 	put("jetski", g(b.x + 8.0, b.z + 11.5, -0.12), 200)
 	put("kayak", g(b.x - 11.5, b.z + 1.5, 0.0), 60, {"drop": ["Object_19", "Object_14", "Object_15", "Object_16"], "size": 3.6})
 	put("volleyballnet", g(b.x - 21.0, b.z + 9.5), -10, {"size": 8.5, "flat": true})
-	put("cocktails", Vector3(b.x + 0.2, y + 1.0, b.z - 3.94), 0, {"only": ["Highball"], "size": 0.16, "flat": true})
-	text3("Reyes Surf & Salsa", Vector3(b.x, y + 2.35, b.z - 4.08), 180, 0.42, Color(1, 0.95, 0.8), "res://assets/ui/hand.ttf")
+	put("cocktails", Vector3(b.x + 0.75, y + 1.004, b.z - 3.84), 0, {"only": ["Highball"], "size": 0.16, "flat": true})
+	text3("Reyes Surf & Salsa", Vector3(b.x, y + 2.38, b.z - 4.08), 180, 0.42, Color(1, 0.95, 0.8), "res://assets/ui/hand.ttf")
 	text3("Reyes Surf & Salsa", Vector3(b.x, y + 2.45, b.z - 3.9), 0, 0.42, Color(1, 0.95, 0.8), "res://assets/ui/hand.ttf")
-	bulbs(Vector3(b.x - 4.5, y + 2.75, b.z + 3.7), Vector3(b.x + 4.5, y + 2.75, b.z + 3.7), 16, 0.35)
+	string_lights(Vector3(b.x - 3.9, y + 2.5, b.z + 2.88), Vector3(b.x + 3.9, y + 2.5, b.z + 2.88), 0.30)
+	string_lights(Vector3(b.x - 3.9, y + 2.5, b.z + 2.8), Vector3(b.x - 3.95, y + 2.62, b.z - 3.9), 0.28)
+	hanging(Vector3(b.x, y + 2.15, b.z - 0.6), 0.6)
 	w.lamp(Vector3(b.x, y + 2.4, b.z - 0.6), WARM, 1.9, 8.0, {"shadow": true})
 	mark("surf", Vector3(b.x - 1.6, y, b.z + 1.0), 180, "idle-a")
 	mark("surf_sea", g(b.x - 4.0, b.z + 13.0), 180, "idle-subtle", Vector3(0.7, 0, -1.1))
@@ -205,15 +306,22 @@ func _beach_day() -> void:
 		var q := o + Vector2(sin(a), -cos(a)) * 4.0 + Vector2(0, 1.4)
 		var yaw := rad_to_deg(-a) + 180.0 + 48.0      # a fan, turned aside: from the middle you see faces and shoulders, not feet
 		towel(g(q.x, q.y, 0.01), yaw, c[i], cream)
-		mark("towel%d" % i, g(q.x, q.y, 0.03), yaw, ["lean-hands", "hug-knees", "sun-recline", "sun-side", "lean-hands", "sun-front"][i], Vector3.INF, sw.merged({"seat": 0.95}))
+		mark("towel%d" % i, g(q.x, q.y, 0.03), yaw - (90.0 if i == 3 else 0.0), ["lean-hands", "hug-knees", "sun-back", "sun-side", "lean-hands", "sun-front"][i], Vector3.INF, sw.merged({"seat": 0.95}))
 	mark("towel_you", g(o.x + 0.1, o.y + 0.5), 0, "idle-subtle", Vector3.INF, {"seat": 0.95})
 	for i in 2:
 		put("parasol", g(o.x - 2.4 + i * 4.8, o.y - 3.6, -0.05), 40 * i, {"slim": 0.12, "size": 2.5})
-	put("coolbox", g(o.x + 0.9, o.y - 3.4), 15, {"flat": true})
-	put("barbottles", g(o.x + 0.9, o.y - 3.4, 0.10), 15, {"flat": true, "size": 0.42})
+	put("coolbox", g(o.x - 0.2, o.y - 5.0, -0.01), 15, {"flat": true})
+	put("barbottles", g(o.x - 0.2, o.y - 5.0, 0.05), 15, {"flat": true, "size": 0.42})
+	put("beachbag", g(o.x + 2.75, o.y - 3.2, -0.01), 200, {"flat": true, "size": 0.55})
+	put("flipflops", g(o.x + 1.95, o.y - 0.7, 0.0), 150, {"flat": true})
+	put("flipflops", g(o.x - 3.0, o.y - 2.1, 0.0), 40, {"flat": true, "size": 0.24})
+	put("openbook", g(o.x - 1.35, o.y - 2.9, 0.01), 70, {"flat": true, "size": 0.32})
+	put("sandcastle", g(o.x + 7.4, o.y + 4.2, -0.03), 30, {"flat": true, "size": 1.1})
+	put("sandcastle", g(o.x + 8.5, o.y + 4.9, -0.03), 120, {"flat": true, "size": 0.6})
+	put("shell2", g(o.x + 7.9, o.y + 5.1, 0.0), 30, {"flat": true})
 	put("volleyball", g(o.x + 4.6, o.y + 1.4), 0, {"flat": true})
 	put("sunscreen", g(o.x - 1.4, o.y - 1.0), 70, {"flat": true})
-	put("snorkel", g(o.x - 3.6, o.y - 0.2), 20, {"flat": true})
+	put("snorkel", g(o.x - 4.3, o.y + 0.75), 20, {"flat": true})
 	put("beachball", g(o.x + 3.1, o.y + 4.0), 0, {"flat": true})
 	put("swimrings", g(o.x - 4.6, o.y + 2.6), 0, {"flat": true, "only": ["Ring_06"], "size": 1.0})
 	for i in 2:                                 # at the net
@@ -221,25 +329,65 @@ func _beach_day() -> void:
 	mark("sea_wade", g(30.0, 92.0), 180, "water-stand", Vector3(0.35, 0, 1.25), sw)
 	mark("sea_float", Vector3(58.0, -0.02, 112.0), 200, "float-back", Vector3(0.56, -1.34, -1.1), sw)
 	mark("sea_deep", Vector3(58.0, -1.30, 112.0), 180, "swim-idle", Vector3(0.1, -0.06, 1.25), sw)
-	mark("sea_board", Vector3(56.0, -0.02, 114.0), 180, "sit-rim", Vector3(1.0, -0.4, 0.5), sw)
 
 func _dock() -> void:
 	var b := w.spot("dock")
 	var y := 1.15
 	var z0 := b.z - 1.0
-	deck(b.x - 1.4, z0, b.x + 1.4, b.z + 46.0, y, old)
-	deck(b.x - 5.0, b.z + 38.0, b.x + 5.0, b.z + 46.2, y + 0.005, old)
+	deck(b.x - 1.4, z0, b.x + 1.4, b.z + 37.97, y, old)
+	deck(b.x - 5.0, b.z + 38.0, b.x + 5.0, b.z + 46.2, y, old)
 	steps(Vector3(b.x, w.height(b.x, z0 - 0.9), z0 - 0.9), Vector3(b.x, y, z0), 2.8, old)
-	for i in 8:
-		var z := b.z + 2.0 + i * 5.0
-		var s := -1.0 if i % 2 else 1.0
-		cyl(Vector3(b.x + s * 1.32, y, z), 0.07, 1.05, old)
-		put("lanternfloor", Vector3(b.x + s * 1.15, y, z + 0.4), i * 40, {"size": 0.38, "flat": true})
-		if i % 2 == 0:
-			w.lamp(Vector3(b.x + s * 1.1, y + 0.5, z + 0.4), WARM, 1.1, 5.5, {"fire": true})
+	for s in [-1.0, 1.0]:                       # posts on both sides with a rope from one to the next
+		var last := Vector3.INF
+		for i in 8:
+			var p := Vector3(b.x + s * 1.31, y, b.z + 1.0 + i * 5.2)
+			cyl(p, 0.07, 0.98, old)
+			cyl(p + Vector3(0, 0.98, 0), 0.085, 0.045, old, false, 0.05)
+			for k in 3:
+				cyl(p + Vector3(0, 0.80 + k * 0.032, 0), 0.080, 0.03, hemp, false)
+			var tie := p + Vector3(0, 0.845, 0)
+			if last != Vector3.INF:
+				rope(sagging(last, tie, 0.24, 14), 0.017, hemp, 6)
+			last = tie
+			if (i % 2 == 0) == (s > 0.0):
+				var at := p + Vector3(-s * 0.02, 0, 0.36)
+				if i % 4 < 2:
+					lantern_at(at, i * 40, 0.38, 1.0, 5.5)
+				else:
+					put("lanternfloor", at, i * 40, {"size": 0.38, "flat": true})
+	for q in [Vector2(-4.75, 38.3), Vector2(4.75, 38.3), Vector2(-4.75, 45.95), Vector2(4.75, 45.95)]:      # to tie boats to
+		cyl(Vector3(b.x + q.x, y - 0.4, b.z + q.y), 0.11, 0.86, old)
+		cyl(Vector3(b.x + q.x, y + 0.46, b.z + q.y), 0.13, 0.05, old, false, 0.09)
+		for k in 4:
+			cyl(Vector3(b.x + q.x, y + 0.20 + k * 0.034, b.z + q.y), 0.125, 0.032, hemp, false)
+	life_ring(Vector3(b.x + 1.31, y + 0.40, b.z + 37.30), 180)
+	put("ropecoil", Vector3(b.x - 4.35, y, b.z + 38.75), 0, {"flat": true})
+	put("ropecoil", Vector3(b.x + 0.98, y, b.z + 27.4), 60, {"flat": true, "size": 0.5})
+	put("lobsterpot", Vector3(b.x + 4.45, y, b.z + 41.4), 82, {"flat": true})
+	put("lobsterpot", Vector3(b.x + 4.42, y + 0.455, b.z + 41.45), 94, {"flat": true, "size": 0.74})
+	put("barrel", Vector3(b.x + 4.45, y, b.z + 40.4), 0)
+	put("beachbag", Vector3(b.x - 2.75, y, b.z + 42.35), 100, {"flat": true, "size": 0.5})
+	lantern_at(Vector3(b.x + 4.4, y, b.z + 42.5), 10, 0.42)
+	lantern_at(Vector3(b.x - 4.4, y, b.z + 42.3), 50, 0.42)
+	put("sidetable", Vector3(b.x - 4.3, y, b.z + 39.75), 0, {"size": 0.44})
+	put("openbook", Vector3(b.x - 4.3, y + 0.435, b.z + 39.75), 30, {"flat": true, "size": 0.26})
+	# a ladder into the water
+	var steel := Mats.pbr("Metal012", 1.0, Color(0.8, 0.8, 0.82), {"metal": 0.9})
+	for dz in [-0.24, 0.24]:
+		var p := Vector3(b.x + 5.09, 0, b.z + 44.6 + dz)
+		var arc := PackedVector3Array([p + Vector3(-0.42, y, 0), p + Vector3(-0.42, y + 0.55, 0)])
+		for k in 7:
+			var a := PI - PI * k / 6.0
+			arc.append(p + Vector3(-0.17 + cos(a) * 0.25, y + 0.60 + sin(a) * 0.22, 0))
+		arc.append(p + Vector3(0.08, -1.5, 0))
+		rope(arc, 0.022, steel, 8)
+	for k in 7:
+		box(Vector3(b.x + 5.13, y - 0.25 - k * 0.32, b.z + 44.37), Vector3(b.x + 5.22, y - 0.22 - k * 0.32, b.z + 44.83), steel, false)
 	put("outdoorsofa", Vector3(b.x - 3.6, y, b.z + 41.0), 90, {"size": 1.6})
-	put("bench", Vector3(b.x + 3.2, y, b.z + 39.0), 0, {"size": 1.7})
-	put("rowboat", Vector3(b.x + 2.9, -0.25, b.z + 24.0), 8, {"size": 4.0})
+	put("bench", Vector3(b.x + 3.2, y, b.z + 39.0), 0, {"size": 1.7, "tall": 0.88})
+	afloat("rowboat", Vector3(b.x + 3.0, 0.0, b.z + 30.0), {"size": 4.0, "sink": 0.25, "calm": 8.0, "yaw": 8.0})
+	rope(sagging(Vector3(b.x + 1.38, y + 0.80, b.z + 27.0), Vector3(b.x + 2.75, 0.50, b.z + 28.15), 0.20, 10), 0.014, hemp, 6)
+	col(Vector3(b.x + 3.0, 0.1, b.z + 30.0), Vector3(1.4, 0.7, 3.8), Basis(Vector3.UP, deg_to_rad(8.0)))
 	var yacht := put("speedboat", Vector3(b.x - 13.5, -1.5, b.z + 46.0), 0, {"far": 900.0, "size": 24.0, "slim": 0.8})
 	yacht.name = "yacht"
 	w.lamp(Vector3(b.x - 13.5, 4.5, b.z + 44.0), WARM, 1.6, 12.0, {"far": 200.0})
@@ -247,9 +395,9 @@ func _dock() -> void:
 	mark("dock_side", Vector3(b.x - 1.6, y, b.z + 44.2), 140, "idle-subtle", Vector3(1.25, 0, -0.4))
 	for i in 6:
 		mark("dock_%d" % i, Vector3(b.x + [-3.2, -2.0, -0.7, 0.9, 2.2, 3.4][i], y, b.z + [43.6, 44.8, 45.2, 45.2, 44.8, 43.6][i]), 180, "idle-subtle", Vector3(0.3, 0, -1.3))
-		mark("dockseat%d" % i, Vector3(b.x + [-3.3, -2.3, -1.3, 1.3, 2.3, 3.3][i], y - 0.43, b.z + 46.45), 205 if i < 3 else 155, "sitting-idle")     # on the edge, legs over the water
+		mark("dockseat%d" % i, Vector3(b.x + [-3.3, -2.3, -1.3, 1.3, 2.3, 3.3][i], y - 0.555, b.z + 46.25), 205 if i < 3 else 155, "sitting-idle")     # on the edge, legs over the water
 	mark("dockseat_you", Vector3(b.x, y, b.z + 45.9), 180, "idle-subtle")
-	mark("dock_sit", Vector3(b.x + 0.75, y - 0.43, b.z + 46.45), 142, "sitting-idle", Vector3(-1.0, 0.43, -0.45))
+	mark("dock_sit", Vector3(b.x + 0.75, y - 0.555, b.z + 46.26), 142, "sitting-idle", Vector3(-1.0, 0.555, -0.25))
 	node("dock_a", Vector3(b.x, y, b.z), "dock")
 	node("dock_b", Vector3(b.x, y, b.z + 40.0), "dock_a")
 	node("dock_c", Vector3(b.x, y, b.z + 43.8), "dock_b")
@@ -257,10 +405,19 @@ func _dock() -> void:
 func _lab() -> void:
 	var b := w.spot("lab")
 	var y := b.y + 0.4
-	deck(b.x - 4, b.z - 4, b.x + 4.4, b.z + 4, y, white)
-	wall(Vector3(b.x - 4, y, b.z - 4), Vector3(b.x + 4, y + 2.9, b.z - 4), 0.14, white, [[b.x - 3.0, b.x + 0.5, y + 1.0, y + 2.3]])
-	wall(Vector3(b.x + 4, y, b.z - 4), Vector3(b.x + 4, y + 2.9, b.z + 2.5), 0.14, white, [[b.z - 0.6, b.z + 0.9, y, y + 2.3]])
-	wall(Vector3(b.x - 4, y, b.z + 2.5), Vector3(b.x + 4, y + 2.9, b.z + 2.5), 0.14, white, [[b.x - 3.2, b.x + 2.6, y + 0.95, y + 2.4]])
+	deck(b.x - 4, b.z - 4, b.x + 4.4, b.z + 4, y, Mats.pbr("Planks012", 1.6, Color(0.72, 0.68, 0.61), {"paint": 1}))
+	var teal := Mats.pbr("Planks012", 1.6, Color(0.20, 0.44, 0.50), {"paint": 1})
+	wall(Vector3(b.x - 4, y, b.z - 4), Vector3(b.x + 4, y + 2.9, b.z - 4), 0.14, white, [[b.x - 3.0, b.x + 0.5, y + 1.0, y + 2.3]], teal)
+	wall(Vector3(b.x + 4, y, b.z - 4), Vector3(b.x + 4, y + 2.9, b.z + 2.5), 0.14, white, [[b.z - 0.6, b.z + 0.9, y, y + 2.3]], teal)
+	wall(Vector3(b.x - 4, y, b.z + 2.5), Vector3(b.x + 4, y + 2.9, b.z + 2.5), 0.14, white, [[b.x - 3.2, b.x + 2.6, y + 0.95, y + 2.4]], teal)
+	for q in [Vector2(-4, -4), Vector2(4, -4), Vector2(4, 2.5), Vector2(-4, 2.5)]:
+		box(Vector3(b.x + q.x - 0.09, y, b.z + q.y - 0.09), Vector3(b.x + q.x + 0.09, y + 2.9, b.z + q.y + 0.09), teal, false)
+	for k in 10:                                 # rafters under the roof
+		box(Vector3(b.x - 4.3 + k * 0.99, y + 2.80, b.z - 4.55), Vector3(b.x - 4.24 + k * 0.99, y + 2.905, b.z + 3.35), white, false)
+	box(Vector3(b.x - 4.53, y + 2.82, b.z + 3.38), Vector3(b.x + 4.83, y + 3.07, b.z + 3.42), teal, false)
+	box(Vector3(b.x - 4.53, y + 2.82, b.z - 4.62), Vector3(b.x + 4.83, y + 3.07, b.z - 4.58), teal, false)
+	box(Vector3(b.x + 4.79, y + 2.82, b.z - 4.6), Vector3(b.x + 4.83, y + 3.07, b.z + 3.4), teal, false)
+	box(Vector3(b.x - 4.53, y + 2.82, b.z - 4.6), Vector3(b.x - 4.49, y + 3.07, b.z + 3.4), teal, false)
 	glazing(Vector3(b.x - 3.0, y + 1.0, b.z - 4), Vector3(b.x + 0.5, y + 2.3, b.z - 4), 1.7)
 	box(Vector3(b.x - 4.5, y + 2.9, b.z - 4.6), Vector3(b.x + 4.8, y + 3.05, b.z + 3.4), Mats.pbr("Metal012", 1.4, Color(0.75, 0.85, 0.9), {"metal": 0.4}))
 	box(Vector3(b.x - 3.8, y + 0.86, b.z - 3.85), Vector3(b.x + 3.0, y + 0.92, b.z - 3.0), Mats.flat(Color(0.9, 0.92, 0.92), 0.4), true)
@@ -272,12 +429,55 @@ func _lab() -> void:
 	put("shell1", Vector3(b.x + 0.8, y + 0.92, b.z - 3.3), 40, {"flat": true})
 	put("starfish", Vector3(b.x + 1.2, y + 0.92, b.z - 3.45), 40, {"flat": true})
 	put("books", Vector3(b.x + 2.2, y + 0.92, b.z - 3.4), 0, {"flat": true, "size": 0.4})
-	put("bookshelf", Vector3(b.x + 3.7, y, b.z - 2.4), -90, {"size": 1.9})
+	put("bookshelf", Vector3(b.x + 3.55, y, b.z - 2.4), -90, {"size": 1.9})
 	put("aquarium", Vector3(b.x + 0.6, y + 0.72, b.z + 2.0), 90, {"size": 1.7, "slim": 0.9})
 	box(Vector3(b.x - 0.4, y, b.z + 1.6), Vector3(b.x + 1.6, y + 0.72, b.z + 2.4), old)
 	w.lamp(Vector3(b.x + 0.6, y + 1.3, b.z + 1.5), Color(0.3, 0.9, 1.0), 1.3, 4.5, {"fire": true})
 	w.lamp(Vector3(b.x - 0.6, y + 2.5, b.z - 1.4), Color(1.0, 0.85, 0.65), 2.0, 8.0, {"shadow": true})
-	text3("Marine Station Nº 1", Vector3(b.x + 4.1, y + 2.55, b.z + 0.15), 90, 0.26, Color(0.1, 0.25, 0.32))
+	hanging(Vector3(b.x - 0.6, y + 2.18, b.z - 1.4), 0.6)
+	box(Vector3(b.x + 4.07, y + 1.30, b.z - 3.55), Vector3(b.x + 4.11, y + 2.02, b.z - 1.05), teal, false)       # the sign
+	for z: float in [-3.55, -1.09]:
+		box(Vector3(b.x + 4.07, y + 1.27, b.z + z), Vector3(b.x + 4.12, y + 2.05, b.z + z + 0.04), white, false)
+	for h: float in [1.27, 2.01]:
+		box(Vector3(b.x + 4.07, y + h, b.z - 3.55), Vector3(b.x + 4.12, y + h + 0.04, b.z - 1.05), white, false)
+	text3("Marine Station", Vector3(b.x + 4.118, y + 1.79, b.z - 2.3), 90, 0.27, Color(0.97, 0.95, 0.88))
+	text3("Isla Amora", Vector3(b.x + 4.118, y + 1.47, b.z - 2.3), 90, 0.20, Color(1.0, 0.84, 0.58))
+	life_ring(Vector3(b.x + 4.10, y + 1.65, b.z + 1.75), 90)
+	put("ropecoil", Vector3(b.x + 4.75, w.height(b.x + 4.75, b.z - 1.6), b.z - 1.6), 0, {"flat": true})
+	put("lobsterpot", g(b.x + 5.0, b.z - 2.5, -0.01), 95)
+	put("pearcrate", g(b.x + 4.95, b.z - 3.35, -0.01), 80, {"size": 0.55})
+	put("snorkel", Vector3(b.x + 4.95, w.height(b.x + 4.95, b.z - 3.35) + 0.37, b.z - 3.35), 0, {"flat": true})
+	put("doormat", Vector3(b.x + 3.35, y + 0.002, b.z + 0.15), 90, {"flat": true, "size": 0.8})
+	put("slippers", Vector3(b.x + 3.5, y, b.z + 1.2), 95, {"flat": true})
+	put("barstool", Vector3(b.x - 1.0, y, b.z - 2.62), 180, {"size": 0.66, "slim": 0.6})
+	put("coffee", Vector3(b.x - 0.75, y + 0.92, b.z - 3.15), 40, {"flat": true})
+	put("openbook", Vector3(b.x - 1.8, y + 0.922, b.z - 3.2), 8, {"flat": true, "size": 0.32})
+	put("succulent", Vector3(b.x + 2.72, y + 0.92, b.z - 3.5), 0, {"flat": true, "size": 0.26})
+	put("rug", Vector3(b.x - 1.0, y + 0.004, b.z - 0.7), 90, {"flat": true, "size": 2.7})
+	put("pouf", Vector3(b.x + 2.9, y, b.z + 1.9), 0)
+	for h: float in [1.62, 2.02]:                # shelves over the bench, right of the window
+		box(Vector3(b.x + 1.0, y + h, b.z - 3.93), Vector3(b.x + 2.9, y + h + 0.03, b.z - 3.70), old, false)
+		for x: float in [1.2, 2.66]:
+			box(Vector3(b.x + x, y + h - 0.14, b.z - 3.93), Vector3(b.x + x + 0.03, y + h, b.z - 3.76), old, false)
+	put("coral", Vector3(b.x + 1.35, y + 1.65, b.z - 3.81), 30, {"size": 0.24, "flat": true})
+	put("books", Vector3(b.x + 2.1, y + 1.65, b.z - 3.81), 0, {"size": 0.34, "flat": true})
+	put("shell1", Vector3(b.x + 2.65, y + 1.65, b.z - 3.81), 140, {"size": 0.2, "flat": true})
+	put("cactuspot", Vector3(b.x + 1.3, y + 2.05, b.z - 3.81), 0, {"size": 0.22, "flat": true})
+	put("starfish", Vector3(b.x + 1.8, y + 2.05, b.z - 3.81), 10, {"size": 0.18, "flat": true})
+	put("shell2", Vector3(b.x + 2.4, y + 2.05, b.z - 3.81), 0, {"flat": true})
+	# the island on a pinboard
+	var pin := MeshInstance3D.new()
+	var pq := QuadMesh.new()
+	pq.size = Vector2(1.0, 1.0)
+	var pm2 := StandardMaterial3D.new()
+	pm2.albedo_texture = load("res://assets/ui/map.png")
+	pm2.roughness = 0.9
+	pq.material = pm2
+	pin.mesh = pq
+	pin.position = Vector3(b.x + 3.895, y + 1.68, b.z - 1.18)
+	pin.rotation.y = -PI * 0.5
+	add_child(pin)
+	box(Vector3(b.x + 3.90, y + 1.13, b.z - 1.73), Vector3(b.x + 3.93, y + 2.23, b.z - 0.63), old, false)
 	mark("reef", Vector3(-73.6, -1.30, 112.0), 90, "swim-idle", Vector3(-1.25, -0.06, 0.1), {"wear": "swim"})
 	mark("reef_float", Vector3(-73.6, -0.02, 112.0), 160, "float-back", Vector3(1.13, -1.34, -0.49), {"wear": "swim"})
 	mark("lab", Vector3(b.x - 1.9, y, b.z - 2.45), 0, "idle-a", Vector3(1.2, 0, 0.55))
@@ -286,7 +486,7 @@ func _lab() -> void:
 	node("lab_o", Vector3(b.x + 5.6, w.height(b.x + 5.6, b.z + 0.2), b.z + 0.2), "lab")
 	node("lab_d", Vector3(b.x + 3.4, y, b.z + 0.2), "lab_o")
 	node("lab_i", Vector3(b.x - 0.6, y, b.z - 0.8), "lab_d")
-	steps(Vector3(b.x + 5.2, w.height(b.x + 5.2, b.z), b.z + 0.15), Vector3(b.x + 4.4, y, b.z + 0.15), 1.8, white)
+	steps(Vector3(b.x + 5.2, w.height(b.x + 5.2, b.z), b.z + 0.15), Vector3(b.x + 4.43, y, b.z + 0.15), 1.8, white, true)
 	var xs := []                      # rocks around the tide pools
 	var r := RandomNumberGenerator.new()
 	r.seed = 5
@@ -311,7 +511,7 @@ func _lagoon() -> void:
 		var low := i < 17
 		var d := r.randf_range(12.6, 14.0) if low else r.randf_range(17.0, 19.5)
 		var p := Vector2(b.x + cos(a) * d * 1.12, b.z + sin(a) * d)
-		if absf(p.x - b.x - 0.5) < 3.4 and not low:
+		if not low:
 			continue
 		var sc := r.randf_range(1.0, 1.7) if low else r.randf_range(0.7, 1.1)
 		xs.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3(sc, sc * 1.25, sc)), Vector3(p.x, 8.7 if low else w.height(p.x, p.y) - 0.9, p.y)))
@@ -382,11 +582,21 @@ func _lagoon() -> void:
 	for a in [30.0, 75.0, 130.0, 160.0]:
 		var p := Vector2(b.x, b.z) + Vector2.from_angle(deg_to_rad(a)) * 19.0
 		var at := g(p.x, p.y)
-		put("lanternfloor", at, a, {"size": 0.45, "flat": true})
-		w.lamp(at + Vector3(0, 0.5, 0), WARM, 1.0, 6.0, {"fire": true})
+		lantern_at(at, a, 0.45, 1.0, 6.0)
 	w.lamp(Vector3(b.x, 9.0, b.z - 4.0), Color(0.2, 0.95, 0.8), 1.8, 13.0, {"fire": true, "fog": 0.2})
 	w.lamp(Vector3(b.x + 0.5, 10.4, b.z - 11.0), Color(0.45, 0.8, 1.0), 2.6, 12.0, {"fire": true, "fog": 1.2, "far": 80.0})
 	put("picnic", g(b.x + 17.5, b.z + 9.0), 200, {"flat": true})
+	# the cliff in real rock: pieces side by side, on both sides of the fall
+	for cl in [[-13.2, -13.4, 16, 20.0], [13.6, -13.4, -14, 20.0], [-21.5, -4.0, 66, 14.0], [22.0, -4.5, -64, 14.0]]:
+		var c := put("cliff1", Vector3(b.x + cl[0], 8.0, b.z + cl[1]), cl[2], {"size": cl[3], "flat": true, "far": 260.0})
+		tame(c, 0.0, -1.0, Color(0.80, 0.78, 0.68))
+		c.name = "cliff"
+	for cl in [[152.0, 11.2, 1.5], [163.0, 12.4, 1.1], [32.0, 11.6, 1.3], [18.0, 12.6, 1.6], [140.0, 12.6, 0.9]]:
+		var at := deg_to_rad(cl[0])
+		tame(afloat("waterlily", Vector3(b.x + cos(at) * cl[1] * 1.1, 9.55, b.z + sin(at) * cl[1]), {"size": cl[2], "sink": 0.415 * cl[2], "calm": 3.0}), 0.0, 0.5)
+	for i in 12:
+		var at := deg_to_rad([140, 146, 152, 158, 165, 24, 30, 36, 43, 12, 172, 50][i])
+		put("cattail", g(b.x + cos(at) * 15.4 * 1.12, b.z + sin(at) * 15.4, -0.05), i * 67.0, {"flat": true, "drop": ["Leaves"], "size": 0.9 + 0.2 * (i % 3), "far": 60.0})
 	mark("lagoon", g(b.x + 14.5, b.z + 11.0), 140, "idle-subtle")
 	mark("lagoon_sit", g(b.x + 12.0, b.z + 13.5), 160, "idle-subtle")
 	var sw := {"wear": "swim"}
@@ -423,14 +633,27 @@ func _gazebo() -> void:
 	w.lamp(g(b.x, b.z, 3.1), WARM, 1.7, 8.0, {"shadow": true, "fire": true})
 	for p in [Vector2(-6, 3), Vector2(5, 6), Vector2(6, -5)]:
 		put("statue", g(b.x + p.x, b.z + p.y), p.x * 22, {"size": 2.0, "slim": 0.6})
-	put("bench", g(b.x - 5.0, b.z + 6.0), 150)
+	put("bench", g(b.x - 5.0, b.z + 6.0), 150, {"tall": 0.90})
 	for i in 12:
 		var a := i * TAU / 12.0
 		var p := g(b.x + cos(a) * 8.6, b.z + sin(a) * 8.6)
 		if absf(sin(a)) > 0.35:
 			put("hibiscus", p, i * 50, {"flat": true, "size": 1.8})
+	var fl := w.height(b.x, b.z) + 0.32
+	for i in 8:                                 # lights from column to column
+		var a0 := deg_to_rad(22.5 + i * 45.0)
+		var a1 := deg_to_rad(67.5 + i * 45.0)
+		string_lights(Vector3(b.x + cos(a0) * 1.95, fl + 2.75, b.z + sin(a0) * 1.95), Vector3(b.x + cos(a1) * 1.95, fl + 2.75, b.z + sin(a1) * 1.95), 0.22, 0.34)
+	for i in 3:
+		var q := put("cushions", Vector3(b.x + [1.15, 0.75, 1.35][i], fl - 0.01, b.z + [-0.55, -1.05, 0.1][i]), [20, 75, -30][i], {"only": ["pillow %d" % (i + 1)], "size": 0.62, "flat": true})
+		q.rotation.x = 0.0
+	lantern_at(Vector3(b.x + 0.55, fl, b.z - 0.55), 30, 0.36, 0.8, 4.0)
+	lantern_at(Vector3(b.x + 0.85, fl, b.z + 0.75), 70, 0.30, 0.6, 3.5)
+	put("champagne", Vector3(b.x + 0.62, fl, b.z + 0.05), 20, {"flat": true, "size": 0.38})
+	for q in [Vector2(-2.9, -1.4), Vector2(-2.9, 1.4)]:
+		put("plant_palm", g(b.x + q.x, b.z + q.y), q.y * 40, {"flat": true, "size": 1.2})
 	for n in ["bench"]:
-		mark("garden_bench", g(b.x - 5.1, b.z + 6.1), -30, "sitting-idle")
+		mark("garden_bench", g(b.x - 4.855, b.z + 5.75), -30, "sitting-idle", Vector3.INF, {"down": 0.17})
 	mark("gazebo", g(b.x - 0.3, b.z + 0.2, 0.32), 250, "idle-a")
 	mark("garden", g(b.x - 8.5, b.z + 1.5), 30, "idle-subtle")
 	node("gazebo_in", g(b.x - 1.0, b.z, 0.32), "gazebo")
@@ -446,6 +669,7 @@ func _lighthouse() -> void:
 	cs.shape = cy
 	cs.position = p + Vector3(0, 12.5, 0)
 	_solid().add_child(cs)
+	_light_door(b)
 	var head := Node3D.new()
 	head.name = "beam"
 	head.position = p + Vector3(0, 23.2, 0)
@@ -473,7 +697,7 @@ func _lighthouse() -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(10, 10)
 	_beam(head, quad, Transform3D(), true)
-	put("bench", g(b.x + 6.5, b.z + 5.0), 230)
+	put("bench", g(b.x + 6.5, b.z + 5.0), 230, {"tall": 0.90})
 	put("chest", g(b.x - 4.0, b.z + 3.6), 30, {"size": 0.8})
 	mark("lighthouse", g(b.x + 7.0, b.z + 1.0), 240, "idle-subtle")
 	mark("lighthouse2", g(b.x + 25.0, b.z + 0.5), 90, "idle-subtle")      # the rim above the sea
@@ -482,11 +706,57 @@ func _lighthouse() -> void:
 	mark("light_look", p + Vector3(0, 17.5, 0), 0, "", Vector3(13.5, -15.0, 5.0))      # up at the lamp
 	ring("rim", Vector3(b.x + 23.4, 0, b.z + 0.5), 90.0, 2.5)
 	mark("light_door", g(b.x + 8.0, b.z + 2.6), 225, "idle-subtle")
-	put("lanternfloor", g(b.x + 25.6, b.z + 2.0), 0, {"size": 0.45, "flat": true})
-	w.lamp(g(b.x + 25.6, b.z + 2.0, 0.5), WARM, 1.0, 5.0, {"fire": true})
+	lantern_at(g(b.x + 25.7, b.z + 3.3), 0, 0.45, 1.0, 5.0)
 	node("light_in", g(b.x + 1.0, b.z + 6.0), "lighthouse")
 	node("light_e", g(b.x + 6.0, b.z + 2.8), "light_in")
 	node("light_rim", g(b.x + 22.0, b.z + 1.0), "light_e")
+
+## The way in: a blue door in a stone frame, two steps, a lamp over it.
+func _light_door(b: Vector3) -> void:
+	var a := atan2(8.0, 2.6)                     # towards where the path ends
+	var root := Node3D.new()
+	root.position = g(b.x, b.z)
+	root.rotation.y = a
+	add_child(root)
+	var stone := Mats.pbr("Concrete034", 1.2, Color(0.80, 0.77, 0.71))
+	var blue := Mats.pbr("Planks012", 1.0, Color(0.14, 0.34, 0.46), {"paint": 1})
+	var iron := Mats.flat(Color(0.05, 0.05, 0.055), 0.5, 0.7)
+	var part := func(lo: Vector3, hi: Vector3, m: Material) -> void:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = hi - lo
+		bm.material = m
+		mi.mesh = bm
+		mi.position = (lo + hi) * 0.5
+		root.add_child(mi)
+	part.call(Vector3(-0.95, -0.3, 2.6), Vector3(0.95, 0.32, 4.15), stone)
+	part.call(Vector3(-1.15, -0.3, 2.6), Vector3(1.15, 0.16, 4.50), stone)
+	part.call(Vector3(-0.72, 0.32, 2.6), Vector3(-0.52, 2.62, 3.62), stone)
+	part.call(Vector3(0.52, 0.32, 2.6), Vector3(0.72, 2.62, 3.62), stone)
+	part.call(Vector3(-0.80, 2.50, 2.6), Vector3(0.80, 2.78, 3.70), stone)
+	part.call(Vector3(-0.90, 2.78, 2.6), Vector3(0.90, 2.86, 3.82), stone)
+	part.call(Vector3(-0.52, 0.32, 2.6), Vector3(0.52, 2.50, 3.50), blue)
+	for k in 4:
+		part.call(Vector3(-0.40 + k * 0.265, 0.36, 3.5), Vector3(-0.395 + k * 0.265, 2.48, 3.504), iron)
+	for h: float in [0.72, 1.92]:
+		part.call(Vector3(-0.50, h, 3.5), Vector3(0.22, h + 0.055, 3.512), iron)
+	part.call(Vector3(0.34, 1.30, 3.5), Vector3(0.40, 1.48, 3.51), iron)
+	part.call(Vector3(0.35, 1.36, 3.5), Vector3(0.38, 1.39, 3.57), iron)
+	part.call(Vector3(0.26, 1.365, 3.55), Vector3(0.38, 1.39, 3.575), iron)
+	part.call(Vector3(-0.03, 2.60, 3.70), Vector3(0.03, 2.64, 3.92), iron)
+	var out := Vector3(sin(a), 0, cos(a))
+	var lp := root.position + out * 3.92
+	cyl(lp + Vector3(0, 2.32, 0), 0.075, 0.20, _warm(), false, 0.06).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cyl(lp + Vector3(0, 2.52, 0), 0.10, 0.09, iron, false, 0.02)
+	cyl(lp + Vector3(0, 2.29, 0), 0.08, 0.03, iron, false)
+	w.lamp(lp + Vector3(0, 2.2, 0) + out * 0.25, WARM, 1.6, 7.0)
+	w.halo(lp + Vector3(0, 2.42, 0), 1.3, Color(1.0, 0.68, 0.34), 0.26)
+	col(root.position + out * 3.4 + Vector3(0, 0.0, 0), Vector3(1.9, 0.62, 1.5), Basis(Vector3.UP, a))
+	var side := out.cross(Vector3.UP)
+	put("plant_palm", g(b.x + out.x * 4.0 + side.x * 1.7, b.z + out.z * 4.0 + side.z * 1.7), 30, {"flat": true, "size": 1.3})
+	put("plant_palm", g(b.x + out.x * 4.0 - side.x * 1.7, b.z + out.z * 4.0 - side.z * 1.7), 110, {"flat": true, "size": 1.3})
+	var bc := g(b.x + out.x * 3.75 - side.x * 2.9, b.z + out.z * 3.75 - side.z * 2.9)
+	put("barrel", bc, 0)
 
 func _beam(to: Node3D, m: Mesh, at: Transform3D, halo: bool) -> void:
 	var mi := MeshInstance3D.new()
@@ -509,11 +779,13 @@ func ring(n: String, c: Vector3, towards: float, r: float) -> void:
 
 func _cliff() -> void:
 	var b := w.spot("cliff")
-	put("bench", g(b.x + 1.0, b.z), 90)
-	put("lanternfloor", g(b.x + 1.2, b.z + 1.5), 0, {"size": 0.45, "flat": true})
-	w.lamp(g(b.x + 1.2, b.z + 1.5, 0.5), WARM, 1.0, 5.0, {"fire": true})
+	put("bench", g(b.x + 1.0, b.z), 90, {"tall": 0.90})
+	lantern_at(g(b.x + 1.2, b.z + 1.5), 0, 0.45, 1.0, 5.0)
+	lantern_at(g(b.x + 1.3, b.z - 1.5), 40, 0.34, 0.8, 4.0)
+	put("pillowbasket", g(b.x + 0.6, b.z + 2.1, -0.01), 70, {"flat": true})
+	put("log", g(b.x + 3.4, b.z + 3.0, -0.08), 60, {"size": 1.5})
 	mark("cliff", g(b.x + 4.5, b.z + 0.8), -90, "idle-subtle", Vector3(-1.25, 0, 0.45))
-	mark("cliff_sit", g(b.x + 1.15, b.z - 0.45), -90, "sitting-idle")
+	mark("cliff_sit", g(b.x + 1.29, b.z - 0.45), -90, "sitting-idle", Vector3.INF, {"down": 0.18})
 
 func _cove() -> void:
 	var b := w.spot("cove")
@@ -523,15 +795,26 @@ func _cove() -> void:
 		torch(b.x + p.x, b.z + p.y)
 	put("picnic", g(b.x + 0.5, b.z + 1.5), 200, {"flat": true})
 	put("champagne", g(b.x + 1.2, b.z + 1.6), 0, {"flat": true})
+	lantern_at(g(b.x + 1.35, b.z + 2.5), 10, 0.45, 0.9, 5.0)
+	lantern_at(g(b.x - 0.4, b.z + 2.6), 60, 0.36, 0.7, 4.0)
+	put("log", g(b.x - 2.6, b.z + 3.0, -0.06), 50, {"size": 1.6})
+	put("firewood", g(b.x - 3.4, b.z + 1.4, -0.02), 100, {"size": 0.7})
+	put("pillowbasket", g(b.x + 5.0, b.z + 2.4, -0.02), 30, {"flat": true})
+	put("flipflops", g(b.x - 1.9, b.z - 3.0, 0.0), 190, {"flat": true})
+	put("beachbag", g(b.x - 2.0, b.z - 4.2, -0.01), 80, {"flat": true, "size": 0.5})
+	for i in 9:                                 # somebody laid shells around the picnic
+		var a := i * TAU / 9.0
+		put(["shell1", "shell2", "starfish"][i % 3], g(b.x + 0.7 + cos(a) * 1.05, b.z + 1.55 + sin(a) * 0.8, 0.0), i * 77, {"flat": true, "size": 0.12})
 	mark("cove", g(b.x - 0.8, b.z - 1.4), 0, "idle-subtle", Vector3(1.2, 0, 0.5))
 	mark("cove_sit", g(b.x - 0.2, b.z + 0.6), 0, "idle-subtle")
 	towel(g(b.x - 1.0, b.z - 4.0, 0.01), 0, Color(0.12, 0.48, 0.34), Color(0.95, 0.92, 0.84))
 	mark("cove_sun", g(b.x - 1.0, b.z - 4.0, 0.03), 0, "sun-front", Vector3(0.95, 0, -0.95), {"wear": "swim", "seat": 1.15})
-	mark("cove_side", g(b.x - 1.0, b.z - 4.0, 0.03), 0, "sun-side", Vector3(0.15, 0, -1.15), {"wear": "swim", "seat": 1.05})
+	mark("cove_side", g(b.x - 1.0, b.z - 4.0, 0.03), -90, "sun-side", Vector3(1.15, 0, 0.15), {"wear": "swim", "seat": 1.05})
 	mark("cove_wade", g(b.x - 2.5, b.z - 17.6), 180, "water-stand", Vector3(0.2, 0, 1.25), {"wear": "swim"})
 
 func _paths() -> void:
 	# low lanterns along the paths
+	var iron := Mats.flat(Color(0.055, 0.052, 0.05), 0.45, 0.5)
 	for e in w.data["lines"]:
 		if e in ["beach bonfire", "bonfire beach_e", "beach_e surf", "beach beach_w", "beach_w bar", "lab pools"]:
 			continue
@@ -545,10 +828,11 @@ func _paths() -> void:
 				walked = 0.0
 				var side := (b - a).normalized().orthogonal() * (1.45 if i % 2 else -1.45)
 				var p := g(b.x + side.x, b.y + side.y)
+				if Vector2(p.x + 62.0, p.z + 78.0).length() < 26.0 and p.y < 9.9:      # not in the lagoon
+					p = g(b.x - side.x, b.y - side.y)
 				if absf(p.x) < 21.0 and p.z > -13.0 and p.z < 20.0:
 					continue
-				cyl(p - Vector3(0, 0.1, 0), 0.05, 0.62, old, false)
-				cyl(p + Vector3(0, 0.52, 0), 0.075, 0.13, glow(WARM, 3.0), false, 0.06)
+				bollard(p, iron, _warm())
 				w.lamp(p + Vector3(0, 0.75, 0), WARM, 0.8, 5.0, {"far": 38.0})
 
 func _shore() -> void:

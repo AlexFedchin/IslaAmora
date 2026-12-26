@@ -84,7 +84,8 @@ void fragment() {
 	float raw2 = texture(depth_t, suv).r;
 	vec4 v2 = INV_PROJECTION_MATRIX * vec4(suv * 2.0 - 1.0, raw2, 1.0);
 	float through2 = length(v2.xyz / v2.w) - length(VERTEX);
-	if (through2 < 0.0) { suv = SCREEN_UV; through2 = through; }
+	bool over = FRONT_FACING && (INV_VIEW_MATRIX * vec4(v2.xyz / v2.w, 1.0)).y > wp.y + 0.02;       // what stands over the water isn't seen through it
+	if (through2 < 0.0 || over) { suv = SCREEN_UV; through2 = through; }
 	vec3 bed = textureLod(screen, suv, 0.0).rgb;
 	float d = max(0.0, -ground);
 	if (under) {

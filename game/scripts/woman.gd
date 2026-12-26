@@ -220,8 +220,8 @@ func body_point() -> Vector3:
 func afloat() -> bool:
 	return swimming or stand_clip.begins_with("float") or stand_clip.begins_with("edge") or stand_clip.begins_with("swim") or stand_clip == "water-stand"
 
-## Relaxed fingers: curled a little, less towards the index.
-func _fingers() -> void:
+## Relaxed fingers: curled a little, less towards the index. `grip`: how much more the left ones close, round the neck of a guitar.
+func _fingers(grip := 0.0) -> void:
 	for s in ["L", "R"]:
 		var wrist := skel.get_bone_global_rest(skel.find_bone(s + "_Hand")).origin
 		var a := skel.get_bone_global_rest(skel.find_bone(s + "_Index1")).origin
@@ -236,7 +236,7 @@ func _fingers() -> void:
 			for i in [1, 2, 3]:
 				var bi := skel.find_bone("%s_%s%d" % [s, f, i])
 				if bi >= 0:
-					skel.set_bone_pose_rotation(bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion() * Quaternion(axis, k[f] * (0.75 if i == 1 else 1.0)))
+					skel.set_bone_pose_rotation(bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion() * Quaternion(axis, (k[f] + (grip if s == "L" else 0.0)) * (0.75 if i == 1 else 1.0)))
 
 # ----------------------------------------------------------------- moving
 ## Poses that were made for these bodies (dev/anim/poses.py) or that lie in the water: nothing is corrected.
@@ -307,6 +307,8 @@ func jump_to(p: Vector3, yaw: float, clip := "") -> void:
 	global_position = p
 	rotation.y = yaw
 	_target_yaw = yaw
+	down = 0.0
+	_planted = false
 	stand(clip)
 	motion.blend_now()
 
@@ -387,7 +389,7 @@ func animate(dt: float) -> void:
 	elif stand_clip == "idle-subtle":
 		motion.idle(_own_way(dt))
 	else:
-		motion.idle(stand_clip if stand_clip != "sitting-idle" or not talking else "sitting-talking")
+		motion.idle(stand_clip if stand_clip not in ["sitting-idle", "sitting-writing", "sitting-piano"] or not talking else "sitting-talking")
 	_gaze(dt)
 	var br := sin(_t * 1.35) * 0.012
 	motion.twist["chest"] = Quaternion(Vector3.RIGHT, br)
@@ -407,11 +409,138 @@ func animate(dt: float) -> void:
 	motion.twist["thighR"] = Quaternion(Vector3.UP, 0.17 * _sit) * (motion.twist["thighR"] as Quaternion)
 	for d in _skirts:
 		(d[0] as MeshInstance3D).set_blend_shape_value(d[1], _sit)
+	motion.lift = lerpf(motion.lift, SETTLE.get(stand_clip, 0.0) if speed <= 0.12 and not swimming else 0.0, 1.0 - exp(-dt * 5.0) if dt > 0.0 else 1.0)
 	motion.step(dt)
+	_plant(dt)
 	for j in ORDER:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
 	_face(dt)
+
+## Lying and sitting on the ground: the clips' bodies are thicker than theirs (dev/audit.gd measures what is left).
+const SETTLE := {"lean-hands": -0.035, "hug-knees": -0.035, "sun-front": -0.035, "sun-back": -0.03, "meditate": -0.03}
+var down := 0.0                  # how much lower than in the clip she sits: soft sofas, low benches (Build.mark "down")
+var _hip := 0.0
+var _shift := {"L": 0.0, "R": 0.0}
+var _tilt := {"L": Quaternion.IDENTITY, "R": Quaternion.IDENTITY}
+var _planted := false            # the first frame anywhere: at once, no gliding
+
+## Bare feet: how high the heel and the ball are in the model. Two of them were modelled for heels: without shoes the foot is let down flat.
+const BARE := {"marisol": [0.023, 0.022, 0.0], "freya": [0.011, 0.013, 0.0], "naomi": [0.0, 0.0, 0.0], "bianca": [0.009, 0.0, 0.0], "scarlett": [0.105, 0.021, 0.56], "isadora": [0.093, 0.0, 0.66]}
+
+## Her feet stand on what is really there: a slope, a step, a thick rug. The hips follow the lower foot, the knees do the rest.
+func _plant(dt: float) -> void:
+	var x := motion.x
+	var sits := stand_clip.begins_with("sitting") and speed <= 0.12
+	var on := not swimming and (not laid() or speed > 0.12 or stand_clip.begins_with("hip-") or stand_clip in ["sunscreen", "water-stand"]) and not stand_clip.begins_with("medit")
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if on and not close and (cam == null or cam.global_position.distance_to(global_position) > 28.0):
+		on = false
+	var want := {"L": 0.0, "R": 0.0}
+	var flat := {"L": Quaternion.IDENTITY, "R": Quaternion.IDENTITY}
+	var hip := 0.0
+	if on:
+		var low := {}
+		var bare: Array = BARE.get(id, [0.0, 0.0, 0.0]) if outfit == "swim" else [0.0, 0.0, 0.0]
+		if bare[2] > 0.0:
+			for s: String in ["L", "R"]:
+				var a: Vector3 = _rest["foot" + s]
+				var toe: Vector3 = (x["foot" + s] as Transform3D) * (_rest["toe" + s] as Vector3)
+				x["foot" + s] = (x["foot" + s] as Transform3D) * _about(Quaternion(Vector3.RIGHT, bare[2]), a, a)
+				x["toe" + s] = Transform3D(Basis.IDENTITY, (x["foot" + s] as Transform3D) * (_rest["toe" + s] as Vector3) - toe) * (x["toe" + s] as Transform3D)
+		for s: String in ["L", "R"]:
+			var a: Vector3 = _rest["foot" + s]
+			var t: Vector3 = _rest["toe" + s]
+			var f: Transform3D = x["foot" + s]
+			low[s] = minf(minf((f * Vector3(a.x, bare[0], a.z + 0.04)).y, (f * Vector3(t.x, bare[1], t.z)).y), ((x["toe" + s] as Transform3D) * Vector3(t.x, bare[1], t.z - 0.05)).y)
+		var base := clampf(minf(low["L"], low["R"]), -0.10, 0.14)
+		var space := get_world_3d().direct_space_state
+		for s: String in ["L", "R"]:
+			var p: Vector3 = (x["foot" + s] as Transform3D) * ((_rest["foot" + s] as Vector3).lerp(_rest["toe" + s], 0.5))
+			var g := global_transform * Vector3(p.x, 0, p.z)
+			var ground := 0.0
+			var q := PhysicsRayQueryParameters3D.create(g + Vector3(0, 0.14 if sits else 0.42, 0), g - Vector3(0, 0.42, 0), 1)
+			if Game.player is CollisionObject3D:
+				q.exclude = [(Game.player as CollisionObject3D).get_rid()]
+			var h := space.intersect_ray(q)
+			if h.is_empty() and sits:                  # over the edge of the dock: they dangle
+				continue
+			if not h.is_empty():
+				ground = clampf(h["position"].y - global_position.y, -0.32, 0.36)
+				if low[s] - base < 0.05 and speed <= 0.12:
+					var n: Vector3 = global_basis.inverse() * (h["normal"] as Vector3)
+					if n.y > 0.75:
+						flat[s] = Quaternion.IDENTITY.slerp(Quaternion(Vector3.UP, n.normalized()), 0.85)
+			var own: float = low[s] - base
+			want[s] = ground - base - (own if own < 0.035 and speed <= 0.12 else 0.0)
+		if not sits:
+			hip = minf(want["L"], want["R"]) - (down if stand_clip == "idle-rail" else 0.0)
+	if sits:
+		hip = -down
+	var k := 1.0 - exp(-dt * (16.0 if speed > 0.12 else 9.0)) if _planted and dt > 0.0 else 1.0
+	_planted = _planted or dt > 0.0
+	_hip = lerpf(_hip, hip, k)
+	for s: String in ["L", "R"]:
+		_shift[s] = lerpf(_shift[s], want[s], k)
+		_tilt[s] = (_tilt[s] as Quaternion).slerp(flat[s], k)
+	_lie(dt, cam)
+	if absf(_hip) < 0.0005 and absf(_shift["L"]) < 0.0005 and absf(_shift["R"]) < 0.0005:
+		return
+	var feet := {"L": x["footL"], "R": x["footR"]}
+	for j in x:
+		x[j] = Transform3D(Basis.IDENTITY, Vector3(0, _hip, 0)) * (x[j] as Transform3D)
+	for s: String in ["L", "R"]:
+		var a: Vector3 = (x["thigh" + s] as Transform3D) * (_rest["thigh" + s] as Vector3)
+		var b: Vector3 = (x["shin" + s] as Transform3D) * (_rest["shin" + s] as Vector3)
+		var c: Vector3 = (x["foot" + s] as Transform3D) * (_rest["foot" + s] as Vector3)
+		var goal: Vector3 = (feet[s] as Transform3D) * (_rest["foot" + s] as Vector3) + Vector3(0, _shift[s], 0)
+		var l1 := a.distance_to(b)
+		var l2 := b.distance_to(c)
+		var to := goal - a
+		var d := clampf(to.length(), absf(l1 - l2) + 0.02, (l1 + l2) * 0.9985)
+		var u := to.normalized()
+		var pole := (b - a) - u * (b - a).dot(u)
+		if pole.length() < 0.012:                       # a straight leg bends forward
+			var fwd: Vector3 = (x["thigh" + s] as Transform3D).basis * Vector3.FORWARD
+			pole = fwd - u * fwd.dot(u)
+		pole = pole.normalized()
+		var ca := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
+		var knee := a + u * l1 * ca + pole * l1 * sqrt(1.0 - ca * ca)
+		var foot := a + u * d
+		var q1 := Quaternion((b - a).normalized(), (knee - a).normalized())
+		var q2 := Quaternion((q1 * (c - b)).normalized(), (foot - knee).normalized()) * q1
+		x["thigh" + s] = _about(q1, a, a) * (x["thigh" + s] as Transform3D)
+		x["shin" + s] = _about(q2, b, knee) * (x["shin" + s] as Transform3D)
+		for j: String in ["foot" + s, "toe" + s]:       # the sole keeps its angle, or lies on the slope
+			x[j] = _about(_tilt[s], c, foot) * (x[j] as Transform3D)
+
+## On a towel on a slope she lies as the sand lies.
+var _slope := Quaternion.IDENTITY
+var _slope_at := Vector3.INF
+func _lie(_dt: float, cam: Camera3D) -> void:
+	if swimming or speed > 0.12 or not (stand_clip.begins_with("sun-") or stand_clip in ["lean-hands", "hug-knees", "meditate"]):
+		_slope = Quaternion.IDENTITY
+		_slope_at = Vector3.INF
+		return
+	if not close and (cam == null or cam.global_position.distance_to(global_position) > 60.0):
+		return
+	if _slope_at != global_position + Vector3(0, rotation.y, 0):
+		_slope_at = global_position + Vector3(0, rotation.y, 0)
+		_slope = Quaternion.IDENTITY
+		var h := []
+		for p: Vector3 in [Vector3(0.6, 0, 0), Vector3(-0.6, 0, 0), Vector3(0, 0, 0.6), Vector3(0, 0, -0.6)]:
+			var q := PhysicsRayQueryParameters3D.create(global_transform * (p + Vector3(0, 0.25, 0)), global_transform * (p - Vector3(0, 0.25, 0)), 1)
+			var hit := get_world_3d().direct_space_state.intersect_ray(q)
+			if hit.is_empty():
+				return
+			h.append((hit["position"] as Vector3).y)
+		_slope = Quaternion(Vector3.UP, Vector3(h[1] - h[0], 1.2, h[3] - h[2]).normalized())
+	if _slope.get_angle() > 0.004:
+		for j in motion.x:
+			motion.x[j] = Transform3D(Basis(_slope), Vector3.ZERO) * (motion.x[j] as Transform3D)
+
+static func _about(q: Quaternion, from: Vector3, to: Vector3) -> Transform3D:
+	return Transform3D(Basis(q), to - q * from)
 
 func eye_point() -> Vector3:
 	return skel.global_transform * skel.get_bone_global_pose(_eyes[0]).origin.lerp(skel.get_bone_global_pose(_eyes[1]).origin, 0.5)
@@ -485,9 +614,35 @@ func nod(k := 0.16) -> void:
 	_nod = -k
 
 func _face(dt: float) -> void:
+	_play(dt)
 	features.step(dt, face, talking, look_at_me != null, clampf(-_ep * 1.1, 0.0, 0.4))
 	if _jaw >= 0:
 		skel.set_bone_pose_rotation(_jaw, skel.get_bone_rest(_jaw).basis.get_rotation_quaternion() * Quaternion(Vector3.RIGHT, -features.jaw))
 	for e in _eyes:
 		skel.set_bone_pose_rotation(e, skel.get_bone_rest(e).basis.get_rotation_quaternion() * Quaternion(Vector3.UP, _ey) * Quaternion(Vector3.RIGHT, _ep))
 var _easy := 1.0
+
+## A guitar in her arms while she plays: the neck runs to her left hand, the right one is over the strings.
+func _play(_dt: float) -> void:
+	var on := motion.clip == "guitar-playing" and speed <= 0.12
+	if not on:
+		if held:
+			held.queue_free()
+			held = null
+			_fingers()
+		return
+	if held == null:
+		held = Props.make("guitar", {"size": 0.98})
+		_fingers(0.45)
+		add_child(held)
+		for mi: MeshInstance3D in held.find_children("*", "MeshInstance3D", true, false):
+			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	var back := global_transform.affine_inverse() * skel.global_transform
+	var r: Vector3 = back * skel.get_bone_global_pose(_bone["handR"]).origin
+	var l: Vector3 = back * skel.get_bone_global_pose(_bone["handL"]).origin
+	r -= Vector3.FORWARD * 0.10                 # the body of the guitar is behind her right hand,
+	l -= Vector3.FORWARD * 0.015                # the neck lies in the palm of the left one
+	var up := (l - r).normalized()
+	var front := (Vector3.FORWARD - up * Vector3.FORWARD.dot(up)).normalized()       # its face looks where she looks
+	var b := Basis(up.cross(front), up, front).orthonormalized()
+	held.transform = Transform3D(b, r - up * 0.30)

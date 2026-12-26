@@ -2,7 +2,7 @@ extends Node3D
 ## The same view in two versions, for the before/after page (python dev/beside.py <old commit> <folder> [view,view]).
 ## This file is copied into the old version, so it may only use what both have; the rest is asked for first.
 ## View: camera from, looking at (x,y,z; "=": y is absolute, otherwise above the ground), hour, field of view,
-##   people: [who, dress, clip, face, at, yaw] or [who, "swim", mark of build.gd]
+##   people: [who, dress, clip, face, at, yaw] or [who, dress, mark of build.gd]
 ##   "say": [who, words, seconds in] / "react": [who, name]
 const F := 9.0
 const VIEWS := {
@@ -17,6 +17,37 @@ const VIEWS := {
 	"speak2": {"people": [["isadora", "eve", "idle-foldarms", "smile"]], "hour": 18.0, "fov": 17, "close": "isadora", "say": 1.6},
 	"flutter": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "freya", "react": "flutter"},
 	"amused": {"people": [["marisol", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "marisol", "react": "amused"},
+	# the whole island, 26 December: i_ places, p_ poses
+	"i_bar": {"cam": "-33,=4.2,67.5", "to": "-39,=3.6,60", "hour": 13.0, "fov": 65},
+	"i_bar_n": {"cam": "-33,=4.2,67.5", "to": "-39,=3.6,60", "hour": 20.6, "fov": 65},
+	"i_fire": {"cam": "18.5,1.7,75", "to": "13.6,0.3,70", "hour": 20.6, "fov": 65},
+	"i_dock": {"cam": "-76.4,=2.8,113", "to": "-79,=1.4,124", "hour": 12.0, "fov": 68},
+	"i_walk": {"cam": "-78.3,=2.8,79", "to": "-77.6,=1.5,95", "hour": 17.5, "fov": 65},
+	"i_gaz": {"cam": "51,1.7,-25", "to": "58,1.6,-30.5", "hour": 20.7, "fov": 65},
+	"i_light": {"cam": "127.5,1.7,-86", "to": "122,1.6,-91", "hour": 12.0, "fov": 65},
+	"i_lab": {"cam": "-105.5,1.7,34", "to": "-110,2.2,32.6", "hour": 10.0, "fov": 65},
+	"i_labin": {"cam": "-111.2,=5.3,35.6", "to": "-114,=4.7,30.6", "hour": 10.0, "fov": 75},
+	"i_surf": {"cam": "57.5,1.7,69", "to": "62.6,1.9,62", "hour": 12.0, "fov": 65},
+	"i_surf_n": {"cam": "57.5,1.7,69", "to": "62.6,1.9,62", "hour": 20.7, "fov": 65},
+	"i_cove": {"cam": "-111,1.7,-109", "to": "-115.5,0.4,-115", "hour": 14.0, "fov": 65},
+	"i_lagoon": {"cam": "-50,1.6,-61", "to": "-60,=9.5,-72", "hour": 13.0, "fov": 65},
+	"i_lily": {"cam": "-77,=11.2,-65", "to": "-71,=9.4,-72", "hour": 13.0, "fov": 65},
+	"i_falls_n": {"cam": "-56,1.6,-61", "to": "-63,=11.5,-88", "hour": 20.6, "fov": 70},
+	"i_pool2": {"cam": "2,=11.2,18.4", "to": "-4,=8.6,10", "hour": 15.0, "fov": 70},
+	"i_terr": {"cam": "-9,=10.8,14", "to": "3,=10.2,4", "hour": 21.0, "fov": 60},
+	"i_kit": {"cam": "8.2,=10.8,-4.0", "to": "12,=10.4,-8", "hour": 21.0, "fov": 60},
+	"i_sofa": {"cam": "-0.6,=10.2,-3.3", "to": "-1.0,=9.4,-5.4", "hour": 12.0, "fov": 55},
+	"p_rim": {"people": [["marisol", "swim", "pool_rim"]], "cam": "1.88,=9.76,9.79", "to": "-1.00,=9.43,9.02", "hour": 12.0, "fov": 50},
+	"p_sun": {"people": [["scarlett", "swim", "pool_sun0"]], "cam": "-7.13,=10.28,8.15", "to": "-10.00,=9.89,7.38", "hour": 12.0, "fov": 50},
+	"p_fire": {"people": [["naomi", "day", "fire2"]], "cam": "11.97,=2.23,68.56", "to": "11.89,=1.90,71.54", "hour": 17.0, "fov": 50},
+	"p_dock": {"people": [["freya", "day", "dock_sit"]], "cam": "-75.20,=0.99,126.98", "to": "-77.00,=0.73,124.59", "hour": 12.0, "fov": 50},
+	"p_guitar": {"people": [["scarlett", "day", "guitar_room"]], "cam": "-8.93,=10.25,-3.91", "to": "-9.70,=9.96,-1.03", "hour": 14.0, "fov": 50},
+	"p_piano": {"people": [["naomi", "day", "piano"]], "cam": "-9.97,=10.00,-2.69", "to": "-12.77,=9.60,-1.67", "hour": 14.0, "fov": 50},
+	"p_sofa": {"people": [["freya", "day", "sofa"]], "cam": "1.12,=10.00,-4.71", "to": "-1.31,=9.54,-6.41", "hour": 12.0, "fov": 50},
+	"p_desk": {"people": [["isadora", "day", "desk"]], "cam": "-9.53,=10.20,-8.90", "to": "-12.08,=9.65,-10.37", "hour": 12.0, "fov": 50},
+	"p_steps": {"people": [["isadora", "swim", "pool_steps"]], "cam": "2.90,=9.83,13.00", "to": "4.33,=8.95,10.51", "hour": 14.0, "fov": 50},
+	"p_bar": {"cam": "-35.6,=4.3,62.6", "to": "-38.3,=3.5,60.6", "hour": 12.0, "fov": 50, "people": [["bianca", "day", "bar"]]},
+	"p_kit": {"cam": "8.2,=10.3,-8.3", "to": "11,=9.8,-7.8", "hour": 12.0, "fov": 50, "people": [["bianca", "day", "kitchen"]]},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 var w: World
@@ -64,7 +95,7 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 		var pos := Vector3(6, w.height(6, 72), 72)
 		var yaw := PI + 0.25
 		var clip: String = q[2]
-		if q[1] == "swim":
+		if q.size() < 4:
 			if not Build.marks.has(q[2]) or q[2] in ["party0", "towel0"] and Build.marks[q[2]].get("wear", "") != "swim":      # that place didn't exist yet: nobody is there
 				continue
 			var k: Dictionary = Build.marks[q[2]]
@@ -78,6 +109,8 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 		add_child(p)
 		p.close = true
 		p.jump_to(pos, yaw, clip)
+		if "down" in p and q.size() < 4:
+			p.set("down", Build.marks[q[2]].get("down", 0.0))
 		p.face = q[3] if q.size() > 3 else "smile"
 		who.append(p)
 	for i in 90:
@@ -110,7 +143,7 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 		Voice.stop()
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg("%s/%s.jpg" % [out, n], 0.93)
-	print("[shot] ", n)
+	print("[shot] ", n, "  from ", cam.position, "  ahead ", -cam.basis.z)
 	for p in who:
 		p.queue_free()
 	await get_tree().process_frame

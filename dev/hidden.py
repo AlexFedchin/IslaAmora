@@ -45,7 +45,16 @@ def main() -> int:
     if not k.CreateProcessW(None, C.create_unicode_buffer(subprocess.list2cmdline(cmd)), None, None,
                             False, 0, None, str(ROOT), C.byref(si), C.byref(pi)):
         raise C.WinError(C.get_last_error())
-    if k.WaitForSingleObject(pi.process, TIMEOUT_S * 1000):
+    for t in range(TIMEOUT_S):
+        if not k.WaitForSingleObject(pi.process, 1000):
+            break
+        text = log.read_text("utf8", "replace") if t < 60 and log.exists() else ""
+        if "Parse Error" in text:             # a script that doesn't compile would leave the game waiting for ever
+            k.TerminateProcess(pi.process, 1)
+            print("a script doesn't compile; see", log)
+            print("\n".join(x for x in text.splitlines() if "Parse Error" in x)[:1500])
+            return 1
+    else:
         k.TerminateProcess(pi.process, 1)
         print("timed out; see", log)
         return 1

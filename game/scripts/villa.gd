@@ -16,6 +16,7 @@ var slat: Material
 var trav: Material
 var oak: Material
 var dark: Material
+var trim: Material
 var w: World
 
 func build() -> void:
@@ -28,6 +29,7 @@ func build() -> void:
 	trav = Mats.pbr("Travertine009", 2.4, Color(1.0, 0.97, 0.92), {"rough": 0.75})
 	oak = Mats.pbr("WoodFloor051", 2.0, Color(0.96, 0.86, 0.74), {"rough": 0.8})
 	dark = Mats.flat(Color(0.045, 0.045, 0.05), 0.4, 0.6)
+	trim = Mats.flat(Color(0.90, 0.885, 0.85), 0.45)
 	_shell()
 	await get_tree().process_frame
 	_terrace()
@@ -63,16 +65,16 @@ func _shell() -> void:
 	box(Vector3(-16.7, C - 0.03, 0.0), Vector3(16.7, C, 3.1), slat, false)
 	box(Vector3(-6.8, C - 0.03, -10.2), Vector3(6.8, C, 0.0), slat, false)
 	# outer walls
-	wall(Vector3(-16, F, -12), Vector3(16, C, -12), 0.3, plaster, [[-4.2, -1.4, F, F + 2.8], [8.2, 13.6, F + 1.1, F + 2.4], [-14.4, -9.0, F + 1.9, F + 2.9]])
-	wall(Vector3(-16, F, -12), Vector3(-16, C, 2), 0.4, stone, [[-3.4, 0.2, F + 0.5, F + 2.9]])
-	wall(Vector3(16, F, -12), Vector3(16, C, 2), 0.3, plaster, [[-4.4, -1.8, F, F + 2.8]])
+	wall(Vector3(-16, F, -12), Vector3(16, C, -12), 0.3, plaster, [[-4.2, -1.4, F, F + 2.8], [8.2, 13.6, F + 1.1, F + 2.4], [-14.4, -9.0, F + 1.9, F + 2.9]], trim, [1])
+	wall(Vector3(-16, F, -12), Vector3(-16, C, 2), 0.4, stone, [[-3.4, 0.2, F + 0.5, F + 2.9]], trim, [1])
+	wall(Vector3(16, F, -12), Vector3(16, C, 2), 0.3, plaster, [[-4.4, -1.8, F, F + 2.8]], trim, [-1])
 	glazing(Vector3(8.2, F + 1.1, -12), Vector3(13.6, F + 2.4, -12), 1.8)
 	glazing(Vector3(-14.4, F + 1.9, -12), Vector3(-9.0, F + 2.9, -12), 1.8)
 	glazing(Vector3(-16, F + 0.5, -3.4), Vector3(-16, F + 2.9, 0.2), 1.8)
 	glazing(Vector3(-15.85, F, 2), Vector3(15.85, C, 2), 1.98, [[-4.0, 2.0], [9.9, 13.9], [-13.8, -11.9]])
 	# inside
-	wall(Vector3(-7, F, -11.9), Vector3(-7, C, 1.9), 0.2, plaster, [[-3.4, -0.9, F, F + 2.7], [-9.9, -7.4, F, F + 2.7]])
-	wall(Vector3(-15.8, F, -5), Vector3(-7.1, C, -5), 0.2, plaster)
+	wall(Vector3(-7, F, -11.9), Vector3(-7, C, 1.9), 0.2, plaster, [[-3.4, -0.9, F, F + 2.7], [-9.9, -7.4, F, F + 2.7]], trim)
+	wall(Vector3(-15.8, F, -5), Vector3(-7.1, C, -5), 0.2, plaster, [], trim)
 	wall(Vector3(7, F, -11.9), Vector3(7, C, -6.2), 0.24, stone)
 	for x in [-16.0, 7.0]:
 		box(Vector3(x - 0.02, F, 1.9), Vector3(x + 0.02, C, 2.1), dark, false)
@@ -84,23 +86,30 @@ func _shell() -> void:
 	box(Vector3(-7.0, F, -12.22), Vector3(-4.2, F + 3.0, -12.14), wood, false)
 	box(Vector3(-1.4, F, -12.22), Vector3(2.0, F + 3.0, -12.14), wood, false)
 	put("plant_palm", Vector3(-5.9, F, -14.6))
-	put("plant_monstera", Vector3(1.0, F, -14.4), 40)
-	put("lanternfloor", Vector3(-4.5, F, -13.0))
-	put("lanternfloor", Vector3(-1.1, F, -13.0), 40)
+	put("plant_monstera", Vector3(1.0, F, -14.9), 40)
+	lantern_at(Vector3(-4.5, F, -13.0))
+	lantern_at(Vector3(-1.1, F, -13.0), 40)
+	put("doormat", Vector3(-2.8, F, -12.75), 90, {"flat": true, "size": 1.1})
+	put("flipflops", Vector3(-1.75, F, -12.55), 170, {"flat": true})
+	put("slippers", Vector3(-3.85, F, -11.4), -20, {"flat": true})
+	put("bench", Vector3(0.4, F, -12.75), 180, {"size": 1.5})
+	put("beachbag", Vector3(0.85, F, -13.35), 160, {"flat": true, "size": 0.55})
+	box(Vector3(-2.95, F + 2.94, -14.35), Vector3(-2.65, F + 3.0, -14.05), glow(WARM, 4.0), false)
+	w.halo(Vector3(-2.8, F + 2.9, -14.2), 1.3, WARM, 0.22)
 	text3("Villa Amora", Vector3(0.45, F + 2.0, -12.24), 180, 0.42, Color(1.0, 0.86, 0.6))
 	w.lamp(Vector3(-2.8, F + 2.7, -14.2), WARM, 2.2, 8.0)
 	# upper storey
-	wall(Vector3(-8, U, -12), Vector3(14, T, -12), 0.3, plaster, [[10.0, 13.4, U + 1.3, U + 2.4], [-6.0, -3.0, U + 1.0, U + 2.3], [0.8, 6.2, U + 1.0, U + 2.5]])
+	wall(Vector3(-8, U, -12), Vector3(14, T, -12), 0.3, plaster, [[10.0, 13.4, U + 1.3, U + 2.4], [-6.0, -3.0, U + 1.0, U + 2.3], [0.8, 6.2, U + 1.0, U + 2.5]], trim, [1])
 	glazing(Vector3(10.0, U + 1.3, -12), Vector3(13.4, U + 2.4, -12), 1.7)
 	glazing(Vector3(-6.0, U + 1.0, -12), Vector3(-3.0, U + 2.3, -12), 1.5)
 	glazing(Vector3(0.8, U + 1.0, -12), Vector3(6.2, U + 2.5, -12), 1.8)
-	wall(Vector3(-8, U, -12), Vector3(-8, T, -1), 0.3, stone, [[-11.6, -9.4, U, U + 2.5]])
-	wall(Vector3(14, U, -12), Vector3(14, T, -1), 0.3, plaster, [[-6.8, -3.2, U + 0.4, U + 2.5]])
+	wall(Vector3(-8, U, -12), Vector3(-8, T, -1), 0.3, stone, [[-11.6, -9.4, U, U + 2.5]], trim, [1])
+	wall(Vector3(14, U, -12), Vector3(14, T, -1), 0.3, plaster, [[-6.8, -3.2, U + 0.4, U + 2.5]], trim, [-1])
 	glazing(Vector3(14, U + 0.4, -6.8), Vector3(14, U + 2.5, -3.2), 1.8)
 	glazing(Vector3(-7.85, U, -1), Vector3(13.85, T, -1), 1.97, [[-4.0, -1.9], [5.9, 8.0]])
-	wall(Vector3(-7.85, U, -8.4), Vector3(13.85, T, -8.4), 0.18, plaster, [[-3.2, -1.7, U, U + 2.4], [3.5, 5.0, U, U + 2.4], [11.2, 12.5, U, U + 2.4]])
-	wall(Vector3(3, U, -8.3), Vector3(3, T, -1.1), 0.18, plaster)
-	wall(Vector3(9.8, U, -11.9), Vector3(9.8, T, -8.5), 0.18, plaster)
+	wall(Vector3(-7.85, U, -8.4), Vector3(13.85, T, -8.4), 0.18, plaster, [[-3.2, -1.7, U, U + 2.4], [3.5, 5.0, U, U + 2.4], [11.2, 12.5, U, U + 2.4]], trim)
+	wall(Vector3(3, U, -8.3), Vector3(3, T, -1.1), 0.18, plaster, [], trim)
+	wall(Vector3(9.8, U, -11.9), Vector3(9.8, T, -8.5), 0.18, plaster, [], trim)
 	box(Vector3(-7.85, U, -10.3), Vector3(13.85, U + 0.02, -1), oak, false)
 	box(Vector3(6.6, U, -11.85), Vector3(9.7, U + 0.02, -10.3), oak, false)
 	box(Vector3(-7.85, U, -11.85), Vector3(0.3, U + 0.02, -10.3), oak, false)
@@ -119,7 +128,10 @@ func _shell() -> void:
 	rail(Vector3(14.2, U, -0.9), Vector3(16.6, U, -0.9))
 	rail(Vector3(-16.6, U, -12.2), Vector3(-8.2, U, -12.2))
 	# stairs
-	steps(Vector3(0.5, F, -11.05), Vector3(6.6, U, -11.05), 1.4, wood)
+	steps(Vector3(0.5, F, -11.05), Vector3(6.6, U, -11.05), 1.6, wood)
+	for i in 20:                      # each tread hangs from the ceiling on a thin rod
+		var at := Vector3(0.5 + 6.1 * (i + 0.5) / 21.0, F + (U - F) * (i + 1) / 21.0, -10.28)
+		cyl(at, 0.009, C - at.y, dark, false)
 	rail(Vector3(0.3, U, -10.25), Vector3(6.6, U, -10.25))
 	rail(Vector3(0.3, U, -11.9), Vector3(0.3, U, -10.3))
 
@@ -151,34 +163,34 @@ func _poolside() -> void:
 	afloat("swimrings", Vector3(-12.4, W, 11.0), {"only": ["Ring_05"], "size": 1.10, "sink": 0.10})
 	for i in 4:                       # on the loungers
 		var x := -10.8 + i * 3.4
-		mark("pool_sun%d" % i, Vector3(x, F + 0.36, 7.25), 180, ["sun-recline", "sun-recline", "sun-front", "sun-recline"][i], Vector3(1.25, 0, 0.45), sw.merged({"seat": 0.88}))
+		mark("pool_sun%d" % i, Vector3(x, F + (0.44 if i == 2 else 0.43), 7.74 if i == 2 else 7.17), 180, ["sun-recline", "sun-recline", "sun-front", "sun-recline"][i], Vector3(1.25, 0, 0.45), sw.merged({"seat": 0.88}))
 	mark("pool_towel", Vector3(1.6, F + 0.02, 8.3), 180, "lean-hands", Vector3(-1.1, 0, 0.2), sw.merged({"seat": 0.95}))
-	mark("pool_rim", Vector3(-1.6, F - 0.01, 9.10), 180, "sit-rim", Vector3(-0.95, 0, -0.12), sw.merged({"seat": 0.85}))
-	mark("pool_rim2", Vector3(-0.5, F - 0.01, 9.10), 180, "sit-rim", Vector3(-0.95, 0, -0.12), sw.merged({"seat": 0.85}))
+	mark("pool_rim", Vector3(-1.6, F + 0.012, 8.86), 180, "sit-rim", Vector3(-0.95, 0, 0.10), sw.merged({"seat": 0.85}))
+	mark("pool_rim2", Vector3(-0.5, F + 0.012, 8.86), 180, "sit-rim", Vector3(-0.95, 0, 0.10), sw.merged({"seat": 0.85}))
 	mark("pool_arms", Vector3(-2.3, F, 9.03), 0, "edge-arms", Vector3(0.15, 0, -1.05), sw.merged({"seat": 1.12}))
 	mark("pool_float", Vector3(-5.0, W - 0.03, 12.6), 160, "float-back", Vector3(1.13, -1.36, -0.49), sw)
 	mark("pool_deep", Vector3(-3.0, W - 1.36, 12.4), 0, "swim-idle", Vector3(0.1, -0.08, -1.25), sw.merged({"far": 2.0}))
-	mark("pool_steps", Vector3(4.7, 8.04, 9.9), 90, "water-stand", Vector3(-1.3, -0.35, 0.25), sw)
+	mark("pool_steps", Vector3(4.7, 8.03, 9.88), 90, "water-stand", Vector3(-1.3, -0.35, 0.25), sw)
 	mark("pool_lap", Vector3(-2.0, W - 1.36, 10.4), 90, "swim-idle", Vector3(0.0, 0.3, -1.6), sw.merged({"far": 2.4, "laps": [Vector3(-12.4, W, 10.5), Vector3(2.4, W, 10.5)]}))
 	mark("pool_stand", Vector3(3.3, F, 7.9), 150, "hip-stand", Vector3(-0.7, 0, 1.2), sw)
 	mark("pool_stand2", Vector3(-6.2, F, 8.3), 180, "sunscreen", Vector3(0.9, 0, -0.9), sw)
 	# the party: a place for each of them, and yours on the edge
-	mark("party0", Vector3(-0.8, F - 0.01, 9.10), 180, "sit-rim", Vector3.INF, sw)
-	mark("party1", Vector3(-13.4 + 11.6, F - 0.01, 9.10), 180, "sit-rim", Vector3.INF, sw)
-	mark("party2", Vector3(-0.6, F + 0.36, 7.25), 180, "sun-recline", Vector3.INF, sw)
+	mark("party0", Vector3(-0.8, F + 0.012, 8.86), 180, "sit-rim", Vector3.INF, sw)
+	mark("party1", Vector3(-13.4 + 11.6, F + 0.012, 8.86), 180, "sit-rim", Vector3.INF, sw)
+	mark("party2", Vector3(-0.6, F + 0.43, 7.17), 180, "sun-recline", Vector3.INF, sw)
 	mark("party3", Vector3(-3.3, F, 8.75), 120, "hip-stand", Vector3.INF, sw)
-	mark("party4", Vector3(-4.0, F + 0.36, 7.25), 180, "sun-recline", Vector3.INF, sw)
+	mark("party4", Vector3(-4.0, F + 0.43, 7.17), 180, "sun-recline", Vector3.INF, sw)
 	mark("party5", Vector3(-1.4, W - 1.36, 10.9), -35, "swim-idle", Vector3.INF, sw)
 	mark("party_you", Vector3(1.9, F, 8.4), 82, "idle-subtle")
 
 func _terrace() -> void:
 	var deck := Mats.pbr("Travertine009", 1.8, Color(0.96, 0.92, 0.85), {"rough": 0.95})
 	var azul := Mats.pbr("Tiles101", 1.2, Color(0.75, 1.0, 1.0), {"rough": 0.6})
-	box(Vector3(-20, 4.5, 2), Vector3(20, F - 0.02, 9), deck)
-	box(Vector3(-20, 4.5, 9), Vector3(-14, F - 0.02, 19), deck)
-	box(Vector3(6, 4.5, 9), Vector3(20, F - 0.02, 19), deck)
-	box(Vector3(-20, 4.5, -3), Vector3(-16, F - 0.02, 2), deck)
-	box(Vector3(16, 4.5, -6), Vector3(20, F - 0.02, 2), deck)
+	box(Vector3(-20, 4.5, 2), Vector3(20, F, 9), deck)
+	box(Vector3(-20, 4.5, 9), Vector3(-14, F, 19), deck)
+	box(Vector3(6, 4.5, 9), Vector3(20, F, 19), deck)
+	box(Vector3(-20, 4.5, -3), Vector3(-16, F, 2), deck)
+	box(Vector3(16, 4.5, -6), Vector3(20, F, 2), deck)
 	# the pool and its vanishing edge
 	box(Vector3(-14, 4.4, 9), Vector3(6, 7.4, 17), azul)
 	box(Vector3(-14, 7.3, 8.98), Vector3(6, F - 0.03, 9.02), azul, false)
@@ -186,21 +198,26 @@ func _terrace() -> void:
 	box(Vector3(5.98, 7.3, 9), Vector3(6.02, F - 0.03, 17), azul, false)
 	box(Vector3(-14, 4.4, 17), Vector3(6, 8.84, 17.3), azul)
 	box(Vector3(-14, 4.4, 17.3), Vector3(6, 7.9, 19), stone)
+	var cope := Mats.pbr("Travertine009", 1.2, Color(0.88, 0.80, 0.68), {"rough": 0.95})      # a border of darker stone, a finger's width over the water
+	box(Vector3(-14.32, F - 0.045, 8.70), Vector3(6.32, F + 0.012, 9.05), cope, false)
+	box(Vector3(-14.32, F - 0.045, 9.05), Vector3(-13.95, F + 0.012, 17.02), cope, false)
+	box(Vector3(5.95, F - 0.045, 9.05), Vector3(6.32, F + 0.012, 17.02), cope, false)
 	for i in 4:                       # steps into the water
 		box(Vector3(3.6, 7.4, 9.0 + i * 0.35), Vector3(6, F - 0.25 - i * 0.36, 9.35 + i * 0.35), azul, false)
 	col(Vector3(4.8, 8.0, 9.7), Vector3(2.4, 0.2, 2.3), Basis(Vector3.RIGHT, 0.72))
+	col(Vector3(4.7, 7.98, 9.875), Vector3(1.0, 0.1, 0.34))         # the step she stands on is flat
 	w.still(Vector2(20, 8.28), Vector3(-4, 8.86, 13.14), {"tint": Color(0.02, 0.50, 0.55), "murk": 0.10, "choppy": 0.055})
 	for x in [-11.0, -4.0, 3.0]:
 		w.lamp(Vector3(x, 7.7, 16.4), Color(0.25, 0.85, 1.0), 2.6, 7.5, {"fog": 0.0})
-	rail(Vector3(6.2, F - 0.02, 18.9), Vector3(13.9, F - 0.02, 18.9))
-	rail(Vector3(17.1, F - 0.02, 18.9), Vector3(19.9, F - 0.02, 18.9))
-	rail(Vector3(-19.9, F - 0.02, 18.9), Vector3(-14.1, F - 0.02, 18.9))
-	rail(Vector3(-19.9, F - 0.02, 9.5), Vector3(-19.9, F - 0.02, 18.9))
-	rail(Vector3(19.9, F - 0.02, 9.5), Vector3(19.9, F - 0.02, 18.9))
+	rail(Vector3(6.2, F, 18.9), Vector3(13.9, F, 18.9))
+	rail(Vector3(17.1, F, 18.9), Vector3(19.9, F, 18.9))
+	rail(Vector3(-19.9, F, 18.9), Vector3(-14.1, F, 18.9))
+	rail(Vector3(-19.9, F, 9.5), Vector3(-19.9, F, 18.9))
+	rail(Vector3(19.9, F, 9.5), Vector3(19.9, F, 18.9))
 	col(Vector3(-4, 8.9, 18.9), Vector3(20, 2.4, 0.2))
 	# down to the beach
 	var foot := w.height(15.5, 27.2)
-	steps(Vector3(15.5, foot, 27.2), Vector3(15.5, F - 0.02, 19.0), 3.0, deck, true)
+	steps(Vector3(15.5, foot, 27.2), Vector3(15.5, F, 19.0), 3.0, deck, true)
 	for x in [13.9, 17.1]:
 		put("torch", Vector3(x, foot, 27.4), 0, {"size": 1.8, "slim": 0.2})
 		fire(Vector3(x, foot + 1.84, 27.4), 0.5)
@@ -211,22 +228,53 @@ func _terrace() -> void:
 		put("parasol", Vector3(x, F, 7.0), 0, {"slim": 0.12})
 	put("daybed", Vector3(-17.4, F, 13.6), 90, {"size": 2.5})
 	put("daybed", Vector3(9.2, F, 16.6), 180, {"size": 2.5})
-	put("diningtable", Vector3(12, F, 6.2), 90, {"size": 2.15})
+	put("diningtable", Vector3(12, F, 6.2), 90, {"size": 2.15, "tall": 0.76})
 	for i in 3:
 		put("diningchair", Vector3(11.3 + i * 0.7, F, 5.45), 0, {"slim": 0.6})
 		put("diningchair", Vector3(11.3 + i * 0.7, F, 6.95), 180, {"slim": 0.6})
-	put("candles", Vector3(12, F + 0.75, 6.2), 0, {"size": 0.3})
-	put("champagne", Vector3(12.7, F + 0.75, 6.2), 0, {"size": 0.38})
+	put("candles", Vector3(12, F + 0.76, 6.2), 0, {"size": 0.3})
+	put("champagne", Vector3(12.7, F + 0.76, 6.2), 0, {"size": 0.38})
 	for p in [Vector3(-15, F, 3.2), Vector3(15, F, 3.4), Vector3(-19, F, 8.4), Vector3(19, F, 8.6)]:
 		put("plant_palm", p, p.x * 20.0, {"size": 2.1, "slim": 0.4})
+	put("wineglass", Vector3(11.4, F + 0.76, 6.05), 0, {"flat": true})
+	put("wineglass", Vector3(12.35, F + 0.76, 6.42), 0, {"flat": true})
+	put("fruitbowl", Vector3(11.35, F + 0.76, 6.35), 30, {"flat": true, "size": 0.36})
+	put("sidetable", Vector3(-9.1, F, 7.75), 0, {"flat": true, "size": 0.42})
+	put("cocktails", Vector3(-9.15, F + 0.42, 7.72), 0, {"only": ["Highball"], "size": 0.16, "flat": true})
+	put("openbook", Vector3(-9.0, F + 0.42, 7.85), 60, {"flat": true, "size": 0.26, "only": ["Book_Opened"]})
+	put("sidetable", Vector3(-2.3, F, 7.75), 0, {"flat": true, "size": 0.42})
+	put("coffee", Vector3(-2.38, F + 0.42, 7.74), 140, {"flat": true})
+	put("sunglasses", Vector3(-2.2, F + 0.42, 7.84), 200, {"flat": true})
+	put("flipflops", Vector3(-6.7, F, 6.55), 200, {"flat": true})
+	put("flipflops", Vector3(0.35, F, 8.0), 95, {"flat": true})
+	put("beachbag", Vector3(-3.4, F, 6.15), 12, {"flat": true, "size": 0.56})
+	put("pillowbasket", Vector3(-18.9, F, 11.9), 0, {"flat": true, "size": 0.62})
+	put("cactuspot", Vector3(7.25, F, 16.9), 0, {"flat": true, "size": 0.5})
+	put("succulent", Vector3(7.5, F, 17.4), 40, {"flat": true, "size": 0.42})
+	put("birdofparadise", Vector3(-15.2, F, 18.2), 20, {"slim": 0.5, "size": 1.5})
+	put("birdofparadise", Vector3(18.9, F, 16.6), 100, {"slim": 0.5, "size": 1.5})
+	put("sidetable", Vector3(13.35, F, 12.35), 0, {"flat": true, "size": 0.40})
+	put("coffee", Vector3(13.35, F + 0.40, 12.35), 30, {"flat": true})
+	put("pouf", Vector3(15.1, F, 12.9), 25, {"size": 0.5})
 	for p in [Vector3(6.9, F, 9.6), Vector3(-14.9, F, 9.6), Vector3(6.9, F, 14.0), Vector3(-14.9, F, 17.6), Vector3(13.4, F, 18.3), Vector3(17.6, F, 18.3)]:
-		put("lanternfloor", p, p.x * 31.0, {"size": 0.55})
-		w.lamp(p + Vector3(0, 0.45, 0), WARM, 0.9, 4.5, {"fire": true})
+		lantern_at(p, p.x * 31.0, 0.55, 0.9)
 	# a lounge corner around the fire bowl
 	put("outdoorsofa", Vector3(16.4, F, 11.0), -90, {"size": 1.7})
 	put("outdoorsofa", Vector3(12.3, F, 13.2), 0, {"size": 1.7})
-	cyl(Vector3(14.0, F, 11.4), 0.62, 0.42, Mats.pbr("Concrete034", 1.5, Color(0.5, 0.5, 0.5)))
-	fire(Vector3(14.0, F + 0.42, 11.4), 1.2)
+	var bowl := Mats.pbr("Concrete034", 1.5, Color(0.5, 0.5, 0.5))       # a wide bowl on a foot, stones in it
+	cyl(Vector3(14.0, F, 11.4), 0.34, 0.14, bowl)
+	cyl(Vector3(14.0, F + 0.14, 11.4), 0.40, 0.26, bowl, true, 0.66)
+	cyl(Vector3(14.0, F + 0.40, 11.4), 0.66, 0.05, bowl, false, 0.67)
+	cyl(Vector3(14.0, F + 0.45, 11.4), 0.55, 0.004, Mats.flat(Color(0.02, 0.018, 0.016), 1.0), false)
+	var coals := Mats.lamp(Color(1.0, 0.25, 0.05), 1.6).duplicate() as StandardMaterial3D
+	w.glows.append([coals, 1.6, true])
+	for i in 26:
+		var a := i * 2.4
+		var d := 0.09 * sqrt(float(i))
+		var r3 := put("rock3", Vector3(14.0 + cos(a) * d, F + 0.42, 11.4 + sin(a) * d), i * 77.0, {"flat": true, "size": 0.10 + 0.05 * (i % 3)})
+		if i % 4 == 1:
+			paint(r3, coals)
+	fire(Vector3(14.0, F + 0.45, 11.4), 1.2)
 	mark("terrace_rail", Vector3(9.6, F, 18.2), 180, "idle-subtle", Vector3(-0.9, 0, -0.95))
 	mark("pool_edge", Vector3(-1.0, F, 8.3), 180, "idle-a", Vector3(1.2, 0, -0.6))
 	mark("terrace_fire", Vector3(13.2, F, 10.2), 150, "idle-subtle")
@@ -234,38 +282,33 @@ func _terrace() -> void:
 	mark("terrace_toast", Vector3(9.8, F, 9.6), 200, "idle-listening")
 	for i in 6:
 		var a := deg_to_rad(-75.0 + i * 30.0)
-		mark("toast%d" % i, Vector3(12.0 + sin(a) * 3.2, F, 9.4 + cos(a) * 2.6), rad_to_deg(a), ["idle-subtle", "idle-a", "idle-listening"][i % 3])
+		mark("toast%d" % i, Vector3(10.8 + sin(a) * 3.1, F, 9.3 + cos(a) * 2.6), rad_to_deg(a), ["idle-subtle", "idle-a", "idle-listening"][i % 3])
 	_poolside()
-	for i in 8:                     # strings of bulbs over the terrace
-		for k in 9:
-			var t := k / 8.0
-			var p := Vector3(-16.0 + i * 4.6, C - 0.3, 3.1).lerp(Vector3(-16.0 + i * 4.6 + 1.0, F + 3.0, 8.7), t) - Vector3(0, sin(t * PI) * 0.55, 0)
-			bulb(p)
+	var posts := [-16.0, -6.8, 2.95, 11.6, 18.0]
+	for x: float in posts:
+		cyl(Vector3(x, F, 8.62), 0.032, 3.06, dark, false)
+		cyl(Vector3(x, F, 8.62), 0.09, 0.02, dark, false)
+		cyl(Vector3(x, F + 3.06, 8.62), 0.045, 0.03, dark, false, 0.02)
+	var cable := func(x: float) -> Vector3:                 # it hangs a little between the posts
+		for i in posts.size() - 1:
+			if x <= posts[i + 1]:
+				var t := inverse_lerp(posts[i], posts[i + 1], x)
+				return Vector3(x, F + 3.02 - 4.0 * t * (1.0 - t) * 0.10, 8.62)
+		return Vector3(x, F + 3.02, 8.62)
+	for i in posts.size() - 1:
+		rope(sagging(Vector3(posts[i], F + 3.02, 8.62), Vector3(posts[i + 1], F + 3.02, 8.62), 0.10), 0.006, dark).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i in 8:                     # strings of bulbs over the terrace, from the edge of the balcony to the cable
+		var x := -15.8 + i * 4.6
+		cyl(Vector3(x, C + 0.10, 3.205), 0.012, 0.05, dark, false)
+		string_lights(Vector3(x, C + 0.11, 3.215), cable.call(x + 1.0), 0.5)
 	for x in [-10.0, 0.0, 10.0]:
 		w.lamp(Vector3(x, F + 2.8, 6.2), WARM, 1.5, 10.0, {"far": 70.0})
-	for x in [-16.0, -6.8, 11.6, 18.0]:
-		cyl(Vector3(x, F, 8.72), 0.03, 3.05, dark, false)
-
-var _bulb: StandardMaterial3D
-func bulb(p: Vector3) -> void:
-	if _bulb == null:
-		_bulb = glow(Color(1.0, 0.75, 0.4), 7.0)
-	var g := MeshInstance3D.new()
-	var s := SphereMesh.new()
-	s.radius = 0.035
-	s.height = 0.07
-	s.radial_segments = 8
-	s.rings = 4
-	s.material = _bulb
-	g.mesh = s
-	g.position = p
-	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(g)
 
 func fire(at: Vector3, size: float, o := {}) -> Node3D:
 	var f := Flame.make(size, o)
 	f.position = at
 	add_child(f)
+	w.halo(at + Vector3(0, 0.38 * size, 0), 0.8 + size * 1.7, Color(1.0, 0.50, 0.18), 0.22, true)
 	return f
 
 func _living() -> void:
@@ -275,15 +318,15 @@ func _living() -> void:
 	put("armchair", Vector3(1.9, F, -5.4), -70)
 	put("armchair", Vector3(1.9, F, -3.6), -110)
 	put("coffeetable", Vector3(-1.0, F, -4.8), 0, {"size": 1.25})
-	put("fruitbowl", Vector3(-0.72, F + 0.40, -4.55), 0, {"size": 0.34, "flat": true})
+	put("fruitbowl", Vector3(-0.72, F + 0.366, -4.62), 0, {"size": 0.34, "flat": true})
 	put("floorlamp", Vector3(-3.9, F, -7.5), 40, {"size": 2.0, "slim": 0.2})
 	put("plant_monstera", Vector3(-6.1, F, 1.0), 0, {"size": 1.5, "slim": 0.4})
 	put("plant_palm", Vector3(6.0, F, 0.9), 0, {"size": 2.0, "slim": 0.4})
 	put("bookshelf", Vector3(-3.4, F, -11.65) + Vector3(-1.9, 0, 0), 0, {"size": 2.0})
 	put("statue", Vector3(6.2, F, -6.9), -90, {"size": 1.7, "slim": 0.6})
 	art(Vector3(6.86, F + 1.75, -8.8), -90, "abstract_1", 1.5)
-	put("recordplayer", Vector3(-6.45, F + 0.62, -5.6), 180, {"size": 0.42, "flat": true})
-	box(Vector3(-6.88, F, -6.6), Vector3(-6.1, F + 0.6, -4.6), wood)
+	put("recordplayer", Vector3(-6.45, F + 0.60, -5.6), 180, {"size": 0.42, "flat": true})
+	cabinet(Vector3(-6.88, F, -6.6), Vector3(-6.1, F + 0.6, -4.6), wood, "x", 4)
 	put("vase", Vector3(-6.45, F + 0.6, -6.25), 0, {"size": 0.7, "flat": true})
 	w.lamp(Vector3(-1.0, F + 2.9, -5.0), WARM, 2.6, 9.0, {"shadow": true})
 	w.lamp(Vector3(-3.4, F + 1.7, -7.0), WARM, 1.2, 5.0)
@@ -293,22 +336,45 @@ func _living() -> void:
 	curtain(Vector3(2.4, F, 1.75), Vector3(3.6, C, 1.75))
 	curtain(Vector3(6.4, F, 1.75), Vector3(7.4, C, 1.75))
 	box(Vector3(-6.88, F, -11.84), Vector3(-4.4, C, -11.78), slat, false)
-	box(Vector3(-4.8, F, -8.75), Vector3(2.0, F + 0.72, -8.35), wood)
+	cabinet(Vector3(-4.8, F, -8.75), Vector3(2.0, F + 0.72, -8.35), wood, "-z", 8)
 	for x in [-4.4, -3.4, 0.6, 1.6]:
 		put(["books", "plant_monstera", "tablelamp", "vase"][int(x + 5.5) % 4], Vector3(x, F + 0.72, -8.55), x * 50.0, {"flat": true, "size": 0.55} if x != 0.6 else {"flat": true, "size": 0.55, "only": ["Object_14", "Object_16", "Object_17"]})
 	put("rug", Vector3(4.9, F + 0.005, -5.2), 0, {"size": 3.0, "flat": true})
-	put("daybed", Vector3(5.0, F, -5.6), 0, {"size": 2.4})
-	mark("sofa", Vector3(-1.5, F, -6.65), 180, "sitting-idle")
-	mark("sofa2", Vector3(-3.55, F, -4.4), -90, "sitting-idle")
-	mark("living0", Vector3(-1.5, F, -6.65), 180, "sitting-idle")        # everybody, the evening of the storm
-	mark("living1", Vector3(-0.4, F, -6.65), 180, "sitting-idle")
-	mark("living2", Vector3(-3.55, F, -4.4), -90, "sitting-idle")
+	put("armchair", Vector3(5.7, F + 0.02, -5.9), -40)            # a corner to read in
+	put("pouf", Vector3(4.85, F + 0.02, -5.05), -40, {"size": 0.46})
+	put("sidetable", Vector3(6.35, F, -5.0), 0, {"slim": 0.7, "size": 0.48})
+	put("coffee", Vector3(6.28, F + 0.48, -4.93), 60, {"flat": true})
+	put("openbook", Vector3(6.44, F + 0.48, -5.1), -70, {"flat": true, "size": 0.27, "only": ["Book_Opened"]})
+	put("pillowbasket", Vector3(6.35, F, -4.1), 30, {"slim": 0.7, "size": 0.62})
+	put("floorlamp", Vector3(6.45, F, -5.95), 200, {"size": 1.95, "slim": 0.2})
+	put("coffee", Vector3(-1.25, F + 0.366, -4.55), 200, {"flat": true})
+	put("coffee", Vector3(-0.62, F + 0.366, -5.08), 20, {"flat": true})
+	put("openbook", Vector3(-1.35, F + 0.366, -4.95), 15, {"flat": true, "size": 0.26, "only": ["Book_Opened"]})
+	put("succulent", Vector3(-6.45, F + 0.60, -4.9), 0, {"flat": true, "size": 0.26})
+	put("slippers", Vector3(-2.65, F + 0.022, -5.9), 100, {"flat": true})
+	cushion(Vector3(-2.08, F + 0.45, -6.98), 14, 0, Color(0.80, 0.52, 0.36))
+	cushion(Vector3(0.02, F + 0.45, -6.98), -12, 1, Color(0.62, 0.70, 0.66))
+	cushion(Vector3(-0.2, F + 0.45, -6.80), -20, 2, Color(1.0, 0.97, 0.90))
+	cushion(Vector3(-3.88, F + 0.40, -5.62), 78, 1, Color(0.78, 0.60, 0.30))
+	for q: Array in [[Vector3(6.45, F + 1.55, -5.6), 1.2], [Vector3(-3.7, F + 1.6, -7.2), 1.2]]:
+		w.halo(q[0], q[1], WARM, 0.10)
+	mark("sofa", Vector3(-1.5, F, -6.55), 180, "sitting-idle", Vector3.INF, {"down": 0.11})
+	mark("sofa2", Vector3(-3.50, F, -5.18), -90, "sitting-idle", Vector3.INF, {"down": 0.155})
+	mark("living0", Vector3(-1.5, F, -6.55), 180, "sitting-idle", Vector3.INF, {"down": 0.11})        # everybody, the evening of the storm
+	mark("living1", Vector3(-0.55, F, -6.55), 180, "sitting-idle", Vector3.INF, {"down": 0.11})
+	mark("living2", Vector3(-3.50, F, -5.18), -90, "sitting-idle", Vector3.INF, {"down": 0.155})
 	mark("living3", Vector3(1.9, F, -4.6), 100, "idle-foldarms")
 	mark("living4", Vector3(1.2, F, -6.2), 150, "idle-subtle")
 	mark("living5", Vector3(-3.3, F, -2.6), -40, "idle-a")
 	mark("living_you", Vector3(-0.6, F, -3.0), 0, "idle-subtle")
 	mark("living_window", Vector3(4.4, F, 0.9), 180, "idle-foldarms", Vector3(-1.0, 0, -0.9))
 	use("records", Vector3(-6.45, F + 0.8, -5.6), "Put on a record", func() -> void: Game.records())
+
+## A stretched canvas on the floor, leaning on the wall behind it.
+func canvas(p: Vector3, yaw: float, only: Array, size: float) -> void:
+	var g := put("canvases", p, yaw, {"only": only, "size": size, "flat": true, "far": 40.0})
+	g.rotate_object_local(Vector3.RIGHT, deg_to_rad(-9.0))
+	g.position += g.global_basis.z * size * 0.10 if g.is_inside_tree() else Vector3.ZERO
 
 ## Linen curtains with soft folds.
 static var _linen: Material
@@ -380,31 +446,70 @@ func _kitchen() -> void:
 	put("kitchen", Vector3(13.9, F, -10.3), 0, {"size": 3.9})
 	put("fridge", Vector3(11.3, F, -11.4), 0, {"size": 1.95})
 	var marble := Mats.pbr("Marble006", 1.6, Color.WHITE, {"rough": 0.4})
-	box(Vector3(9.4, F, -7.6), Vector3(13.2, F + 0.86, -6.7), wood)
-	box(Vector3(9.25, F + 0.86, -7.75), Vector3(13.35, F + 0.92, -6.4), marble)
+	cabinet(Vector3(9.4, F, -7.6), Vector3(13.2, F + 0.94, -6.75), wood, "-z", 6)
+	box(Vector3(9.25, F + 0.92, -7.75), Vector3(13.35, F + 0.98, -6.4), marble)
 	for i in 4:
 		put("barstool", Vector3(9.9 + i * 0.95, F, -5.95), 0, {"slim": 0.6})
-	put("fruitbowl", Vector3(12.4, F + 0.92, -7.1), 0, {"flat": true})
-	put("wineglass", Vector3(10.4, F + 0.92, -6.9), 0, {"flat": true})
-	put("wineglass", Vector3(10.7, F + 0.92, -7.1), 0, {"flat": true})
-	put("diningtable", Vector3(11.4, F, -1.8), 90, {"size": 2.2})
+	put("fruitbowl", Vector3(12.6, F + 0.98, -7.15), 0, {"flat": true})
+	put("wineglass", Vector3(10.4, F + 0.98, -6.75), 0, {"flat": true})
+	put("wineglass", Vector3(10.7, F + 0.98, -6.95), 0, {"flat": true})
+	put("diningtable", Vector3(11.4, F, -1.8), 90, {"size": 2.2, "tall": 0.76})
 	for i in 3:
 		put("diningchair", Vector3(10.7 + i * 0.7, F, -2.6), 0, {"slim": 0.6})
 		put("diningchair", Vector3(10.7 + i * 0.7, F, -1.0), 180, {"slim": 0.6})
-	put("vase", Vector3(11.4, F + 0.78, -1.8), 20, {"size": 0.75, "flat": true})
+	put("vase", Vector3(11.4, F + 0.76, -1.8), 20, {"size": 0.75, "flat": true})
 	for x in [10.4, 11.4, 12.4]:
-		cyl(Vector3(x, F + 2.0, -7.1), 0.11, 0.24, glow(WARM, 2.6), false, 0.05)
-		cyl(Vector3(x, F + 2.24, -7.1), 0.006, 1.15, dark, false)
+		pendant(Vector3(x, F + 1.95, -7.1), 0.42)
 	w.lamp(Vector3(11.4, F + 1.9, -6.9), WARM, 1.8, 6.5, {"shadow": true})
 	w.lamp(Vector3(11.4, F + 2.6, -1.8), WARM, 1.6, 7.0)
-	mark("kitchen", Vector3(11.0, F, -8.35), 180, "idle-rail", Vector3(0, 0, 2.95))
+	put("bread", Vector3(11.75, F + 0.98, -7.2), 70, {"flat": true})
+	put("coffee", Vector3(9.8, F + 0.98, -6.85), 160, {"flat": true})
+	put("succulent", Vector3(13.05, F + 0.98, -6.75), 0, {"flat": true, "size": 0.26})
+	put("pearcrate", Vector3(15.35, F, -7.0), 80, {"flat": true})
+	put("cactuspot", Vector3(9.0, F + 1.10, -11.93), 0, {"flat": true, "size": 0.24})
+	put("wineglass", Vector3(10.85, F + 0.76, -1.6), 0, {"flat": true})
+	put("plant_palm", Vector3(15.1, F, 1.1), 40, {"size": 1.9, "slim": 0.4})
+	mark("kitchen", Vector3(11.0, F, -7.56), 180, "idle-rail", Vector3(0, 0, 2.95))
 	mark("dining", Vector3(8.6, F, -1.6), 90, "idle-a")
+
+## A woven shade on a cord, a bulb inside.
+func pendant(p: Vector3, size: float) -> void:
+	var shade := put("rattanlamp", p, 0, {"only": ["Bara Suport", "Inel Suport", "Pendul Forma", "Slot Bec"], "size": size, "flat": true})
+	for mi: MeshInstance3D in shade.find_children("*", "MeshInstance3D", true, false):
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF       # light comes through the weave; a hard shadow on the ceiling looks wrong
+	var b := MeshInstance3D.new()
+	var s := SphereMesh.new()
+	s.radius = 0.045
+	s.height = 0.09
+	s.material = glow(WARM, 5.0)
+	b.mesh = s
+	b.position = p + Vector3(0, size * 0.42, 0)
+	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(b)
+	cyl(p + Vector3(0, size * 0.78, 0), 0.005, C - p.y - size * 0.78, dark, false).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cyl(Vector3(p.x, C - 0.03, p.z), 0.05, 0.03, dark, false)
+	w.halo(b.position, 1.1, WARM, 0.16)
+
+## How the three pillows of the model lie in it: along the edge, across the edge. Used to set them upright.
+const PILLOWS := [[Vector3(0.639, 0.662, -0.391), Vector3(-0.654, 0.736, 0.176)], [Vector3(0.646, 0.003, 0.763), Vector3(0.412, -0.843, -0.346)],
+		[Vector3(0.654, 0.657, 0.376), Vector3(-0.681, 0.727, -0.087)]]
+
+## A linen cushion on its lower edge, leaning back (`lean`; -90 lies flat). `p`: under its middle; `yaw`: the way it faces, 0 is south.
+func cushion(p: Vector3, yaw: float, kind := 0, tint := Color.WHITE, lean := -18.0) -> void:
+	var g := put("cushions", p, yaw, {"only": [["pillow 1/", "pillow 2/", "pillow 3/"][kind % 3]], "size": 0.48, "flat": true, "far": 40.0})
+	tame(g, 0.0, -1.0, tint)
+	var n: Vector3 = (PILLOWS[kind % 3][1] as Vector3).normalized()
+	var u: Vector3 = (PILLOWS[kind % 3][0] as Vector3).slide(n).normalized()
+	var turn := g.get_child(0) as Node3D
+	turn.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(lean)) * Basis(u, n.cross(u), n).transposed(), Vector3.ZERO) * turn.transform
+	var b := Props.bounds(g, true)
+	turn.position -= Vector3(b.get_center().x, b.position.y, b.get_center().z)
 
 func _music() -> void:
 	curtain(Vector3(-15.7, F, 1.75), Vector3(-14.2, C, 1.75))
 	curtain(Vector3(-8.6, F, 1.75), Vector3(-7.2, C, 1.75))
 	box(Vector3(-15.7, F, -4.89), Vector3(-7.2, F + 1.0, -4.85), slat, false)
-	put("rug", Vector3(-11.4, F + 0.005, -1.6), 0, {"size": 4.0, "flat": true})
+	put("rug", Vector3(-9.9, F + 0.005, -1.3), 0, {"size": 4.0, "flat": true})
 	put("piano", Vector3(-12.8, F, -2.6), 0, {"size": 2.1, "slim": 0.8})
 	put("guitar", Vector3(-7.45, F, -4.4), -60, {"flat": true})
 	put("armchair", Vector3(-9.2, F, -3.9), -30)
@@ -413,26 +518,46 @@ func _music() -> void:
 	art(Vector3(-10.6, F + 1.8, -4.88), 0, "abstract_2", 1.5)
 	art(Vector3(-13.2, F + 1.8, -4.88), 0, "abstract_3", 1.5)
 	put("books", Vector3(-9.0, F, -0.3), 40, {"flat": true})
+	put("pouf", Vector3(-10.3, F + 0.02, -2.9), 20, {"size": 0.46})
+	put("pillowbasket", Vector3(-7.6, F, -5.0 + 1.55), 0, {"flat": true, "size": 0.6})
+	put("sidetable", Vector3(-8.35, F, -4.35), 0, {"flat": true, "size": 0.46})
+	put("wineglass", Vector3(-8.42, F + 0.46, -4.3), 0, {"flat": true})
+	put("candles", Vector3(-8.27, F + 0.46, -4.42), 0, {"flat": true, "size": 0.16})
+	cushion(Vector3(-9.35, F + 0.42, -4.1), -30, 0, Color(0.55, 0.30, 0.28))
+	w.halo(Vector3(-14.8, F + 1.6, -3.9), 1.2, WARM, 0.10)
 	w.lamp(Vector3(-11.6, F + 2.8, -1.8), WARM, 1.9, 8.0)
-	mark("piano", Vector3(-12.9, F, -0.9), 0, "sitting-idle", Vector3(1.25, 0, -0.25))
+	mark("piano", Vector3(-12.79, F, -1.66), 0, "sitting-piano", Vector3(1.35, 0, 0.35))
 	mark("piano_lean", Vector3(-11.2, F, -2.2), 60, "idle-subtle")
 	mark("guitar_room", Vector3(-9.6, F, -1.4), -40, "guitar-playing")
 
 func _library() -> void:
 	for i in 4:
 		put("bookshelf", Vector3(-14.4 + i * 1.85, F, -5.4), 180, {"size": 2.3})
-	box(Vector3(-13.6, F + 0.72, -10.2), Vector3(-11.0, F + 0.79, -9.0), Mats.pbr("Wood066", 1.4, Color(0.45, 0.28, 0.18)))
-	for x in [-13.4, -11.2]:
-		box(Vector3(x - 0.05, F, -10.1), Vector3(x + 0.05, F + 0.72, -9.1), dark)
-	put("laptop", Vector3(-12.3, F + 0.79, -9.7), 180, {"flat": true})
-	put("books", Vector3(-11.4, F + 0.79, -9.5), 20, {"size": 0.38, "flat": true})
-	put("tablelamp", Vector3(-13.25, F + 0.79, -9.7), 0, {"only": ["Object_14", "Object_16", "Object_17"], "size": 0.55, "flat": true})
+	var walnut := Mats.pbr("Wood066", 1.4, Color(0.62, 0.42, 0.29))         # the desk: a top on slim legs, drawers on the left
+	box(Vector3(-13.6, F + 0.695, -10.2), Vector3(-11.0, F + 0.735, -9.0), walnut)
+	for x in [-13.5, -11.1]:
+		for z in [-10.1, -9.1]:
+			cyl(Vector3(x, F, z), 0.018, 0.695, dark, false, 0.028)
+	box(Vector3(-13.45, F + 0.61, -9.08), Vector3(-11.15, F + 0.695, -9.06), walnut, false)
+	cabinet(Vector3(-13.42, F + 0.42, -10.05), Vector3(-12.95, F + 0.695, -9.12), walnut, "-z", 1)
+	col(Vector3(-12.3, F + 0.4, -9.6), Vector3(2.5, 0.8, 1.0))
+	put("laptop", Vector3(-12.3, F + 0.735, -9.7), 180, {"flat": true})
+	put("books", Vector3(-11.4, F + 0.735, -9.5), 20, {"size": 0.38, "flat": true})
+	put("tablelamp", Vector3(-13.25, F + 0.735, -9.7), 0, {"only": ["Object_14", "Object_16", "Object_17"], "size": 0.55, "flat": true})
 	put("armchair", Vector3(-12.3, F, -10.9), 0)
 	put("armchair", Vector3(-9.4, F, -10.6), -40)
+	put("sidetable", Vector3(-8.35, F, -11.3), 0, {"flat": true, "size": 0.48})
+	put("openbook", Vector3(-8.35, F + 0.48, -11.3), 200, {"flat": true, "size": 0.28, "only": ["Book_Opened"]})
+	put("plant_monstera", Vector3(-15.1, F, -11.1), 60, {"size": 1.5, "slim": 0.4})
+	put("coffee", Vector3(-11.75, F + 0.735, -9.95), 200, {"flat": true})
+	put("succulent", Vector3(-11.2, F + 0.735, -10.0), 0, {"flat": true, "size": 0.24})
+	cushion(Vector3(-9.52, F + 0.42, -10.78), -40, 2, Color(0.42, 0.50, 0.46))
+	w.halo(Vector3(-13.25, F + 1.18, -9.7), 0.8, WARM, 0.14)
 	put("rug", Vector3(-11.6, F + 0.005, -8.6), 90, {"size": 4.0, "flat": true})
 	w.lamp(Vector3(-13.2, F + 1.4, -9.4), WARM, 1.4, 5.0)
 	w.lamp(Vector3(-11.2, F + 2.8, -8.0), WARM, 1.6, 7.5, {"shadow": true})
-	mark("desk", Vector3(-12.3, F, -10.5), 180, "sitting-idle", Vector3(0.2, 0, 2.2))
+	mark("desk", Vector3(-12.3, F, -10.50), 180, "sitting-writing", Vector3(0.2, 0, 2.2), {"down": 0.01})
+	cushion(Vector3(-12.3, F + 0.475, -10.42), 0, 1, Color(0.42, 0.50, 0.46), -90.0)
 	mark("library", Vector3(-10.6, F, -7.0), 0, "idle-foldarms")
 
 func _upstairs() -> void:
@@ -443,7 +568,7 @@ func _upstairs() -> void:
 	put("tablelamp", Vector3(6.6, U + 0.67, -7.9), 0, {"only": ["Object_19", "Object_21", "Object_22"], "size": 0.5, "flat": true})
 	put("tablelamp", Vector3(10.2, U + 0.67, -7.9), 0, {"only": ["Object_19", "Object_21", "Object_22"], "size": 0.5, "flat": true})
 	put("rug", Vector3(8.4, U + 0.025, -4.2), 90, {"size": 3.6, "flat": true})
-	var glass := put("mirror", Vector3(3.2, U + 0.1, -5.6), 270, {"flat": true})
+	var glass := put("mirror", Vector3(3.15, U + 0.02, -5.6), 270, {"flat": true})
 	for mi: MeshInstance3D in glass.find_children("*Metal*", "MeshInstance3D", true, false):      # polished silver: a real mirror would show that you have no face
 		var silver := StandardMaterial3D.new()
 		silver.albedo_color = Color(0.66, 0.70, 0.75)
@@ -453,7 +578,19 @@ func _upstairs() -> void:
 	put("armchair", Vector3(4.6, U + 0.02, -2.4), 130)
 	put("plant_monstera", Vector3(12.9, U + 0.02, -2.1), 0, {"slim": 0.4, "size": 1.3})
 	art(Vector3(8.4, U + 1.9, -8.23), 0, "abstract_2", 1.3)
-	put("letter", Vector3(12.9, U + 0.02, -6.4), -90, {"size": 0.7})
+	cabinet(Vector3(13.36, U + 0.02, -7.4), Vector3(13.84, U + 0.60, -5.2), wood, "-x", 4)      # below the window
+	put("letter", Vector3(13.58, U + 0.60, -6.4), -90, {"size": 0.42, "flat": true})
+	put("rose", Vector3(13.6, U + 0.60, -7.05), 30, {"size": 0.42, "flat": true})
+	put("openbook", Vector3(10.18, U + 0.67, -7.72), 175, {"flat": true, "size": 0.24, "only": ["Book_Opened"]})
+	put("slippers", Vector3(9.75, U + 0.02, -6.2), 185, {"flat": true})
+	put("towelfolded", Vector3(8.4, U + 0.585, -6.05), 90, {"flat": true, "size": 0.5})
+	put("pouf", Vector3(5.55, U + 0.02, -3.15), 30, {"size": 0.46})
+	put("sidetable", Vector3(3.75, U + 0.02, -1.95), 0, {"flat": true, "size": 0.46})
+	put("coffee", Vector3(3.72, U + 0.48, -1.92), 80, {"flat": true})
+	cushion(Vector3(4.5, U + 0.44, -2.5), 130, 0, Color(0.80, 0.52, 0.36))
+	put("pillowbasket", Vector3(13.35, U + 0.02, -4.3), 0, {"flat": true, "size": 0.62})
+	for x in [6.6, 10.2]:
+		w.halo(Vector3(x, U + 1.0, -7.9), 0.8, WARM, 0.14)
 	w.lamp(Vector3(6.6, U + 1.2, -7.6), WARM, 1.0, 5.0)
 	w.lamp(Vector3(10.2, U + 1.2, -7.6), WARM, 1.0, 5.0)
 	w.lamp(Vector3(8.4, U + 2.7, -4.6), WARM, 1.1, 8.0, {"shadow": true})
@@ -463,23 +600,43 @@ func _upstairs() -> void:
 	curtain(Vector3(12.6, U, -1.25), Vector3(13.8, T, -1.25))
 	put("outdoorsofa", Vector3(8.4, U + 0.02, -4.7), 90, {"size": 1.5})
 	put("bookshelf", Vector3(3.35, U + 0.02, -3.9), 90, {"size": 1.4})
-	put("recordplayer", Vector3(6.6, U + 0.02, -1.9), 200, {"flat": true})
-	put("lanternfloor", Vector3(12.0, U + 0.02, -1.7), 0, {"size": 0.5, "flat": true})
+	put("recordplayer", Vector3(13.58, U + 0.60, -5.62), -90, {"flat": true})
+	lantern_at(Vector3(12.0, U + 0.02, -1.7))
 	# bathroom
 	put("bathtub", Vector3(12.0, U + 0.03, -11.1), 0, {"size": 1.9})
-	put("rubberduck", Vector3(12.6, U + 0.62, -11.1), 20, {"flat": true})
+	put("rubberduck", Vector3(12.6, U + 0.42, -11.1), 20, {"flat": true})
 	put("sink", Vector3(10.05 + 0.4, U + 0.03, -10.0), 90, {"size": 1.9})
-	put("towel", Vector3(13.5, U + 0.03, -9.4), 90, {"size": 0.7, "flat": true})
+	put("towelfolded", Vector3(13.5, U + 0.03, -9.4), 90, {"size": 0.46, "flat": true})
+	put("towelfolded", Vector3(13.49, U + 0.135, -9.41), 82, {"size": 0.43, "flat": true})
+	put("sidetable", Vector3(13.45, U + 0.03, -10.35), 0, {"flat": true, "size": 0.45})
+	tame(put("bathset", Vector3(13.45, U + 0.48, -10.35), 90, {"flat": true, "only": ["Circle_0", "Circle_001_2", "Circle_005_7"], "size": 0.34}))
+	put("candles", Vector3(10.98, U + 0.03, -11.45), 0, {"flat": true, "size": 0.3})
+	put("succulent", Vector3(13.5, U + 0.03, -11.6), 0, {"flat": true, "size": 0.4})
+	put("slippers", Vector3(11.2, U + 0.03, -9.6), 240, {"flat": true})
 	w.lamp(Vector3(11.8, U + 2.6, -10.2), WARM, 1.5, 6.0)
 	# the studio: Naomi's
 	put("easel", Vector3(-6.2, U + 0.02, -6.6), 40, {"only": ["Easel2"], "size": 1.9, "slim": 0.5})
 	put("easel", Vector3(0.9, U + 0.02, -7.3), -30, {"only": ["Easel_"], "size": 1.9, "slim": 0.5})
-	put("diningtable", Vector3(-2.4, U + 0.02, -4.4), 90, {"size": 2.0})
-	put("laptop", Vector3(-2.0, U + 0.80, -4.4), 0, {"flat": true})
-	put("camera", Vector3(-2.9, U + 0.80, -4.3), 150, {"flat": true})
-	put("books", Vector3(-1.4, U + 0.80, -4.6), 0, {"flat": true, "size": 0.35})
+	put("diningtable", Vector3(-2.4, U + 0.02, -4.4), 90, {"size": 2.0, "tall": 0.76})
+	put("laptop", Vector3(-2.0, U + 0.78, -4.4), 0, {"flat": true})
+	put("camera", Vector3(-2.9, U + 0.78, -4.3), 150, {"flat": true})
+	put("books", Vector3(-1.4, U + 0.78, -4.6), 0, {"flat": true, "size": 0.35})
 	put("sofa", Vector3(2.3, U + 0.02, -3.8), -90, {"size": 2.1})
 	put("plant_palm", Vector3(-7.1, U + 0.02, -1.9), 0, {"slim": 0.4})
+	put("rug", Vector3(-2.4, U + 0.025, -4.4), 0, {"size": 3.8, "flat": true})
+	tame(put("brushpot", Vector3(-2.75, U + 0.78, -4.75), 30, {"flat": true}), 0.0, 0.6)
+	put("coffee", Vector3(-1.75, U + 0.78, -4.15), 0, {"flat": true})
+	put("armchair", Vector3(-2.5, U + 0.02, -5.55), 5)
+	var soft := put("softbox", Vector3(-7.1, U + 0.02, -4.6), 75, {"slim": 0.3})
+	tame(soft, 0.0, 0.6)
+	canvas(Vector3(-5.2, U + 0.02, -8.13), 0, ["Cube_0/", "Cube_001_1", "Cube_002_2"], 1.0)
+	canvas(Vector3(-4.55, U + 0.02, -8.02), 4, ["Cube_009_10", "Cube_011_11", "Cube_010_12"], 1.15)
+	canvas(Vector3(-6.4, U + 0.02, -8.13), 0, ["Cube_006_7", "Cube_007_8", "Cube_008_9"], 1.2)
+	put("pillowbasket", Vector3(2.4, U + 0.02, -5.4), 40, {"flat": true, "size": 0.62})
+	put("sidetable", Vector3(2.45, U + 0.02, -2.35), 0, {"flat": true, "size": 0.46})
+	put("succulent", Vector3(2.45, U + 0.48, -2.35), 0, {"flat": true, "size": 0.28})
+	cushion(Vector3(2.38, U + 0.36, -4.35), -80, 1, Color(0.80, 0.52, 0.36))
+	cushion(Vector3(2.38, U + 0.36, -3.2), -98, 0, Color(1.0, 0.97, 0.90))
 	art(Vector3(2.88, U + 1.8, -6.4), -90, "abstract_3", 1.2)
 	w.lamp(Vector3(-2.4, U + 2.7, -4.6), WARM, 1.6, 8.0, {"shadow": true})
 	w.lamp(Vector3(-2.4, U + 2.7, -10.4), WARM, 0.9, 7.0)
@@ -491,8 +648,17 @@ func _upstairs() -> void:
 	put("plant_palm", Vector3(-9.0, U + 0.05, -8.6), 0, {"size": 1.9, "slim": 0.4})
 	put("plant_monstera", Vector3(-15.8, U + 0.05, -5.0), 0, {"size": 1.4, "slim": 0.4})
 	for p in [Vector3(-11.6, U + 0.05, -2.0), Vector3(-15.9, U + 0.05, -6.2), Vector3(-9.0, U + 0.05, 2.2)]:
-		put("lanternfloor", p, p.x * 40, {"size": 0.5})
-		w.lamp(p + Vector3(0, 0.45, 0), WARM, 0.8, 4.5, {"fire": true})
+		lantern_at(p, p.x * 40)
+	put("rug", Vector3(-10.9, U + 0.055, -4.6), 0, {"size": 3.2, "flat": true})
+	put("sidetable", Vector3(-10.0, U + 0.05, -3.45), 0, {"flat": true, "size": 0.46})
+	put("champagne", Vector3(-10.0, U + 0.51, -3.45), 0, {"flat": true, "size": 0.36})
+	put("pouf", Vector3(-11.75, U + 0.07, -5.4), 15, {"size": 0.46})
+	put("pouf", Vector3(-11.9, U + 0.07, -4.1), 70, {"size": 0.46})
+	put("succulent", Vector3(-8.65, U + 0.05, -5.9), 0, {"flat": true, "size": 0.4})
+	for z: float in [-9.6, -5.4, -1.2]:              # bulbs over the deck, from the wall to thin poles on the railing
+		cyl(Vector3(-16.45, U + 0.05, z), 0.025, 2.75, dark, false)
+		string_lights(Vector3(-8.17, U + 2.85, z), Vector3(-16.45, U + 2.78, z), 0.42)
+	rope(sagging(Vector3(-16.45, U + 2.78, -9.6), Vector3(-16.45, U + 2.78, -1.2), 0.12), 0.006, dark)
 	mark("studio", Vector3(-3.4, U + 0.02, -5.4), 0, "idle-foldarms")
 	mark("roof", Vector3(-13.4, U + 0.05, 1.4), 180, "idle-subtle", Vector3(1.2, 0, -0.5))
 	mark("roof_side", Vector3(-12.2, U + 0.05, 0.6), 180, "idle-subtle", Vector3(1.1, 0, -0.7))

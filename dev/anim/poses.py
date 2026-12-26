@@ -81,7 +81,7 @@ def _(p):
 @pose("sun-front", 6)            # on her stomach, up on her elbows, the feet in the air
 def _(p):
     a, b = S(p), S(p, 1, .5); return dict(up=V(0, .20, -1), front=V(0, -1, -.20), spine=(-20,), chest=(-22 + S(p, 2),), neck=(-16,), head=(-14, 6 * S(p, 1, .1)), ignore=("handL", "handR"),
-        handL=(V(-.07, -.05, -.66), V(-1, -.5, .7), V(.8, .0, -.6), V(0, -1, 0)), handR=(V(.07, -.07, -.60), V(1, -.5, .7), V(-.8, .0, -.6), V(0, -1, 0)),
+        handL=(V(-.07, -.17, -.66), V(-1, -.8, .7), V(.8, .0, -.6), V(0, -1, 0)), handR=(V(.07, -.19, -.60), V(1, -.8, .7), V(-.8, .0, -.6), V(0, -1, 0)),
         footL=(V(-.06, .34 + .05 * a, .52 + .11 * a), V(0, -1, .1)), pointL=42, footR=(V(.05, .34 + .05 * b, .52 + .11 * b), V(0, -1, .1)), pointR=42)
 
 @pose("sun-side", 9)             # on her right side, the head in her hand
@@ -101,7 +101,7 @@ def _(p):
 def _(p):
     k = S(p); return dict(up=V(0, 1, .05), front=V(0, .05, -1), spine=(14,), chest=(14 + S(p, 2),), neck=(-4,), head=(-6, 6 * k, 7),
         handL=(V(.05, .20, -.42), V(-1, -.3, -.2), V(1, -.1, -.1), V(0, 0, 1)), handR=(V(-.03, .16, -.44), V(1, -.3, -.2), V(-1, -.1, -.1), V(0, 0, 1)),
-        footL=(V(-.08, -.06, -.40), V(-.05, 1, -.2)), soleL=(V(-.05, -.1, -1), V(0, 1, -.1)), footR=(V(.08, -.06, -.42), V(.05, 1, -.2)), soleR=(V(.05, -.1, -1), V(0, 1, -.1)))
+        footL=(V(-.08, .025, -.40), V(-.05, 1, -.2)), soleL=(V(-.05, -.1, -1), V(0, 1, -.1)), footR=(V(.08, .025, -.42), V(.05, 1, -.2)), soleR=(V(.05, -.1, -1), V(0, 1, -.1)))
 
 @pose("float-back", 10)          # hips at the water line
 def _(p):
@@ -117,9 +117,17 @@ def _(p):
 
 @pose("sit-rim", 7)              # on the rim, the legs in the water, the hands beside her (the rim is at y = 0)
 def _(p):
-    a, b, k = S(p), S(p, 1, .45), S(p, 1, .1); return dict(at=.115, up=V(0, 1, .06), front=V(0, .06, -1), spine=(3,), chest=(3 + S(p, 2),), neck=(4,), head=(4, 8 * k, 4),
-        handL=(V(-.30, -.095, .04), V(-.5, .1, 1), V(-.3, -.1, -1), V(0, -1, 0)), handR=(V(.30, -.095, .04), V(.5, .1, 1), V(.3, -.1, -1), V(0, -1, 0)),
+    a, b, k = S(p), S(p, 1, .45), S(p, 1, .1); return dict(at=.150, up=V(0, 1, .34), front=V(0, .34, -1), spine=(0,), chest=(-2 + S(p, 2),), neck=(6,), head=(9, 8 * k, 4),
+        handL=(V(-.27, -.125, .33), V(-.4, .1, 1), V(-.45, -.10, 1), V(0, -1, -.1)), handR=(V(.27, -.125, .33), V(.4, .1, 1), V(.45, -.10, 1), V(0, -1, -.1)),
         footL=(V(-.02, -.50 + .02 * a, -.40 - .09 * a), V(.14, .4, -1)), pointL=25, footR=(V(.09, -.50 + .02 * b, -.40 - .09 * b), V(-.10, .4, -1)), pointR=25)
+
+@pose("sitting-piano", 8)        # on a piano bench (its seat is 0.45 high, the floor at y = 0), the hands on the keys
+def _(p):
+    tap = lambda k, a: max(0, S(p, k, a)) ** 2
+    lx, rx = -.17 + .05 * S(p, 1, .1), .16 + .08 * S(p, 1, .55); ly, ry = .325 + .022 * tap(8, 0), .325 + .022 * tap(12, .3)
+    return dict(at=.450, up=V(.02 * S(p, 1, .4), 1, -.05 - .02 * S(p, 2)), front=V(0, -.05, -1), spine=(3,), chest=(5 + 2 * S(p, 2, .1), 2 * S(p), 2 * S(p, 1, .4)), neck=(6,), head=(10 + 3 * S(p, 2, .2), 6 * S(p, 1, .3), 3 * S(p, 1, .6)),
+        handL=(V(lx, ly, -.36), V(-.7, -1, .5), V(.06, -.12 - .1 * tap(8, 0), -1), V(0, -1, .1)), handR=(V(rx, ry, -.36), V(.7, -1, .5), V(-.06, -.12 - .1 * tap(12, .3), -1), V(0, -1, .1)),
+        footL=(V(-.10, -.405, -.36), V(-.1, .3, -1)), soleL=(V(-.12, 0, -1), UP), footR=(V(.09, -.405 + .012 * tap(4, 0), -.46), V(.1, .3, -1)), soleR=(V(.08, .06 * tap(4, 0), -1), UP))
 
 @pose("hip-stand", 7)            # the weight on her right leg, a hand on her hip
 def _(p):

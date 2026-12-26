@@ -31,6 +31,9 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - `--what=mark:<mark>:<who or all>[:hour],…` photographs a place in use, once from your eyes and once from the side.
 - `python dev/hidden.py engine:res://dev/talk.tscn --out=…` takes close-ups: `--moods=`, `--react=`, or while she speaks. `python dev/sheet.py <folder> <out.jpg>` puts pictures side by side.
 - `python dev/hidden.py engine:res://dev/view.tscn --out=…` photographs places, `res://dev/cast.tscn` the women.
+- `python dev/hidden.py "engine:res://dev/audit.tscn" --what=float,overlap,plants,women` measures the whole island: things in the air, things through each other, plants lifted, under water or inside something, and how far each part of a woman's body is from what she sits, lies or leans on. Read it with `grep "\[audit\]"` in the log. `--only=<marks>`, `--who=<id>`. What it finds is a hint, not a verdict: lamps hang and yachts float.
+- `python dev/hidden.py "engine:res://dev/look.tscn" --list=<list.json> --out=<folder>` photographs any spots or marks; the format is at the top of `look.gd`. Look at night too: that is when a model that shines by itself shows.
+- `hidden.py` stops at once if a script doesn't compile, instead of waiting for a game that never starts.
 - Before/after pages: `dev/beside.py`, `dev/beside_page.py`, `game/dev/beside.gd`; the steps are in `CLAUDE.md`.
 
 ## Making things
@@ -39,6 +42,9 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - Lips: after `pick`, run `<voxcpm venv>/python voice/lips.py`. It listens to each new recording with NVIDIA's Audio2Face-3D (the claire network, on the processor, about 5 s a line) and writes 52 face movements at 30 pictures a second into `assets/lips.bin`. The network is downloaded to `tools/a2f/v2` (not in git). Nothing is animated by hand.
 - Faces: `python dev/people/faces.py [who]` gives the heads their expressions again (the 52 ARKit ones and our own). Swimsuits: `dev/people/swim.py` cuts them from her own body, so that they always fit; `faces.py` runs it too.
 - Poses no library has (sunbathing, floating, arms on the pool's edge, hands behind her back): `dev/anim/poses.py`, one small function each; `bake.py` adds them.
+- After moving a building: `--what=clear` in `audit.tscn` writes the footprints to `dev/world/built.json`, then run `island.py`, so that no plant grows through it. `island.py` puts plants on the finished ground and leaves out those in the water, on paths and in buildings.
+- Models: `Props` puts them on y = 0 by their real points (`true_bounds.py` for whole models, measured on loading when only parts are used) and gives scans without shading a normal material.
+- Light: `World.lamp()` for the light, `glow()` for a bulb's material, `World.halo()` for the soft shine around it; `lantern_at()`, `string_lights()` and `bollard()` do all three. Bloom is weak by day and full at night (`light_lamps()`).
 - Release: `powershell -File dev/release/build.ps1` makes `build/IslaAmora/IslaAmora.exe`, a zip and an installer. Test it hidden: `IA_EXE=build/IslaAmora/game/IslaAmoraGame.exe python dev/hidden.py`.
 
 ### Days, places and swimming (`game.gd`, `build.gd`)
@@ -46,6 +52,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - A kiss in a swim or night scene stays an `almost_<who>_n` until her fifth heart: the first kiss belongs to that scene.
 - `PLANS`: where someone is on certain days (sunbathing, laps), before the usual `SCHED`. A fifth value is a flag it needs.
 - `mark(name, at, yaw, clip, you, more)`: `more` can hold `wear` ("swim"), `seat` (how much lower you sit), `laps` (two ends of a swim), `far` (how far away you can talk to her), `face`.
+- On a seat: `down` in `more` is 0.555 − (height of the seat − height of the mark), and the front edge of the seat is at most 6 cm ahead of the mark, or her calves go through it. Lying poses follow the slope (`_lie()`), standing feet find the ground one by one (`_plant()`); `BARE` flattens the bare feet of the two bodies made for heels.
 - `<who>_swim` is her own swim, the first time you ask; `<who>_again` later ones; `<who>_wet_1..` what she says in passing in her swimsuit. `night_<who>` follows salsa night with whoever is closest. `over_*` with `who=a,b` is what two of them say to each other when you're near.
 - Whoever is in the water is filmed at the face (`Story.near`). Keep it like that.
 

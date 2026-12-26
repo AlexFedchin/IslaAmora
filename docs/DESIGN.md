@@ -20,8 +20,15 @@ Teasing, sensual, romantic. Everyone is an adult (26-34, said in the game). Clot
 You got an unsigned invitation. The villa is to be sold on day 7. Lucia, who built the first house here in 1961, loved the lighthouse keeper; seven of her letters are hidden on the island. Found together they tell where the lighthouse keeper left the deed to the bay, and who invited you. With all seven the villa can be saved.
 
 ## Days
-1 Arrival, welcome toast. 2 Free day. 3 Bonfire, Never Have I Ever. 4 Free day, meteor shower. 5 Salsa night. 6 Storm, power cut, candlelight with whoever is closest. 7 Lantern Night and the ending.
+1 Arrival, welcome toast. 2 Pool party, free evening. 3 Beach day, then the bonfire and Never Have I Ever. 4 Free day, meteor shower. 5 Salsa night. 6 Storm, power cut, candlelight with whoever is closest. 7 A last swim, Lantern Night and the ending.
+After salsa night, whoever is closest has a quiet scene of her own with you.
 The clock runs from 08:00 to 02:00, one game hour is 45 s; it stops while you talk. Sleep in your bed to end the day.
+
+## Swimming and sun
+From day 2, 8:30 to 18:00, anyone with a heart (Isadora: three) and some affection can be asked for a swim. The first time is a scene of its own, and about her, not about the swimsuit: Marisol learns to stay (beyond the breakers), Freya shows what she loves (under the dock), Scarlett can't swim and trusts you (the lagoon), Naomi asks to be looked at and says when it stops (the cove), Isadora dives again after eleven years (the pool), Bianca searches for 44 lost earrings (the pool). Between events they sunbathe and swim by themselves.
+
+## Alive
+Each has her own way of standing and walking, her own face at rest and her own habits; she reacts to what you chose before she answers, greets you in her own way, and talks with the others when you happen to be near.
 
 ## Closeness
 - Affection 0-100 per woman, five hearts (every 20). A heart only fills after its **heart scene**: 1 first talk, 2 spark, 3 date, 4 secret, 5 kiss. Each has a place and a time of day; the phone tells you.

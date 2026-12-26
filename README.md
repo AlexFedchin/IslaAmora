@@ -7,9 +7,10 @@ You step off a boat with a card written in green ink, no signature. Up the hill 
 ## What's in it
 
 - **Six romances**, each with five scenes from first look to first kiss: a surf teacher, a marine biologist, a rock singer in hiding, a photographer, the owner of the villa, and her little sister behind the bar (ages 26 to 34).
-- **Over 900 spoken lines**, acted and lip-synced.
+- **Over 1,200 spoken lines**, acted, with lips and faces that follow every word.
 - **Three ways to charm**: bold, sincere and teasing. Everyone falls for something different, and practice opens golden answers.
 - **The Look**: hold her gaze, if you can.
+- **Pool, beach and lagoon**: a pool party, a beach day, and a swim with each of them that tells you something she hasn't told the others.
 - **Six evenings**: a toast, Never Have I Ever by the fire, falling stars, salsa night, a storm by candlelight, Lantern Night.
 - **Five minigames**: salsa, cocktails, a photo walk, constellations and a song.
 - **A mystery**: seven letters from 1961, a lighthouse, and whoever sent the cards.

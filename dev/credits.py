@@ -54,6 +54,10 @@ Trimmed, looped and levelled.
 
 Every spoken line was generated with VoxCPM2 (OpenBMB, Apache 2.0) from voices designed with Qwen3-TTS (Alibaba, Apache 2.0). No real person's voice was used.
 
+## Faces
+
+Lips and faces follow the recordings. They were worked out with [Audio2Face-3D](https://github.com/NVIDIA/Audio2Face-3D) (NVIDIA; network v2.3.1-Claire under the NVIDIA Open Model License). The network itself is not part of the game.
+
 ## Engine
 
 [Godot Engine](https://godotengine.org) 4.7 (MIT licence).
@@ -89,6 +93,9 @@ Mesh2Motion  ·  CC0
 
 # Voices
 Generated with VoxCPM2 and Qwen3-TTS. No real person's voice was used.
+
+# Faces
+Lip movement worked out with NVIDIA Audio2Face-3D
 
 # Engine
 Godot Engine  ·  MIT licence  ·  godotengine.org

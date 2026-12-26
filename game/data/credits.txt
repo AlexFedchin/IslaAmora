@@ -277,6 +277,9 @@ Caveat  ·  Pablo Impallari  ·  OFL 1.1
 # Voices
 Generated with VoxCPM2 and Qwen3-TTS. No real person's voice was used.
 
+# Faces
+Lip movement worked out with NVIDIA Audio2Face-3D
+
 # Engine
 Godot Engine  ·  MIT licence  ·  godotengine.org
 

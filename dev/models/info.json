@@ -918,5 +918,69 @@
   "licence": "CC Attribution",
   "url": "https://sketchfab.com/3d-models/glass-bottles-7a498a1618774072b3d39fbc51285a56",
   "faces": 3244
+ },
+ "flamingofloat": {
+  "uid": "d1c4beb004c6415d8b04de9cf7a74163",
+  "title": "Flamingo Pool Float 3D Model",
+  "author": "Mohammad Rajabloo",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/flamingo-pool-float-3d-model-d1c4beb004c6415d8b04de9cf7a74163",
+  "faces": 31575
+ },
+ "swimrings": {
+  "uid": "9633089fbcf5436db6ec4442a71f02c0",
+  "title": "Game Ready | Free Inflatable Rings",
+  "author": "Saritasa",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/game-ready-free-inflatable-rings-9633089fbcf5436db6ec4442a71f02c0",
+  "faces": 9216
+ },
+ "volleyball": {
+  "uid": "5b94ae099617446eb4f5ea60427ccfcf",
+  "title": "Volleyball",
+  "author": "Jeremy E. Grayson",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/volleyball-5b94ae099617446eb4f5ea60427ccfcf",
+  "faces": 9216
+ },
+ "beachball": {
+  "uid": "781a720be007432a8bf9caa60c13de12",
+  "title": "Beach Ball",
+  "author": "DittyDos",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/beach-ball-781a720be007432a8bf9caa60c13de12",
+  "faces": 1656
+ },
+ "snorkel": {
+  "uid": "6552ed7809cb4eaca6fd3c987165adbb",
+  "title": "Scuba Goggles And Snorkel",
+  "author": "Turtle_Flipper",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/scuba-goggles-and-snorkel-6552ed7809cb4eaca6fd3c987165adbb",
+  "faces": 12914
+ },
+ "sunscreen": {
+  "uid": "4cad884dbd454a5e964a6d4c2d7bbe91",
+  "title": "Sunscreen Bottle",
+  "author": "niarax",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/sunscreen-bottle-4cad884dbd454a5e964a6d4c2d7bbe91",
+  "faces": 1536
+ },
+ "towelfolded": {
+  "uid": "e19a76c4c94a4412be6e858fa8e14716",
+  "title": "Folded Towel Set",
+  "author": "paikfest",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/folded-towel-set-e19a76c4c94a4412be6e858fa8e14716",
+  "faces": 6006
+ },
+ "coolbox": {
+  "uid": "2d02192c6be8434f9bb74de4e8a67ca4",
+  "title": "Cooler Box",
+  "author": "Guy in a Poncho",
+  "licence": "CC Attribution",
+  "url": "https://sketchfab.com/3d-models/cooler-box-2d02192c6be8434f9bb74de4e8a67ca4",
+  "faces": 2778
  }
 }

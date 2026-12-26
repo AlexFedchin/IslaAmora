@@ -118,8 +118,8 @@ func _ready() -> void:
 func wear(what: String) -> void:
 	outfit = what
 	for n: String in _parts:
-		if n.begins_with("day_") or n.begins_with("eve_") or n.begins_with("body_"):
-			(_parts[n] as Node3D).visible = n.begins_with(what) or n.begins_with("body_" + what)
+		if n.begins_with("day_") or n.begins_with("eve_") or n.begins_with("swim_") or n.begins_with("body_"):
+			(_parts[n] as Node3D).visible = n.begins_with(what + "_") or n.begins_with("body_" + what)
 
 func _dress(mi: MeshInstance3D, s: int) -> void:
 	var m := mi.mesh.surface_get_material(s) as BaseMaterial3D

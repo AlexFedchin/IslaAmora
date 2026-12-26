@@ -9,7 +9,7 @@ All sources share one base mesh, so parts can be matched by their UVs. For each 
  - ALWAYS builds the torso and upper thighs under a dress as an opaque cloth lining, never as skin, and refuses
    to write a woman whose dress fits badly: nobody in this game can be undressed, not even by a bug,
  - writes one GLB: 1 unit = 1 m, feet on y = 0, facing -Z, every joint's rest turn is the identity.
-Mesh names: head, lash, eyes, teeth, tongue, hair*, body_<outfit>, <outfit>_*.
+Mesh names: head, lash, eyes, teeth, tongue, hair*, body_<outfit>, <outfit>_*. The outfit "swim" comes from swim.py.
 """
 import pathlib, sys
 import numpy as np
@@ -422,4 +422,5 @@ def build(name):
     OUT.mkdir(parents=True, exist_ok=True); W.save(OUT / f"{name}.glb"); print("  ", round((OUT / f"{name}.glb").stat().st_size / 1e6, 1), "MB")
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or CAST: build(n)
+    import swim                                              # her swimsuit, cut from the same body
+    for n in sys.argv[1:] or CAST: build(n); swim.dress(n)

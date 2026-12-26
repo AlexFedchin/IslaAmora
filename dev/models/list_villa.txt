@@ -66,3 +66,11 @@ scooter 5431bb42de5743088c849ba080e7ac33 0.31 1.8  # vespa_HP | fox_amelie | red
 sunglasses 00d1cb5aa82745228a3b764c97f867de 1 0.15  # Aviator sunglasses | Kimppo | gold aviators; CC Attribution
 hat 70f9460d373a4c759c125559d4bdbea2 0.20 0.4  # LUFFY'S STRAW HAT -- ONE PIECE | WAKEN00 | straw hat, red band; CC Attribution
 barbottles 7a498a1618774072b3d39fbc51285a56 1 0.54  # Glass bottles | ToxaGrom | four antique rum bottles + corks, no brand names; CC Attribution
+flamingofloat d1c4beb004c6415d8b04de9cf7a74163 1 1.7  # Flamingo Pool Float 3D Model | MohammadRajabloo | pink ride-on float; CC Attribution
+swimrings 9633089fbcf5436db6ec4442a71f02c0 1 3.2  # Game Ready | Free Inflatable Rings | Saritasa | set of 6 donut/fruit rings; CC Attribution
+volleyball 5b94ae099617446eb4f5ea60427ccfcf 1 0.21  # Volleyball | JeremyGrayson | no logo; CC Attribution
+beachball 781a720be007432a8bf9caa60c13de12 1 0.45  # Beach Ball | DittyDos | classic panels; CC Attribution
+snorkel 6552ed7809cb4eaca6fd3c987165adbb 1 0.45  # Scuba Goggles And Snorkel | milansaman21 | black mask and snorkel; CC Attribution
+sunscreen 4cad884dbd454a5e964a6d4c2d7bbe91 1 0.19  # Sunscreen Bottle | niarax | fictional Venus Cream; CC Attribution
+towelfolded e19a76c4c94a4412be6e858fa8e14716 1 0.5  # Folded Towel Set | paikfest | two folded towels; CC Attribution
+coolbox 2d02192c6be8434f9bb74de4e8a67ca4 1 0.6  # Cooler Box | ponchoguy | blue, lid open, empty; CC Attribution

@@ -1,6 +1,7 @@
 extends Node3D
 ## Clips made by dev/motion next to those in the game, on her real body, as pictures at 30 a second:
 ## python dev/hidden.py engine:res://dev/flow.tscn --out=<folder> [--who=freya] [--dress=day] [--new=<clip>] [--from=front|side|back] [--secs=5]
+## --set=<file.bin>: another file of clips. --speed=0 --alone=1: a clip on the spot, she by herself. --list=a,b: these clips, a folder each.
 ## Left her own walk in the game, right the new one. Changes nothing in the game: assets/anim/flow.bin is only read here.
 const MORE := {"mid": "Spine01", "clavL": "L_Clavicle", "clavR": "R_Clavicle"}
 var a := {}
@@ -39,7 +40,10 @@ class Walker:
 		if m == null:
 			w.animate(dt)
 			return
-		m.go([clip], speed)
+		if speed > 0.0:
+			m.go([clip], speed)
+		else:
+			m.idle(clip)
 		w._gaze(dt)
 		m.step(dt)
 		w._plant(dt)
@@ -53,6 +57,8 @@ func _ready() -> void:
 			a[s.get_slice("=", 0).trim_prefix("--")] = s.get_slice("=", 1)
 	var out: String = a["out"]
 	DirAccess.make_dir_recursive_absolute(out)
+	if a.has("set"):
+		_other_set(a["set"])
 	var w := World.new()
 	add_child(w)
 	w.data = JSON.parse_string(FileAccess.get_file_as_string("res://data/island.json"))
@@ -80,6 +86,24 @@ func _ready() -> void:
 		var at := Vector3(x, w.height(x, z), z + ((-0.95 if i == 0 else 0.95) if a.get("from", "front") == "side" else 0.0))
 		two.append(Walker.new(self, who, a.get("dress", "day"), at, "" if i == 0 else a.get("new", ""), i == 1))
 	var speed := float(a.get("speed", "0.95"))
+	if a.has("list"):
+		two[0].w.queue_free()
+		two[1].w.queue_free()
+		for c: String in (a["list"] as String).split(","):
+			var at := Vector3(6, w.height(6, z), z)
+			var one := Walker.new(self, who, a.get("dress", "day"), at, c, true)
+			DirAccess.make_dir_recursive_absolute(out + "/" + c)
+			var eye := Vector3(1.2, 1.3, 4.3)
+			for f in int(one.m.length(c) * 30):
+				one.step(1.0 / 30.0, 0.0)
+				cam.global_position = at + eye
+				cam.look_at(at + Vector3(0, 0.92, 0))
+				await get_tree().process_frame
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_jpg(out + "/%s/%04d.jpg" % [c, f], 0.9)
+			one.w.queue_free()
+		get_tree().quit()
+		return
 	var n := int(float(a.get("secs", "5")) * 30)
 	for f in n + 40:
 		for t in two:
@@ -93,3 +117,9 @@ func _ready() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg(out + "/%04d.jpg" % (f - 40), 0.93)
 	get_tree().quit()
+
+## Clips from outside the project, read the way Motion.load_set() reads its own.
+func _other_set(file: String) -> void:
+	DirAccess.copy_absolute(file, ProjectSettings.globalize_path("res://assets/anim/try%d.bin" % OS.get_process_id()))
+	Motion._sets["flow"] = Motion.load_set("try%d" % OS.get_process_id())
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("res://assets/anim/try%d.bin" % OS.get_process_id()))

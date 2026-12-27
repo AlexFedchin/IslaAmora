@@ -1,0 +1,16 @@
+# What gen.py makes with --list:  name | speed (m/s, - for none) | seconds | takes | the words
+# walks
+walk-plain   | 0.95 | 9 | 12 | A person walks forward casually.
+walk-grace   | 0.90 | 9 | 16 | A woman walks forward slowly and gracefully with upright posture, hips swaying gently and arms relaxed.
+walk-flirt   | 0.90 | 9 | 16 | A woman walks forward in a flirty, confident way, swaying her hips.
+walk-model   | 0.95 | 9 | 16 | A woman walks forward like a fashion model, placing one foot in front of the other.
+walk-happy2  | 1.05 | 9 | 16 | A happy young woman strolls forward cheerfully with her arms swinging loosely.
+walk-cool    | 0.85 | 9 | 16 | A confident woman walks forward slowly with a calm, self-assured attitude.
+# does the model know these at all?
+idle-shift   | -    | 9 | 4  | A woman stands relaxed, shifting her weight from one leg to the other.
+idle-hair    | -    | 7 | 4  | A woman stands and plays with her hair with one hand.
+hair-back    | -    | 5 | 4  | A woman stands and brushes her hair back over her shoulder with her right hand.
+blow-kiss    | -    | 5 | 4  | A woman stands and blows a kiss with her right hand.
+wave-shy     | -    | 4 | 4  | A woman stands and waves playfully with her right hand.
+sway-dance   | -    | 9 | 4  | A woman dances slowly on the spot, swaying her hips to the music.
+sit-down     | -    | 5 | 4  | A woman sits down gracefully on a chair.

@@ -1,6 +1,6 @@
 # Making animations from words
 
-Words → Kimodo (movement) → `take.py` (her skeleton, loop, feet, arms, measuring) → Godot. State on 2026-12-27: the whole way works for a walk, **without words yet** (see "What is missing"). Nothing in the game plays the new clips so far; `flow.bin` is read only by the test scene.
+Words → Kimodo (movement) → `take.py` (her skeleton, loop, feet, arms, measuring) → Godot. State on 2026-12-27: the whole way works; Meta's Llama 3, which reads the words, was approved and downloaded for this PC (another PC: accept its terms on huggingface.co, then `hf.exe auth login` in the venv). Nothing in the game plays the new clips so far; `flow.bin` is read only by the test scene.
 
 ## Commands
 ```
@@ -8,6 +8,7 @@ tools/motion/kimodo-venv/Scripts/python dev/motion/gen.py walk-soft "A woman wal
 python dev/motion/take.py walk walk-soft --keep 4 --out game/assets/anim/flow.bin
 python dev/hidden.py engine:res://dev/flow.tscn --out=<folder> --who=freya --from=front      # left: now in the game, right: new
 ```
+`gen.py --list dev/motion/prompts.txt [names]` makes everything in that file. `take.py loop|once` is for clips on the spot.
 `--blank` instead of a sentence needs no text encoder. `take.py` prints what it measured on all six bodies and ranks the takes by `WANT`. The numbers find bad takes; they don't prove good ones: always look.
 
 ## What is installed (all in `tools/`, not in git)
@@ -28,12 +29,12 @@ The game moves only 19 joints. Shoulders, the middle of the spine and the finger
 - Never give Kimodo a heading for every frame: it holds the pelvis stiff (hip turn under 1°). The path alone is enough.
 - Its body is broad: elbows stand out. `arms()` brings the average in and keeps the swing.
 - It makes no finger movement (30 joints; fingers are filled in). Hands need our own layer.
+- `carry()` sets hips and legs. Hip movement shows only against a still chest: moving the whole body, or twisting the pelvis more, doesn't look like hips. Wide knees (17 cm) and toes out look masculine; 11 cm, feet 5 cm apart and toes 2° out don't. `stance.py` measures it.
 - 10 seconds at most for a sentence; one or two actions in each; say "a person" or "a woman" and describe the movement, not the mood alone.
 - The walk Freya, Naomi and Isadora have now (`walk-female`) measures 13 cm of sway, 35° of hip turn and 29 cm/s of sliding feet; the new one 3 cm, 7° and 7 cm/s. These are measured without the game's own foot planting.
 
 ## What is missing
-1. **The words.** Kimodo reads them with Llama 3 8B, which Meta gives out on request. On huggingface.co: accept the terms at `meta-llama/Meta-Llama-3-8B-Instruct`, make a read token, then run `tools\motion\kimodo-venv\Scripts\hf.exe auth login`. 16 GB to download, runs on the processor.
-2. **Cascadeur** is not installed. It needs an account; the free licence is non-commercial (preparing a commercial game counts) and saves only `.casc`, no FBX. Its text-to-motion is Kimodo on their server, for credits: the same model as here.
+1. **Cascadeur** is not installed. It needs an account; the free licence is non-commercial (preparing a commercial game counts) and saves only `.casc`, no FBX. Its text-to-motion is Kimodo on their server, for credits: the same model as here.
 
 ## Next
 1. With words: the walk again, 12 to 20 takes for each woman's character, looked at in motion.

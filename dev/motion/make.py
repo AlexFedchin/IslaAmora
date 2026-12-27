@@ -14,11 +14,13 @@ How a take is finished (the third column):
      base=<pose>              the whole body rests on that pose: the take gives only the movement round it (for exact contacts)
      spine                    the spine's bend shared out evenly (lying on her stomach)
      move=1.0                 with base: how much of the movement
+     quiet=hips,thigh:0.1     with base: these joints get only that part of it (what she lies on doesn't move)
+Several takes (sun-back-h 003+001+002), with base: one after the other, so that it takes long until anything repeats.
      stay=handL,handR,footR   with base: these don't leave the place where the pose has them (on the sand, a rim, the keys)
 """
 import json, sys
 import numpy as np
-import take as T
+import take as T, bodies
 from take import I, N, P, CLIP, FPS
 ONE = np.array([np.eye(3)] * len(N))
 def smooth(v, k):
@@ -30,9 +32,11 @@ def even(q):
 
 def feet(q, hip, again, apart=99.0):
     """A foot that stands doesn't creep: while it hardly moves it is held in one place, and turned one way."""
-    G, X = T.fk(q, hip, CLIP, ONE, 1.0); goal = X[:, [I["footL"], I["footR"]]].copy(); G = G.copy()
+    G, X = T.fk(q, hip, CLIP, ONE, 1.0); goal = X[:, [I["footL"], I["footR"]]].copy(); G = G.copy(); flat = {}
     for s, S in enumerate("LR"):
         f = goal[:, s]; v = np.linalg.norm(np.gradient(smooth(f, 2), axis=0), axis=1) * FPS * 95; on = v < 9; edge = np.flatnonzero(np.diff(np.r_[0, on.astype(int), 0])); W = np.zeros_like(f); known = np.zeros(len(f), bool)
+        if np.ptp(smooth(f, 2)[:, 1]) * 95 < 2.5:                # never lifted: one place for the whole clip, however slowly the take let it glide
+            mid = np.median(f, 0); goal[:, s] = [mid[0], 0, mid[2]] + f * (0, 1, 0); m = G[:, I["foot" + S]]; m = T.mat(even(T.quat(m)).mean(0)); u, _, w = np.linalg.svd(m); flat[S] = u @ w; continue
         for a, b in zip(edge[::2], edge[1::2]):
             if b - a < 8: continue
             W[a:b] = np.median(f[a:b], 0) - f[a:b]; known[a:b] = True
@@ -40,6 +44,10 @@ def feet(q, hip, again, apart=99.0):
             t = np.arange(len(f)); W = np.stack([np.interp(t, t[known], W[known, i]) for i in range(3)], 1); W = smooth(W, 4); goal[:, s] += W
     gap = (goal[:, 1, 0] - goal[:, 0, 0]).mean() * 95; mid = goal[:, :, 0].mean(); goal[:, :, 0] = mid + (goal[:, :, 0] - mid) * min(1.0, apart / max(gap, 1e-6))
     q = T.legs(q, hip, CLIP, ONE, 1.0, goal)
+    if flat:                    # the sole doesn't turn either
+        G, _ = T.fk(q, hip, CLIP, ONE, 1.0); G = G.copy()
+        for S, m in flat.items(): toe = np.swapaxes(G[:, I["foot" + S]], 1, 2) @ G[:, I["toe" + S]]; G[:, I["foot" + S]] = m; G[:, I["toe" + S]] = m @ toe
+        q = even(locals_(G))
     if again: q[-1] = q[0]
     return q
 def steady(v, k, again):
@@ -66,6 +74,23 @@ def backbone(q):
     for n in ("spine", "mid", "chest"): q[:, I[n]] = T.quat(T.unvec(v / 3))
     return even(q)
 
+def hinge(q, hip, least=2.0, front=0.0):
+    """Knees bend only backwards and only in the plane of the kneecap: hips and ankles stay where they are, thigh and shin are laid anew between them.
+    `front`: how far the kneecaps are turned to where her hips face, a little inwards (standing; knees that point out look masculine)."""
+    G, X = T.fk(q, hip, CLIP, ONE, 1.0); G = G.copy()
+    for S in "LR":
+        A, B, C = (I[k + S] for k in ("thigh", "shin", "foot")); y1, y2 = CLIP[B] - CLIP[A], CLIP[C] - CLIP[B]; l1, l2 = np.linalg.norm(y1), np.linalg.norm(y2); a, c = X[:, A], X[:, C]
+        u = c - a; far = np.linalg.norm(u, axis=1, keepdims=True); u = u / far; full = np.sqrt(l1 * l1 + l2 * l2 + 2 * l1 * l2 * np.cos(np.radians(least))); far = np.minimum(far, full)
+        cap = G[:, A] @ np.array([0, 0, -1.0]); cap = cap - u * (cap * u).sum(1, keepdims=True); cap /= np.linalg.norm(cap, axis=1, keepdims=True)
+        ahead = G[:, 0] @ np.array([np.sin(np.radians(5)) * (1 if S == "L" else -1), 0, -np.cos(np.radians(5))]); ahead = ahead - u * (ahead * u).sum(1, keepdims=True); ahead /= np.linalg.norm(ahead, axis=1, keepdims=True); knee = X[:, B] - a; knee = knee - u * (knee * u).sum(1, keepdims=True)
+        size = np.linalg.norm(knee, axis=1, keepdims=True); w = np.clip(size / .10, 0, 1) * ((knee * cap).sum(1, keepdims=True) > .5 * size); pole = cap * (1 - w) + knee / np.maximum(size, 1e-6) * w; pole = pole / np.linalg.norm(pole, axis=1, keepdims=True) * (1 - front) + ahead * front; pole /= np.linalg.norm(pole, axis=1, keepdims=True)      # well bent: where the knee is; nearly straight: where the kneecap looks
+        ca = np.clip((l1 * l1 + far * far - l2 * l2) / (2 * l1 * far), -1, 1); k = a + u * l1 * ca + pole * l1 * np.sqrt(1 - ca * ca); e = a + u * far; side = np.cross(u, pole)
+        def lay(way, y):                                # the bone along `way`, turning about `side`
+            y0 = T.unit(y); x0 = np.array([1.0, 0, 0]); x0 = T.unit(x0 - y0 * (x0 @ y0)); y1_ = T.unit(way); x1 = T.unit(side - y1_ * (side * y1_).sum(1, keepdims=True))
+            return np.stack([x1, y1_, np.cross(x1, y1_)], -1) @ np.stack([x0, y0, np.cross(x0, y0)], -1).T
+        G[:, A], G[:, B] = lay(k - a, y1), lay(e - k, y2)
+    return even(locals_(G))
+
 def reach(q, hip, S, goal, hand, w):
     """The wrist to `goal` (T,3), the hand turned to `hand` (T,3,3), by the part `w` (T,); the elbow stays on its side."""
     G, X = T.fk(q, hip, CLIP, ONE, 1.0); G = G.copy(); A, F, H = (I[k + S] for k in ("arm", "fore", "hand")); l1, l2 = np.linalg.norm(CLIP[F] - CLIP[A]), np.linalg.norm(CLIP[H] - CLIP[F])
@@ -85,16 +110,32 @@ def lead(q, hip, pose, sides, k, again):
         q = reach(q, hip, S, X[:, r] + G[:, r] @ at, G[:, r] @ turn, np.full(len(q), k))
     if again: q[-1] = q[0]
     return q
-def rest_on(q, hip, pose, move):
-    """The movement of the take, about the pose: each joint turns away from the pose as in the take it turns away from its own middle."""
-    p, h = T.blocking(pose); n = len(q); at = (np.arange(n) * (len(p) - 1) / (n - 1)); i = np.minimum(at.astype(int), len(p) - 2); u = (at - i)[:, None]
-    base = T.mix(p[i], p[i + 1], u[:, None]); out = np.empty_like(q)
+def away(q, hip):
+    """How each joint turns away from its own middle in a take, and how the hips move."""
+    d = np.empty(q.shape[:2] + (3,))
     for j in range(len(N)):
-        m = q[0, j].copy(); m = (q[:, j] * np.sign((q[:, j] * m).sum(1, keepdims=True))).mean(0); m /= np.linalg.norm(m); d = T.mat(q[:, j]) @ T.mat(m).T; out[:, j] = T.quat(T.unvec(T.vec(d) * move) @ T.mat(base[:, j]))
-    return even(out), h[i] * (1 - u) + h[i + 1] * u + (hip - hip.mean(0)) * move
+        m = q[0, j]; m = (q[:, j] * np.sign((q[:, j] * m).sum(1, keepdims=True))).mean(0); d[:, j] = T.vec(T.mat(q[:, j]) @ T.mat(m / np.linalg.norm(m)).T)
+    return d, hip - hip.mean(0)
+def chain(parts, again, K=45):
+    """Movements one after the other, each going over into the next; the last into the first."""
+    parts = [(d, h) for d, h in parts]; w = np.linspace(0, 1, K); w = w * w * (3 - 2 * w); D, H = parts[0]
+    mix = lambda x, y: np.concatenate([x[:-K], x[-K:] * (1 - w.reshape((-1,) + (1,) * (x.ndim - 1))) + y[:K] * w.reshape((-1,) + (1,) * (x.ndim - 1)), y[K:]])
+    for d, h in parts[1:]: D, H = mix(D, d), mix(H, h)
+    if again:
+        for x in (D, H): x[-K:] = x[-K:] * (1 - w.reshape((-1,) + (1,) * (x.ndim - 1))) + x[:K] * w.reshape((-1,) + (1,) * (x.ndim - 1))
+        D, H = D[K - 1:], H[K - 1:]; D[-1], H[-1] = D[0], H[0]
+    return D, H
+def rest_on(D, H, pose, move, quiet=""):
+    """The movement about the pose: each joint turns away from the pose as in the take it turns away from its own middle."""
+    p, h = T.blocking(pose); n = len(D); turns = max(1, round((n - 1) / (len(p) - 1))); at = (np.arange(n) * (len(p) - 1) * turns / (n - 1)) % (len(p) - 1); at[-1] = 0 if turns else at[-1]; i = np.minimum(at.astype(int), len(p) - 2); u = (at - i)[:, None]
+    base = T.mix(p[i], p[i + 1], u[:, None]); part = np.full(len(N), float(move)); names, _, k = quiet.partition(":")
+    for x in filter(None, names.split(",")):
+        for j, nm in enumerate(N):
+            if nm == x or nm[:-1] == x: part[j] = float(k)
+    return even(T.quat(T.unvec(D * part[None, :, None]) @ T.mat(base))), h[i] * (1 - u) + h[i + 1] * u + H * part[0]
 
 def stay(q, hip, pose, what, again):
-    n = len(q); p, h = T.blocking(pose); at = np.arange(n) * (len(p) - 1) / (n - 1); i = np.minimum(at.astype(int), len(p) - 2); u = (at - i)[:, None]; g, x = T.fk(T.mix(p[i], p[i + 1], u[:, None]), h[i] * (1 - u) + h[i + 1] * u, CLIP, ONE, 1.0)
+    n = len(q); p, h = T.blocking(pose); turns = max(1, round((n - 1) / (len(p) - 1))); at = (np.arange(n) * (len(p) - 1) * turns / (n - 1)) % (len(p) - 1); i = np.minimum(at.astype(int), len(p) - 2); u = (at - i)[:, None]; g, x = T.fk(T.mix(p[i], p[i + 1], u[:, None]), h[i] * (1 - u) + h[i + 1] * u, CLIP, ONE, 1.0)
     for w in what:
         if w.startswith("hand"): q = reach(q, hip, w[-1], x[:, I[w]], g[:, I[w]], np.ones(n))
     f = [w for w in what if w.startswith("foot")]
@@ -109,27 +150,38 @@ def stay(q, hip, pose, what, again):
     return q
 
 def one(name, take, how):
-    t, seed = take.split(); q, hip = T.read(T.ROOT / "tools/motion/takes" / t / f"{int(seed):03d}.npz"); kind, *opts = how.split(); info = {}
+    t, seeds = take.split(); takes = [T.read(T.ROOT / "tools/motion/takes" / t / f"{int(x):03d}.npz") for x in seeds.split("+")]; q, hip = takes[0]; kind, *opts = how.split(); info = {}
     if kind == "walk":
         Q, H, seam, _ = T.loop(q, hip, 1); v = T.ground_speed(Q, H); Q = T.pin(Q, H, v)
         if opts[0] != "own": Q, H = T.carry(Q, H, **{k: float(x) for k, x in (y.split("=") for y in opts[0].split(","))})
         Q = T.arms(Q, H); k = int(np.argmin(T.fk(Q, H, CLIP, ONE, 1.0)[1][:-1, I["footL"], 2])); Q = np.concatenate([np.roll(Q[:-1], -k, 0), Q[k:k + 1]]); H = np.concatenate([np.roll(H[:-1], -k, 0), H[k:k + 1]]); info = {"loop": True, "speed": round(v, 3)}; note = f"{v:.2f} hip heights/s"
     else:
         o = dict(x.split("=") if "=" in x else (x, "") for x in opts); a, b = (int(float(o.get(k, d)) * FPS) for k, d in (("from", 0), ("to", 99))); again = kind == "loop"
-        Q, H, seam = T.still(q[a:b], hip[a:b], again)
-        if "spine" in o: Q = backbone(Q)
-        if "base" in o: Q, H = rest_on(Q, H, o["base"], float(o.get("move", 1)))
+        if "base" in o:
+            parts, seam = [], 0.0
+            for q, hip in takes:
+                q = q[a:b]; hip = T.still(q, hip[a:b], False)[1]; parts.append(away(backbone(q) if "spine" in o else q, hip))
+            D, H = chain(parts, again); Q, H = rest_on(D, H, o["base"], float(o.get("move", 1)), o.get("quiet", ""))
+        else:
+            Q, H, seam = T.still(q[a:b], hip[a:b], again)
+            if "spine" in o: Q = backbone(Q)
         if "stay" in o: Q = stay(Q, H, o["base"], o["stay"].split(","), again)
         if "arms" in o: Q = T.arms(Q, H, *[float(x) for x in o["arms"].split(",")])
         for k, sides in (("hands", "LR"), ("left", "L"), ("right", "R")):
             if k in o: pose, _, w = o[k].partition(":"); Q = lead(Q, H, pose, sides, float(w or 1), again)
         if "chin" in o: Q[:, I["head"]] = T.quat(T.mat(Q[:, I["head"]]) @ T.unvec(np.array([-np.radians(float(o["chin"])), 0, 0.0])))
         if "feet" in o: Q = feet(Q, H, again, float(o["feet"] or 99))
-        Q = settle(Q, again, 1 if again else 2); info = {"loop": again}; note = f"seam {seam * 95:.1f} cm"
+        Q = settle(hinge(Q, H, front=.8 if "feet" in o else 0.0), again, 1 if again else 2); info = {"loop": again}; note = f"seam {seam * 95:.1f} cm"
     a = speed(Q) / limit(); t, j = np.unravel_index(a.argmax(), a.shape)
+    if min(b.min() for b, _ in bodies.bend(Q)) < -1: sys.exit(f"{name}: a knee bends the wrong way. Not written: see hinge()")
     if a.max() > {"walk": 3.2, "once": 2.4}.get(kind, 1.2): sys.exit(f"{name}: {N[j]} snaps at frame {t} ({speed(Q)[t, j]:.0f} degrees in one frame). Not written: another take, or see settle()")
-    F = np.concatenate([Q.reshape(len(Q), -1), H / 4], 1); f = T.ROOT / "dev/motion/clips" / f"{name}.npz"
-    np.savez_compressed(f, frames=(np.clip(F, -1, 1) * 32767).round().astype("<i2"), info=json.dumps(info)); print(f"{name:15} {len(Q) / FPS:5.1f} s  {note}  {f.stat().st_size // 1024} KB")
+    import fit
+    if name.startswith(fit.STANDS) or name in fit.CONTACT:       # and what each of them needs on top of it (fit.py)
+        fits = fit.everyone(name, Q, H); fit.show(name, Q, H, fits)
+    else: fits = {}
+    pack = lambda q, h: (np.clip(np.concatenate([q.reshape(len(q), -1), h / 4], 1), -1, 1) * 32767).round().astype("<i2")
+    f = T.ROOT / "dev/motion/clips" / f"{name}.npz"
+    np.savez_compressed(f, frames=pack(Q, H), info=json.dumps(info), **{"fit_" + w: pack(*x) for w, x in fits.items()}); print(f"{name:15} {len(Q) / FPS:5.1f} s  {note}  {f.stat().st_size // 1024} KB")
 
 if __name__ == "__main__":
     want = sys.argv[1].split(",") if len(sys.argv) > 1 else []

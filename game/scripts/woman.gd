@@ -27,6 +27,7 @@ var walk_path: Array[Vector3] = []
 var speed := 0.0
 var arrive := Callable()
 var _pace := 1.15
+var bust: Soft
 var _target_yaw := 0.0
 var _bone := {}
 var _rest := {}
@@ -96,9 +97,11 @@ func _ready() -> void:
 				heads.append([mi, ids])
 	features = Face.new(id, heads)
 	_fingers()
+	bust = Soft.new(skel)
 	motion = Motion.new()
 	var leg := (_rest["thighL"] as Vector3).distance_to(_rest["shinL"]) + (_rest["shinL"] as Vector3).distance_to(_rest["footL"])
 	motion.setup("human", _rest.duplicate(), AIMS, (_rest["footL"] as Vector3).y + leg + (_rest["hips"] as Vector3).y - (_rest["thighL"] as Vector3).y)
+	motion.own = id
 	motion.idle(stand_clip)
 	wear(outfit)
 	_target_yaw = rotation.y
@@ -537,6 +540,10 @@ func animate(dt: float) -> void:
 	for j in ORDER:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
+	if close or dt == 0.0 or _near < 12.0:
+		bust.step(dt, skel.global_transform * (motion.x["chest"] as Transform3D), outfit)
+	else:
+		bust.forget()
 	_face(dt)
 	if _hairs.size() and close and motion.x.has("head"):      # its light goes round the head, not over each strip by itself
 		var mid := skel.global_transform * ((motion.x["head"] as Transform3D) * ((_rest["head"] as Vector3) + Vector3(0, 0.09, 0.02)))
@@ -709,6 +716,9 @@ func _gaze(dt: float) -> void:
 			_next_dart = randf_range(0.6, 1.4)
 	var hy := clampf(yaw, -1.15, 1.15) * 0.86
 	var hp := clampf(pitch, -0.5, 0.5) * 0.8
+	var free := 0.28 if stand_clip in ["sun-side", "sun-back"] and speed <= 0.12 and not swimming else 1.0       # her head rests on her hand: the eyes do more
+	hy *= free
+	hp *= free
 	var k := 1.0 - exp(-dt * 4.2)
 	_hy = lerpf(_hy, hy, k)
 	_hp = lerpf(_hp, hp, k)
@@ -716,6 +726,7 @@ func _gaze(dt: float) -> void:
 	var tilt := sin(_t * 0.43) * 0.03 + (0.09 if face in ["flirt", "dreamy", "soft", "shy"] else 0.0)
 	if talking:
 		tilt += sin(_t * 1.27) * 0.035
+	tilt *= free
 	# the clip already turns the head; take back what it turned, then look
 	motion.twist = {}
 	motion.calm = lerpf(motion.calm, 0.85 if goal != null and motion.made() else 0.0, k)

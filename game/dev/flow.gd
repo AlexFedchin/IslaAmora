@@ -21,6 +21,8 @@ class Walker:
 		w._target_yaw = PI
 		w.face = "soft"
 		clip = c
+		if flow and c != "":
+			w.stand_clip = c             # lying and sitting: her feet aren't let down to the ground
 		if not flow:
 			return
 		m = Motion.new()
@@ -47,6 +49,7 @@ class Walker:
 		w._plant(dt)
 		for j: String in m.kit["joints"]:
 			w.skel.set_bone_global_pose(bones[j], (m.x[j] as Transform3D) * w.skel.get_bone_global_rest(bones[j]))
+		w.bust.step(dt, w.skel.global_transform * (m.x["chest"] as Transform3D), w.outfit)
 		w._face(dt)
 
 func _ready() -> void:

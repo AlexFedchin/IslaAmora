@@ -16,6 +16,7 @@ var ease_time := 0.13          # how fast one movement turns into another (half-
 var twist := {}                # joint -> extra Quaternion this frame (looking around)
 var lift := 0.0                # raises the whole body
 var calm := 0.0                # 0..1: how much of the clip's own head movement is left out, because she looks at something
+var own := ""                  # whose body it is: "<clip>@<own>" in the set corrects a clip for her (dev/motion/fit.py)
 var clip := ""                 # what plays now
 var t := 0.0                   # and where it is, in seconds
 var rate := 1.0
@@ -212,7 +213,17 @@ func _sample(c: String, at: float, out: Array[Quaternion]) -> Vector3:
 	for j in w:
 		out[j] = q[a + j].slerp(q[a + w + j], u)
 	var h: PackedVector3Array = kit["hip"]
-	return h[d["at"] + i].lerp(h[d["at"] + i + 1], u) * height
+	var hip := h[d["at"] + i].lerp(h[d["at"] + i + 1], u)
+	var o: Dictionary = kit["clips"].get(c + "@" + own, {}) if own != "" and d.get("made", false) else {}
+	if not o.is_empty():                   # her own body: hands where they belong, nothing through anything
+		f = f / (n - 1) * (int(o["n"]) - 1)
+		i = mini(int(f), int(o["n"]) - 2)
+		u = f - i
+		a = (int(o["at"]) + i) * w
+		for j in w:
+			out[j] = (out[j] * q[a + j].slerp(q[a + w + j], u)).normalized()
+		hip += h[int(o["at"]) + i].lerp(h[int(o["at"]) + i + 1], u)
+	return hip * height
 
 var _tmp: Array[Quaternion] = []
 

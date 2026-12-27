@@ -235,6 +235,8 @@ def bake(kind):
         for f in made.values():              # and those made from words (dev/motion/make.py), instead of a clip of the same name
             z = np.load(f); F = z["frames"].astype(float) / 32767; F[:, -3:] *= 4; info = json.loads(str(z["info"]))
             clips[f.stem] = {**info, "n": len(F), "dur": (len(F) - 1) / FPS, "at": at, "made": True}; at += len(F); frames.append(F); print("made", f.stem, len(F))
+            for k in z.files:                # what each woman needs on top of it, a few moments spread over the clip (dev/motion/fit.py)
+                if k.startswith("fit_"): F = z[k].astype(float) / 32767; F[:, -3:] *= 4; clips[f.stem + "@" + k[4:]] = {"n": len(F), "dur": clips[f.stem]["dur"], "loop": info["loop"], "at": at}; at += len(F); frames.append(F)
     A = np.concatenate(frames)
     A[:, -3:] /= 4
     head = json.dumps({"joints": names, "parents": [idx.get(J[n][1], -1) for n in names], "fps": FPS,

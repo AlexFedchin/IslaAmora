@@ -20,6 +20,7 @@ J = both({"hips": ("", "pelvis", "Hips", "Hip"), "spine": ("hips", "spine_01", "
 N = list(J); I = {n: i for i, n in enumerate(N)}; P = [I.get(J[n][0], -1) for n in N]
 AIM = {**{a + s: (a + s, b + s) for s in "LR" for a, b in (("arm", "fore"), ("fore", "hand"), ("thigh", "shin"), ("shin", "foot"))}, **{"hand" + s: ("fore" + s, "hand" + s) for s in "LR"}, **{a + s: ("foot" + s, "toe" + s, "flat") for s in "LR" for a in ("foot", "toe")}}
 
+def unit(v): return v / np.linalg.norm(v, axis=-1, keepdims=True)
 def between(a, b):
     a, b = a / np.linalg.norm(a), b / np.linalg.norm(b); v, c = np.cross(a, b), a @ b
     K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K / (1 + c)

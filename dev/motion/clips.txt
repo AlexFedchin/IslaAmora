@@ -18,18 +18,18 @@ hip-clasp2    | hip-clasp 007  | loop feet=13 chin=-16 hands=hip-clasp
 hip-elbow     | hip-elbow-h 003 | loop feet
 walk-brisk    | walk-brisk 010 | walk side=6,tilt=15,turn=10,feet=4
 # on the ground, in the water, at things: the pose is the hand-made one, all movement is the take's, what touches something stays there
-sun-back      | sun-back-h 003    | loop base=sun-back move=0.7 stay=handL,handR,footL,footR
+sun-back      | sun-back-h 003+001+002 | loop base=sun-back move=0.35 quiet=hips,spine,mid,chest,thigh,shin,arm,fore,hand,clav:0.06 stay=handL,handR,footL,footR
 sun-recline   | sun-recline-h 002 | loop base=sun-recline move=0.8 stay=handL,handR,footL,footR
-sun-front     | sun-front-h 005   | loop spine base=sun-front move=0.5 stay=handL,handR
-sun-side      | sun-side-h 003    | loop base=sun-side move=0.6 stay=handL,handR,footR
+sun-front     | sun-front-h 005+001+003 | loop spine base=sun-front move=0.3 quiet=hips,spine,mid,chest,thigh,arm,fore,hand,clav:0.03 stay=handL,handR
+sun-side      | sun-side-h 003+001+002 | loop base=sun-side move=0.35 quiet=hips,spine,mid,chest,thigh,shin,arm,fore,hand,clav:0.06 stay=handL,handR,footR,footL
 lean-hands    | lean-hands-h 002  | loop base=lean-hands move=0.9 stay=handL,handR,footL,footR
-hug-knees     | hug-knees-h 003   | loop base=hug-knees move=0.8 stay=handL,handR,footL,footR
+hug-knees     | hug-knees-h 003+001+002 | loop base=hug-knees move=0.5 quiet=hips,spine,mid,chest,thigh,shin,arm,fore,hand,clav:0.12 stay=handL,handR,footL,footR
 float-back    | float-back-h 002  | loop base=float-back move=0.8
 edge-arms     | edge-arms-h 002   | loop base=edge-arms move=0.8 stay=handL,handR
 sit-rim       | sit-rim-h 003     | loop base=sit-rim move=0.8 stay=handL,handR
 sitting-piano | piano-h 001       | loop base=sitting-piano move=0.7 stay=handL,handR,footL,footR
 water-stand   | water-stand-h 005 | loop base=water-stand move=0.8 stay=handL,handR feet
-sunscreen     | sunscreen-h 008   | loop base=sunscreen move=0.8 stay=handL,handR feet
+sunscreen     | sunscreen-h 008 | loop base=sunscreen move=0.35 quiet=arm,fore,hand,clav:0.05 stay=handL,handR feet
 # once
 hair          | hair-h 005     | once feet
 hair2         | hair-h 003     | once feet

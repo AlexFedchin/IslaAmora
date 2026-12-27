@@ -30,6 +30,9 @@ The game moves only 19 joints. Shoulders, the middle of the spine and the finger
 - Its body is broad: elbows stand out. `arms()` brings the average in and keeps the swing.
 - It makes no finger movement (30 joints; fingers are filled in). Hands need our own layer.
 - `carry()` sets hips and legs. Hip movement shows only against a still chest: moving the whole body, or twisting the pelvis more, doesn't look like hips. Wide knees (17 cm) and toes out look masculine; 11 cm, feet 5 cm apart and toes 2° out don't. `stance.py` measures it.
+- The words work. "Graceful", "flirty" and "fashion model" walks come with feet 2 to 4 cm apart and 20° of hip tilt by themselves (a plain walk: 12 cm, 12°). Shaped with `--carry side=7,tilt=18,turn=10,feet=3.5`; the defaults are for plain takes and would flatten these.
+- The same seed gives nearly the same walk for similar sentences: take other seeds for other women.
+- First tries (2026-12-27): good: blow-kiss 002, wave-shy 002, sit-down 004. Not good: hair-back and idle-hair (the arm goes in front of the face, the hand misses the hair), idle-shift (hardly moves), sway-dance (tame).
 - 10 seconds at most for a sentence; one or two actions in each; say "a person" or "a woman" and describe the movement, not the mood alone.
 - The walk Freya, Naomi and Isadora have now (`walk-female`) measures 13 cm of sway, 35° of hip turn and 29 cm/s of sliding feet; the new one 3 cm, 7° and 7 cm/s. These are measured without the game's own foot planting.
 

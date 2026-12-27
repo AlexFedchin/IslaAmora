@@ -1,6 +1,6 @@
 extends Node
 ## Plays the minigames and menus with simulated keys and mouse, headless.
-##   APPDATA=<empty folder> godot --headless --path game res://dev/input_test.tscn -- --t=menus|talks|fly|heat|dance|cocktails|photo|stars|song
+##   APPDATA=<empty folder> godot --headless --path game res://dev/input_test.tscn -- --t=menus|reports|talks|fly|heat|dance|cocktails|photo|stars|song
 ## Needs a throwaway APPDATA: it writes saves and settings.
 
 const WHO := {"dance": "marisol", "cocktails": "bianca", "photo": "naomi", "stars": "freya", "song": "scarlett"}
@@ -30,6 +30,8 @@ func _ready() -> void:
 	await secs(1.0)
 	if what == "menus":
 		await menus()
+	elif what == "reports":
+		await reports()
 	elif what == "talks":
 		await talks()
 	elif what == "fly":
@@ -103,6 +105,67 @@ func click(p: Vector2, b := MOUSE_BUTTON_LEFT) -> void:
 
 func middle() -> Vector2:
 	return main.ui.root.size * 0.5
+
+# ------------------------------------------------------------------ F8 (run with --logs=<empty folder>)
+func write(t: String) -> void:
+	for c in t:
+		var e := InputEventKey.new()
+		e.keycode = OS.find_keycode_from_string(c.to_upper()) if c != " " else KEY_SPACE
+		e.physical_keycode = e.keycode
+		e.unicode = c.unicode_at(0)
+		e.pressed = true
+		send(e)
+		await frames(1)
+		e = e.duplicate()
+		e.pressed = false
+		send(e)
+
+func made() -> PackedStringArray:
+	return DirAccess.get_directories_at(Reports.dir.path_join("reports"))
+
+func reports() -> void:
+	await tap(KEY_F8)
+	check(Reports.open and Game.mode == "title", "F8 opens on the title screen")
+	await tap(KEY_ESCAPE)
+	await frames(3)
+	check(not Reports.open and Game.mode == "title" and made().is_empty(), "Esc closes it, nothing saved")
+	main.menu.hide_all()
+	await Game.enter(false)
+	await secs(1.0)
+	var was := Input.mouse_mode
+	await tap(KEY_F8)
+	var hour: float = Game.s["hour"]
+	var at: Vector3 = Game.player.global_position
+	check(Reports.open and get_tree().paused, "F8 opens in play, the game stands still")
+	await write("Freya walks backwards e p")
+	check(Reports._text.text == "Freya walks backwards e p", "what is typed lands in the box: " + Reports._text.text)
+	if DisplayServer.get_name() != "headless":        # python dev/hidden.py: a picture of the form too
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(Reports.dir.path_join("form.jpg"), 0.92)
+	await tap(KEY_TAB)
+	await secs(1.0)
+	check(Game.s["hour"] == hour and Game.player.global_position == at and main.menu._stack.is_empty() and Reports.open, "no key gets through to the game, no time goes by")
+	await tap(KEY_ENTER)
+	await frames(3)
+	check(not Reports.open and Game.mode == "play" and not get_tree().paused and Input.mouse_mode == was, "Enter saves and gives the game back")
+	check(made().size() == 1, "one report")
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Reports.dir.path_join("reports").path_join(made()[0]).path_join("report.json")))
+	check(str(d["text"]).begins_with("Freya walks") and d["state"]["women"].size() > 0 and d["state"].has("view") and d["recent"].size() > 0, "it holds words, women, the view and what happened")
+	Game.story.run("sleep" if Game.story.scenes.has("sleep") else Game.story.scenes.keys()[0])
+	for i in 400:
+		await frames(1)
+		if main.ui.talk.visible:
+			break
+	await secs(0.5)
+	var line: String = main.ui.text_l.text
+	await tap(KEY_F8)
+	await write("a e")
+	await tap(KEY_1)
+	await secs(3.0)
+	check(main.ui.text_l.text == line, "a line of talk waits while you write")
+	await tap(KEY_ESCAPE)
+	await frames(3)
+	check(not Reports.open, "and goes on after Esc")
 
 # ------------------------------------------------------------------ talks
 ## Walk up to each woman, press E, click any answer, leave minigames with Esc: you must always end up free again.

@@ -100,6 +100,8 @@ func jump(i: int) -> void:
 	_go = Vector3.ZERO
 
 func _input(e: InputEvent) -> void:
+	if Reports.open:
+		return
 	if e is InputEventKey and e.pressed and not e.echo and (e as InputEventKey).physical_keycode == KEY_F3:
 		if on:
 			stop()

@@ -168,7 +168,7 @@ func _process(dt: float) -> void:
 		art.queue_redraw()
 
 func _input(e: InputEvent) -> void:
-	if phase == "over":
+	if phase == "over" or Reports.open:
 		return
 	if e.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()

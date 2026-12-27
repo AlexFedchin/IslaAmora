@@ -355,7 +355,7 @@ func _controls() -> void:
 	g.add_theme_constant_override("h_separation", 60)
 	g.add_theme_constant_override("v_separation", 14)
 	for q in [["W A S D  /  arrows", "Walk"], ["Mouse", "Look around"], ["Shift", "Run"], ["Space", "Jump, swim up"], ["E", "Talk, use, pick up"],
-			["Space  /  Enter  /  click", "Next line"], ["1 to 9", "Pick an answer"], ["Tab", "Your phone"], ["P", "Keep a photo"], ["Esc", "Pause, back"]]:
+			["Space  /  Enter  /  click", "Next line"], ["1 to 9", "Pick an answer"], ["Tab", "Your phone"], ["P", "Keep a photo"], ["Esc", "Pause, back"], ["F8", "Report a problem"]]:
 		var k := Kit.label(q[0], 25, Kit.GOLD, "body", 600)
 		k.custom_minimum_size.x = 340
 		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -551,7 +551,7 @@ func _end_credits() -> void:
 # --------------------------------------------------------------- input, time
 ## Before the GUI, or Tab would only walk the focus.
 func _input(e: InputEvent) -> void:
-	if _load or _busy or Game.mode == "load":
+	if _load or _busy or Game.mode == "load" or Reports.open:
 		return
 	var pad_b: bool = e is InputEventJoypadButton and e.pressed and (e as InputEventJoypadButton).button_index == JOY_BUTTON_B
 	if _roll != null and (e.is_action_pressed("next") and not e is InputEventMouseButton or e.is_action_pressed("pause") or pad_b):

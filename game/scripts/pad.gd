@@ -13,7 +13,7 @@ func _input(e: InputEvent) -> void:
 		used = true
 	elif e is InputEventKey or (e is InputEventMouseMotion and e.device != -9 and (e as InputEventMouseMotion).relative.length() > 3.0):
 		used = false
-	if not e is InputEventJoypadButton or Game.mode not in ["mini", "photo"]:
+	if not e is InputEventJoypadButton or Game.mode not in ["mini", "photo"] or Reports.open:
 		return
 	var b := (e as InputEventJoypadButton).button_index
 	if b == JOY_BUTTON_A:

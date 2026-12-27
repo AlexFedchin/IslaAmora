@@ -13,8 +13,8 @@ const VIEWS := {
 	"shore": {"cam": "20,1.7,74", "to": "-30,2,72", "hour": 12.0, "fov": 72},
 	"villa": {"cam": "-18,2,46", "to": "0,=10,0", "hour": 10.0, "fov": 60},
 	"stand": {"cam": "3.4,=10.35,13.2", "to": "3.4,=9.85,6", "hour": 17.0, "fov": 40, "row": true, "deck": true},
-	"suits": {"cam": "3.4,=10.35,13.2", "to": "3.4,=9.85,6", "hour": 11.0, "fov": 40, "row": true, "dress": "swim"},
-	"suits_back": {"cam": "3.4,=10.35,13.2", "to": "3.4,=9.85,6", "hour": 11.0, "fov": 40, "row": true, "dress": "swim", "turn": 160.0},
+	"suits": {"cam": "3.4,1.3,79.2", "to": "3.4,0.85,73", "hour": 9.0, "fov": 34, "row": true, "sand": true, "dress": "swim"},
+	"suits_back": {"cam": "3.4,1.3,79.2", "to": "3.4,0.85,73", "hour": 9.0, "fov": 34, "row": true, "sand": true, "dress": "swim", "turn": 160.0},
 	"speak": {"people": [["bianca", "day", "idle-foldarms", "grin"]], "hour": 10.0, "fov": 17, "close": "bianca", "say": 1.0},
 	"speak2": {"people": [["isadora", "eve", "idle-foldarms", "smile"]], "hour": 18.0, "fov": 17, "close": "isadora", "say": 1.6},
 	"flutter": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "freya", "react": "flutter"},
@@ -197,7 +197,7 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 	if v.get("row", false):
 		list = []
 		for i in 6:
-			list.append([IDS[i], v.get("dress", "day"), "idle-subtle", "smile", Vector3(1.0 + i * 0.95, F, 7.9), 180.0 + (2.5 - i) * -7.0 + v.get("turn", 0.0)])
+			list.append([IDS[i], v.get("dress", "day"), "idle-subtle", "smile", Vector3(1.0 + i * 0.95, w.height(1.0 + i * 0.95, 73), 73) if v.has("sand") else Vector3(1.0 + i * 0.95, F, 7.9), 180.0 + (2.5 - i) * -7.0 + v.get("turn", 0.0)])
 	for q: Array in list:
 		var pos := Vector3(6, w.height(6, 72), 72)
 		var yaw := PI + 0.25

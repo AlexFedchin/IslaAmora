@@ -1,14 +1,14 @@
 class_name Soft
 extends RefCounted
 ## The bust follows the chest a little late, like anything soft: on each side a weight on a damped spring, moved by what the chest really does
-## (steps, turns, stopping) and by gravity (lying it settles another way than standing). Small and quickly at rest again: natural, not a gag.
+## (steps, turns, stopping) and by gravity (lying it settles another way than standing). Clearly seen in a walk, at rest again within a second or two: the user wanted more than the first, very small version.
 ## It moves the models' own bones, so skin and clothes go together.
 
-const RATE := 3.1                # swings a second, left alone
-const DAMP := 0.30               # 1: no swinging at all
-const LEAN := 0.40               # how much of the shift by gravity is kept when she lies or bends
-const MOST := Vector3(0.009, 0.015, 0.007)       # metres to the side, up and down, forward and back
-const HOLD := {"swim": 1.0, "day": 0.7, "eve": 0.6}       # what the clothes let through
+const RATE := 2.5                # swings a second, left alone
+const DAMP := 0.17               # 1: no swinging at all
+const LEAN := 0.30               # how much of the shift by gravity is kept when she lies or bends
+const MOST := Vector3(0.017, 0.030, 0.012)       # metres to the side, up and down, forward and back
+const HOLD := {"swim": 1.0, "day": 0.8, "eve": 0.7}       # what the clothes let through
 
 var _skel: Skeleton3D
 var _sides: Array = []           # [bone, its rest place, the point in the model's rest pose, rest space -> its parent's]

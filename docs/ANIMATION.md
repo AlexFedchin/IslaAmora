@@ -51,7 +51,7 @@ So `poses.py` stays, as the source of keyframes and contacts; its own clips are 
 - `Motion.made(clip)`: a made clip isn't corrected by `_easy()` (which loosens the library's stiff ones).
 - `Motion.calm` (0 to 1): how much of the clip's own head movement is left out, because she is looking at something.
 - `Motion.own`: whose corrections are used. `_gaze` in `woman.gd` leaves her head on her hand where it rests on it.
-- The bust (`soft.gd`): a weight on a damped spring that follows the chest, on the models' own bones, at most 15 mm. Small on purpose. `soft_test.tscn` prints how far it moves.
+- The bust (`soft.gd`): a weight on a damped spring that follows the chest, on the models' own bones, at most 30 mm (about 12 up and down in a walk, 25 in a jog). The user asked for this after a first version half as strong. `RATE`, `DAMP`, `MOST` and `HOLD` (per outfit) set it; `soft_test.tscn` prints how far it moves.
 - Fingers: Kimodo makes none. `HANDS` in `woman.gd` says which grip each clip has, `GRIPS` what a grip looks like; `_hands()` blends between them and moves them a little.
 - Walks: `walk-<name>`, one for each woman, `walk-brisk` between it and `jog`. Stride and speed are fitted, so feet don't slide.
 

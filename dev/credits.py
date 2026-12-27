@@ -46,6 +46,8 @@ Trimmed, looped and levelled.
 
 [Mesh2Motion](https://mesh2motion.org) (CC0), retargeted.
 
+The women's walks and most of their poses in motion were made from written descriptions with [Kimodo](https://github.com/nv-tlabs/kimodo) (NVIDIA; code Apache 2.0, model SOMA-RP-v1.2 under the NVIDIA Open Model License). The model itself is not part of the game.
+
 ## Fonts (SIL Open Font Licence 1.1)
 
 {chr(10).join(f'- {a}, by {b}' for a, b in FONTS)}
@@ -87,6 +89,7 @@ ambientCG.com  ·  CC0
 
 # Animations
 Mesh2Motion  ·  CC0
+Kimodo  ·  NVIDIA  ·  NVIDIA Open Model License
 
 # Fonts
 {chr(10).join(f'{a}  ·  {b}  ·  OFL 1.1' for a, b in FONTS)}

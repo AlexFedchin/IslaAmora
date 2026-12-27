@@ -71,8 +71,26 @@ def read(f):
     z = np.load(f); G = FLIP @ z["global_rot_mats"][:, IDS] @ FLIP @ SFIX; hip = z["posed_joints"][:, 0] @ FLIP
     q = np.stack([quat(G[:, j] if p < 0 else np.swapaxes(G[:, p], -1, -2) @ G[:, j]) for j, p in enumerate(P)], 1)
     for t in range(1, len(q)): q[t] = np.where((q[t] * q[t - 1]).sum(-1, keepdims=True) < 0, -q[t], q[t])
-    s = -SOMA[I["footL"], 1] + SOMA[0, 1] + 0.105            # her hips above the ground, standing (soles 10.5 cm under the ankle)
-    return q, hip / s - (0, 1, 0)
+    return q, hip / soma_height() - (0, 1, 0)
+
+def blocking(name):
+    """A pose worked out by hand (dev/anim/poses.py), as something to hold a take to: q, hip, frame by frame."""
+    import importlib.util as iu; sp = iu.spec_from_file_location("poses", ROOT / "dev/anim/poses.py"); po = iu.module_from_spec(sp); sp.loader.exec_module(po)
+    dur, f = po.POSES[name]; B = po.Body(N, {n: J[n][0] for n in N}, dict(zip(N, CLIP))); B.far = 0; q, h = [], []
+    for i in range(round(dur * FPS) + 1):
+        D, y = B.solve(f(i / round(dur * FPS))); q.append([quat(D[n] if P[k] < 0 else D[N[P[k]]].T @ D[n]) for k, n in enumerate(N)]); h.append(y - np.array([0, 1.0, 0]))
+    q = np.array(q)
+    for t in range(1, len(q)): q[t] = np.where((q[t] * q[t - 1]).sum(-1, keepdims=True) < 0, -q[t], q[t])
+    return q, np.array(h)
+def soma_height():               # her hips above the ground, standing (soles 10.5 cm under the ankle)
+    return -SOMA[I["footL"], 1] + SOMA[0, 1] + 0.105
+def to_soma(q, hip, joints, parents):
+    """The way back: turns of Kimodo's `joints` (all in its space) and where its hips are."""
+    L = mat(q); G = [None] * len(N)
+    for j, p in enumerate(P): G[j] = L[:, j] if p < 0 else G[p] @ L[:, j]
+    mine = {J[n][2]: FLIP @ G[j] @ SFIX[j].T @ FLIP for j, n in enumerate(N)}; out = []
+    for j, p in zip(joints, parents): out.append(mine[j] if j in mine else out[p])
+    return np.stack(out, 1), (hip + (0, 1, 0)) * soma_height() @ FLIP
 
 LOOK = [I[n] for n in ("hips", "chest", "head", "handL", "handR", "foreL", "foreR", "shinL", "shinR", "footL", "footR")]
 def loop(q, hip, strides):
@@ -101,18 +119,20 @@ def still(q, hip, again):
     for a in range(K, len(q) - 120):
         for n in range(119, len(q) - a - 1, 2):
             c = np.linalg.norm(X[a, LOOK] - X[a + n, LOOK], axis=-1).mean() + 4 * np.linalg.norm(V[a, LOOK] - V[a + n, LOOK], axis=-1).mean()
-            best = min(best, (c - n * 5e-5, a, n, c))
+            best = min(best, (c - n * 2.5e-4, a, n, c))
     _, a, n, c = best; Q, H = q[a:a + n + 1].copy(), hip[a:a + n + 1].copy()
     for i in range(K + 1):
         u = i / K; u = u * u * (3 - 2 * u); k = n - K + i; Q[k] = mix(Q[k], q[a - K + i], u); H[k] = H[k] * (1 - u) + hip[a - K + i] * u
     H[:, [0, 2]] -= H[:-1, [0, 2]].mean(0); Q[-1], H[-1] = Q[0], H[0]; return Q, H, c
 
+def soft(d, full, k=.02):       # how far a limb of that length reaches: it slows down before it is straight, so that knees and elbows don't snap
+    a = full * (1 - k); return d if d < a else a + full * (k - .001) * (1 - math.exp(-(d - a) / (full * k)))
 def legs(q, hip, rest, fix, stand, goal):       # moves the ankles to `goal` (T,2,3); the sole keeps its angle
     G, X = fk(q, hip, rest, fix, stand); q = q.copy()
     for s, S in enumerate("LR"):
         a, b, c = (X[:, I[k + S]] for k in ("thigh", "shin", "foot")); d1, d2 = b - a, c - b; l1, l2 = np.linalg.norm(rest[I["shin" + S]] - rest[I["thigh" + S]]), np.linalg.norm(rest[I["foot" + S]] - rest[I["shin" + S]])
         for t in range(len(q)):
-            to = goal[t, s] - a[t]; d = min(np.linalg.norm(to), (l1 + l2) * .9985); u = to / np.linalg.norm(to); pole = d1[t] - u * (d1[t] @ u)
+            to = goal[t, s] - a[t]; d = soft(np.linalg.norm(to), l1 + l2); u = to / np.linalg.norm(to); pole = d1[t] - u * (d1[t] @ u)
             if np.linalg.norm(pole) < .01: pole = G[t, I["thigh" + S]] @ np.array([0, 0, -1.0]); pole -= u * (pole @ u)
             pole /= np.linalg.norm(pole); ca = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d); k = a[t] + u * l1 * ca + pole * l1 * math.sqrt(max(0, 1 - ca * ca))
             A = between(d1[t], k - a[t]) @ G[t, I["thigh" + S]]; B = between(d2[t], a[t] + u * d - k) @ G[t, I["shin" + S]]; F = G[t, I["foot" + S]]

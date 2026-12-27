@@ -8,7 +8,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BONES = {"hips": "Hip", "spine": "Waist", "chest": "Spine02", "neck": "NeckTwist01", "head": "Head", "armL": "L_Upperarm", "armR": "R_Upperarm", "foreL": "L_Forearm", "foreR": "R_Forearm",
+BONES = {"hips": "Hip", "spine": "Waist", "mid": "Spine01", "clavL": "L_Clavicle", "clavR": "R_Clavicle", "chest": "Spine02", "neck": "NeckTwist01", "head": "Head", "armL": "L_Upperarm", "armR": "R_Upperarm", "foreL": "L_Forearm", "foreR": "R_Forearm",
          "handL": "L_Hand", "handR": "R_Hand", "thighL": "L_Thigh", "thighR": "R_Thigh", "shinL": "L_Calf", "shinR": "R_Calf", "footL": "L_Foot", "footR": "R_Foot", "toeL": "L_ToeBase", "toeR": "R_ToeBase"}
 AIM = {"armL": "foreL", "armR": "foreR", "foreL": "handL", "foreR": "handR", "thighL": "shinL", "thighR": "shinR", "shinL": "footL", "shinR": "footR"}
 KNEES = {"thighL": -0.26, "thighR": 0.17}

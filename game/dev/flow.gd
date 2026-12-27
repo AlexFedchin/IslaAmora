@@ -2,8 +2,8 @@ extends Node3D
 ## Clips made by dev/motion next to those in the game, on her real body, as pictures at 30 a second:
 ## python dev/hidden.py engine:res://dev/flow.tscn --out=<folder> [--who=freya] [--dress=day] [--new=<clip>] [--from=front|side|back] [--secs=5]
 ## --set=<file.bin>: another file of clips. --speed=0 --alone=1: a clip on the spot, she by herself. --list=a,b: these clips, a folder each.
+## --list=all --shots=4: only that many pictures of each clip, as <clip>_<n>.jpg; --eye=x,y,z: where the camera is (she faces +z), --mid=0.9: how high it looks.
 ## Left her own walk in the game, right the new one. Changes nothing in the game: assets/anim/flow.bin is only read here.
-const MORE := {"mid": "Spine01", "clavL": "L_Clavicle", "clavR": "R_Clavicle"}
 var a := {}
 
 class Walker:
@@ -25,10 +25,7 @@ class Walker:
 			return
 		m = Motion.new()
 		var rest: Dictionary = w._rest.duplicate()
-		bones = w._bone.duplicate()
-		for j: String in MORE:
-			bones[j] = w.skel.find_bone(MORE[j])
-			rest[j] = w.skel.get_bone_global_rest(bones[j]).origin
+		bones = w._bone
 		m.setup("flow", rest, Woman.AIMS, w.motion.height)
 		if clip == "":
 			clip = m.kit["clips"].keys()[0]
@@ -45,6 +42,7 @@ class Walker:
 		else:
 			m.idle(clip)
 		w._gaze(dt)
+		w._hands(dt)
 		m.step(dt)
 		w._plant(dt)
 		for j: String in m.kit["joints"]:
@@ -89,18 +87,33 @@ func _ready() -> void:
 	if a.has("list"):
 		two[0].w.queue_free()
 		two[1].w.queue_free()
-		for c: String in (a["list"] as String).split(","):
+		var shots := int(a.get("shots", "0"))
+		var eye := Vector3(1.2, 1.3, 4.3)
+		if a.has("eye"):
+			var e: PackedStringArray = (a["eye"] as String).split(",")
+			eye = Vector3(float(e[0]), float(e[1]), float(e[2]))
+		var names: Array = Array((a["list"] as String).split(","))
+		if names[0] == "all":
+			names = Motion.load_set("flow")["clips"].keys()
+		for c: String in names:
 			var at := Vector3(6, w.height(6, z), z)
 			var one := Walker.new(self, who, a.get("dress", "day"), at, c, true)
-			DirAccess.make_dir_recursive_absolute(out + "/" + c)
-			var eye := Vector3(1.2, 1.3, 4.3)
+			if shots == 0:
+				DirAccess.make_dir_recursive_absolute(out + "/" + c)
+			one.m.idle(c)
+			one.m.t = 0.0
+			cam.global_position = at + eye
+			cam.look_at(at + Vector3(0, float(a.get("mid", "0.92")), 0))
+			var last := 0
 			for f in int(one.m.length(c) * 30):
 				one.step(1.0 / 30.0, 0.0)
-				cam.global_position = at + eye
-				cam.look_at(at + Vector3(0, 0.92, 0))
+				if shots > 0:
+					if f < int((last + 0.5) * one.m.length(c) * 30 / shots):
+						continue
+					last += 1
 				await get_tree().process_frame
 				await RenderingServer.frame_post_draw
-				get_viewport().get_texture().get_image().save_jpg(out + "/%s/%04d.jpg" % [c, f], 0.9)
+				get_viewport().get_texture().get_image().save_jpg(out + ("/%s_%d.jpg" % [c, last] if shots > 0 else "/%s/%04d.jpg" % [c, f]), 0.9)
 			one.w.queue_free()
 		get_tree().quit()
 		return

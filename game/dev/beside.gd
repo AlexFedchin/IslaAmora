@@ -76,6 +76,32 @@ const VIEWS := {
 	"h_freya": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 21, "close": "freya"},
 	"h_scarlett": {"people": [["scarlett", "day", "idle-foldarms", "smirk"]], "hour": 10.0, "fov": 21, "close": "scarlett"},
 	"h_naomi": {"people": [["naomi", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 21, "close": "naomi"},
+	# animations made from words, 27 December: m_
+	# (--film: each as pictures at 30 a second, for "film" seconds; run with engine:--fixed-fps engine:30)
+	"m_walk_isadora": {"walk": "isadora", "film": 5.0},
+	"m_walk_bianca": {"walk": "bianca", "film": 5.0},
+	"m_walk_scarlett": {"walk": "scarlett", "film": 5.0},
+	"m_walk_naomi": {"walk": "naomi", "film": 5.0, "back": true},
+	"m_walk_freya": {"walk": "freya", "film": 5.0, "back": true},
+	"m_walk_marisol": {"walk": "marisol", "film": 5.0, "back": true},
+	"m_behind": {"stands": ["marisol", "hip-behind"], "film": 6.5},
+	"m_clasp": {"stands": ["freya", "hip-clasp"], "film": 6.5},
+	"m_stand": {"stands": ["isadora", "hip-stand"], "film": 6.5},
+	"m_easy": {"stands": ["naomi", "hip-easy"], "film": 6.5},
+	"m_elbow": {"stands": ["freya", "hip-elbow"], "film": 6.5},
+	"m_hair": {"stands": ["naomi", "hip-easy"], "act": "hair", "film": 5.0},
+	"m_side": {"people": [["naomi", "swim", "towel3"]], "mark": "towel3", "side": 30, "up": 0.8, "film": 6.5},
+	"m_front": {"people": [["bianca", "swim", "towel5"]], "mark": "towel5", "side": 50, "up": 0.6, "film": 6.0},
+	"m_back": {"people": [["marisol", "swim", "towel2"]], "mark": "towel2", "side": 60, "up": 0.9, "film": 6.5},
+	"m_hug": {"people": [["freya", "swim", "towel1"]], "mark": "towel1", "side": 50, "up": 0.6, "film": 6.5},
+	"m_lean": {"people": [["freya", "swim", "pool_towel"]], "mark": "pool_towel", "side": 60, "up": 0.6, "film": 6.0},
+	"m_recline": {"people": [["scarlett", "swim", "pool_sun0"]], "mark": "pool_sun0", "side": 60, "up": 0.7, "film": 6.5},
+	"m_rim": {"people": [["marisol", "swim", "pool_rim"]], "mark": "pool_rim", "side": 60, "up": 0.5, "film": 6.0},
+	"m_edge": {"people": [["bianca", "swim", "pool_arms"]], "mark": "pool_arms", "side": 112, "up": 0.75, "film": 6.0},
+	"m_float": {"people": [["isadora", "swim", "pool_float"]], "mark": "pool_float", "side": 60, "up": 1.4, "film": 7.0},
+	"m_wade": {"people": [["scarlett", "swim", "pool_steps"]], "mark": "pool_steps", "side": 28, "up": 0.7, "mid": 0.95, "far": 3.6, "film": 6.0},
+	"m_lotion": {"people": [["isadora", "swim", "pool_stand2"]], "mark": "pool_stand2", "side": 28, "up": 0.4, "mid": 0.9, "far": 3.8, "film": 6.0},
+	"m_piano": {"people": [["naomi", "day", "piano"]], "mark": "piano", "side": -115, "up": 0.9, "mid": 0.7, "film": 6.5},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 var w: World
@@ -98,8 +124,57 @@ func _ready() -> void:
 	for n in VIEWS:
 		if a.has("only") and n not in (a["only"] as String).split(","):
 			continue
-		await _shoot(n, VIEWS[n], cam, out)
+		if VIEWS[n].has("film"):
+			if a.has("film"):
+				await _film(n, VIEWS[n], cam, out)
+			continue
+		if not a.has("film"):
+			await _shoot(n, VIEWS[n], cam, out)
 	get_tree().quit()
+
+## A film: she walks along the beach as in the game, stands there, or is at a place of her own.
+func _film(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
+	seed(7)
+	w.set_storm(0, true)
+	w.set_hour(v.get("hour", 9.0 if v.has("walk") or v.has("stands") else 12.0))
+	cam.fov = v.get("fov", 34.0 if not v.has("mark") else 42.0)
+	var q: Array = [v["walk"], "day"] if v.has("walk") else ([v["stands"][0], "day"] if v.has("stands") else v["people"][0])
+	var p = Woman.make(q[0], q[1])
+	add_child(p)
+	p.close = true
+	p.face = "smile"
+	var beach := Vector3(3, w.height(3, 72), 72)
+	if v.has("mark"):
+		var k: Dictionary = Build.marks[v["mark"]]
+		p.jump_to(k["at"], k["yaw"], k["clip"])
+		p.down = k.get("down", 0.0)
+		var t: Vector3 = k["at"] + Vector3(0, v.get("mid", 0.35), 0)
+		cam.position = t + Basis(Vector3.UP, k["yaw"] + deg_to_rad(v["side"])) * Vector3(0, v["up"], -v.get("far", 2.7))
+		cam.look_at(t)
+	elif v.has("walk"):
+		p.jump_to(beach, PI / 2.0, "")
+		var path: Array[Vector3] = [Vector3(-40, w.height(-40, 72), 72)]
+		p.go(path)
+	else:
+		p.jump_to(beach, PI, v["stands"][1])
+		cam.position = beach + Vector3(0.9, 1.25, 3.5)
+		cam.look_at(beach + Vector3(0, 0.88, 0))
+	DirAccess.make_dir_recursive_absolute(out + "/" + n)
+	var eye := Vector3.INF
+	for f in 60 + int(float(v["film"]) * 30):
+		if f == 70 and v.has("act"):
+			p.act(v["act"], {"only": Woman.UPPER, "in": 0.5, "out": 0.6, "weight": 0.95})
+		await get_tree().process_frame
+		if v.has("walk"):
+			var way: float = 1.0 if v.get("back", false) else -1.0
+			eye = p.global_position if eye == Vector3.INF else Vector3(p.global_position.x, lerpf(eye.y, p.global_position.y, 0.1), p.global_position.z)
+			cam.global_position = eye + Vector3(way * 3.5, 1.2, 0.8)
+			cam.look_at(eye + Vector3(0, 0.88, 0))
+		if f >= 60:
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg("%s/%s/%04d.jpg" % [out, n, f - 60], 0.95)
+	p.queue_free()
+	await get_tree().process_frame
 
 func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 	seed(7)

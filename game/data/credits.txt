@@ -313,6 +313,7 @@ ambientCG.com  ·  CC0
 
 # Animations
 Mesh2Motion  ·  CC0
+Kimodo  ·  NVIDIA  ·  NVIDIA Open Model License
 
 # Fonts
 Italiana  ·  Santiago Orozco  ·  OFL 1.1

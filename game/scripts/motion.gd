@@ -15,6 +15,7 @@ var height := 1.0              # of the hips, standing
 var ease_time := 0.13          # how fast one movement turns into another (half-life)
 var twist := {}                # joint -> extra Quaternion this frame (looking around)
 var lift := 0.0                # raises the whole body
+var calm := 0.0                # 0..1: how much of the clip's own head movement is left out, because she looks at something
 var clip := ""                 # what plays now
 var t := 0.0                   # and where it is, in seconds
 var rate := 1.0
@@ -119,6 +120,10 @@ func has(c: String) -> bool:
 
 func length(c: String) -> float:
 	return kit["clips"][c]["dur"]
+
+## Made by dev/motion for these very bodies: nothing in it needs correcting.
+func made(c := clip) -> bool:
+	return has(c) and kit["clips"][c].get("made", false)
 
 # --------------------------------------------------------- what to do
 ## Play this clip from now on.
@@ -234,6 +239,10 @@ func _move(dt: float) -> void:
 	elif not _fed:
 		t += dt * rate
 		_hip = _sample(clip, t, _cur)
+	if calm > 0.0:
+		for n in ["neck", "head"]:
+			var j: int = kit["ids"][n]
+			_cur[j] = _cur[j].slerp(Quaternion.IDENTITY, calm)
 	if not _act.is_empty():
 		_act["t"] += dt * float(_act["rate"])
 		_act["age"] += dt

@@ -29,7 +29,7 @@ class Body:
         def put(j):
             p = self.p[j]; X[j] = X[p] + D[p] @ (r[j] - r[p])
         D["hips"] = turn(UP, FWD, o.get("up", UP), o.get("front", FWD))
-        for j in ("spine", "chest", "neck", "head"):
+        for j in ("spine", "mid", "chest", "clavL", "clavR", "neck", "head"):
             put(j); D[j] = D[self.p[j]] @ bend(*o.get(j, (0,)))
         for s, m in (("L", -1), ("R", 1)):
             for a, b, c, key in (("arm", "fore", "hand", "hand"), ("thigh", "shin", "foot", "foot")):
@@ -52,8 +52,9 @@ class Body:
                     D[C] = turn(V(m, 0, 0), -UP, h, palm)
                     R = D[B].T @ D[C]; q0 = np.arctan2(R[2, 1] - R[1, 2], R[1, 1] + R[2, 2]); D[B] = D[B] @ rot((1, 0, 0), q0 * .5)      # the forearm shares the twist
                 else: D[C] = D[B] @ rot((0, 0, 1), np.radians(m * -8))
-        thick = {"hips": .115, "spine": .10, "chest": .115, "neck": .06, "head": .09, "fore": .035, "hand": .02, "shin": .05, "foot": .045, "toe": .02, "arm": .05, "thigh": .07}
-        low = min(X[j][1] - thick[j.rstrip("LR") if j[-1] in "LR" else j] for j in self.n if j not in o.get("ignore", ()))
+        thick = {"hips": .115, "spine": .10, "mid": .10, "clav": .05, "chest": .115, "neck": .06, "head": .09, "fore": .035, "hand": .02, "shin": .05, "foot": .045, "toe": .02, "arm": .05, "thigh": .07}
+        no = set(o.get("ignore", ())); no |= {"mid"} if "spine" in no else set(); no |= {"clavL", "clavR"} if "chest" in no else set()
+        low = min(X[j][1] - thick[j.rstrip("LR") if j[-1] in "LR" else j] for j in self.n if j not in no)
         y = -low if at is None else at
         return D, V(0, y, 0) + V(*o.get("shift", (0, 0, 0)))
 

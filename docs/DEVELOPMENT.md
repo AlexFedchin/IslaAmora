@@ -18,6 +18,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 | `player.gd`, `woman.gd`, `motion.gd` | you, the women, their movement. `WAYS` in `woman.gd`: how each of them stands and walks |
 | `face.gd` | their faces: moods, short reactions, each one's own habits (`HER`), and the lip tracks |
 | `world.gd`, `villa.gd`, `places.gd`, `life.gd`, `build.gd`, `props.gd`, `mats.gd`, `flame.gd` | the island |
+| `reports.gd` (autoload `Reports`) | F8: the player writes what is wrong; saves a picture, everybody's state, the last 120 events and the end of Godot's log to `logs/reports/` (read them with `dev/logs.py`; in a build without that folder: the user data folder) |
 | `dev.gd` (`DevMode`) | developer mode: Settings > Game > Developer mode, then F3 flies through everything. The keys are on the screen while you fly |
 | `sfx.gd` (`Sfx`), `voice.gd` (`Voice`), `settings.gd` (`Settings`) | sound, speech, options |
 | `selftest.gd` | tests |
@@ -29,7 +30,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - `bash dev/check.sh` parses every script.
 - `engine/Godot_*console.exe --headless --path game -- --selftest` plays the story with random choices.
 - The same with `--fixed-fps 60` before `--path` and `--selftest --walk` walks every path, up to everything that can be used, and out of the water, with the real controls. Run it after moving furniture or walls.
-- `game/dev/input_test.gd` plays the menus, conversations and minigames with real key presses and clicks (how to run it is at its top; `--t=fly` is developer mode). Run it after changing `ui.gd`, `menu*.gd` or a minigame: the self-test doesn't press buttons.
+- `game/dev/input_test.gd` plays the menus, conversations and minigames with real key presses and clicks (how to run it is at its top; `--t=fly` is developer mode, `--t=reports` the F8 form). Run it after changing `ui.gd`, `menu*.gd` or a minigame: the self-test doesn't press buttons.
 - Godot 4.7.2 may crash while quitting after a long run; the `[test]` line printed before that counts.
 - `python dev/hidden.py --shots=C:/abs/folder --what=menus` (or `minis`, `mini:dance`, `scene:marisol_2,scene:ev7` for story scenes) takes pictures; the log is `dev/hidden.log` (set `IA_LOG` to use another). `python dev/tile.py <folder> <out.jpg>` puts them on one sheet.
 - `--what=mark:<mark>:<who or all>[:hour],…` photographs a place in use, once from your eyes and once from the side.
@@ -45,7 +46,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - Voices (VoxCPM2, 8 GB GPU, nothing else on it): `voice/record.sh 1` records what is missing, `voice/stop.sh` stops it, `python voice/bake_vo.py pick` chooses the best takes with Whisper and writes `assets/vo`. A line is found by a hash of speaker and text: change the text and it has to be recorded again.
 - Lips: after `pick`, run `<voxcpm venv>/python voice/lips.py`. It listens to each new recording with NVIDIA's Audio2Face-3D (the claire network, on the processor, about 5 s a line) and writes 52 face movements at 30 pictures a second into `assets/lips.bin`. The network is downloaded to `tools/a2f/v2` (not in git). Nothing is animated by hand.
 - Faces: `python dev/people/faces.py [who]` gives the heads their expressions again (the 52 ARKit ones and our own). Swimsuits: `dev/people/swim.py` cuts them from her own body, so that they always fit; `faces.py` runs it too.
-- Poses no library has (sunbathing, floating, arms on the pool's edge, hands behind her back): `dev/anim/poses.py`, one small function each; `bake.py` adds them.
+- Animations from words: `docs/ANIMATION.md`. The finished clips are in `dev/motion/clips`; `python dev/anim/bake.py` puts them into the game. `dev/anim/poses.py` holds the poses used as keyframes and contacts.
 - After moving a building: `--what=clear` in `audit.tscn` writes the footprints to `dev/world/built.json`, then run `island.py`, so that no plant grows through it. `island.py` puts plants on the finished ground and leaves out those in the water, on paths and in buildings.
 - Models: `Props` puts them on y = 0 by their real points (`true_bounds.py` for whole models, measured on loading when only parts are used) and gives scans without shading a normal material.
 - A model that comes out black or wrong: `Props.FIX` gives parts of it another colour, roughness or metal. A textured material that calls itself pure metal without a metal texture is treated as not metal.

@@ -55,7 +55,17 @@ After every change the player can see, make an artifact page with before/after s
 5. Look at every pair first: nobody cut off or standing in furniture, no closed eyes, and the texts say only what the pictures show.
 
 ## Animations
-- Clips come from Mesh2Motion (CC0). To use another one: add its name to `dev/anim/clips.txt`, run `python dev/anim/bake.py` (writes `game/assets/anim/human.bin`), and play it with `motion.idle()`, `go()` or `act()` (`motion.gd`).
+- New ones are made from words with Kimodo, on this PC and free: `prompts.txt` → `gen.py` → `look.py` → `clips.txt` + `make.py` → `python dev/anim/bake.py`, all in `dev/motion/`. Read `docs/ANIMATION.md` first: every step, option and lesson is there.
+- Style: feminine, sensual, natural, never exaggerated. Hips go from side to side over a still chest, legs close together. Never masculine (wide knees, toes out).
+- Each woman has her own: never give all six the same clip.
+- Look at every clip on her real body, still and in motion, before it goes into the game.
+- The before/after page for movement has videos: `python dev/beside.py --film <commit before> <folder outside the project> [m_views]`, then `dev/film_page.py`.
+- Library clips (Mesh2Motion, CC0): add the name to `dev/anim/clips.txt`, run `python dev/anim/bake.py`. Play any clip with `motion.idle()`, `go()` or `act()` (`motion.gd`).
+
+## The player's reports
+- F8 in the game saves a report (screenshot, state, the user's words) in `logs/reports/`. When the user mentions a report or a problem in the game, run `python dev/logs.py` first.
+- `--view <folder>` gives the command that photographs the same spot again.
+- As soon as a report is fixed, mark it: `python dev/logs.py --fix <folder>... "what was done"`. `--all` lists the fixed ones too.
 
 ## Adding models
 1. Add a name and Sketchfab uid to `dev/models/list_villa.txt`.

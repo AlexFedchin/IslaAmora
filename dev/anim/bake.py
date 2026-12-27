@@ -17,8 +17,8 @@ FPS = 30
 def both(d):
     return {k.replace("%", s): (b.replace("%", s.lower()), p.replace("%", s)) for k, (b, p) in d.items() for s in ("LR" if "%" in k else "L")}
 SETS = {
-    "human": both({"hips": ("pelvis", ""), "spine": ("spine_01", "hips"), "chest": ("spine_03", "spine"), "neck": ("neck_01", "chest"), "head": ("head", "neck"),
-        "arm%": ("upperarm_%", "chest"), "fore%": ("lowerarm_%", "arm%"), "hand%": ("hand_%", "fore%"),
+    "human": both({"hips": ("pelvis", ""), "spine": ("spine_01", "hips"), "mid": ("spine_02", "spine"), "chest": ("spine_03", "mid"), "neck": ("neck_01", "chest"), "head": ("head", "neck"),
+        "clav%": ("clavicle_%", "chest"), "arm%": ("upperarm_%", "clav%"), "fore%": ("lowerarm_%", "arm%"), "hand%": ("hand_%", "fore%"),
         "thigh%": ("thigh_%", "hips"), "shin%": ("calf_%", "thigh%"), "foot%": ("foot_%", "shin%"), "toe%": ("ball_%", "foot%")}),
     "fox": both({"hips": ("hips", ""), "spine": ("spine_2", "hips"), "chest": ("spine_4", "spine"), "neck": ("spine_5", "chest"), "head": ("head", "neck"), "jaw": ("mouth", "head"),
         "tail1": ("tail_1", "hips"), "tail2": ("tail_2", "tail1"), "tail3": ("tail_3", "tail2"),
@@ -171,9 +171,11 @@ def bake(kind):
         if w and w[0] == kind:
             want[w[1]] = w[2:]
     clips, frames, at = {}, [], 0
+    made = {f.stem: f for f in sorted((ROOT / "dev/motion/clips").glob("*.npz"))} if kind == "human" else {}
     more = ROOT / "tools/anim/src.json"
     more = json.loads(more.read_text("utf8")) if any(":" in c for c in want) else {}
     for c, flags in want.items():
+        if c in made: continue
         if ":" in c:
             w, name = c.split(":", 1)
             dur, fr = other(more["mx_" + name] if w == "mx" else more[w], OTHERS[w], name, names, rest, HUMAN_POINTS if w == "mx" else POINTS)
@@ -228,7 +230,11 @@ def bake(kind):
     if kind == "human":                      # and those made here (poses.py)
         import poses
         for c, (dur, F, loop) in poses.frames(names, {n: J[n][1] for n in names}, {n: v / height for n, v in rest.items()}, mquat, FPS).items():
+            if c in made: continue
             clips[c] = {"n": len(F), "dur": dur, "loop": loop, "at": at}; at += len(F); frames.append(F)
+        for f in made.values():              # and those made from words (dev/motion/make.py), instead of a clip of the same name
+            z = np.load(f); F = z["frames"].astype(float) / 32767; F[:, -3:] *= 4; info = json.loads(str(z["info"]))
+            clips[f.stem] = {**info, "n": len(F), "dur": (len(F) - 1) / FPS, "at": at, "made": True}; at += len(F); frames.append(F); print("made", f.stem, len(F))
     A = np.concatenate(frames)
     A[:, -3:] /= 4
     head = json.dumps({"joints": names, "parents": [idx.get(J[n][1], -1) for n in names], "fps": FPS,

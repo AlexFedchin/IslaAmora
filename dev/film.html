@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isla Amora new movement</title>
+<meta name="claude:search" content="Side by side videos from the 3D game Isla Amora: the old animations on the left, the new ones on the right, filmed from the same spots. Both videos of a pair play together; you can pause, slow them down or step through them. A visual changelog of character animation in pool blue, sand and coral.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07282e);--ink:light-dark(#0b2f36,#eaf6f4);--sea:#0a5c68;--tile:light-dark(#d6f0ee,#0c3f48);--coral:#ff6f52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,40px)}h3{font-size:clamp(21px,2.2vw,27px)}
+p{margin:0;max-width:62ch}
+.in{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+header,footer{background:var(--sea);color:#fff}header .in{padding-block:clamp(20px,2.6vw,36px);display:grid;gap:10px}footer{padding-block:28px}
+.band{padding-block:clamp(28px,4vw,60px)}.tile{background:var(--tile)}
+.band .in{display:grid;gap:clamp(24px,3vw,40px)}
+.head{display:grid;gap:8px}
+.list{display:grid;gap:clamp(28px,3.4vw,44px) clamp(20px,2.6vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+article{display:grid;gap:10px;align-content:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:var(--sea)}
+.pair div{position:relative}
+video{display:block;width:100%;height:auto;aspect-ratio:9/10;background:var(--sea)}
+.pair b{position:absolute;left:10px;top:10px;padding:2px 11px;font-weight:500;font-size:15px;color:#fff;background:#07282ecc;pointer-events:none}
+.pair b.n{background:var(--coral);color:#301008}
+.bar{display:flex;gap:8px;align-items:center}
+button{min-height:44px;padding:0 16px;border:0;font:500 16px Jost,"Century Gothic",sans-serif;color:#fff;background:var(--sea);cursor:pointer}
+.bar button:first-child{min-width:84px}
+button[aria-pressed=true]{background:var(--coral);color:#301008}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--coral);cursor:pointer}
+#hero{background:var(--sea)}#hero .in{padding-bottom:clamp(20px,2.6vw,36px)}#hero article{max-width:980px}#hero .words{color:#fff}
+#hero button{background:#07282e}#hero button[aria-pressed=true]{background:var(--coral)}
+.shot img{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<header><div class="in"><h1 id="title"></h1><p id="intro"></p></div></header>
+<div id="hero"><div class="in" id="first"></div></div>
+<main id="main"></main>
+<footer><div class="in"><p id="foot"></p></div></footer>
+<script>
+{
+// Films: before/<id>.mp4 and after/<id>.mp4 (python dev/beside.py --film), first pictures <id>.jpg beside them
+const PAGE = /*PAGE*/{}/*END*/;
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const film = (v, side) => `<div><video id="${side}-${v.id}" src="${side}/${v.id}.mp4" poster="${side}/${v.id}.jpg" muted playsinline preload="none" aria-label="${side === 'before' ? 'Old' : 'New'}: ${esc(v.title)}"></video><b${side === 'after' ? ' class="n"' : ''}>${side === 'before' ? 'Old' : 'New'}</b></div>`;
+const card = v => `<article data-id="${v.id}"><div class="pair">${film(v, 'before')}${film(v, 'after')}</div>
+<div class="bar"><button id="p-${v.id}" class="go">Play</button><button id="s-${v.id}" class="slow" aria-pressed="false">Slow</button><input id="t-${v.id}" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in both videos: ${esc(v.title)}"></div>
+<div class="words"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div></article>`;
+const $ = i => document.getElementById(i);
+$('title').textContent = PAGE.title; $('intro').textContent = PAGE.intro; $('foot').textContent = PAGE.foot;
+$('first').innerHTML = card(PAGE.first);
+$('main').innerHTML = PAGE.parts.map((s, i) => `<section class="band${i % 2 ? ' tile' : ''}"><div class="in"><div class="head"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div>` +
+	(s.picture ? `<div class="shot"><img src="${s.picture}" alt="${esc(s.alt)}" loading="lazy"></div>` : `<div class="list">${s.views.map(card).join('')}</div>`) + `</div></section>`).join('');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen = new IntersectionObserver(es => es.forEach(e => e.target.see(e.isIntersecting)), {threshold: .35});
+for (const a of document.querySelectorAll('article')) {
+	const [x, y] = a.querySelectorAll('video'), go = a.querySelector('.go'), slow = a.querySelector('.slow'), at = a.querySelector('input');
+	let on = false, stopped = still;      // stopped: by the viewer
+	const long = () => Math.min(x.duration || 1e9, y.duration || 1e9);
+	const run = w => { on = w; go.textContent = w ? 'Pause' : 'Play'; for (const v of [x, y]) w ? v.play().catch(() => {}) : v.pause(); };
+	const put = t => { x.currentTime = t; y.currentTime = t; };
+	a.see = w => { if (w && !stopped) run(true); else if (!w && on) run(false); };
+	go.onclick = () => { stopped = on; run(!on); };
+	slow.onclick = () => { const w = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', w); x.playbackRate = y.playbackRate = w ? .4 : 1; };
+	at.oninput = () => { stopped = true; run(false); for (const v of [x, y]) if (v.readyState < 1) { v.preload = 'auto'; v.load(); } if (long() < 1e8) put(at.value * long()); };
+	// the new film leads, the old one follows; at the end of the shorter one both start again
+	const tick = () => { if (!on) return; const d = long(); if (d > 1e8) return; if (y.currentTime >= d - .06 || y.ended || x.ended) { put(0); run(true); } else if (Math.abs(x.currentTime - y.currentTime) > .12 && !x.seeking) x.currentTime = y.currentTime; at.value = y.currentTime / d; };
+	y.addEventListener('timeupdate', tick); y.addEventListener('ended', tick); x.addEventListener('ended', tick);
+	seen.observe(a);
+}
+}
+</script>
+</body>
+</html>

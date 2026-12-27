@@ -3,10 +3,10 @@ extends Node3D
 ## One of the six: body, outfit, face, eyes, voice and where she walks.
 ## Models face -Z, stand on y = 0, in metres (dev/people/build.py).
 
-const BONES := {"hips": "Hip", "spine": "Waist", "chest": "Spine02", "neck": "NeckTwist01", "head": "Head",
+const BONES := {"hips": "Hip", "spine": "Waist", "mid": "Spine01", "clavL": "L_Clavicle", "clavR": "R_Clavicle", "chest": "Spine02", "neck": "NeckTwist01", "head": "Head",
 	"armL": "L_Upperarm", "armR": "R_Upperarm", "foreL": "L_Forearm", "foreR": "R_Forearm", "handL": "L_Hand", "handR": "R_Hand",
 	"thighL": "L_Thigh", "thighR": "R_Thigh", "shinL": "L_Calf", "shinR": "R_Calf", "footL": "L_Foot", "footR": "R_Foot", "toeL": "L_ToeBase", "toeR": "R_ToeBase"}
-const ORDER := ["hips", "spine", "chest", "neck", "head", "armL", "armR", "foreL", "foreR", "handL", "handR", "thighL", "thighR", "shinL", "shinR", "footL", "footR", "toeL", "toeR"]
+const ORDER := ["hips", "spine", "mid", "chest", "neck", "head", "clavL", "clavR", "armL", "armR", "foreL", "foreR", "handL", "handR", "thighL", "thighR", "shinL", "shinR", "footL", "footR", "toeL", "toeR"]
 const AIMS := {"armL": ["armL", "foreL"], "armR": ["armR", "foreR"], "foreL": ["foreL", "handL"], "foreR": ["foreR", "handR"], "handL": ["foreL", "handL"], "handR": ["foreR", "handR"],
 	"thighL": ["thighL", "shinL"], "thighR": ["thighR", "shinR"], "shinL": ["shinL", "footL"], "shinR": ["shinR", "footR"],
 	"footL": ["footL", "toeL", "flat"], "footR": ["footR", "toeR", "flat"], "toeL": ["footL", "toeL", "flat"], "toeR": ["footR", "toeR", "flat"]}
@@ -298,23 +298,61 @@ func body_point() -> Vector3:
 func afloat() -> bool:
 	return swimming or stand_clip.begins_with("float") or stand_clip.begins_with("edge") or stand_clip.begins_with("swim") or stand_clip == "water-stand"
 
-## Relaxed fingers: curled a little, less towards the index. `grip`: how much more the left ones close, round the neck of a guitar.
+## Fingers. No clip moves them, so each clip has a way of holding them, and they never keep quite still.
+## A grip: how far index, middle, ring and little finger curl (radians in each joint), and the thumb across the palm.
+const GRIPS := {
+	"easy": [0.16, 0.26, 0.34, 0.38, 0.0],
+	"soft": [0.07, 0.20, 0.30, 0.22, 0.10],         # the index a little out: walking, gesturing
+	"flat": [0.03, 0.05, 0.07, 0.10, 0.0],          # on sand, a rim, a cushion
+	"waist": [0.20, 0.24, 0.28, 0.32, 0.15],        # on her hip, round an arm, on a knee
+	"clasp": [0.42, 0.50, 0.55, 0.55, 0.30],        # one hand in the other
+	"keys": [0.34, 0.38, 0.38, 0.36, 0.0],
+}
+## clip (hip-stand2 counts as hip-stand) -> grips of the left and the right hand
+const HANDS := {"walk": ["soft", "soft"], "hip-stand": ["soft", "waist"], "hip-easy": ["soft", "soft"], "hip-clasp": ["clasp", "clasp"], "hip-behind": ["clasp", "clasp"], "hip-elbow": ["soft", "waist"],
+	"sun-back": ["easy", "easy"], "sun-recline": ["waist", "flat"], "sun-front": ["flat", "flat"], "sun-side": ["flat", "waist"], "lean-hands": ["flat", "flat"], "hug-knees": ["waist", "waist"],
+	"edge-arms": ["flat", "flat"], "sit-rim": ["flat", "flat"], "sitting-piano": ["keys", "keys"], "water-stand": ["flat", "flat"], "float-back": ["soft", "soft"], "sunscreen": ["soft", "waist"], "hair": ["", "waist"]}
+var _digits: Array = []          # [bone, its rest turn, axis, finger 0..4, side 0..1, joint 1..3]
+var _squeeze := [0.0, 0.0]       # more than that: round the neck of a guitar
+var _curl := [PackedFloat32Array([0.16, 0.26, 0.34, 0.38, 0.0]), PackedFloat32Array([0.16, 0.26, 0.34, 0.38, 0.0])]
 func _fingers(grip := 0.0, right := 0.0) -> void:
-	for s in ["L", "R"]:
-		var wrist := skel.get_bone_global_rest(skel.find_bone(s + "_Hand")).origin
-		var a := skel.get_bone_global_rest(skel.find_bone(s + "_Index1")).origin
-		var b := skel.get_bone_global_rest(skel.find_bone(s + "_Pinky1")).origin
-		var fwd := ((a + b) * 0.5 - wrist).normalized()
-		var across := (a - b)
-		across = (across - fwd * across.dot(fwd)).normalized()
-		var palm := across.cross(fwd) if s == "R" else fwd.cross(across)
-		var axis := fwd.cross(palm).normalized()
-		var k := {"Index": 0.16, "Mid": 0.26, "Ring": 0.34, "Pinky": 0.38}
-		for f in k:
-			for i in [1, 2, 3]:
-				var bi := skel.find_bone("%s_%s%d" % [s, f, i])
-				if bi >= 0:
-					skel.set_bone_pose_rotation(bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion() * Quaternion(axis, (k[f] + (grip if s == "L" else right)) * (0.75 if i == 1 else 1.0)))
+	_squeeze = [grip, right]
+	if _digits.is_empty():
+		for i in 2:
+			var s: String = ["L", "R"][i]
+			var ax := _palm(s)
+			for f in 5:
+				for j in [1, 2, 3]:
+					var bi := skel.find_bone("%s_%s%d" % [s, ["Index", "Mid", "Ring", "Pinky", "Thumb"][f], j])
+					if bi >= 0:
+						var to_bone := skel.get_bone_global_rest(bi).basis.get_rotation_quaternion().inverse()
+						_digits.append([bi, skel.get_bone_rest(bi).basis.get_rotation_quaternion(), to_bone * (ax[2] if f < 4 else (ax[1] as Vector3).cross(ax[0]).lerp(ax[0], 0.3).normalized()) as Vector3, f, i, j])
+	_hands(0.0)
+
+## Where the hand points, where the palm looks, and the axis the fingers curl round, in the rest pose.
+func _palm(s: String) -> Array:
+	var b := _hand_axes(s)
+	return [b.x, b.y, b.x.cross(b.y).normalized()]
+
+func _hands(dt: float) -> void:
+	var c := motion.clip if motion else ""
+	if motion and motion.acting() != "" and HANDS.has(motion.acting()):
+		c = motion.acting()
+	var way: Array = HANDS.get(c.rstrip("23456"), HANDS["walk"] if c.begins_with("walk") else ["easy", "easy"])
+	var k := 1.0 - exp(-dt * 5.0) if dt > 0.0 else 1.0
+	var life := 0.05 if talking else 0.028
+	for i in 2:
+		var g: Array = GRIPS.get(way[i], GRIPS["easy"])
+		for f in 5:
+			var to: float = g[f]
+			if f < 4:
+				to += _squeeze[i] + life * (sin(_t * (0.71 + 0.13 * f) + f * 0.6 + i * 2.1) + 0.6 * sin(_t * (1.57 - 0.11 * f) + f * 0.35 + i))
+				if c == "sitting-piano":        # they play
+					to += 0.16 * maxf(0.0, sin(_t * (5.3 + 1.1 * f) + f * 1.9 + i * 2.6))
+			_curl[i][f] = lerpf(_curl[i][f], to, k)
+	for d: Array in _digits:
+		var a: float = _curl[d[4]][d[3]] * (0.75 if d[5] == 1 else 1.0)
+		skel.set_bone_pose_rotation(d[0], (d[1] as Quaternion) * Quaternion(d[2], a))
 
 # ----------------------------------------------------------------- moving
 ## Poses that were made for these bodies (dev/anim/poses.py) or that lie in the water: nothing is corrected.
@@ -333,12 +371,12 @@ func act(clip: String, o := {}) -> void:
 
 ## How each of them stands when nothing else is asked of her, walks, and what she does with her hands now and then.
 const WAYS := {
-	"marisol": {"stand": ["hip-behind", "hip-stand", "idle-subtle", "hip-easy"], "every": 9.0, "walk": "walk-happy", "pace": 1.12, "now": ["hair", "idle-shakeoff"]},
-	"freya": {"stand": ["hip-clasp", "hip-elbow", "idle-subtle"], "every": 12.0, "walk": "walk-female", "pace": 1.06, "now": ["idle-talking"]},
-	"scarlett": {"stand": ["idle-foldarms", "hip-easy", "hip-stand"], "every": 20.0, "walk": "walk-relaxed", "pace": 0.92, "now": ["hair"]},
-	"naomi": {"stand": ["hip-easy", "hip-elbow", "hip-stand"], "every": 18.0, "walk": "walk-female", "pace": 0.86, "now": ["hair"]},
-	"isadora": {"stand": ["hip-stand", "hip-clasp", "idle-foldarms"], "every": 16.0, "walk": "walk-female", "pace": 0.98, "now": []},
-	"bianca": {"stand": ["hip-behind", "hip-stand", "hip-easy", "idle-a"], "every": 6.5, "walk": "walk-happy", "pace": 1.16, "now": ["hair", "idle-shakeoff"]},
+	"marisol": {"stand": ["hip-behind", "hip-stand", "hip-easy2"], "every": 9.0, "walk": "walk-marisol", "pace": 0.90, "now": ["hair2", "idle-shakeoff"]},
+	"freya": {"stand": ["hip-clasp", "hip-elbow", "hip-easy"], "every": 12.0, "walk": "walk-freya", "pace": 0.88, "now": ["idle-talking"]},
+	"scarlett": {"stand": ["idle-foldarms", "hip-easy2", "hip-stand2"], "every": 20.0, "walk": "walk-scarlett", "pace": 0.84, "now": ["hair2"]},
+	"naomi": {"stand": ["hip-easy", "hip-elbow", "hip-stand"], "every": 18.0, "walk": "walk-naomi", "pace": 0.78, "now": ["hair"]},
+	"isadora": {"stand": ["hip-stand", "hip-clasp2", "idle-foldarms"], "every": 16.0, "walk": "walk-isadora", "pace": 0.84, "now": []},
+	"bianca": {"stand": ["hip-behind2", "hip-stand2", "hip-easy", "idle-a"], "every": 6.5, "walk": "walk-bianca", "pace": 0.92, "now": ["hair", "idle-shakeoff"]},
 }
 var _way := ""
 var _way_left := 0.0
@@ -359,7 +397,7 @@ func _own_way(dt: float) -> String:
 			motion.act((ways["now"] as Array).pick_random(), {"only": UPPER, "in": 0.5, "out": 0.6, "weight": 0.95})
 	return _way
 
-const UPPER := ["spine", "chest", "neck", "head", "armL", "armR", "foreL", "foreR", "handL", "handR"]
+const UPPER := ["spine", "mid", "chest", "neck", "head", "clavL", "clavR", "armL", "armR", "foreL", "foreR", "handL", "handR"]
 func gesture(clip: String) -> void:
 	if motion.has(clip) and motion.acting() == "":
 		motion.act(clip, {"only": UPPER, "in": 0.35, "out": 0.5, "weight": 0.85})
@@ -440,6 +478,7 @@ func _floor(p: Vector3) -> float:
 
 # --------------------------------------------------------------- each frame
 var _owed := 0.0
+var _near := 0.0                 # how far the camera is
 var _skip := randi() % 3
 func _process(dt: float) -> void:
 	_steer(dt)
@@ -450,6 +489,7 @@ func _process(dt: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam and not close:
 		var d := cam.global_position.distance_to(global_position)
+		_near = d
 		_skip += 1
 		if d > 130.0 or (d > 30.0 and _skip % 3 != 0) or (d > 15.0 and _skip % 2 != 0):
 			return
@@ -463,7 +503,7 @@ func animate(dt: float) -> void:
 	elif swimming:
 		motion.idle("swim-idle")
 	elif speed > 0.12:
-		motion.go([WAYS.get(id, {"walk": "walk-female"})["walk"], "jog"], speed)
+		motion.go([WAYS.get(id, {"walk": "walk-female"})["walk"], "walk-brisk", "jog"], speed)
 	elif stand_clip == "idle-subtle":
 		motion.idle(_own_way(dt))
 	else:
@@ -472,7 +512,7 @@ func animate(dt: float) -> void:
 	var br := sin(_t * 1.35) * 0.012
 	motion.twist["chest"] = Quaternion(Vector3.RIGHT, br)
 	# the clips were made for a broader body: arms in, legs together
-	if not ((laid(motion.clip) or swimming) and speed <= 0.12) and not swimming and not stand_clip.begins_with("sit") and not stand_clip.begins_with("medit"):
+	if not ((laid(motion.clip) or swimming) and speed <= 0.12) and not swimming and not motion.made() and not stand_clip.begins_with("sit") and not stand_clip.begins_with("medit"):
 		_easy = lerpf(_easy, 0.35 if speed > 0.12 or stand_clip.begins_with("dance") or stand_clip in ["guitar-playing", "idle-rail"] else 1.0, 1.0 - exp(-dt * 4.0))
 	else:
 		_easy = lerpf(_easy, 0.0, 1.0 - exp(-dt * 4.0))
@@ -492,6 +532,8 @@ func animate(dt: float) -> void:
 	_plant(dt)
 	_play(dt)
 	_give()
+	if close or dt == 0.0 or _near < 12.0:
+		_hands(dt)
 	for j in ORDER:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
@@ -650,7 +692,7 @@ func _gaze(dt: float) -> void:
 		if motion.x.has("head"):
 			from = global_transform * ((motion.x["head"] as Transform3D) * ((_rest["head"] as Vector3) + Vector3(0, 0.07, -0.05)))
 		var fr := global_basis
-		if laid() and speed <= 0.12 and motion.x.has("chest"):      # lying or leaning: from where her chest faces
+		if (laid() and speed <= 0.12 or motion.made()) and motion.x.has("chest"):      # lying or leaning: from where her chest faces
 			fr = (global_basis * (motion.x["chest"] as Transform3D).basis).orthonormalized()
 		var d: Vector3 = fr.inverse() * ((goal as Vector3) - from)
 		yaw = atan2(-d.x, -d.z)
@@ -676,6 +718,7 @@ func _gaze(dt: float) -> void:
 		tilt += sin(_t * 1.27) * 0.035
 	# the clip already turns the head; take back what it turned, then look
 	motion.twist = {}
+	motion.calm = lerpf(motion.calm, 0.85 if goal != null and motion.made() else 0.0, k)
 	var cur := _hy + features.look.x * 0.45
 	var up := _hp + _nod + features.look.y * 0.4 - features.nod - features.beat * 0.16
 	tilt += features.tilt

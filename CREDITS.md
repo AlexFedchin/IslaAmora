@@ -334,6 +334,8 @@ Trimmed, looped and levelled.
 
 [Mesh2Motion](https://mesh2motion.org) (CC0), retargeted.
 
+The women's walks and most of their poses in motion were made from written descriptions with [Kimodo](https://github.com/nv-tlabs/kimodo) (NVIDIA; code Apache 2.0, model SOMA-RP-v1.2 under the NVIDIA Open Model License). The model itself is not part of the game.
+
 ## Fonts (SIL Open Font Licence 1.1)
 
 - Italiana, by Santiago Orozco

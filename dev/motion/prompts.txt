@@ -14,3 +14,34 @@ blow-kiss    | -    | 5 | 4  | A woman stands and blows a kiss with her right ha
 wave-shy     | -    | 4 | 4  | A woman stands and waves playfully with her right hand.
 sway-dance   | -    | 9 | 4  | A woman dances slowly on the spot, swaying her hips to the music.
 sit-down     | -    | 5 | 4  | A woman sits down gracefully on a chair.
+# Standing. The last column (gen.py --hold): at which seconds she is as in a pose of dev/anim/poses.py.
+hip-stand    | -    | 9 | 8  | A woman stands with one hand on her hip and her weight on one leg, relaxed, looking around.
+hip-easy     | -    | 9 | 8  | A woman stands relaxed with her arms at her sides and slowly shifts her weight from one hip to the other.
+hip-clasp    | -    | 9 | 8  | A woman stands with her hands clasped together in front of her, gently shifting her weight.
+hip-behind   | -    | 9 | 8  | A woman stands with her hands clasped behind her back, playfully swaying from side to side.
+hip-elbow    | -    | 9 | 8  | A woman stands with one arm across her waist holding her other elbow, relaxed.
+water-stand  | -    | 9 | 6  | A woman stands in waist deep water and slowly moves her hands over the surface of the water.
+sunscreen    | -    | 9 | 8  | A woman stands and rubs lotion on her left arm with her right hand.
+hair         | -    | 5 | 8  | A woman stands and runs her right hand through her hair from her forehead to the back of her head.
+# On the ground, in the water, at things
+sun-back     | -    | 9 | 6  | A woman lies on her back on the ground sunbathing, one arm behind her head and one knee bent.
+sun-front    | -    | 9 | 6  | A woman lies on her stomach propped up on her elbows and slowly swings her feet in the air.
+sun-side     | -    | 9 | 6  | A woman lies on her side on the ground with her head resting on her hand.
+lean-hands   | -    | 9 | 6  | A woman sits on the ground leaning back on her hands with her legs stretched out in front of her.
+hug-knees    | -    | 9 | 6  | A woman sits on the ground hugging her knees.
+sitting-piano | -   | 9 | 6  | A woman sits on a bench and plays the piano.
+sun-back-h   | -    | 9 | 6  | A woman lies on her back on the ground sunbathing, relaxed, slowly moving her knee. | full=sun-back:0,4.5,8.97
+sun-recline-h | -   | 9 | 6  | A woman lies back on a lounge chair, relaxed, slowly moving her knee and turning her head. | full=sun-recline:0,4.5,8.97
+sun-front-h  | -    | 9 | 8  | A woman lies on her stomach propped up on her elbows, relaxed, slowly swinging her feet in the air. | full=sun-front:0,1.5,3,4.5,6,7.5,8.97
+sun-side-h   | -    | 9 | 6  | A woman lies on her side on the ground with her head resting on her hand. | full=sun-side:0,4.5,8.97
+lean-hands-h | -    | 8 | 6  | A woman sits on the ground leaning back on her hands, relaxed, looking around. | full=lean-hands:0,4,7.97
+hug-knees-h  | -    | 8 | 6  | A woman sits on the ground hugging her knees, gently rocking and looking around. | full=hug-knees:0,4,7.97
+float-back-h | -    | 10 | 6 | A woman floats on her back in water, slowly moving her arms and legs. | full=float-back^0.15:0,5,9.97
+edge-arms-h  | -    | 6 | 6  | A woman leans forward on a counter with folded arms, relaxed, looking around. | full=edge-arms^0.98:0,3,5.97
+sit-rim-h    | -    | 7 | 6  | A woman sits on a high wall leaning back on her hands and slowly swings her dangling legs. | full=sit-rim^0.62:0,3.5,6.97
+piano-h      | -    | 8 | 6  | A woman sits on a bench and plays the piano with feeling, her upper body swaying. | full=sitting-piano:0,4,7.97
+walk-brisk   | 1.35 | 8 | 12 | A confident woman walks forward briskly with a light step and relaxed arms.
+water-stand-h | -   | 9 | 8  | A woman stands and slowly moves her hands from side to side at waist height, swaying gently. | full=water-stand:0,8.97 hands=water-stand:1.5,3,4.5,6,7.5
+sunscreen-h  | -    | 8 | 8  | A woman stands and slowly rubs lotion on her left arm with her right hand. | full=sunscreen:0,7.97 hands=sunscreen:1.25,2.5,3.75,5,6.25
+hair-h       | -    | 3.2 | 12 | A woman stands and runs her right hand through her hair, tilting her head. | full=hair:0,3.17 right=hair:1.1,1.6,2.1
+hip-elbow-h  | -    | 9 | 6  | A woman stands with one arm across her waist holding her other elbow, relaxed, looking around. | hands=hip-elbow:0,2,4,6,8.97

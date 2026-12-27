@@ -13,6 +13,8 @@ const VIEWS := {
 	"shore": {"cam": "20,1.7,74", "to": "-30,2,72", "hour": 12.0, "fov": 72},
 	"villa": {"cam": "-18,2,46", "to": "0,=10,0", "hour": 10.0, "fov": 60},
 	"stand": {"cam": "3.4,=10.35,13.2", "to": "3.4,=9.85,6", "hour": 17.0, "fov": 40, "row": true, "deck": true},
+	"suits": {"cam": "3.4,=10.35,13.2", "to": "3.4,=9.85,6", "hour": 11.0, "fov": 40, "row": true, "dress": "swim"},
+	"suits_back": {"cam": "3.4,=10.35,13.2", "to": "3.4,=9.85,6", "hour": 11.0, "fov": 40, "row": true, "dress": "swim", "turn": 160.0},
 	"speak": {"people": [["bianca", "day", "idle-foldarms", "grin"]], "hour": 10.0, "fov": 17, "close": "bianca", "say": 1.0},
 	"speak2": {"people": [["isadora", "eve", "idle-foldarms", "smile"]], "hour": 18.0, "fov": 17, "close": "isadora", "say": 1.6},
 	"flutter": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "freya", "react": "flutter"},
@@ -84,6 +86,8 @@ const VIEWS := {
 	"m_walk_naomi": {"walk": "naomi", "film": 5.0, "back": true},
 	"m_walk_freya": {"walk": "freya", "film": 5.0, "back": true},
 	"m_walk_marisol": {"walk": "marisol", "film": 5.0, "back": true},
+	"m_swim_marisol": {"walk": "marisol", "dress": "swim", "film": 5.0},
+	"m_swim_scarlett": {"walk": "scarlett", "dress": "swim", "film": 5.0, "back": true},
 	"m_behind": {"stands": ["marisol", "hip-behind"], "film": 6.5},
 	"m_clasp": {"stands": ["freya", "hip-clasp"], "film": 6.5},
 	"m_stand": {"stands": ["isadora", "hip-stand"], "film": 6.5},
@@ -138,7 +142,7 @@ func _film(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 	w.set_storm(0, true)
 	w.set_hour(v.get("hour", 9.0 if v.has("walk") or v.has("stands") else 12.0))
 	cam.fov = v.get("fov", 34.0 if not v.has("mark") else 42.0)
-	var q: Array = [v["walk"], "day"] if v.has("walk") else ([v["stands"][0], "day"] if v.has("stands") else v["people"][0])
+	var q: Array = [v["walk"], v.get("dress", "day")] if v.has("walk") else ([v["stands"][0], "day"] if v.has("stands") else v["people"][0])
 	var p = Woman.make(q[0], q[1])
 	add_child(p)
 	p.close = true
@@ -193,7 +197,7 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 	if v.get("row", false):
 		list = []
 		for i in 6:
-			list.append([IDS[i], "day", "idle-subtle", "smile", Vector3(1.0 + i * 0.95, F, 7.9), 180.0 + (2.5 - i) * -7.0])
+			list.append([IDS[i], v.get("dress", "day"), "idle-subtle", "smile", Vector3(1.0 + i * 0.95, F, 7.9), 180.0 + (2.5 - i) * -7.0 + v.get("turn", 0.0)])
 	for q: Array in list:
 		var pos := Vector3(6, w.height(6, 72), 72)
 		var yaw := PI + 0.25

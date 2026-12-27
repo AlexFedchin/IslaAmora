@@ -9,9 +9,11 @@ Let `py` be `tools/motion/kimodo-venv/Scripts/python` (only `gen.py` needs it; t
 2. **Takes.** `py dev/motion/gen.py --list dev/motion/prompts.txt name`. Eight takes (16 for a walk), 7 to 10 s each; several names in one call load the model once. Don't render at the same time: both become many times slower. Takes are kept in `tools/motion/takes/<name>/` (not in git; the words and the seed are, so they can be made again).
 3. **Look.** `python dev/motion/look.py name` → `build/motion/name.jpg`: every take on her real body, time from left to right. `--eye x,y,z --mid height` moves the camera. For walks, `python dev/motion/take.py walk name` measures and ranks them first. Numbers find bad takes; only looking finds good ones.
 4. **Finish.** Add a line to `dev/motion/clips.txt`: `clip | take seed | how` and run `python dev/motion/make.py clip`. It writes `dev/motion/clips/<clip>.npz` (in git). Look again: `python dev/motion/look.py --made clip`.
-5. **Bake.** `python dev/anim/bake.py` puts it into `game/assets/anim/human.bin`, instead of an older clip of the same name.
-6. **Use.** Play it with `motion.idle()`, `go()` or `act()`, or add it to `WAYS` in `woman.gd` (what each of them stands, walks and does).
-7. **Check** in the game: `--selftest`; `audit.tscn --what=women` (distances to what she touches); a film (below).
+   If she touches the ground, a thing or herself, add the clip to `CONTACT` in `dev/motion/fit.py` first (see "One clip, six bodies"): `make.py` then also fits it to each woman.
+5. **Measure** on all six: `python dev/motion/bodies.py clip` (or `fit.py clip` for a fitted one): knees that bend the wrong way, gaps to the ground, skin inside skin. Pictures from one side hide all three.
+6. **Bake.** `python dev/anim/bake.py` puts it into `game/assets/anim/human.bin`, instead of an older clip of the same name.
+7. **Use.** Play it with `motion.idle()`, `go()` or `act()`, or add it to `WAYS` in `woman.gd` (what each of them stands, walks and does).
+8. **Check** in the game: `--selftest`; `audit.tscn --what=women` (distances to what she touches); a film (below).
 
 How to finish a clip (all options are at the top of `make.py`):
 | What | Line |
@@ -21,7 +23,18 @@ How to finish a clip (all options are at the top of `make.py`):
 | hands on or behind her | `hands=<pose>` (or `right=`, `left=`): the hands go where that pose of `dev/anim/poses.py` has them |
 | lying, sitting, in the water, at a thing | `base=<pose> move=0.8 stay=handL,handR,footL,footR`: the body rests on the pose, the take gives all movement, what touches something stays there |
 | lying on her stomach | add `spine`: the model twists the parts of the spine against each other there, and they flip |
+| lying still | `quiet=hips,thigh:0.06`: these joints get only that part of the take's movement (what she lies on doesn't move) |
+| long, without repeating | several takes, `003+001+002`: one after the other, 20 s and more |
 | a short act | `once feet` |
+
+## One clip, six bodies
+A clip is made on an average body. On a real one an arm is thicker or a hip lies elsewhere, so hands go in, backs hover and feet slide. `make.py` therefore keeps a small correction per woman (`fit_<who>` in the npz, `clip@who` in `human.bin`, applied in `Motion._sample`):
+- `CONTACT` in `fit.py`: `ground` (the parts that lie on it), `touch` (`handR>head`), `keys` (moments that are fitted), `hold` (joints that stay), `floor=False` where there is no flat ground.
+- Standing clips: `plant()` nails the feet to the ground on each body (they slid up to 8 cm before, now under 1).
+- `hinge()` in `make.py`: a knee only bends backwards; the turn it can't make goes to the hip. `make.py` refuses a clip with a knee over 1° the wrong way.
+- A correction is at most 0.6 radians. If it needs more, the pose in `poses.py` is wrong: draw that again.
+- After a change to a woman's body or swimsuit: `python dev/motion/fit.py` shows what is left; `python dev/motion/make.py` fits all again (about 10 minutes).
+- Look at the result with `look.py --made clip --fit --who naomi`, from two sides.
 
 `make.py` spreads snaps (a wrist or elbow that turns over in one frame) and refuses a clip that still jumps. Stills never show such jumps: a film does.
 
@@ -37,6 +50,8 @@ So `poses.py` stays, as the source of keyframes and contacts; its own clips are 
 - 22 joints: hips, spine, mid, chest, neck, head, and on each side clavicle, arm, fore, hand, thigh, shin, foot, toe. All clips are baked with them.
 - `Motion.made(clip)`: a made clip isn't corrected by `_easy()` (which loosens the library's stiff ones).
 - `Motion.calm` (0 to 1): how much of the clip's own head movement is left out, because she is looking at something.
+- `Motion.own`: whose corrections are used. `_gaze` in `woman.gd` leaves her head on her hand where it rests on it.
+- The bust (`soft.gd`): a weight on a damped spring that follows the chest, on the models' own bones, at most 15 mm. Small on purpose. `soft_test.tscn` prints how far it moves.
 - Fingers: Kimodo makes none. `HANDS` in `woman.gd` says which grip each clip has, `GRIPS` what a grip looks like; `_hands()` blends between them and moves them a little.
 - Walks: `walk-<name>`, one for each woman, `walk-brisk` between it and `jog`. Stride and speed are fitted, so feet don't slide.
 
@@ -53,6 +68,8 @@ So `poses.py` stays, as the source of keyframes and contacts; its own clips are 
 - The same seed gives nearly the same movement for similar sentences: take other seeds for other women.
 - One or two actions in a sentence; "a woman" and what she does, not only the mood.
 - Loading prints that LoRA weights are "MISSING" and "newly initialized". Harmless: the result was compared with a clean load of both adapters and is the same.
+- Lying: nearly still. Breathing and a small shift now and then is enough; a 6 s loop with a turning head is seen as repeating at once.
+- The user found a knee bent backwards, a hand through the body and floating feet that one picture per clip had not shown: always all six, always two sides, always the numbers.
 - Don't start `gen.py` from `tools/motion`: the folder `kimodo` there hides the package.
 
 ## What is installed (all in `tools/`, not in git)
@@ -68,7 +85,7 @@ The antivirus re-signs HTTPS: `uv` needs `--system-certs`; the venv has a `sitec
 
 **Cascadeur** is not installed: it needs an account, and its free licence is non-commercial and exports no FBX. Its text-to-motion is Kimodo on their server, for credits: the same model as here.
 
-All six women have the same 102 bones (Character Creator 3; Isadora 4 more for a necklace and hair). One clip fits all; `Motion.setup()` fits it to each one's proportions.
+All six women have the same 102 bones (Character Creator 3; Isadora 4 more for a necklace and hair). `Motion.setup()` brings a clip to each one's proportions, the corrections do the rest.
 
 ## Not done yet
 - Short acts (waving, a blown kiss, brushing hair back), dancing and chair sitting are still the library's. First tries: good: `blow-kiss` 002, `wave-shy` 002, `sit-down` 004; tame: `sway-dance`.

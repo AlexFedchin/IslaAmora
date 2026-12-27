@@ -15,7 +15,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 | `kit.gd` (`Kit`) | the look: colours, fonts, `label panel button icon vbox hbox full` |
 | `menu.gd` (`Menu`) | loading, title, pause, settings, saves, phone, shop, credits |
 | `mini_*.gd` | minigames |
-| `player.gd`, `woman.gd`, `motion.gd` | you, the women, their movement. `WAYS` in `woman.gd`: how each of them stands and walks |
+| `player.gd`, `woman.gd`, `motion.gd`, `soft.gd` | you, the women, their movement, the soft bust. `WAYS` in `woman.gd`: how each of them stands and walks |
 | `face.gd` | their faces: moods, short reactions, each one's own habits (`HER`), and the lip tracks |
 | `world.gd`, `villa.gd`, `places.gd`, `life.gd`, `build.gd`, `props.gd`, `mats.gd`, `flame.gd` | the island |
 | `reports.gd` (autoload `Reports`) | F8: the player writes what is wrong; saves a picture, everybody's state, the last 120 events and the end of Godot's log to `logs/reports/` (read them with `dev/logs.py`; in a build without that folder: the user data folder) |
@@ -45,7 +45,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - Island: `python dev/world/island.py`. People: `python dev/people/build.py`. Props: `dev/models/`. Sounds: `dev/audio/`. Music: `dev/music/`. Phone portraits: `cast.tscn` with `--dress=day --faces=smile --hour=8.6 --sea=1`, cropped to `assets/ui/face_<id>.jpg`.
 - Voices (VoxCPM2, 8 GB GPU, nothing else on it): `voice/record.sh 1` records what is missing, `voice/stop.sh` stops it, `python voice/bake_vo.py pick` chooses the best takes with Whisper and writes `assets/vo`. A line is found by a hash of speaker and text: change the text and it has to be recorded again.
 - Lips: after `pick`, run `<voxcpm venv>/python voice/lips.py`. It listens to each new recording with NVIDIA's Audio2Face-3D (the claire network, on the processor, about 5 s a line) and writes 52 face movements at 30 pictures a second into `assets/lips.bin`. The network is downloaded to `tools/a2f/v2` (not in git). Nothing is animated by hand.
-- Faces: `python dev/people/faces.py [who]` gives the heads their expressions again (the 52 ARKit ones and our own). Swimsuits: `dev/people/swim.py` cuts them from her own body, so that they always fit; `faces.py` runs it too.
+- Faces: `python dev/people/faces.py [who]` gives the heads their expressions again (the 52 ARKit ones and our own). Swimsuits: `dev/people/swim.py` cuts them from her own body, so that they always fit; `faces.py` runs it too. Cut, straps and colours are one line per woman in `SUITS` (each parameter is explained above it). `Lines.must()` is what always has to be covered; a suit that doesn't is refused: change the outline, never the check.
 - Animations from words: `docs/ANIMATION.md`. The finished clips are in `dev/motion/clips`; `python dev/anim/bake.py` puts them into the game. `dev/anim/poses.py` holds the poses used as keyframes and contacts.
 - After moving a building: `--what=clear` in `audit.tscn` writes the footprints to `dev/world/built.json`, then run `island.py`, so that no plant grows through it. `island.py` puts plants on the finished ground and leaves out those in the water, on paths and in buildings.
 - Models: `Props` puts them on y = 0 by their real points (`true_bounds.py` for whole models, measured on loading when only parts are used) and gives scans without shading a normal material.

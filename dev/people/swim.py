@@ -16,13 +16,15 @@ from glb import Glb, NC, CT, Writer
 
 # cut: one (one-piece) or two; leg: how high it is cut at the hip (m above the hip joint); neck, back: the lowest point of the neckline, in m
 # above the bust and above the waist; strap: (distance from the middle at the bust, at the shoulder, half its width); band, waist: two-pieces
+# string: the bottom narrows to a string at the sides, `waist` is its middle; cheek: 1.9 full at the back, lower is less; tie: how high the band at the back is
+# cups: triangle cups (half of the gap between them, width to the outside, height); vee: a neckline down to so much above the waist, and how fast it opens; bare: open sides at the waist (middle, half height, how wide the front stays)
 SUITS = {
-    "marisol": dict(cut="two", leg=.018, neck=.062, back=.20, strap=(.080, .082, .015), band=.082, waist=.030, cloth=(238, 92, 74), trim=(30, 150, 156), look="rib"),
-    "freya": dict(cut="one", leg=.012, neck=.085, back=.20, strap=(.078, .070, .019), cloth=(28, 52, 92), trim=(236, 240, 242), look="stripe", second=(236, 240, 242)),
-    "scarlett": dict(cut="one", leg=.040, neck=.078, back=.12, strap=(.070, .050, .013), cloth=(22, 21, 25), trim=(128, 22, 34), look="rib"),
-    "naomi": dict(cut="one", leg=.026, neck=.070, back=.13, strap=(.084, .088, .020), shoulder=1, cloth=(16, 92, 74), trim=(222, 176, 84), look="leaf", second=(238, 178, 92)),
-    "isadora": dict(cut="one", leg=.030, neck=.066, back=.06, strap=(.082, .084, .013), edge=.0045, cloth=(238, 232, 220), trim=(24, 24, 28), look="plain", belt=True),
-    "bianca": dict(cut="two", leg=.030, neck=.058, back=.17, strap=(.090, .074, .012), edge=.0045, band=.078, waist=.018, cloth=(246, 190, 50), trim=(252, 250, 244), look="dots", second=(252, 250, 244)),
+    "marisol": dict(cut="two", leg=.078, string=True, cheek=1.35, neck=.06, strap=(.088, .078, .0052), band=.056, tie=.011, cups=(.012, .074, .125), waist=-.012, edge=.0045, cloth=(236, 72, 74), trim=(28, 176, 178), look="rib"),
+    "freya": dict(cut="two", leg=.066, string=True, cheek=1.5, neck=.040, strap=(.088, .074, .0054), band=.066, tie=.020, waist=.000, edge=.0055, cloth=(24, 60, 128), trim=(244, 246, 248), look="rib"),
+    "scarlett": dict(cut="one", leg=.058, cheek=1.35, neck=.062, back=.006, strap=(.080, .052, .0044), bare=(.073, .068, .062), edge=.0045, cloth=(20, 19, 23), trim=(214, 168, 82), look="plain", gold=True),
+    "naomi": dict(cut="two", leg=.074, string=True, cheek=1.4, neck=.064, slope=.20, strap=(.090, .090, .012), shoulder=1, band=.062, tie=.016, waist=-.004, edge=.0045, cloth=(10, 104, 84), trim=(222, 176, 84), look="leaf", second=(238, 178, 92), gold=True),
+    "isadora": dict(cut="two", leg=.084, string=True, cheek=1.45, neck=.034, strap=(.092, .084, .0052), band=.060, tie=.012, waist=-.006, vee=(.17, .22), edge=.0045, cloth=(246, 242, 234), trim=(214, 170, 88), look="rib", gold=True),
+    "bianca": dict(cut="two", leg=.076, string=True, cheek=1.4, neck=.05, strap=(.090, .074, .0052), band=.058, tie=.011, cups=(.010, .076, .125), waist=-.010, edge=.0045, cloth=(250, 192, 40), trim=(252, 250, 244), look="dots", second=(252, 250, 244)),
 }
 GAP = .0035            # cloth over skin
 
@@ -38,22 +40,31 @@ class Lines:
         o = self.o; x = abs(v[:, 0]); y = v[:, 1]; front = np.clip((self.zmid + .02 - v[:, 2]) / .05, 0, 1)
         # legs: a line from the crotch up to the hip, fuller at the back
         t = np.clip((x - .026) / (self.side - .026), 0, 1); top = self.hip + o["leg"]
-        leg = (y - (self.crotch - .006 + (top - self.crotch) * (t ** 1.12 * front + t ** 1.9 * (1 - front)))) * .75
-        gap = .033 - x; leg = .5 * (leg + gap + np.sqrt((leg - gap) ** 2 + .012 ** 2)); leg = np.minimum(leg, y - self.crotch + .012)
+        leg = (y - (self.crotch - .006 + (top - self.crotch) * (t ** 1.12 * front + t ** o.get('cheek', 1.9) * (1 - front)))) * .75
+        gap = .033 - x; leg = .5 * (leg + gap + np.sqrt((leg - gap) ** 2 + .012 ** 2)); leg = np.minimum(leg, y - self.crotch + .012 - .014 * np.clip((x - .022) / .008, 0, 1))      # no islands on the inside of the thighs
         # above: neckline, armholes, straps
         by = self.bust[1]; s = np.sign(v[:, 0]) * o.get("shoulder", 0)
         up = np.clip((y - by) / (self.arm + .03 - by), 0, 1); sx, sh, sw = o["strap"]
-        neck_f = by + o["neck"] + 4.5 * np.maximum(x - .02, 0) ** 2 + (v[:, 0] * o.get("shoulder", 0) * .34 if "shoulder" in o else 0)
-        neck_b = self.waist + o["back"] + (2.2 * x ** 2 if o["cut"] == "one" else 0)
+        neck_f = by + o["neck"] + 4.5 * np.maximum(x - .02, 0) ** 2 + (v[:, 0] * o.get("shoulder", 0) * o.get("slope", .34) if "shoulder" in o else 0)
+        base = by - o.get("band", 0); neck_b = base + o["tie"] if "tie" in o else self.waist + o["back"] + (2.2 * x ** 2 if o["cut"] == "one" else 0)
         chest = np.minimum((neck_f - y) * .9, 9) * front + (neck_b - y) * (1 - front)
         hole = np.interp(y, [self.arm - .135, self.arm - .10, self.arm - .05, self.arm], [.30, .150, sx + sw + .012, sx + sw])
         chest = np.minimum(chest, hole - x)
-        line = sx + (sh - sx) * up; strap = np.minimum(sw - abs(x - line), y - (by * front + neck_b * (1 - front)) + .02)
+        if "vee" in o: low, wide = o["vee"]; chest = np.where(front > .5, np.minimum(chest, np.maximum(self.waist + low - y, x - wide * np.maximum(y - self.waist - low, 0)) * .95), chest)
+        if "cups" in o:                                 # two triangles on a string
+            gap_, out, high = o["cups"]; u = np.clip((y - base) / (high + o["band"]), 0, 1); bx = abs(self.bust[0])
+            cup = np.minimum(np.minimum(x - gap_ - (sx - .004 - gap_) * u ** 1.5, bx + out + (sx + .004 - bx - out) * u ** 1.25 - x) * .85, y - base); chest = np.where(front > .5, np.minimum(cup, base + o["band"] + high - y), chest)
+            chest = np.maximum(chest, np.minimum(y - base, base + o["tie"] - y))
+        tie = by - .076 if "bare" in o else neck_b       # with open sides the back has a string of its own, where the straps end
+        if "bare" in o: chest = np.where(front > .5, chest, np.maximum(neck_b - y, np.minimum(y - tie, tie + .011 - y)))
+        line = sx + (sh - sx) * up; strap = np.minimum(sw - abs(x - line), y - (by * front + tie * (1 - front)) + (.02 if "bare" not in o else .02 * front))
         if "shoulder" in o: strap = np.where(s > 0, strap, -1)
         f = np.maximum(chest, strap)
         if o["cut"] == "two":
-            top_ = np.minimum(f, y - (by - o["band"])); low = np.minimum(leg, self.hip + o["waist"] + .010 * (1 - front) + .12 * np.maximum(x - .05, 0) - y)
+            top_ = np.minimum(f, y - (by - o["band"])); mid = o["waist"] + .040 * (1 - front); line = self.hip + mid + ((top + .0135 - self.hip - mid) * (t ** 1.25 * front + t ** 1.0 * (1 - front)) if o.get("string") else .010 * (1 - front) + .12 * np.maximum(x - .05, 0))
+            low = np.minimum(leg, line - y)
             return np.maximum(top_, low)
+        if "bare" in o: at, tall, keep = o["bare"]; f = np.minimum(f, np.maximum(keep + .10 * ((y - self.waist - at) / tall) ** 4 - x, (abs(y - self.waist - at) - tall)) * .9)
         return np.minimum(f, leg)
     def must(self, v, n):
         """What has to be covered, with room to spare."""
@@ -138,7 +149,7 @@ def suit(name, me, full):
     f = f[s[f].mean(1) > 0]; skin = v.copy(); sn = n.copy()
     from scipy.sparse.csgraph import connected_components
     from scipy.sparse import coo_matrix
-    _, lab = connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v), len(v))), False); big = np.bincount(lab[f[:, 0]]); f = f[big[lab[f[:, 0]]] > 400]      # no crumbs
+    _, lab = connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v), len(v))), False); big = np.bincount(lab[f[:, 0]]); f = f[big[lab[f[:, 0]]] > 30]      # no crumbs (a piece of strap or of the inner leg is none: the body's own parts don't quite meet there)
     # stretched cloth: smooth, but never into the skin
     e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1); u, c = np.unique(e, axis=0, return_counts=True); rim = np.zeros(len(v), bool); rim[u[c == 1].ravel()] = True
     # each point only moves in and out along its own line, or the edges drawn on it would wander
@@ -173,8 +184,10 @@ def suit(name, me, full):
         v_, f_, n_, uv_, W_ = p["v"], p["f"], p["n"], p["uv"], p["W"]
         if p["mat"] in ("Std_Skin_Body", "Std_Skin_Leg"):      # cut a hair inside the edge of the suit, on the same fine lines
             s_ = L(v_); near = (s_[f_].min(1) < .03) & (s_[f_].max(1) > -.03); rest = f_[~near]; rest = rest[s_[rest].max(1) < .003]; f_ = f_[near]
+            back = f_[s_[f_].max(1) < .002]; kv, kf, kn, ku, kW = B.compact(v_, back, n_, uv_, W_)       # behind the finer skin a copy of the coarse one, or hairline cracks show where they meet
             for _ in range(2): v_, f_, n_, uv_, W_ = finer(v_, f_, n_, uv_, W_)
             s_ = L(v_); f_, s_, v_, n_, uv_, W_ = split(f_, s_, .0045, v_, n_, uv_, W_); f_ = np.concatenate([rest, f_[s_[f_].mean(1) < .0045]]); n_ = n_ / np.maximum(np.linalg.norm(n_, axis=1, keepdims=True), 1e-9)
+            v_, f_, n_, uv_, W_ = np.concatenate([v_, kv - kn * .0005]), np.concatenate([f_, kf + len(v_)]), np.concatenate([n_, kn]), np.concatenate([uv_, ku]), np.concatenate([W_, kW])
             if p["mat"] == "Std_Skin_Body" and L.must(v_, n_)[f_].all(1).any(): raise SystemExit(f"{name}: skin left under the suit, nothing written")
         left.append(B.compact(v_, f_, n_, uv_, W_))
     print(f"   {name}: suit {len(w)} points, bust {L.bust.round(3)}, crotch {L.crotch:.3f}, hip {L.hip:.3f}"); return prims, left
@@ -186,18 +199,31 @@ class Reopen(Writer):
         if gone:
             assert min(gone) == len(j["nodes"]) - len(gone); ms = {j["nodes"][i]["mesh"] for i in gone}; assert min(ms) == len(j["meshes"]) - len(ms)
             j["nodes"] = j["nodes"][:min(gone)]; j["meshes"] = j["meshes"][:min(ms)]; j["nodes"][0]["children"] = [c for c in j["nodes"][0]["children"] if c not in gone]
-            k = next(i for i, m in enumerate(j["materials"]) if m["name"].startswith("swim_")); used = [i for i, im in enumerate(j["images"]) if im["name"].startswith("swim_")]
-            first = min(j["images"][i]["bufferView"] for i in used); j["materials"] = j["materials"][:k]; j["images"] = j["images"][:min(used)]; j["textures"] = [t for t in j["textures"] if t["source"] < min(used)]
-            j["accessors"] = [a for a in j["accessors"] if a["bufferView"] < first]; end = j["bufferViews"][first]["byteOffset"]; j["bufferViews"] = j["bufferViews"][:first]; g.b = g.b[:end]
-        else: g.b = g.b[:j["buffers"][0]["byteLength"]]
-        self.b = bytearray(g.b)
+        prims = [p for m in j["meshes"] for p in m["primitives"]]
+        def keep(what, used, users):                    # only what is still used stays, wherever in the file it lies (her hair may be newer than the suit)
+            used = sorted(used); at = {o: i for i, o in enumerate(used)}; j[what] = [j[what][i] for i in used]
+            for d, k in users: d[k] = at[d[k]]
+        keep("materials", {i for i, m in enumerate(j["materials"]) if not m["name"].startswith("swim_")}, [(p, "material") for p in prims])
+        def tex(x):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k.endswith("Texture"): yield v
+                    else: yield from tex(v)
+        t = [v for m in j["materials"] for v in tex(m)]; keep("textures", {v["index"] for v in t}, [(v, "index") for v in t])
+        keep("images", {x["source"] for x in j["textures"]}, [(x, "source") for x in j["textures"]])
+        u = [(p["attributes"], k) for p in prims for k in p["attributes"]] + [(p, "indices") for p in prims] + [(x, k) for p in prims for x in p.get("targets", []) for k in x] + [(s, "inverseBindMatrices") for s in j["skins"]]
+        keep("accessors", {d[k] for d, k in u}, u); u = [(a, "bufferView") for a in j["accessors"]] + [(x, "bufferView") for x in j["images"]] + [(a["sparse"][k], "bufferView") for a in j["accessors"] if "sparse" in a for k in ("indices", "values")]
+        keep("bufferViews", {d[k] for d, k in u}, u); out = bytearray()
+        for v in j["bufferViews"]:
+            o = v.get("byteOffset", 0); out += b"\0" * (-len(out) % 4); v["byteOffset"], d = len(out), g.b[o:o + v["byteLength"]]; out += d
+        self.b = out
 
 def dress(name):
     c = B.CAST[name]; print("== swim", name); me = B.Body(B.SRC / f"chars/{c['src']}.glb"); full = B.full_body(me, B.Body(B.DONOR)); prims, left = suit(name, me, full)
     path = B.OUT / f"{name}.glb"; W = Reopen(path); k = c["h"] / 1.70; o = SUITS[name]; mats = {m["name"]: i for i, m in enumerate(W.j["materials"])}
     col, nm = fabric(o); lin = lambda q: [(x / 255) ** 2.2 for x in q] + [1]
     M = {"cloth": W.material("swim_cloth", pbrMetallicRoughness={"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0., "roughnessFactor": .72, "baseColorTexture": W.tex(col, "swim_c", 1024)}, normalTexture=W.tex(nm, "swim_n", 1024), doubleSided=True)}
-    M["trim"] = W.material("swim_trim", pbrMetallicRoughness={"baseColorFactor": lin(o["trim"]), "metallicFactor": 0., "roughnessFactor": .5}, doubleSided=True)
+    M["trim"] = W.material("swim_trim", pbrMetallicRoughness={"baseColorFactor": lin(o["trim"]), "metallicFactor": .75 if o.get("gold") else 0., "roughnessFactor": .34 if o.get("gold") else .5}, doubleSided=True)
     M["lining"] = W.material("swim_lining", pbrMetallicRoughness={"baseColorFactor": lin(o["cloth"]), "metallicFactor": 0., "roughnessFactor": .8}, doubleSided=True)
     def add(nm_, prims_):
         by = {}; out = []

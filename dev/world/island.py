@@ -86,6 +86,7 @@ def in_clearing(x, z, n):
     r = {"redhouse": 8.6, "spring": 7.6, "wreck": 8.0, "orchard": 8.6}
     if any(np.hypot(x - NEW_SPOTS[k][0], z - NEW_SPOTS[k][1]) < q for k, q in r.items()): return True
     tall = n in ("palm1", "palm2", "palm3", "jungletree1", "jungletree2", "bamboo", "bananaplant", "frangipani")
+    if x > 133 and abs(z - 9.5) < (9.5 if tall else 6) + (x - 131) * .62: return True          # and so does the bench on the cliff
     return tall and -150 < x < -121 and abs(z + 36) < 7 + (-121 - x) * .55
 
 def grow(plants, H, pd, d, beach, lines, built):
@@ -238,6 +239,12 @@ def main():
     pad(-1.5, 13.5, -79, -66, 13.9, 4)
     sx, sz = NEW_SPOTS["spring"]; rs = np.hypot((X - sx) / 1.25, Z - sz)
     H = np.where(rs < 5.5, np.minimum(H, SPRING - .95 + 1.0 * ss(2.9, 4.3, rs)), H)
+    # the cliff gets its view: level ground to the edge, then straight down
+    side = np.abs(Z - 9.5) - (6 + np.clip(X - 131, 0, 60) * .62) + noise(6, 2, 13) * .5
+    rim = 142.5 + noise(7, 2, 17) * .9
+    cap = 13.75 - ss(136, 142, X) * .35 - ss(0, 4.5, X - rim) * 17.5 - ss(3, 16, X - rim) * 4
+    k = (1 - ss(0, 7, side)) * ss(127, 132, X)
+    H = H * (1 - k) + np.minimum(H, cap) * k
     pd = np.minimum(pd, pd2)
     H.astype("<f4").tofile(OUT / "island_h.bin")
     # ---- what covers the ground (twice as fine): R sand, G lawn, B path

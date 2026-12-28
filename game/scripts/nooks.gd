@@ -282,7 +282,7 @@ func _old_rooms() -> void:
 	after("red_isadora", cloth)
 	after("red_isadora", put("candles", Vector3(4.62, y + 0.73, -75.15), 0, {"flat": true, "size": 0.26}))
 	after("red_isadora", towel(Vector3(0.95, 14.478, -76.42), 90, Color(0.86, 0.42, 0.30), Color(0.96, 0.91, 0.82), Vector2(0.62, 0.96)))
-	_lamp_after("red_isadora", Vector3(4.6, y + 1.25, -75.0), Color(1.0, 0.70, 0.38), 1.5, 5.0, {"shadow": true})
+	_lamp_after("red_isadora", Vector3(4.5, y + 1.95, -75.35), Color(1.0, 0.70, 0.38), 1.15, 5.5, {"shadow": true})
 	# Bianca: a fire in the stove, and something to drink
 	after("red_bianca", put("barbottles", Vector3(X1 - 0.30, y + 1.285, -74.45), 0, {"flat": true, "size": 0.36}))
 	after("red_bianca", put("mokapot", Vector3(6.55, y + 1.05, -77.35), 30, {"flat": true}))
@@ -298,7 +298,7 @@ func _old_rooms() -> void:
 	mark("red_wall", Vector3(4.55, y, -76.9), 150, "idle-subtle", Vector3(-1.0, 0, 0.7))
 	mark("red_table", Vector3(4.0, y, -74.0), 160, "idle-a", Vector3(-1.2, 0, 0.1))
 	mark("red_stove", Vector3(5.75, y, -76.4), 205, "idle-listening", Vector3(-1.1, 0, 0.55))
-	mark("red_seat", Vector3(5.52, y, -74.95), -90, "sitting-idle", Vector3(-1.95, 0, 0.02), {"down": 0.05, "seat": 0.48})
+	mark("red_seat", Vector3(5.52, y, -74.95), 90, "sitting-idle", Vector3(-1.95, 0, 0.02), {"down": 0.05, "seat": 0.48})
 	mark("red_floor", Vector3(3.2, y, -75.95), 180, "dance-simple", Vector3(0.0, 0, 1.0))
 	node("red_in", Vector3(3.8, y, -73.6), "red_step")
 	node("red_mid", Vector3(3.15, y, -75.9), "red_in")
@@ -707,7 +707,7 @@ func _lagoon_side() -> void:
 	put("openbook", Vector3(-71.0, y, -71.4), 40, {"flat": true, "size": 0.28})
 	Build.use("skip_lagoon", Vector3(-69.0, y + 0.3, -71.6), "Skip stones", func() -> void: Game.moments.skip(9.55), 1.6)
 	put("beachstones", Vector3(-69.15, y, -71.6), 0, {"flat": true, "only": ["rock_005", "rock_006", "rock_010", "rock_013", "rock_014"], "size": 0.42})
-	sit("lagoon", Vector3(-68.85, y + 0.03, -70.7), 90, "The deck by the lagoon", 1.6)
+	sit("lagoon", Vector3(-68.85, y + 0.03, -70.7), -90, "The deck by the lagoon", 1.6)
 	node("lagoon_deck", Vector3(-73.0, y, -70.8), "lagoon_d2")
 	node("lagoon_d2", g(-77.4, -70.0), "lagoon_w")
 	mark("lagoon_deck", Vector3(-71.0, y, -70.6), -90, "idle-subtle", Vector3(1.1, 0, 0.6))
@@ -754,6 +754,19 @@ func _on_the_hill() -> void:
 	var beam := cyl(Vector3(a.x, 0, a.z), 0.05, 2.5, old, false)
 	beam.rotation.x = PI * 0.5
 	beam.position = (a + d) * 0.5 + Vector3(0, 2.55, 0)
+	var posts: Array[Vector3] = []                 # a rope before the edge
+	for i in 8:
+		var z := c.z - 9.6 + i * 2.6
+		var x := c.x + 10.6 - 0.035 * (z - c.z) * (z - c.z) * 0.6
+		var at := g(x, z, -0.35)
+		cyl(at, 0.06, 1.32, old, true, 0.05)
+		posts.append(at + Vector3(0, 1.20, 0))
+	for i in 7:
+		rope(sagging(posts[i], posts[i + 1], 0.14), 0.016, hemp)
+		rope(sagging(posts[i] - Vector3(0, 0.42, 0), posts[i + 1] - Vector3(0, 0.42, 0), 0.12), 0.013, hemp)
+		var m := (posts[i] + posts[i + 1]) * 0.5
+		var v := posts[i + 1] - posts[i]
+		col(m - Vector3(0, 0.1, 0), Vector3(0.12, 2.4, v.length() + 0.1), Basis(Vector3.UP, atan2(v.x, v.z)))
 	var brass := Mats.flat(Color(0.80, 0.64, 0.36), 0.3, 0.85)
 	for i in 7:
 		var z := lerpf(a.z - 0.25, d.z + 0.25, i / 6.0)

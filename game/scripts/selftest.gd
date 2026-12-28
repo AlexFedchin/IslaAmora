@@ -237,6 +237,9 @@ func shots(folder: String, what: PackedStringArray) -> void:
 		for w in what:
 			await _heat(folder, w.get_slice(":", 1) if ":" in w else "")
 		return
+	if "quiet" in what:
+		await _quiet(folder)
+		return
 	if "fly" in what:                                         # developer mode
 		Game.fresh()
 		await Game.enter(false)
@@ -579,7 +582,13 @@ func tour(folder: String, id: String) -> void:
 		if id == "end_keeper":
 			Game.s["flags"]["saved"] = true
 		Game.set_mode("talk")
-		Game.set_hour(21.0 if id.begins_with("end") else 16.0)
+		Game.set_hour(21.0 if id.begins_with("end") else (float(str(meta["hours"]).get_slice("-", 0)) + 1.0 if meta.has("hours") else 16.0))
+		if "_red" in id or "_supper" in id:
+			for f in ["found", "marisol", "freya", "scarlett"] + (["naomi", "isadora", "bianca", "three", "all"] if "_supper" in id else []):
+				Game.s["flags"]["red_" + f] = true
+			World.me.nooks.refresh()
+		if who in Game.IDS:
+			Game.s["hearts"][who] = 3
 		for i in Game.IDS:
 			Game.women[i].visible = false
 			Game.s["hearts"][i] = 4
@@ -617,3 +626,107 @@ func tour(folder: String, id: String) -> void:
 		bad("scene never ends: " + id)
 	Game._after()
 	await Game.ui.fade(false, 0.1)
+
+## What you can do by yourself, with real keys: --what=quiet
+func _quiet(folder: String) -> void:
+	Game.fresh()
+	await Game.enter(false)
+	Game.s["day"] = 4
+	Game.s["event"] = true
+	Game.s["money"] = 50
+	for i in Game.IDS:
+		Game.s["flags"]["met_" + i] = true
+	Game.s["letters"] = [1, 2, 3, 4, 5, 6, 7]
+	Game._things()
+	Game.set_hour(17.0)
+	var goto := func(id: String, back: Vector3) -> Dictionary:
+		var u: Dictionary = Build.uses.filter(func(q: Dictionary) -> bool: return q["id"] == id)[0]
+		Game.player.place(u["at"] + back)
+		await frames(20)
+		Game.player.face(u["at"])
+		await frames(20)
+		return u
+	var press := func(a: String, secs: float) -> void:
+		Input.action_press(a)
+		await get_tree().create_timer(secs).timeout
+		Input.action_release(a)
+	# the door
+	await goto.call("red_door", Vector3(0.1, -0.6, 1.5))
+	await snap(folder, "door_0")
+	await press.call("use", 0.1)
+	await get_tree().create_timer(4.5).timeout
+	await snap(folder, "door_1")
+	for i in 60:
+		if Game.mode == "play" and not Game.story.playing:
+			break
+		if Game.ui.choices.get_child_count():
+			Game.ui.picked.emit(0)
+		else:
+			Game.ui.advanced.emit()
+		await get_tree().create_timer(0.25).timeout
+	if Game.mode != "play" or not Game.s["flags"].has("red_found"):
+		bad("the red door leads nowhere: mode %s" % Game.mode)
+	await snap(folder, "door_2")
+	# sitting down, and getting up again
+	for id in ["sit_swing_red", "sit_spring", "sit_lagoon", "sit_cliff", "sit_swing_beach", "sit_boat"]:
+		Game.set_hour(17.6)
+		var seat: Dictionary = Nooks.sits.filter(func(q: Dictionary) -> bool: return "sit_" + str(q["id"]) == id)[0]
+		await goto.call(id, Basis(Vector3.UP, seat["yaw"]) * Vector3(0, 0, 1.2 if id in ["sit_lagoon", "sit_spring"] else -1.2))
+		var from := Game.player.global_position
+		await press.call("use", 0.1)
+		await get_tree().create_timer(3.0).timeout
+		await snap(folder, id)
+		if Game.mode != "sit" or not Game.player.sitting:
+			bad("%s: not sitting, mode %s" % [id, Game.mode])
+		await press.call("pause", 0.1)
+		await get_tree().create_timer(0.6).timeout
+		if Game.mode != "play" or Game.player.sitting or Game.player.global_position.distance_to(from) > 0.7:
+			bad("%s: can't get up, mode %s" % [id, Game.mode])
+	# stones
+	await goto.call("skip_beach", Vector3(0, 0, -0.9))
+	Game.player.yaw = PI
+	Game.player.pitch = -0.12
+	await press.call("use", 0.1)
+	await get_tree().create_timer(0.4).timeout
+	for i in 5:
+		if Game.mode != "sit":
+			bad("stone %d: mode %s" % [i, Game.mode])
+			break
+		Input.action_press("use")
+		await get_tree().create_timer(0.60 + 0.03 * i).timeout
+		if i == 0:
+			await snap(folder, "skip_0")
+		Input.action_release("use")
+		await get_tree().create_timer(0.9).timeout
+		if i == 1:
+			await snap(folder, "skip_1")
+		await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(1.0).timeout
+	print("[test] best stone: ", Game.s["flags"].get("skips", 0))
+	if Game.mode != "play" or int(Game.s["flags"].get("skips", 0)) < 1:
+		bad("skipping stones: mode %s" % Game.mode)
+	# a stake, a flower, the parrot
+	await goto.call("t_stake4", Vector3(0.9, -0.7, 0.9))
+	await snap(folder, "stake_0")
+	await press.call("use", 0.1)
+	await get_tree().create_timer(1.0).timeout
+	await snap(folder, "stake_1")
+	if Game.moments.stakes() != 1:
+		bad("the stake stayed in")
+	var fl: Array = Build.uses.filter(func(q: Dictionary) -> bool: return str(q["id"]).begins_with("t_f4_"))
+	await goto.call(fl[0]["id"], Vector3(0.7, 0.1, 0.7))
+	await snap(folder, "flower")
+	await press.call("use", 0.1)
+	await get_tree().create_timer(0.6).timeout
+	if int(Game.s["bag"].get("flowers", 0)) != 1:
+		bad("no flowers in the bag")
+	await goto.call("lawyer", Vector3(0.1, -1.3, 1.5))
+	await press.call("use", 0.1)
+	await get_tree().create_timer(0.5).timeout
+	await snap(folder, "lawyer")
+	for t in [1, 2]:
+		main.menu.phone(t)
+		await get_tree().create_timer(1.0).timeout
+		await snap(folder, "phone_%d" % t)
+		main.menu.back()
+		await get_tree().create_timer(0.6).timeout

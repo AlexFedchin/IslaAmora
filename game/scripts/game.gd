@@ -1047,6 +1047,7 @@ class LookRing extends Control:
 ## False: you stayed a breath away.
 func kiss(id: String, mem := "") -> bool:
 	var w: Woman = women[id]
+	hands.let_go()                               # or you'd still be looking down at them
 	if int(s["hearts"][id]) < 5 and mem != "kiss_" + id and not s["flags"].has("kissed_" + id):      # the first kiss belongs to her fifth heart: until then it stays a breath away
 		return await _almost(id, mem)
 	ui.talk.visible = false

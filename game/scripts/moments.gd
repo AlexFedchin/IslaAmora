@@ -3,8 +3,8 @@ extends Node
 ## Small things to do on the island that need nobody: sitting down where it is beautiful, skipping stones, wild flowers,
 ## the stakes somebody has put in the ground, and the old house with the red door.
 
-const STAKES := [Vector2(-49.0, -61.5), Vector2(-79.5, -63.0), Vector2(-107.5, -33.0), Vector2(-24.0, -46.5), Vector2(10.6, -63.4), Vector2(48.6, -23.6), Vector2(82.0, -55.4), Vector2(99.6, -14.6), Vector2(122.4, 5.6), Vector2(-70.0, 23.0)]
-const FLOWERS := [Vector2(-31.0, -54.8), Vector2(13.4, -69.0), Vector2(-88.6, -54.2), Vector2(-104.4, -18.0), Vector2(44.2, -26.2), Vector2(28.0, -84.0), Vector2(-52.0, -61.0), Vector2(70.0, -44.0), Vector2(-3.4, -47.6), Vector2(96.6, -28.0), Vector2(-60.0, 18.0), Vector2(18.0, 41.6)]
+const STAKES := [Vector2(-49.0, -61.5), Vector2(-79.5, -63.0), Vector2(-110.3, -32.6), Vector2(-24.0, -46.5), Vector2(3.4, -64.2), Vector2(48.6, -23.6), Vector2(81.6, -54.6), Vector2(99.6, -14.6), Vector2(122.4, 5.6), Vector2(-70.0, 23.0)]
+const FLOWERS := [Vector2(-31.0, -54.8), Vector2(13.4, -69.0), Vector2(-90.2, -54.2), Vector2(-105.2, -17.2), Vector2(44.2, -26.2), Vector2(28.0, -84.0), Vector2(-52.0, -61.0), Vector2(71.6, -44.8), Vector2(-3.4, -47.6), Vector2(96.2, -28.0), Vector2(-60.0, 18.0), Vector2(18.0, 41.6)]
 const WHO := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 signal over
 
@@ -167,7 +167,9 @@ func skip(y: float) -> void:
 	for i in 5:
 		_aim.v = 0.0
 		_aim.held = false
-		while not Input.is_action_just_pressed("use"):
+		while Input.is_action_pressed("use"):          # let go of the last one first
+			await get_tree().process_frame
+		while not Input.is_action_pressed("use"):
 			Game.ui.hint("[E]  Hold, and let go low and level      [Esc]  Enough      Stone %d of 5" % (i + 1))
 			await get_tree().process_frame
 			if Game.mode != "sit" or Input.is_action_just_pressed("pause"):

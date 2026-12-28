@@ -35,7 +35,7 @@ func build() -> void:
 	rubble = Mats.pbr("Bricks089", 1.5, Color(0.98, 0.93, 0.84))
 	tiles = Mats.pbr("RoofingTiles014B", 1.7, Color(1.0, 0.90, 0.82))
 	paving = Mats.pbr("PavingStones138", 2.2, Color(0.95, 0.92, 0.86))
-	for f in [_old_house, _old_rooms, _old_yard, _spring, _orchard, _east_beach, _sand, _lagoon_side, _on_the_hill, _wayside]:
+	for f in [_old_house, _old_rooms, _old_yard, _spring, _orchard, _east_beach, _sand, _lagoon_side, _on_the_hill, _wayside, _front_garden]:
 		f.call()
 		await get_tree().process_frame
 	refresh()
@@ -817,6 +817,59 @@ func _wayside() -> void:
 	# the west wall of an older garden, going back to the jungle
 	for q: Array in [[-38.0, -58.5, 38.0], [-41.6, -61.4, 42.0], [-93.8, -47.4, 52.0], [-103.0, -14.0, 100.0], [22.0, -86.6, 0.0], [34.0, -88.0, 4.0]]:
 		put("stonewall", g(q[0], q[1], -0.28), q[2], {"slim": 0.8, "size": 2.6, "far": 80.0})
+
+## Beds with a stone rim on both sides of the way to the front door, and a corner in the shade.
+func _front_garden() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 19
+	var soil := Mats.wild("Ground054", 1.6, Color(0.36, 0.27, 0.20))
+	var bed := func(a: Vector2, b: Vector2, wide: float, kinds: Array) -> void:
+		var d := (b - a).normalized()
+		var n := Vector2(-d.y, d.x)
+		var len := a.distance_to(b)
+		var m := g((a.x + b.x) * 0.5, (a.y + b.y) * 0.5)
+		var turn := Basis(Vector3.UP, atan2(-d.y, d.x))
+		var part := func(size: Vector3, off: Vector3, k: Material) -> void:
+			var mi := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = size
+			bm.material = k
+			mi.mesh = bm
+			mi.transform = Transform3D(turn, m + turn * off)
+			add_child(mi)
+		part.call(Vector3(len, 0.5, wide), Vector3(0, -0.15, 0), soil)
+		for q: float in [-1.0, 1.0]:
+			part.call(Vector3(len + 0.24, 0.62, 0.12), Vector3(0, -0.15, q * (wide * 0.5 + 0.06)), rubble)
+			part.call(Vector3(0.12, 0.62, wide), Vector3(q * (len * 0.5 + 0.06), -0.15, 0), rubble)
+		col(m, Vector3(len + 0.24, 0.34, wide + 0.24), turn)
+		var count := int(len / 0.62)
+		for i in count:
+			var c := a.lerp(b, (i + 0.5) / count) + n * r.randf_range(-0.18, 0.18) * wide
+			var k: Array = kinds[i % kinds.size()]
+			put(k[0], Vector3(c.x, m.y + 0.07, c.y), r.randf() * 360.0, {"flat": true, "size": k[1] * r.randf_range(0.88, 1.15), "far": 70.0})
+	var low := [["goldflower", 0.44], ["ixora", 0.86], ["goldflower", 0.40], ["fern", 0.85]]
+	var high := [["ixora", 1.05], ["hibiscus", 1.25], ["goldflower", 0.44], ["taro", 0.95], ["ixora", 0.95]]
+	for s: float in [-1.0, 1.0]:
+		bed.call(Vector2(-2.9 + s * 3.4, -15.2), Vector2(-2.9 + s * 5.9, -15.2), 0.9, low)
+	bed.call(Vector2(4.4, -13.1), Vector2(13.6, -13.1), 0.9, high)
+	bed.call(Vector2(-15.2, -13.1), Vector2(-8.6, -13.1), 0.9, high)
+	for q: Array in [[-3.2, -23.5, -3.4, -29.6], [3.3, -23.5, 3.3, -29.0]]:
+		bed.call(Vector2(q[0], q[1]), Vector2(q[2], q[3]), 1.0, low)
+	# in the shade of a frangipani: two chairs, something cold, a book nobody finishes
+	put("frangipani", g(12.8, -24.6, -0.05), 70, {"flat": true})
+	col(g(12.8, -24.6, 0.9), Vector3(0.34, 1.8, 0.34))
+	put("beachchair", g(10.6, -23.2, -0.01), 190, {"slim": 0.7})
+	put("beachchair", g(12.3, -22.2, -0.01), 215, {"slim": 0.7})
+	put("sidetable", g(11.35, -22.9), 0, {"flat": true, "size": 0.44})
+	put("coconutdrink", g(11.35, -22.9, 0.44), 60, {"flat": true})
+	put("openbook", g(11.9, -21.2, 0.0), 40, {"flat": true, "size": 0.27, "only": ["Book_Opened"]})
+	sit("garden_shade", g(10.6, -23.2, 0.34), 10, "In the shade of the frangipani")
+	lantern_at(g(9.7, -24.4), 30, 0.40, 0.8, 4.5)
+	put("frangipani", g(-11.6, -25.4, -0.05), 200, {"flat": true})
+	col(g(-11.6, -25.4, 0.9), Vector3(0.34, 1.8, 0.34))
+	put("stonewall", g(-13.4, -27.6, -0.22), 20, {"slim": 0.8, "size": 2.6})
+	put("claypots", g(-9.2, -14.6), 40, {"flat": true})
+	put("wateringcan", g(-8.2, -14.4), 130, {"flat": true})
 
 ## A post with boards that point where the paths go.
 func _signpost(at: Vector2, boards: Array) -> void:

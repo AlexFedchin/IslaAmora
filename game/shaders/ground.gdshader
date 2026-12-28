@@ -1,5 +1,6 @@
 shader_type spatial;
 #include "wild.gdshaderinc"
+#include "lawn.gdshaderinc"
 // the island's surface: heights from a texture, four materials mixed by a mask
 uniform sampler2D heights : filter_linear, repeat_disable;
 uniform sampler2D mask : filter_linear_mipmap, repeat_disable;
@@ -11,6 +12,7 @@ uniform sampler2D path_c : source_color, filter_linear_mipmap_anisotropic; unifo
 uniform sampler2D leaf_c : source_color, filter_linear_mipmap_anisotropic; uniform sampler2D leaf_n; uniform sampler2D leaf_r;
 uniform sampler2D noise : filter_linear_mipmap;
 global uniform float wet;
+uniform float blades = 0.0;      // how far off real grass stands on the lawn (scripts/lawn.gd)
 uniform vec3 lagoon = vec3(-62.0, 9.55, -78.0);
 const float SIZE = 512.0;
 varying vec3 wp;
@@ -68,11 +70,11 @@ void fragment() {
 		}
 		if (lawn > 0.01) {
 			lay(lawn_c, lawn_n, lawn_r, p * 0.55, far, c1, n1, r1);
-			c1 *= vec3(0.72, 0.86, 0.50) * mix(vec3(1.10, 0.98, 0.72), vec3(0.94, 1.02, 1.12), smoothstep(0.30, 0.70, nz.g));      // drier here, lusher there
-			c1 *= 0.90 + 0.22 * texture(noise, p * 0.047).b;
-			c = mix(c, c1, lawn); nm = mix(nm, n1, lawn); r = mix(r, r1, lawn);
+			c1 *= lawn_tone(p, nz.rgb, texture(noise, p * 0.047).b);
+			c1 *= mix(vec3(0.40, 0.56, 0.42), vec3(1.0), smoothstep(blades * 0.10, blades, dist));        // between the blades it is dark
 		}
 		c *= 0.72 + nz.r * 0.62;                        // old and young patches
+		if (lawn > 0.01) { c = mix(c, c1, lawn); nm = mix(nm, n1, lawn); r = mix(r, r1, lawn); }
 		if (path > 0.01) {
 			lay(path_c, path_n, path_r, p * 0.5, far, c1, n1, r1);
 			c = mix(c, c1 * mix(vec3(1.05, 0.98, 0.86), vec3(0.74, 0.66, 0.54), smoothstep(0.1, 0.7, m.a)), path); nm = mix(nm, n1, path); r = mix(r, r1, path);

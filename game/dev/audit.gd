@@ -3,11 +3,13 @@ extends Node3D
 ## hover over their seat or sink into it. Prints a list, worst first.
 ##   python dev/hidden.py engine:res://dev/audit.tscn --what=float,overlap,plants,women [--only=pool_rim,towel0] [--who=freya]
 ##   --what=probe "--at=name:x,y,z;name:x,y,z"   how high the surfaces below these points are, from top to bottom
+##   --what=lawn    writes game/data/lawn.bin: where no blade of grass can stand on the lawns, because something lies or stands there
 ##   --what=clear   writes dev/world/built.json: where something is built or somebody lies, so that island.py grows no grass there
 ## float: nothing within 3 cm of it. gap: its lowest points hang that far above what is below them.
 
 const LAYER := 1 << 19
 var w: World
+const LAWNS := Rect2(-44, -116, 192, 168)      # as in scripts/lawn.gd
 var space: PhysicsDirectSpaceState3D
 var things := []             # {name, node, verts (world), box, body, rid}
 var by_body := {}
@@ -36,6 +38,7 @@ func _ready() -> void:
 			"women": await _women(only)
 			"probe": _probe()
 			"clear": _clear()
+			"lawn": _lawn()
 	get_tree().quit()
 
 func _probe() -> void:
@@ -69,6 +72,80 @@ func _clear() -> void:
 	var f := FileAccess.open("res://../dev/world/built.json", FileAccess.WRITE)
 	f.store_string("[\n" + ",\n".join(out.map(func(q: Array) -> String: return JSON.stringify(q))) + "\n]\n")
 	print("[audit] ", out.size(), " places kept clear")
+
+## Every triangle that comes within a blade's height of the ground, drawn into a picture of the lawns, 8 points to the metre.
+func _lawn() -> void:
+	var im := Image.create(int(LAWNS.size.x) * 8, int(LAWNS.size.y) * 8, false, Image.FORMAT_L8)
+	im.fill(Color.WHITE)
+	var n := 0
+	for top: Node3D in [w.villa, w.places, w.nooks]:
+		for g: GeometryInstance3D in top.find_children("*", "GeometryInstance3D", true, false):
+			var mesh: Mesh = g.mesh if g is MeshInstance3D else (g.multimesh.mesh if g is MultiMeshInstance3D and g.multimesh else null)
+			if mesh == null or mesh.get_surface_count() == 0:
+				continue
+			var k: Material = g.material_override if g.material_override else (g.get_active_material(0) if g is MeshInstance3D else mesh.surface_get_material(0))
+			if k is ShaderMaterial and (k as ShaderMaterial).shader.resource_path.get_file() in ["plant.gdshader", "halo.gdshader", "flame.gdshader", "beam.gdshader", "pool.gdshader"]:
+				continue
+			var f := mesh.get_faces()
+			var xs := [g.global_transform]
+			if g is MultiMeshInstance3D:
+				xs = range(g.multimesh.instance_count).map(func(i: int) -> Transform3D: return g.global_transform * g.multimesh.get_instance_transform(i))
+			for x: Transform3D in xs:
+				var b: AABB = x * mesh.get_aabb()
+				if not LAWNS.intersects(Rect2(b.position.x, b.position.z, b.size.x, b.size.z)):
+					continue
+				for i in range(0, f.size(), 3):
+					n += _stamp(im, x * f[i], x * f[i + 1], x * f[i + 2])
+	for q in Build.marks:                       # and where somebody lies the grass is flat
+		var p: Vector3 = Build.marks[q]["at"]
+		if absf(p.y - w.height(p.x, p.z)) < 0.3 and str(Build.marks[q]["clip"]).left(4) in ["sun-", "lean", "hug-"]:
+			for i in 400:
+				var a := Vector2.from_angle(i * 2.4) * sqrt(i / 400.0) * 0.9
+				_dot(im, p.x + a.x, p.z + a.y)
+	var b := im.get_data()                      # what walls close in is taken as well: water poured in from the edge doesn't get there
+	var wide := im.get_width()
+	var seen := PackedByteArray()
+	seen.resize(b.size())
+	var todo := PackedInt32Array([0])
+	seen[0] = 1
+	while not todo.is_empty():
+		var q := todo[-1]
+		todo.remove_at(todo.size() - 1)
+		for d: int in [-1, 1, -wide, wide]:
+			var k := q + d
+			if k < 0 or k >= b.size() or absi(k % wide - q % wide) > 1 or seen[k] == 1 or b[k] < 128:
+				continue
+			seen[k] = 1
+			todo.append(k)
+	for i in b.size():
+		b[i] = 255 * seen[i]
+	im = Image.create_from_data(wide, im.get_height(), false, Image.FORMAT_L8, b)
+	im.save_png("res://data/lawn.png")
+	DirAccess.rename_absolute(ProjectSettings.globalize_path("res://data/lawn.png"), ProjectSettings.globalize_path("res://data/lawn.bin"))
+	print("[audit] lawn: ", n, " points taken")
+
+func _dot(im: Image, x: float, z: float) -> void:
+	var u := int((x - LAWNS.position.x) * 8.0)
+	var v := int((z - LAWNS.position.y) * 8.0)
+	if u >= 0 and v >= 0 and u < im.get_width() and v < im.get_height():
+		im.set_pixel(u, v, Color.BLACK)
+
+func _stamp(im: Image, a: Vector3, b: Vector3, c: Vector3) -> int:
+	var lo := minf(a.y, minf(b.y, c.y))
+	var hi := maxf(a.y, maxf(b.y, c.y))
+	var g := w.height(a.x, a.z)
+	if lo > g + 12.0 or hi < g - 12.0 or not LAWNS.has_point(Vector2(a.x, a.z)) and not LAWNS.has_point(Vector2(b.x, b.z)):
+		return 0
+	var steps := clampi(ceili(maxf(a.distance_to(b), maxf(b.distance_to(c), c.distance_to(a))) / 0.08), 1, 500)
+	var n := 0
+	for i in steps + 1:
+		for j in steps + 1 - i:
+			var p := a + (b - a) * (float(i) / steps) + (c - a) * (float(j) / steps)
+			var h := p.y - w.height(p.x, p.z)
+			if h > -0.03 and h < 0.13:
+				_dot(im, p.x, p.z)
+				n += 1
+	return n
 
 func _skip(m: MeshInstance3D) -> bool:
 	if m.get_parent() == w and m.mesh is PlaneMesh or m == w.sea or not m.visible or m.mesh == null:

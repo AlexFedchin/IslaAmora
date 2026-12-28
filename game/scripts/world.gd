@@ -36,6 +36,9 @@ var under := false             # the camera is below the surface
 var _flash := 0.0
 var _next_flash := 6.0
 var _hmap: ImageTexture
+var _mask_t: ImageTexture
+var ground_m: ShaderMaterial
+var lawn: Lawn
 
 func _init() -> void:
 	me = self
@@ -64,6 +67,9 @@ func build() -> void:
 	await get_tree().process_frame
 	progress.emit(0.15, "Planting palms")
 	await _plants()
+	lawn = Lawn.new()
+	add_child(lawn)
+	lawn.build(self, _mask_im, _hmap, _mask_t)
 	progress.emit(0.5, "Building the villa")
 	await get_tree().process_frame
 	villa = Villa.new()
@@ -114,7 +120,10 @@ func _ground() -> void:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/ground.gdshader")
 	m.set_shader_parameter("heights", _hmap)
-	m.set_shader_parameter("mask", ImageTexture.create_from_image(mi))
+	_mask_im = mi
+	_mask_t = ImageTexture.create_from_image(mi)
+	m.set_shader_parameter("mask", _mask_t)
+	ground_m = m
 	m.set_shader_parameter("noise", Mats.noise("rgb"))
 	m.set_shader_parameter("patches", Mats.noise("rgb"))
 	var of := {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "leaf": "Ground023", "rock": "Rock030", "path": "Ground054"}

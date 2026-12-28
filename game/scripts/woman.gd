@@ -155,6 +155,8 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		m.rim_enabled = true
 		m.rim = 0.03            # more draws a pale line along the jaw
 		m.rim_tint = 0.7
+		if part == "body_swim":            # the shade next to hems and strings (dev/people/swim.py)
+			m.vertex_color_use_as_albedo = true
 	elif part == "hair" and HAIR.has(id) and not "angled" in n:           # (that one is the brows)
 		var core := ShaderMaterial.new()
 		core.shader = load("res://shaders/hair.gdshader")
@@ -204,7 +206,7 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		return
 	else:
 		m.metallic_texture = null
-		m.metallic = 0.0
+		m.metallic = 0.0 if not "swim_metal" in n else 1.0
 		if "satin" in n or "slip" in n or "gown" in n:
 			m.roughness_texture = null
 			m.roughness = 0.56

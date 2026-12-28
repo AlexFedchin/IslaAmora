@@ -188,7 +188,7 @@ isadora (serene): I have sent the towel man home. I told him the pool was being 
 ! scene spring_rim bianca
 bianca (bouncing on her toes): Rules! Whoever says "ooh" first loses. Ten coins. On three. One, two...
 * You both get in. There's a terrible silence. Her face goes slowly, helplessly pink.
-bianca (through her teeth): ...ooooooh.
+bianca (melting, forgetting the game): Ooh... oh, that's so good.
 bianca (outraged): That doesn't count! That was the WATER saying it!
 ? wit | "Lawyer will be in touch."
 	bianca (giggling): He'll want half!

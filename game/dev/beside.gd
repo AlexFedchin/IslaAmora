@@ -119,7 +119,7 @@ const VIEWS := {
 	"n_spring": {"cam": "-111.6,1.9,-34", "to": "-121,0.0,-37", "hour": 19.2, "fov": 60},
 	"n_rim": {"people": [["marisol", "swim", "spring_rim"]], "mark": "spring_rim", "hour": 19.3, "fov": 50, "side": 30, "far": 2.6, "mid": 0.4, "up": 0.5},
 	"n_orch": {"people": [["freya", "day", "orchard"]], "mark": "orchard", "hour": 11.0, "fov": 60, "side": 20, "far": 3.0, "mid": 1.0, "up": 0.35},
-	"n_garden": {"cam": "40.5,1.7,-16.5", "to": "46,0.6,-9", "hour": 16.0, "fov": 60},
+	"n_garden": {"cam": "37.6,1.9,-18.6", "to": "42.6,0.6,-11.5", "hour": 16.0, "fov": 60},
 	"n_boat": {"cam": "89,1.7,69", "to": "97,0.6,75.5", "hour": 17.5, "fov": 60},
 	"n_boat_n": {"cam": "88.5,1.6,72", "to": "96,0.5,74", "hour": 21.0, "fov": 60},
 	"n_tower": {"cam": "57,1.7,86", "to": "51,2.2,78", "hour": 12.0, "fov": 60},

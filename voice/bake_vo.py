@@ -26,7 +26,7 @@ def lines():
         scene = ""
         for l in open(f, encoding="utf-8"):
             if l.startswith("== "): scene = l[3:].split("|")[0].strip()
-            if scene.startswith("mail_"): continue
+            if scene.startswith("mail_") or scene == "stake_all": continue      # written, not said
             m = re.match(r"\s*(\w+)(?: \(([^)]*)\))?: (.*)$", l.rstrip("\n"))
             if m and m[1] in CAST and (m[1], m[3]) not in seen:
                 seen.add((m[1], m[3])); out.append((m[1], m[2] or "", m[3]))

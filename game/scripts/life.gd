@@ -102,7 +102,7 @@ func _lawyer() -> void:
 var _flies: Array = []
 func _fireflies() -> void:
 	var q := QuadMesh.new()
-	q.size = Vector2(0.055, 0.055)
+	q.size = Vector2(0.042, 0.042)
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -111,6 +111,9 @@ func _fireflies() -> void:
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = Places.soft()
 	m.albedo_color = Color(5.0, 6.5, 1.6)
+	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA      # one before your nose isn't a lamp
+	m.distance_fade_min_distance = 0.5
+	m.distance_fade_max_distance = 3.0
 	q.material = m
 	var blink := Gradient.new()
 	blink.set_color(0, Color(1, 1, 1, 0))
@@ -136,6 +139,7 @@ func _fireflies() -> void:
 		pm.turbulence_noise_strength = 0.35
 		pm.turbulence_noise_scale = 3.0
 		pm.color_ramp = ramp
+		pm.collision_mode = ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT
 		p.process_material = pm
 		p.draw_pass_1 = q
 		p.position = Vector3(c.x, w.height(c.x, c.y) + 1.15, c.y)
@@ -145,6 +149,10 @@ func _fireflies() -> void:
 		p.visible = false
 		add_child(p)
 		_flies.append(p)
+	var out := GPUParticlesCollisionBox3D.new()      # none of them in the old house
+	out.size = Vector3(Nooks.X1 - Nooks.X0 + 0.3, 5.0, Nooks.Z1 - Nooks.Z0 + 0.3)
+	out.position = Vector3((Nooks.X0 + Nooks.X1) * 0.5, Nooks.RY + 1.5, (Nooks.Z0 + Nooks.Z1) * 0.5)
+	add_child(out)
 
 ## A leaf now and then, along the jungle paths.
 func _leaves() -> void:

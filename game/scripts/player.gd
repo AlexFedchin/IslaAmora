@@ -272,17 +272,19 @@ func _aim() -> void:
 		return
 	var from := cam.global_position
 	var fwd := -cam.global_basis.z
-	var best := 0.80
+	var best := 0.72
 	for id in Game.women:
 		var w: Woman = Game.women[id]
 		if not w.visible:
 			continue
 		var d := w.head_point() + Vector3(0, -0.15, 0) - from
 		if d.length() < 3.0 + w.reach:
+			d.y = clampf(fwd.y / maxf(Vector2(fwd.x, fwd.z).length(), 0.05) * Vector2(d.x, d.z).length(), d.y - 0.5, d.y)      # head to waist, wherever you look at her
 			var a := d.normalized().dot(fwd) + 0.06
-			if a > best:
-				best = a
+			if a > 0.80 and a - d.length() * 0.02 > best:      # of two in a line, the nearer
+				best = a - d.length() * 0.02
 				target = {"kind": "woman", "id": id, "text": "Talk to " + Game.WOMEN[id]["name"]}
+	best = maxf(best, 0.80)
 	for u in Build.uses:
 		var d: Vector3 = (u["at"] as Vector3) - from
 		if d.length() < float(u["reach"]) + 0.6:

@@ -34,6 +34,7 @@ def skin(who, dress=("body_swim", "swim_suit")):
         if "mesh" not in x or not g["meshes"][x["mesh"]]["name"].startswith((*dress, "head")): continue
         to = np.array([up(j) for j in g["skins"][x["skin"]]["joints"]])
         for p in g["meshes"][x["mesh"]]["primitives"]:
+            if g["materials"][p.get("material", 0)]["name"].startswith(("swim_lining", "swim_trim", "swim_cord", "swim_metal")): continue        # the inner side of a suit and what lies on it isn't her skin
             a = p["attributes"]; w = get(a["WEIGHTS_0"]).astype(float)
             for o, v in zip(out, (get(a["POSITION"]), get(a["NORMAL"]), to[get(a["JOINTS_0"]).astype(int)], w / w.sum(1, keepdims=True))): o.append(v)
     P, Q, J_, W = (np.concatenate(o) for o in out); _, k = np.unique(np.round(P / .012).astype(int), axis=0, return_index=True); P, Q, J_, W = P[k], Q[k], J_[k], W[k]      # a point every 12 mm

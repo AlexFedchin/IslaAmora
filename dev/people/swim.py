@@ -28,14 +28,15 @@ from glb import Glb, Writer
 # top "cups": gap (half of the space between them at the cord), wide (to the outside), tall (above the bust), or "bandeau": tall, pinch (half height in the middle)
 # floor: how much wider the panel is between the legs
 # under: how far below the bust the band lies; span: how far the sides of a cup may stand off a deep crease
+# still: how much of the thighs' pull on that panel goes to the pelvis (less: it comes along when she draws up her knees)
 # trim: colour of hems, cords: of the strings; look, second: the cloth
 SUITS = {
     "marisol": dict(top="cups", gap=.020, wide=.066, tall=.112, low=-.018, high=.042, front=(.108, .030), back=(.112, .056), groin=.050, cheek=.060, tie="bow", cloth=(226, 74, 70), trim=(226, 74, 70), cords=(226, 74, 70), look="rib"),
     "freya": dict(top="cups", gap=.016, wide=.068, tall=.108, low=-.014, high=.044, front=(.112, .026), back=(.114, .052), groin=.054, cheek=.066, tie="bow", cloth=(26, 54, 112), trim=(238, 238, 234), cords=(238, 238, 234), look="rib"),
     "scarlett": dict(top="bandeau", tall=.052, pinch=.036, low=-.020, high=.040, front=(.104, .034), back=(.108, .058), groin=.048, cheek=.057, tie="ring", cloth=(24, 23, 27), trim=(24, 23, 27), cords=(24, 23, 27), look="plain"),
     "naomi": dict(top="cups", gap=.018, wide=.067, tall=.110, low=-.016, high=.042, front=(.108, .030), back=(.112, .055), groin=.051, cheek=.062, tie="ring", cloth=(12, 92, 76), trim=(9, 70, 58), cords=(9, 70, 58), look="leaf"),
-    "isadora": dict(top="cups", gap=.018, wide=.064, tall=.108, under=0.066, span=.010, low=-.018, high=.042, front=(.108, .032), back=(.112, .057), groin=.050, cheek=.060, floor=.003, tie="ring", cloth=(240, 234, 222), trim=(240, 234, 222), cords=(240, 234, 222), look="rib"),
-    "bianca": dict(top="cups", gap=.016, wide=.057, tall=.108, under=0.070, span=.020, low=-.016, high=.042, front=(.108, .030), back=(.112, .054), groin=.052, cheek=.062, floor=.003, tie="bow", cloth=(246, 190, 52), trim=(248, 244, 234), cords=(248, 244, 234), look="dots", second=(250, 246, 236)),
+    "isadora": dict(top="cups", gap=.018, wide=.064, tall=.108, under=0.066, span=.010, low=-.018, high=.042, front=(.108, .032), back=(.112, .057), groin=.050, cheek=.060, floor=.003, still=.20, tie="ring", cloth=(240, 234, 222), trim=(240, 234, 222), cords=(240, 234, 222), look="rib"),
+    "bianca": dict(top="cups", gap=.016, wide=.057, tall=.108, under=0.070, span=.020, low=-.016, high=.042, front=(.108, .030), back=(.112, .054), groin=.052, cheek=.062, floor=.003, still=.15, tie="bow", cloth=(246, 190, 52), trim=(248, 244, 234), cords=(248, 244, 234), look="dots", second=(250, 246, 236)),
 }
 CLOTH = .0014          # the middle of the cloth over the skin
 CORD = .0019           # radius of a string
@@ -101,7 +102,7 @@ class Form:
         """Between the legs the cloth goes with the pelvis, not half with each thigh: there left and right share their weights evenly, more so towards the middle. The skin next to it does the same, so that no gap opens."""
         ramp = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1)); y = p[:, 1] - self.floor
         g = (1 - ramp(abs(p[:, 0]), .017, .042)) * (1 - ramp(y, .012, .060)) * ramp(y, -.060, -.022) * (1 - ramp(abs(p[:, 2]), .060, .095)); ix = {n: i for i, n in enumerate(names)}; other = [ix.get(("R" if n[0] == "L" else "L") + n[1:], i) if n[:2] in ("L_", "R_") else i for i, n in enumerate(names)]
-        M = (W + W[:, other]) / 2; legs = [i for i, n in enumerate(names) if n[:2] in ("L_", "R_")]; hip = ix["Pelvis"] if "Pelvis" in ix else ix["Hip"]; part = M[:, legs].sum(1) * .6; M[:, legs] *= .4; M[:, hip] += part; return W * (1 - g[:, None]) + M * g[:, None]
+        M = (W + W[:, other]) / 2; legs = [i for i, n in enumerate(names) if n[:2] in ("L_", "R_")]; hip = ix["Pelvis"] if "Pelvis" in ix else ix["Hip"]; part = M[:, legs].sum(1) * self.still; M[:, legs] *= 1 - self.still; M[:, hip] += part; return W * (1 - g[:, None]) + M * g[:, None]
     def walk(self, p, way, far, up):
         """From a place on the body `far` metres over its surface, setting out in this direction."""
         p = self.on(np.array(p, float)[None], up); way = unit(np.array(way, float)); k = max(1, int(np.ceil(far / .004)))
@@ -388,7 +389,7 @@ def cover(w, v, n, reach=.030):
 
 # ------------------------------------------------------------------ the whole of it
 def suit(name, me, full):
-    o = SUITS[name]; J = dict(zip(me.names, me.J)); F = Form(me, full, J); F.arms = [i for i, n in enumerate(me.names) if "Upperarm" in n or "Forearm" in n or "Elbow" in n]
+    o = SUITS[name]; J = dict(zip(me.names, me.J)); F = Form(me, full, J); F.still = o.get("still", .6); F.arms = [i for i, n in enumerate(me.names) if "Upperarm" in n or "Forearm" in n or "Elbow" in n]
     d = np.minimum(np.linalg.norm(F.v - F.bust, axis=1), np.linalg.norm(F.v - F.bust * [-1, 1, 1], axis=1)); low = np.clip((F.hip - .02 - F.v[:, 1]) / .02, 0, 1) * np.clip((.045 - abs(F.v[:, 0])) / .015, 0, 1) * (F.v[:, 1] > F.floor - .02)
     top = np.clip((.051 - d) / .024, 0, 1); top = top * top * (3 - 2 * top); F.soften(np.maximum(top, low) * .5, 110, .0035 + .0055 * top)
     for attempt in range(12):                                    # let out until it covers her

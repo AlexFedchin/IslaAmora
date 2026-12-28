@@ -16,15 +16,15 @@ from glb import Glb, NC, CT, Writer
 
 # cut: one (one-piece) or two; leg: how high it is cut at the hip (m above the hip joint); neck, back: the lowest point of the neckline, in m
 # above the bust and above the waist; strap: (distance from the middle at the bust, at the shoulder, half its width); band, waist: two-pieces
-# string: the bottom narrows to a string at the sides, `waist` is its middle; cheek: 1.9 full at the back, lower is less; tie: how high the band at the back is
+# string: the bottom narrows to a string at the sides, `waist` is its middle, `rear` how much higher it is at the back; narrow: the front, 1.12 wide, lower is narrower; cheek: 1.9 full at the back, lower is less; tie: how high the band at the back is
 # cups: triangle cups (half of the gap between them, width to the outside, height); vee: a neckline down to so much above the waist, and how fast it opens; bare: open sides at the waist (middle, half height, how wide the front stays)
 SUITS = {
-    "marisol": dict(cut="two", leg=.078, string=True, cheek=1.35, neck=.06, strap=(.088, .078, .0052), band=.056, tie=.011, cups=(.012, .074, .125), waist=-.012, edge=.0045, cloth=(236, 72, 74), trim=(28, 176, 178), look="rib"),
-    "freya": dict(cut="two", leg=.066, string=True, cheek=1.5, neck=.040, strap=(.088, .074, .0054), band=.066, tie=.020, waist=.000, edge=.0055, cloth=(24, 60, 128), trim=(244, 246, 248), look="rib"),
-    "scarlett": dict(cut="one", leg=.058, cheek=1.35, neck=.062, back=.006, strap=(.080, .052, .0044), bare=(.073, .068, .062), edge=.0045, cloth=(20, 19, 23), trim=(214, 168, 82), look="plain", gold=True),
-    "naomi": dict(cut="two", leg=.074, string=True, cheek=1.4, neck=.064, slope=.20, strap=(.090, .090, .012), shoulder=1, band=.062, tie=.016, waist=-.004, edge=.0045, cloth=(10, 104, 84), trim=(222, 176, 84), look="leaf", second=(238, 178, 92), gold=True),
-    "isadora": dict(cut="two", leg=.084, string=True, cheek=1.45, neck=.034, strap=(.092, .084, .0052), band=.060, tie=.012, waist=-.006, vee=(.17, .22), edge=.0045, cloth=(246, 242, 234), trim=(214, 170, 88), look="rib", gold=True),
-    "bianca": dict(cut="two", leg=.076, string=True, cheek=1.4, neck=.05, strap=(.090, .074, .0052), band=.058, tie=.011, cups=(.010, .076, .125), waist=-.010, edge=.0045, cloth=(250, 192, 40), trim=(252, 250, 244), look="dots", second=(252, 250, 244)),
+    "marisol": dict(cut="two", leg=.098, narrow=.74, string=True, cheek=.98, rear=.046, neck=.06, strap=(.080, .072, .0052), band=.052, tie=.007, cups=(.014, .070, .116), waist=-.020, edge=.0036, cloth=(236, 72, 74), trim=(28, 176, 178), look="rib"),
+    "freya": dict(cut="two", leg=.088, narrow=.80, string=True, cheek=1.05, rear=.046, neck=.05, strap=(.080, .070, .0052), band=.052, tie=.008, cups=(.013, .070, .108), waist=-.018, edge=.0038, cloth=(24, 60, 128), trim=(244, 246, 248), look="rib"),
+    "scarlett": dict(cut="two", leg=.102, narrow=.72, string=True, cheek=.95, rear=.046, neck=.050, strap=(.078, .056, .0052), band=.052, tie=.007, waist=-.021, edge=.0036, cloth=(20, 19, 23), trim=(214, 168, 82), look="plain", gold=True),
+    "naomi": dict(cut="two", leg=.096, narrow=.76, string=True, cheek=1.0, rear=.046, neck=.06, strap=(.080, .068, .0052), band=.052, tie=.008, cups=(.012, .072, .118), waist=-.019, edge=.0036, cloth=(10, 104, 84), trim=(222, 176, 84), look="leaf", second=(238, 178, 92), gold=True),
+    "isadora": dict(cut="two", leg=.100, narrow=.74, string=True, cheek=1.0, rear=.046, neck=.06, strap=(.082, .074, .0052), band=.052, tie=.007, cups=(.015, .059, .098), waist=-.020, edge=.0036, cloth=(246, 242, 234), trim=(214, 170, 88), look="rib", gold=True),
+    "bianca": dict(cut="two", leg=.096, narrow=.76, string=True, cheek=1.0, rear=.046, neck=.06, strap=(.082, .070, .0052), band=.053, tie=.007, cups=(.012, .070, .112), waist=-.019, edge=.0036, cloth=(250, 192, 40), trim=(252, 250, 244), look="dots", second=(252, 250, 244)),
 }
 GAP = .0035            # cloth over skin
 
@@ -40,7 +40,7 @@ class Lines:
         o = self.o; x = abs(v[:, 0]); y = v[:, 1]; front = np.clip((self.zmid + .02 - v[:, 2]) / .05, 0, 1)
         # legs: a line from the crotch up to the hip, fuller at the back
         t = np.clip((x - .026) / (self.side - .026), 0, 1); top = self.hip + o["leg"]
-        leg = (y - (self.crotch - .006 + (top - self.crotch) * (t ** 1.12 * front + t ** o.get('cheek', 1.9) * (1 - front)))) * .75
+        leg = (y - (self.crotch - .006 + (top - self.crotch) * (t ** o.get('narrow', 1.12) * front + t ** o.get('cheek', 1.9) * (1 - front)))) * .75
         gap = .033 - x; leg = .5 * (leg + gap + np.sqrt((leg - gap) ** 2 + .012 ** 2)); leg = np.minimum(leg, y - self.crotch + .012 - .014 * np.clip((x - .022) / .008, 0, 1))      # no islands on the inside of the thighs
         # above: neckline, armholes, straps
         by = self.bust[1]; s = np.sign(v[:, 0]) * o.get("shoulder", 0)
@@ -53,15 +53,15 @@ class Lines:
         if "vee" in o: low, wide = o["vee"]; chest = np.where(front > .5, np.minimum(chest, np.maximum(self.waist + low - y, x - wide * np.maximum(y - self.waist - low, 0)) * .95), chest)
         if "cups" in o:                                 # two triangles on a string
             gap_, out, high = o["cups"]; u = np.clip((y - base) / (high + o["band"]), 0, 1); bx = abs(self.bust[0])
-            cup = np.minimum(np.minimum(x - gap_ - (sx - .004 - gap_) * u ** 1.5, bx + out + (sx + .004 - bx - out) * u ** 1.25 - x) * .85, y - base); chest = np.where(front > .5, np.minimum(cup, base + o["band"] + high - y), chest)
+            cup = np.minimum(np.minimum(x - gap_ - (sx - .004 - gap_) * u ** 1.5, bx + out + (sx + .004 - bx - out) * u ** 1.25 - x) * .85, y - base); cup = np.minimum(cup, base + o["tie"] + 1.3 * np.maximum(self.zmid - .005 - v[:, 2], 0) - y); chest = np.where(front > .5, np.minimum(cup, base + o["band"] + high - y), np.minimum(neck_b - y, hole - x))
             chest = np.maximum(chest, np.minimum(y - base, base + o["tie"] - y))
         tie = by - .076 if "bare" in o else neck_b       # with open sides the back has a string of its own, where the straps end
         if "bare" in o: chest = np.where(front > .5, chest, np.maximum(neck_b - y, np.minimum(y - tie, tie + .011 - y)))
-        line = sx + (sh - sx) * up; strap = np.minimum(sw - abs(x - line), y - (by * front + tie * (1 - front)) + (.02 if "bare" not in o else .02 * front))
+        line = sx + (sh - sx) * up; strap = np.minimum(sw - abs(x - line), y - (by * front + tie * (1 - front)) + (.02 if "bare" not in o else .02 * front)); strap = np.minimum(strap, o.get("edge", .0065) - .0003)
         if "shoulder" in o: strap = np.where(s > 0, strap, -1)
         f = np.maximum(chest, strap)
         if o["cut"] == "two":
-            top_ = np.minimum(f, y - (by - o["band"])); mid = o["waist"] + .040 * (1 - front); line = self.hip + mid + ((top + .0135 - self.hip - mid) * (t ** 1.25 * front + t ** 1.0 * (1 - front)) if o.get("string") else .010 * (1 - front) + .12 * np.maximum(x - .05, 0))
+            top_ = np.minimum(f, y - (by - o["band"])); mid = o["waist"] + o.get("rear", .040) * (1 - front); line = self.hip + mid + ((top + .0135 - self.hip - mid) * (t ** 1.25 * front + t ** 1.0 * (1 - front)) if o.get("string") else .010 * (1 - front) + .12 * np.maximum(x - .05, 0))
             low = np.minimum(leg, line - y)
             return np.maximum(top_, low)
         if "bare" in o: at, tall, keep = o["bare"]; f = np.minimum(f, np.maximum(keep + .10 * ((y - self.waist - at) / tall) ** 4 - x, (abs(y - self.waist - at) - tall)) * .9)

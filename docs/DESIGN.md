@@ -19,6 +19,8 @@ Teasing, sensual, romantic. Everyone is an adult (26-34, said in the game). Clot
 ## Story
 You got an unsigned invitation. The villa is to be sold on day 7. Lucia, who built the first house here in 1961, loved the lighthouse keeper; seven of her letters are hidden on the island. Found together they tell where the lighthouse keeper left the deed to the bay, and who invited you. With all seven the villa can be saved.
 
+Up in the jungle stands the house itself, one room with a red door, as she left it, with a list of six things to do and a seventh line left empty. Each of the six women is good at one of them. The house changes with every one that is done, and with three there can be supper in it. When all six are, Lucia's answer to the seventh is behind the last page, and every ending has a line about the house.
+
 ## Days
 1 Arrival, welcome toast. 2 Pool party, free evening. 3 Beach day, then the bonfire and Never Have I Ever. 4 Free day, meteor shower. 5 Salsa night. 6 Storm, power cut, the search, candlelight with whoever is closest. 7 A last swim, Lantern Night and the ending.
 After salsa night, whoever is closest has a quiet scene of her own with you.
@@ -51,6 +53,10 @@ Once a day someone with two hearts walks up to you and comes along for a while. 
 
 ## Doing
 The **jet ski** goes round the island past twelve buoys, alone or with somebody holding on. In the **storm** someone is missing: you go out with a torch and find her. **P** stops time: walk round the picture, choose the light, ask her to pose; Naomi tells you what she thinks of it.
+
+**By yourself:** sit down in thirteen quiet places (time runs faster, you think, the light moves), skip stones, pick wild flowers (everybody likes them a little), pull up the ten stakes of whoever wants to build a hotel (from day 4), consult Lawyer the parrot for a coin. The phone keeps count.
+**With somebody:** the hot spring in the west after dark, a first time with each of them and a short one for any other evening; supper in the old house.
+New places show as a question mark on the map until you've been there.
 
 ## Coming back
 Memories & Endings shows every moment each of them has; the ones you have never seen are dark. In a new week, the one you lit the last lantern with half remembers you.

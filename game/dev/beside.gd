@@ -109,6 +109,35 @@ const VIEWS := {
 	"m_wade": {"people": [["scarlett", "swim", "pool_steps"]], "mark": "pool_steps", "side": 28, "up": 0.7, "mid": 0.95, "far": 3.6, "film": 6.0},
 	"m_lotion": {"people": [["isadora", "swim", "pool_stand2"]], "mark": "pool_stand2", "side": 28, "up": 0.4, "mid": 0.9, "far": 3.8, "film": 6.0},
 	"m_piano": {"people": [["naomi", "day", "piano"]], "mark": "piano", "side": -115, "up": 0.9, "mid": 0.7, "film": 6.5},
+	# new places and a lived-in villa, 28 December: n_ places, r_ rooms (n_in, n_sup, n_rim, n_orch: only the new version has them)
+	"n_cliff": {"cam": "127,1.65,9", "to": "146,=14.0,8", "hour": 18.0, "fov": 70},
+	"n_red": {"cam": "5.5,1.65,-63.5", "to": "3.8,=15.2,-73", "hour": 10.0, "fov": 60, "red": 7},
+	"n_red_n": {"cam": "7.5,1.65,-64", "to": "3.8,=15.4,-73", "hour": 21.0, "fov": 60, "red": 7},
+	"n_shut": {"cam": "5.5,1.65,-63.5", "to": "3.8,=15.2,-73", "hour": 10.0, "fov": 60, "red": 0},
+	"n_in": {"cam": "6.8,=15.7,-73.2", "to": "1.5,=14.9,-77", "hour": 11.0, "fov": 80, "red": 7},
+	"n_sup": {"cam": "0.8,=15.7,-74.5", "to": "6.6,=14.9,-76.5", "hour": 20.0, "fov": 80, "red": 7},
+	"n_spring": {"cam": "-111.6,1.9,-34", "to": "-121,0.0,-37", "hour": 19.2, "fov": 60},
+	"n_rim": {"people": [["marisol", "swim", "spring_rim"]], "mark": "spring_rim", "hour": 19.3, "fov": 50, "side": 30, "far": 2.6, "mid": 0.4, "up": 0.5},
+	"n_orch": {"people": [["freya", "day", "orchard"]], "mark": "orchard", "hour": 11.0, "fov": 60, "side": 20, "far": 3.0, "mid": 1.0, "up": 0.35},
+	"n_garden": {"cam": "40.5,1.7,-16.5", "to": "46,0.6,-9", "hour": 16.0, "fov": 60},
+	"n_boat": {"cam": "89,1.7,69", "to": "97,0.6,75.5", "hour": 17.5, "fov": 60},
+	"n_boat_n": {"cam": "88.5,1.6,72", "to": "96,0.5,74", "hour": 21.0, "fov": 60},
+	"n_tower": {"cam": "57,1.7,86", "to": "51,2.2,78", "hour": 12.0, "fov": 60},
+	"n_nets": {"cam": "-52,1.8,76", "to": "-60,0.6,72.5", "hour": 9.0, "fov": 60},
+	"n_swing": {"cam": "-17.5,1.6,74", "to": "-21,0.8,70.4", "hour": 18.5, "fov": 60},
+	"n_deck": {"cam": "-77.6,1.7,-68", "to": "-70,0.4,-72", "hour": 21.0, "fov": 60},
+	"n_sign": {"cam": "5.5,1.6,-29.5", "to": "2.6,1.6,-32.6", "hour": 11.0, "fov": 60},
+	"n_porch": {"cam": "-14,1.8,-20", "to": "0,=9.8,-14", "hour": 10.0, "fov": 70},
+	"n_shade": {"cam": "8.0,1.6,-19.6", "to": "12,=9.6,-24", "hour": 15.0, "fov": 65},
+	"n_lawyer": {"cam": "-33.4,2.0,63.2", "to": "-34.65,=4.0,60.95", "hour": 17.0, "fov": 40},
+	"r_living": {"cam": "-5.4,=10.65,-2.4", "to": "6,=9.6,-6", "hour": 14.0, "fov": 78},
+	"r_chess": {"cam": "3.0,=10.5,-2.9", "to": "4.6,=9.6,-0.4", "hour": 14.0, "fov": 70},
+	"r_music": {"cam": "-14.6,=10.65,1.0", "to": "-8,=9.6,-4", "hour": 15.0, "fov": 78},
+	"r_library": {"cam": "-7.7,=10.65,-11.0", "to": "-14,=9.7,-8", "hour": 15.0, "fov": 78},
+	"r_bed": {"cam": "11.8,=14.4,-6.6", "to": "4,=13.6,-3", "hour": 15.0, "fov": 78},
+	"r_studio": {"cam": "-6.8,=14.4,-2.4", "to": "2,=13.6,-7.6", "hour": 15.0, "fov": 78},
+	"r_balcony": {"cam": "8.6,=14.4,0.6", "to": "13,=13.6,0.4", "hour": 18.0, "fov": 70},
+	"r_lab": {"cam": "-111.4,1.7,36", "to": "-115.5,1.4,30", "hour": 14.0, "fov": 80},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 var w: World
@@ -188,6 +217,20 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 	w.set_storm(0, true)
 	w.set_hour(v["hour"])
 	cam.fov = v["fov"]
+	if v.has("red") and "nooks" in w:        # the old house after so many of its jobs (7: all done)
+		var jobs := ["red_marisol", "red_freya", "red_isadora", "red_naomi", "red_scarlett", "red_bianca", "red_all"]
+		for i in 7:
+			Game.s["flags"].erase(jobs[i])
+			if i < int(v["red"]):
+				Game.s["flags"][jobs[i]] = true
+		w.get("nooks").refresh()
+	if v.has("mark"):
+		if not Build.marks.has(v["mark"]):
+			return
+		var k: Dictionary = Build.marks[v["mark"]]
+		var t: Vector3 = k["at"] + Vector3(0, v["mid"], 0)
+		cam.position = t + Basis(Vector3.UP, k["yaw"] + deg_to_rad(v["side"])) * Vector3(0, v["up"], -v["far"])
+		cam.look_at(t)
 	if v.has("cam"):
 		cam.position = _at(v["cam"])
 		cam.look_at(_at(v["to"]))

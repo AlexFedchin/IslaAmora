@@ -9,6 +9,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 | `game.gd` (autoload `Game`) | rules and state `Game.s`: day, hour, money, charm, aff(ection), hearts, bag, letters, quests, messages, memories, flags. Modes: `load title play talk mini menu`. Events, schedules, heart scenes, gifts, saves |
 | `story.gd` (`Game.story`) | reads and plays `data/story/*.txt`; the format is explained at its top |
 | `heat.gd` (`Game.heat`) | moods and lines that miss, who knows, invitations, texts, bets, The Look, leaning in, women who walk up to you, the storm search. Its words are in `data/story/heat.txt`. `user://book.json` keeps what stays between weeks: best scores, scenes seen, last ending |
+| `moments.gd` (`Game.moments`) | what you do alone: sitting (mode `sit`), skipping stones, the stakes, wild flowers, Lawyer, the red door and its list |
 | `hands.gd` (`Game.hands`) | your arms (model `fpsarms`, posed by `Arm.pose`) and hers in them (`Woman.give`) |
 | `ski.gd`, `photo.gd`, `pad.gd` | the jet ski, photo mode (P), the controller (`Pad.key("E")` gives the name of the button to show) |
 | `ui.gd` (`Game.ui`) | clock, prompts, toasts, dialogue, choices, fades, day cards |
@@ -17,7 +18,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 | `mini_*.gd` | minigames |
 | `player.gd`, `woman.gd`, `motion.gd`, `soft.gd` | you, the women, their movement, the soft bust. `WAYS` in `woman.gd`: how each of them stands and walks |
 | `face.gd` | their faces: moods, short reactions, each one's own habits (`HER`), and the lip tracks |
-| `world.gd`, `villa.gd`, `places.gd`, `life.gd`, `build.gd`, `props.gd`, `mats.gd`, `flame.gd` | the island |
+| `world.gd`, `villa.gd`, `places.gd`, `nooks.gd`, `life.gd`, `build.gd`, `props.gd`, `mats.gd`, `flame.gd` | the island |
 | `reports.gd` (autoload `Reports`) | F8: the player writes what is wrong; saves a picture, everybody's state, the last 120 events and the end of Godot's log to `logs/reports/` (read them with `dev/logs.py`; in a build without that folder: the user data folder) |
 | `dev.gd` (`DevMode`) | developer mode: Settings > Game > Developer mode, then F3 flies through everything. The keys are on the screen while you fly |
 | `sfx.gd` (`Sfx`), `voice.gd` (`Voice`), `settings.gd` (`Settings`) | sound, speech, options |
@@ -33,6 +34,7 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - `game/dev/input_test.gd` plays the menus, conversations and minigames with real key presses and clicks (how to run it is at its top; `--t=fly` is developer mode, `--t=reports` the F8 form). Run it after changing `ui.gd`, `menu*.gd` or a minigame: the self-test doesn't press buttons.
 - Godot 4.7.2 may crash while quitting after a long run; the `[test]` line printed before that counts.
 - `python dev/hidden.py --shots=C:/abs/folder --what=menus` (or `minis`, `mini:dance`, `scene:marisol_2,scene:ev7` for story scenes) takes pictures; the log is `dev/hidden.log` (set `IA_LOG` to use another). `python dev/tile.py <folder> <out.jpg>` puts them on one sheet.
+- `--what=quiet` does everything in `moments.gd` with real key presses.
 - `--what=mark:<mark>:<who or all>[:hour],…` photographs a place in use, once from your eyes and once from the side.
 - `python dev/hidden.py engine:res://dev/talk.tscn --out=…` takes close-ups: `--moods=`, `--react=`, or while she speaks (`--sea=1`: with the sea behind her). `python dev/sheet.py <folder> <out.jpg>` puts pictures side by side.
 - `python dev/hidden.py engine:res://dev/view.tscn --out=…` photographs places, `res://dev/cast.tscn` the women.
@@ -48,6 +50,8 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - Faces: `python dev/people/faces.py [who]` gives the heads their expressions again (the 52 ARKit ones and our own). Swimsuits: `dev/people/swim.py` cuts them from her own body, so that they always fit; `faces.py` runs it too. Cut, straps and colours are one line per woman in `SUITS` (each parameter is explained above it). `Lines.must()` is what always has to be covered; a suit that doesn't is refused: change the outline, never the check.
 - Animations from words: `docs/ANIMATION.md`. The finished clips are in `dev/motion/clips`; `python dev/anim/bake.py` puts them into the game. `dev/anim/poses.py` holds the poses used as keyframes and contacts.
 - After moving a building: `--what=clear` in `audit.tscn` writes the footprints to `dev/world/built.json`, then run `island.py`, so that no plant grows through it. `island.py` puts plants on the finished ground and leaves out those in the water, on paths and in buildings.
+- Quiet places (`nooks.gd`): `sit(id, at, yaw, title)` makes a seat; what you think there is the scene `sit_<id>` in `data/story/quiet.txt`, else the one for the hour. `after(flag, node)` shows a thing once the story has set that flag, `before(flag, node)` until then, `_lamp_after` does it for light; `! house` in a scene brings the old house up to date. `look.tscn` takes `"flags": [...]` to photograph it at any stage.
+- Animals that stay in one place: `Life._stay()` measures them by their bones, because their meshes lie about their size.
 - Models: `Props` puts them on y = 0 by their real points (`true_bounds.py` for whole models, measured on loading when only parts are used) and gives scans without shading a normal material.
 - A model that comes out black or wrong: `Props.FIX` gives parts of it another colour, roughness or metal. A textured material that calls itself pure metal without a metal texture is treated as not metal.
 - Large surfaces never repeat: use `Mats.wild(...)` (`surface.gdshader`) for walls, floors and rock, and `wild.gdshaderinc` in a shader of your own. It lays the texture in patches, each shifted by its own amount. Tiles and boards that must line up keep an ordinary material.

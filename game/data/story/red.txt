@@ -1,0 +1,494 @@
+# The house with the red door. Lucia built it in 1961 and left it one November evening with the list still on the table.
+# Six things were left to do; each of the six can do one. Then supper for two, and then the last page.
+
+== red_found
+* It doesn't resist. It swings in without a sound, as if somebody had oiled it for you, some time in the last sixty years.
+* One room. A bed, a stove, a table with two chairs. The dust is so even that it looks like snow. Nobody has been unhappy here in a hurry: the cups are washed, and the blanket is folded.
+* On the table a notebook lies open. Green ink. "Still to do, November 1961."
+* "One. Shutters. The colour of the bay on a good day."
+* "Two. A new needle for the gramophone. He can't dance without music. He can't dance with it either, but then at least I have the music."
+* "Three. The well. It coughs."
+* "Four. A wall for photographs. I have one photograph. It looks lonely."
+* "Five. A proper tablecloth, like people who expect somebody."
+* "Six. The stove. It smokes like the priest."
+* There's a seventh line. It has only its number. Under it the page is empty, and the pen is lying where it was put down.
+* You think of a surfer, a scientist, a singer, a photographer, a lady of the house and a bartender. It's quite a good crew, for a list that has waited this long.
+
+== red_list
+* "Still to do, November 1961."
+~ if flag red_marisol
+	* Shutters: crossed out, with a small sun in the margin. Somebody couldn't help it.
+~ else
+	* "One. Shutters. The colour of the bay on a good day." Marisol owns every colour there is.
+~ if flag red_scarlett
+	* The needle: crossed out. Beside it, "it's in tune with NOTHING and it's perfect. S."
+~ else
+	* "Two. A new needle for the gramophone." You know a singer who can't leave a silent thing alone.
+~ if flag red_freya
+	* The well: crossed out, and corrected. "It did not cough. It had a toad."
+~ else
+	* "Three. The well. It coughs." It sounds like a question for a scientist.
+~ if flag red_naomi
+	* The wall: crossed out with one very slow, very straight line.
+~ else
+	* "Four. A wall for photographs." Naomi would know which ones.
+~ if flag red_isadora
+	* The tablecloth: crossed out with a ruler.
+~ else
+	* "Five. A proper tablecloth, like people who expect somebody." Isadora has a cupboard for that. She has a cupboard for everything.
+~ if flag red_bianca
+	* The stove: crossed out. "44 euros for parts. I'm framing the bill. B."
+~ else
+	* "Six. The stove. It smokes like the priest." Bianca can get anything to burn.
+* "Seven." And nothing after it.
+
+== red_record
+* It crackles like a small fire, and then somebody long dead begins to sing about tomorrow.
+* The needle finds the groove. The room stands up straighter.
+* Somewhere under the scratches there's a waltz. It's been waiting its turn.
+
+== red_all
+* Six lines crossed out, in six different hands. The room smells of coffee and wax, and the light comes in blue through the shutters.
+* You turn the page, only to see how many are left. There's one more. The ink is green. It isn't sixty years old. It isn't sixty hours old.
+lucia (dry, amused, very much at home): The blue is right. The tablecloth is too good for this table. And somebody has thrown out my toad.
+lucia (gentler): I never wrote down the seventh thing. I was going to. I had the pen in my hand, and then they rang the bell in the harbour. So I'll tell you now, and then you can stop looking at that empty line.
+lucia (quiet, clear): Seven. Leave the door open. That's all. I shut it behind me that night, and it took me far too long to notice that I was still standing on the wrong side of it.
+lucia (wry again): It's yours to use. The key was never anything but decoration. Mind the step, it wobbles. It always did. L.
+* You go and stand on the step. It wobbles.
+~ if flag saved
+	* Down in the village, in a window by the church, something flashes once. She's watching. Of course she's watching.
+~ else
+	* You look at the date on the page for a long time. It's this week's.
+! flag red_done
+! charm heart 2
+! money 60
+! memory red_house The seventh thing
+! phone isadora There is smoke above the old house. And lights. Did somebody ask me? No. Do I mind? I find I do not. I.V.
+
+# ---------------------------------------------------------------- one: the shutters
+== marisol_red | who=marisol | ask=I've found a house that needs a colour | needs=flag red_found | alone=1 | hours=8-19 | takes=1.2
+marisol (curious, bright): A colour? Which one? No, don't say it. Show me. I never trust a colour I've only heard about!
+! scene red_shutter marisol
+marisol (stopping dead, whispering): Ay. Look at her. She's been standing here the whole time, all closed, with that red mouth.
+marisol (already rolling up her sleeves): "The bay on a good day." Okay. That's not blue, corazón. Everybody thinks it's blue. It's blue with a bit of green that's flirting.
+? fire | "I know somebody like that."
+	marisol (pointing the brush at you): You keep talking, you get a stripe.
+	! react marisol flutter
+	! aff marisol 6
+? wit | "Is there a tin with that name on it?"
+	marisol (proud, tapping her head): The tin is here. The recipe is four boats, one bar stool and the door of my old school.
+	! aff marisol 6
+? heart | "How do you know it so exactly?"
+	marisol (simply): Because I look at it every morning before I look at anybody. It's the first thing that says hello.
+	! aff marisol 7
+! fade out 0.8
+* You sand, she paints. She paints the way she dances, with all of her. Before long it's on the wood, on the sill, on her knee, and there's a hand on your back that you'll be proud of for weeks.
+! flag red_marisol
+! house
+! scene red_shutter marisol
+marisol (quieter, wiping her hands): You know what I kept thinking? She wrote "shutters" first. Before the well, before the stove. You don't need shutters to live. You need them to open.
+? heart | "You've never painted a house of your own."
+	marisol (taken by surprise): No. ...I've painted a lot of other people's. I'm always so good at the part before somebody moves in.
+	marisol (softly, looking at the door): Marry me, buy me, stay with me, and I'm gone through the kitchen window. But give me a brush, and look. I stayed all day. I didn't even notice.
+	! react marisol touched
+	! aff marisol 9
+	! charm heart 1
+? fire | "You missed a spot. Here." Touch the paint on her cheek.
+	marisol (holding quite still, for once): ...That's not a spot. That's a decoration. ...Leave your hand a minute, it has to dry.
+	! aff marisol 8
+? wit | "The left one's crooked."
+	marisol (outraged, delighted): The HOUSE is crooked! The left one's the only honest thing here!
+	! aff marisol 7
+marisol (stepping back, arms wide): And flowers. She gets flowers by the door. Nobody can be sad behind geraniums, it's a law in Cartagena.
+! memory red_marisol A blue that's flirting
+! phone marisol I can see it from my board!!! From the WATER! There's a blue house!! We did that 💙
+
+# ---------------------------------------------------------------- two: the needle
+== scarlett_red | who=scarlett | ask=I've found something that hasn't sung since 1961 | needs=flag red_found | alone=1 | hours=9-20 | takes=1.0
+scarlett (flat, interested against her will): If it's a person, leave them be, they've earned it. ...It's not a person, is it. Go on, then.
+! scene red_gram scarlett
+scarlett (hushed): Oh, you beauty. Look at the state of you.
+* She doesn't touch it at first. She walks round it with her hands behind her back, the way people walk round a horse.
+scarlett (professional, under her breath): Spring's all right. Horn's got a dent, so have I. It just wants a needle. Sixty years of shutting up, for want of a thing the size of an eyelash.
+? wit | "Where do you get one on an island?"
+	scarlett (smug, digging in her pocket): Sunshine, I've been carrying a tin of these since I was fourteen. My nan's. Other girls had lip balm.
+	! aff scarlett 7
+? heart | "You don't have to play anything. We can just look at it."
+	scarlett (a glance, quick and warm): ...Everybody always wants the next bit. You're the only one who's ever offered me the pause.
+	! react scarlett touched
+	! aff scarlett 8
+? fire | "You've got that look you had at the piano."
+	scarlett (not turning round): Which look? The one where I forget you're there? ...Yeah. That's rubbish, by the way. I never do.
+	! aff scarlett 7
+! sound match -14
+* She breathes on the record, wipes it on her shirt, and lets the needle down as if it might bruise.
+! flag red_scarlett
+! house
+! music date
+scarlett (very quiet, listening): There's a crack in it. Hear that? Tick. Tick. Same place every time. Somebody's played this one bit to death.
+scarlett (slowly, working it out): They were dancing. He couldn't dance, so she kept putting it back to the start. That's not a scratch. That's him learning.
+? heart | "Danny would have liked that."
+	scarlett (a long breath, and then a smile she doesn't fight): He'd have sampled it. He'd have looped that tick and called it a snare, and he'd have been right, the little git.
+	! aff scarlett 10
+	! charm heart 1
+? wit | "So wardrobes can learn."
+	scarlett (laughing, wiping her eye with her wrist): Don't. Don't make me laugh, I've got a needle down.
+	! aff scarlett 7
+? fire | Hold out your hand.
+	scarlett (looking at it, dry): I don't dance. ...One. One go round the table. If you count out loud I'm off.
+	* You don't count. She does, very softly, all the way round.
+	! react scarlett flutter
+	! aff scarlett 9
+scarlett (gruff, closing the lid halfway): Leave it wound. Nobody should come home to a quiet house.
+! memory red_scarlett The tick in the waltz
+! phone scarlett been humming that tick for two hours. it's in the song now. she can sue me
+
+# ---------------------------------------------------------------- three: the well
+== freya_red | who=freya | ask=How do you treat a well that coughs? | needs=flag red_found | alone=1 | hours=8-19 | takes=1.2
+freya (instantly alert): Wet or dry? The cough. It makes a considerable difference.
+! scene red_well freya
+freya (precise, kneeling on the rim): Four metres to the surface. Cold air rising, so there's a flow. The bucket is newer than the rope, and the rope is a disgrace.
+* Something down there coughs. It's quite a small cough. It sounds offended.
+freya (perfectly still): That's not hydraulics.
+? wit | "Is it a ghost? You can tell me. I'm very mature."
+	freya (whispering, solemn): Bufonidae. Sit down, please. You'll want to be sitting down for him.
+	! aff freya 7
+? heart | "You're smiling."
+	freya (touching her mouth, startled): Am I? ...I am. Nobody's reported it to me before. It does that by itself lately.
+	! react freya touched
+	! aff freya 8
+? fire | "You're the only woman I know who looks good upside down in a well."
+	freya (her voice echoing up): I can't answer that. The blood is in my head already, for other reasons.
+	! react freya flutter
+	! aff freya 7
+! fade out 0.8
+* She goes down on the rope, because nobody's going to tell her how a rope works. She comes up wet to the shoulders, with leaves in her hair, and in both hands, like a crown on a cushion, a toad.
+! flag red_freya
+! house
+! scene red_well freya
+freya (very formal): This is the cough. I estimate he's lived there for eleven years. His family perhaps for sixty. I've moved him to the ditch behind the wall, it has a better view.
+freya (after a moment, softer): And since I had a spade, I did the beds. Tomatoes, onions. She'd drawn them in the back of the notebook. With little arrows for where the sun is. It's a good drawing. She thought like a scientist.
+? heart | "You planted something you won't see come up."
+	freya (looking at the earth on her hands): I always do that. Turtles, coral. I count things, and then the ship leaves, and somebody else sees them get big.
+	freya (barely audible): It struck me just now that tomatoes only take ten weeks. I could do ten weeks. I've never wanted to do ten weeks before.
+	! aff freya 10
+	! charm heart 1
+? wit | "Arrows for the sun. So that's what you two would talk about."
+	freya (warmly): For hours. And then she'd make me dance, and I'd have to go and check on the toad.
+	! aff freya 7
+? fire | "You've got a leaf. Here." Take it out of her hair, slowly.
+	freya (eyes closing for half a second): ...There are at least four more. I'm only mentioning it for completeness.
+	! aff freya 9
+freya (drawing up the bucket, holding out the cup): Please taste it. I've tested it, but I'd like a second opinion. I'd like yours, specifically.
+* It tastes of stone and cold and nothing at all. It's the best thing you've drunk all week.
+! memory red_freya The cough
+! phone freya He has accepted the ditch. I named him Tomás. I hope that's not disrespectful. He has a very faithful face.
+
+# ---------------------------------------------------------------- four: the photographs
+== naomi_red | who=naomi | ask=I know an empty wall that's waiting for you | needs=flag red_found | alone=1 | hours=9-20 | takes=1.0
+naomi (velvety, slow): An empty wall. Chéri. Do you know what you've just said to me? That's practically a proposal.
+! scene red_wall naomi
+naomi (after a long silence): She left a nail in. Look. One nail, for the next picture. She was so sure there'd be a next one.
+* She holds up the frame that hangs alone by the window. A young man in his good suit, looking as if the collar were winning. He's trying very hard not to look at whoever's holding the camera.
+naomi (low, sure): She took this. You can tell. Nobody looks away like that from a stranger.
+? heart | "What was he thinking?"
+	naomi (gently): Please don't see how much. ...I know that face from the inside. I've worn it behind a camera for ten years.
+	! react naomi touched
+	! aff naomi 9
+? fire | "You're looking away like that now."
+	naomi (a slow smile, still not looking): Mm. I wondered when you'd notice. You've got a very good eye, for an amateur.
+	! react naomi flutter
+	! aff naomi 8
+? wit | "He looks like he's sitting on the frog."
+	naomi (shaking with silent laughter): Now I can't unsee it. Now it's the portrait of a man on a frog.
+	! aff naomi 7
+! fade out 0.8
+* The parish keeps a box of negatives from that year. She's been at it since you told her, it turns out, and she's hung them on two strings, with clothes pegs, because nails are for people who are certain.
+! flag red_naomi
+! house
+! scene red_wall naomi
+naomi (pointing, unhurried): The harbour. The priest, smoking. This is the roof going on. And here, look, at the edge, somebody's walking out of the picture. Skirt, stone on her shoulder, laughing at the photographer. That's all there is of her in the whole box.
+naomi (musing): Out of forty pictures, one elbow and a laugh. She was as bad as me.
+? heart | "Then somebody should have stayed with the camera until she stopped running."
+	naomi (turning at last, very quietly): ...You say things like that, and then you just stand there. It's quite hard on a person.
+	! aff naomi 10
+	! charm heart 1
+? wit | "Best elbow of 1961."
+	naomi (delighted): Oh, by far. It ought to have its own room.
+	! aff naomi 7
+? fire | "Leave one peg free."
+	naomi (one eyebrow, slow): For whom? ...For us. I see. I'll think about it. I'll think about it with the door closed and the red light on.
+	! aff naomi 8
+naomi (soft, straightening the last one): There. Now he's got company. It was never that the wall was empty, you know. It was that he was alone on it.
+! memory red_naomi One elbow and a laugh
+! phone naomi I went back at dusk. The light goes along the string like somebody reading. The free peg is still free. For now.
+
+# ---------------------------------------------------------------- five: the tablecloth
+== isadora_red | who=isadora | ask=Do you own a tablecloth for somebody who expects company? | needs=flag red_found | alone=1 | hours=9-20 | takes=1.0
+isadora (composed, one beat too late): I own nineteen. ...Why do you ask me that? Who has asked you to ask me that?
+! scene red_table isadora
+isadora (on the threshold, not coming in): I haven't stood here since I was seven. We were forbidden. My father said the roof wasn't safe. It's a perfectly good roof.
+isadora (quieter): I looked through the window once. There were two cups, upside down, on a cloth. I thought, they've only gone out. I thought it for years.
+? heart | "You can come in. I think she'd want you to."
+	isadora (a breath, and one step): ...One is supposed to be invited. ...Thank you. I believe that was it.
+	! react isadora touched
+	! aff isadora 9
+? wit | "Mind the dust. It's been here longer than any of us."
+	isadora (drily): Then we shall address it formally.
+	! aff isadora 7
+? fire | "Seven years old and already breaking into houses."
+	isadora (a gleam): I was a very quiet child. It's an excellent disguise. I still use it.
+	! aff isadora 7
+* She has brought it under her arm, in tissue paper. She shakes it out once, over the table, and it hangs in the air for a moment like something making up its mind.
+! flag red_isadora
+! house
+! scene red_table isadora
+isadora (smoothing a corner, very low): It was my mother's. It has never been used. It was for a good occasion. We were always waiting for one that was good enough.
+isadora (steadily, with some effort): Eleven years I've laid tables in that house, for people who take a photograph of the plate. I've never once sat down at one before the guests had gone.
+? heart | Pull out a chair for her.
+	isadora (looking at the chair as if it were a foreign word): ...For me. How extraordinary. ...No, don't say anything clever. I should like to sit here a moment and be expected.
+	! react isadora touched
+	! aff isadora 11
+	! charm heart 1
+? fire | "Tonight's good enough. You're in it."
+	isadora (colour rising, chin up): That's a very cheap sentence, tesoro. ...Say it again.
+	! react isadora flutter
+	! aff isadora 9
+? wit | "I could spill something. Break the spell."
+	isadora (scandalised, then helplessly amused): You will do nothing of the kind. ...A very small drop. In the corner. So it knows.
+	! aff isadora 8
+isadora (standing, herself again, almost): She painted that door so they'd see it from the harbour. I've told that story to every guest for eleven years. It never occurred to me that you could also see it from my desk, if you moved the vase.
+isadora (lightly, on her way out): I have moved the vase.
+! memory red_isadora A good occasion
+! phone isadora I have counted again. Eighteen tablecloths. It is a great relief. I.V.
+
+# ---------------------------------------------------------------- six: the stove
+== bianca_red | who=bianca | ask=Can you make a stove stop smoking? | needs=flag red_found | alone=1 | hours=8.5-20 | takes=1.0
+bianca (quick, hands on hips): Can I? CAN I? I've got an ice machine at that bar held together with a hairpin and threats. Show me the patient.
+! scene red_stove bianca
+bianca (circling it, impressed): Oh, she's gorgeous. Hello, gorgeous. When did you last eat?
+bianca (already up to the shoulder in the pipe): Bird's nest. Old bird's nest. Newspaper, 1961, somebody's won a football match, congratulations. And here's your problem...
+* There's a small, hard clink. She takes out her arm, black to the elbow, and opens her hand. It's an earring. Gold, very plain, very old.
+bianca (whispering, thrilled): She lost them TOO.
+? wit | "Forty-five."
+	bianca (clutching it, solemn): No. This one's not mine. This one's in the major leagues.
+	! aff bianca 7
+? heart | "Maybe she looked everywhere for it."
+	bianca (slowing down): ...Yeah. And then she stopped, because something else was gone that was bigger. ...I'm going to clean it, and put it on the shelf. In case.
+	! react bianca touched
+	! aff bianca 9
+? fire | "You've got soot. Everywhere, actually."
+	bianca (a wicked look up): Everywhere's a big claim. You'd have to check your sources.
+	! react bianca flutter
+	! aff bianca 7
+! sound match -6
+* She lays the fire the way she builds a drink: something light, something slow, something with a kick. Then she sits back on her heels and doesn't say a word, and you've never heard that before.
+! flag red_bianca
+! house
+! scene red_stove bianca
+bianca (hushed, watching the smoke go up and out): Look at that. Straight up. I did that. That's not a joke, that's not a trick, there's no umbrella in it.
+bianca (quieter, picking at the soot): You know Isa told the plumber on the phone, "my little sister plays at the bar". Plays. I rewired that bar.
+? heart | "This house has got a fire in it for the first time in sixty years. That was you."
+	bianca (very still): ...Say it like that to somebody who isn't here yet. When she's in the room. You don't have to look at me while you do it.
+	! aff bianca 10
+	! charm heart 1
+? wit | "Do you do house calls for coffee machines?"
+	bianca (snorting, wiping her nose, making it worse): Ten coins, and you hold the torch, and you don't make remarks about my arms.
+	! aff bianca 7
+? fire | "I like you when you're serious. It's unfair."
+	bianca (caught, pink under the soot): That's, you can't, I've got a poker in my hand. ...Say when you're going to do that. A person needs to sit down.
+	! aff bianca 9
+bianca (jumping up, brisk again): Right! First coffee's on the house. On THE house. Oh, that's good. I'm telling Lawyer that one.
+! memory red_bianca Straight up
+! phone bianca i smell like a SAUSAGE and i've never been so proud. also isa walked past and looked at the chimney for a whole minute. a MINUTE
+
+# ================================================================ supper for two, when the house is warm again
+== marisol_supper | who=marisol | ask=Have supper with me in the old house | after=marisol_red | needs=flag red_three | alone=1 | hours=18-24.5 | takes=1.2
+marisol (lighting up): In our house? With the shutters open? I'm bringing the mangoes. Don't argue, I've already got them, I was going to ask you!
+! music date
+! scene red_seat marisol
+* Mango, bread, rum in two enamel cups. She eats with her fingers and tells you the plot of a telenovela, with all the voices, and then stops in the middle.
+marisol (surprised by it): Listen. Nothing. No music from the bar, nobody shouting my name. I'd usually be on a table by now.
+? heart | "Do you want to go back down?"
+	marisol (slowly, checking): No. ...No! Look at that. I've looked everywhere in me, and there's no part that wants to go.
+	! react marisol touched
+	! aff marisol 8
+? fire | "This one would hold you. I checked."
+	marisol (a grin, leaning in over the bread): I don't dance on tables with somebody I want to look in the eye.
+	! react marisol flutter
+	! aff marisol 7
+? wit | "Finish the telenovela. Does he know she's the twin?"
+	marisol (delighted): SHE doesn't know she's the twin!
+	! aff marisol 6
+! scene red_floor marisol
+marisol (soft, taking your hand): Now the little one. The waltz with the bump in it. Don't count. Just be where I am.
+* There isn't much floor. It turns out you don't need much.
+! hold marisol
+marisol (into your shoulder): I ran from a white dress and two hundred people. And here there's one plate and two forks, and I could cry, I like it so much.
+? fire | Stop at the bump in the music, and don't start again.
+	! kiss marisol supper_marisol
+? | Dance until the record's only turning.
+	marisol (eyes closed, smiling): ...Again. Put it back to the beginning. That's what it's for.
+	! aff marisol 5
+
+== freya_supper | who=freya | ask=Have supper with me in the old house | after=freya_red | needs=flag red_three | alone=1 | hours=18-24.5 | takes=1.2
+freya (a pause, then all at once): Yes. I said that too quickly. I'll say it again at a normal speed. Yes.
+! music date
+! scene red_seat freya
+* She has brought crispbread, a jar of something she calls "nearly herring", and a candle, with a note of how long it burns.
+freya (hands folded, very straight): Four hours and ten minutes. I didn't mean it as a limit. It's only that I like to know how long a nice thing is.
+? heart | "What if you didn't know?"
+	freya (considering it bravely): Then I'd have to notice it instead. ...All right. I'm turning the note over.
+	! react freya touched
+	! aff freya 9
+? wit | "Nearly herring?"
+	freya (gravely): It was a very long journey for him. We've stopped asking.
+	! aff freya 7
+? fire | "Then let's not waste it on herring."
+	freya (a blush from the collar up): I hadn't planned for that until minute ninety. ...I can be flexible.
+	! react freya flutter
+	! aff freya 8
+! scene red_floor freya
+freya (looking at her own feet): I should tell you that I dance like somebody assembling a shelf.
+* She does, for half a minute. Then the record ticks, and she laughs, and forgets to assemble.
+! hold freya
+freya (wondering, close): I can feel your pulse in your thumb. It's not regular at all. ...Oh. Neither is mine. I thought it was the record.
+? fire | "What does the science say?"
+	freya (whispering): That one more observation would be useful.
+	! kiss freya supper_freya
+? | Rest your forehead against hers, and let the candle do the counting.
+	freya (hardly a voice): ...I don't know how long this is. I like it very much.
+	! aff freya 6
+
+== scarlett_supper | who=scarlett | ask=Have supper with me in the old house | after=scarlett_red | needs=flag red_three | alone=1 | hours=18-25 | takes=1.2
+scarlett (suspicious): Like a date. With a tablecloth and that. ...I'll bring chips. If there's chips, it's not a date, it's chips.
+! music date
+! scene red_seat scarlett
+* There are chips. She's put them on the good plates, in a sort of fan, and she'd rather you didn't mention it.
+scarlett (staring at the candle, dry): It's horrible, this. It's so nice. I keep waiting for somebody to come in with a clipboard and tell me I'm on in five.
+? heart | "Nobody's coming. It's only me."
+	scarlett (quiet): Yeah. "Only." ...I've played to forty thousand, sunshine, and I wasn't half as bothered about my hair.
+	! react scarlett touched
+	! aff scarlett 9
+? wit | "You're on in five. It's the washing-up."
+	scarlett (a bark of laughter): Listen to it! Support act and a tea towel!
+	! aff scarlett 7
+? fire | "You fanned the chips."
+	scarlett (deadly): You'll never prove that. ...All right, I fanned them. Come here and say it to my face.
+	! react scarlett flutter
+	! aff scarlett 8
+! scene red_floor scarlett
+scarlett (gruff, sliding her arms round your neck): I'm not dancing. I'm standing near you in time.
+* The record ticks. Each time it does she smiles, and each time she thinks you don't see it.
+! hold scarlett
+scarlett (low, almost sung): I've got a last verse, you know. Had it since Tuesday. It's got a red door in it. It's got a person who fetches the pause.
+? fire | "Sing it."
+	scarlett (a breath away): Can't. Mouth's busy.
+	! kiss scarlett supper_scarlett
+? | "Sing it when it's ready. I'm not going anywhere."
+	scarlett (into your collar, muffled): ...Don't say things that scan. It's not fair.
+	! aff scarlett 6
+
+== naomi_supper | who=naomi | ask=Have supper with me in the old house | after=naomi_red | needs=flag red_three | alone=1 | hours=18-24.5 | takes=1.2
+naomi (savouring it): Supper. By lamplight, in a room full of witnesses on clothes pegs. ...I'll wear something that rustles.
+! music date
+! scene red_seat naomi
+* She cooks one thing, slowly, and it has nutmeg in it. She doesn't tell you what it is. She watches you find out.
+naomi (chin on her hand): You go quiet when you like something. Did you know? Everybody else gets louder. You go quiet, as if it might fly off.
+? heart | "And you go quiet when you're frightened."
+	naomi (after a long moment): ...Yes. The same quiet, from outside. I've been hoping you'd learn to hear the difference. And you have, haven't you.
+	! react naomi touched
+	! aff naomi 9
+? fire | "I've been quiet since you came in."
+	naomi (very low): I know. It was the loudest thing in the room.
+	! react naomi flutter
+	! aff naomi 8
+? wit | "The man on the frog is staring at my plate."
+	naomi (without turning round): He's been hungry since 1961. Be kind.
+	! aff naomi 7
+! scene red_floor naomi
+naomi (velvety, stepping close): Slower than that. No. Slower. We're not going anywhere, chéri, we've arrived.
+* Along the wall the little pictures stir on their string. The free peg isn't free any more. It holds a picture of two hands, yours and hers. You never heard the shutter.
+! hold naomi
+naomi (against your cheek): You weren't posing. It's the first one I've ever hung with me in it. Only a hand. But it's a start.
+? fire | "Then let's not look at the camera."
+	naomi (a smile you can feel): I left it at home. I wanted both my hands.
+	! kiss naomi supper_naomi
+? | Hold on to that hand for the whole of side B.
+	naomi (hushed): ...Mm. Leave the light on. I'd like to remember where everything was.
+	! aff naomi 6
+
+== isadora_supper | who=isadora | ask=Have supper with me in the old house | after=isadora_red | needs=flag red_three | alone=1 | hours=18-24.5 | takes=1.2
+isadora (regal, wavering): I dine at nine, with guests, at the head of the table. ...That table hasn't got a head, has it. How very restful. Yes.
+! music date
+! scene red_seat isadora
+* You've cooked. It's pasta, and it's a little too soft. She eats all of it, with great dignity, and asks for more, and you understand you've been paid the highest compliment in Positano.
+isadora (turning her glass by the stem): I've been trying to remember when somebody last put a plate in front of me and didn't want it signed for.
+? heart | "What did you like, before you had to like everything?"
+	isadora (caught, thinking honestly): Burnt sugar. Diving. Reading at the table, with my elbows on it. ...You'll notice where my elbows are.
+	! react isadora touched
+	! aff isadora 9
+? fire | "I'd like it signed for."
+	isadora (smoothly taking your hand, turning it over): Here? ...With what, I wonder.
+	! react isadora flutter
+	! aff isadora 8
+? wit | "It's overcooked. You can say it."
+	isadora (gravely): It has suffered. As have we all. More, please.
+	! aff isadora 7
+! scene red_floor isadora
+isadora (murmuring, exact): Straight back. Left hand. ...No. Forget all that. Hold me the way he must have held her. Like a man carrying a wardrobe he's in love with.
+* She was taught to dance by nuns. It wears off somewhere in the second chorus.
+! hold isadora
+isadora (a thread of voice): If anybody came in now they'd see I've no shoes on, and that I've no idea what's for breakfast. I ought to mind.
+? fire | "Lock the door."
+	isadora (silk): There's no key, tesoro. It was only ever decoration. We'll have to be quick, or shameless.
+	! kiss isadora supper_isadora
+? | "Nobody's coming. You're off duty."
+	isadora (her head finding your shoulder): ...Say that again, slowly. I shall have it embroidered.
+	! aff isadora 6
+
+== bianca_supper | who=bianca | ask=Have supper with me in the old house | after=bianca_red | needs=flag red_three | alone=1 | hours=18-25 | takes=1.2
+bianca (gasping): Like GROWN-UPS? With forks? Give me ten minutes. Give me twenty. I've got soot in places.
+! music date
+! scene red_seat bianca
+* She has put on a dress and forgotten to take off her apron. There are three courses. They're all toasted cheese, and each one is announced.
+bianca (fidgeting with her fork): I'm doing the thing where I'm funny every four seconds. I can hear me. I don't know how to stop it, it's got no handle.
+? heart | "You could just sit there. I'd still be here."
+	* She opens her mouth, and shuts it again.
+	bianca (after a while, wondering): Huh. It's nice in here, when I'm not doing anything.
+	! react bianca touched
+	! aff bianca 9
+? wit | "It's been six seconds. I was worried."
+	bianca (choking on cheese): Don't TIME me!
+	! aff bianca 7
+? fire | "You left your apron on. I like it."
+	bianca (looking down, horrified, then slyly): ...It ties at the back. I'm only giving you the technical facts.
+	! react bianca flutter
+	! aff bianca 8
+! scene red_floor bianca
+bianca (standing on your feet, cheerful): This is how Isa taught me. In the kitchen. You drive. I'll do the commentary.
+* The commentary lasts half a verse.
+! hold bianca
+bianca (small, against your neck): I never win this one. The quiet bit. I always knock something over so it stops.
+? fire | "There's nothing on the table. I moved it."
+	bianca (looking up, no joke anywhere): ...You thought of that. You actually thought of that.
+	! kiss bianca supper_bianca
+? | Keep turning, slowly, and let her not knock anything over.
+	bianca (eyes shut, amazed): ...Four minutes. That's a record. Don't tell Lawyer, he'd charge me for it.
+	! aff bianca 6
+
+# ---------------------------------------------------------------- small finds
+== old_boat
+* She lies on her side in the sand like something asleep. The sea comes up twice a day to see if she's changed her mind.
+* Under the bow, where the white has peeled, there's an older name. Somebody painted over it, in a hurry or in a rage, and the salt has been taking it off again letter by letter: L, U, C, and most of an I.
+
+== light_bell
+* It rings out over the whole hill, much too loud. Far below, a boat answers with its horn. They say it by arriving.
+
+== stake_first
+* A stake with an orange ribbon, and a number in felt pen. Somebody has been measuring where the walls should go. It comes out of the ground like a loose tooth.
+
+== stake_all
+isadora: A gentleman has telephoned. He speaks of "missing survey data". I told him the island is very old and rather forgetful. I did not ask who has ten sticks of kindling. I.V.
+bianca: LAWYER HAS LEARNED TO SAY "TRESPASS" 🦜 whoever you are i love you
+freya: Who measures a lagoon in metres? It's nine frogs across.

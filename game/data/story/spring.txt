@@ -1,0 +1,226 @@
+# The hot spring in the west, after dark: the first time with each of them, and then a short one for any other evening.
+
+== spring_first
+* You smell it before you see it: stone, and heat, and something like struck matches. Then the trees step back, and there it is, steaming, with its feet in the sunset.
+* Somebody has built a deck, and left towels. There's always somebody, on this island, who's thought of the towels.
+
+== marisol_spring | who=marisol | ask=Come to the hot spring with me | needs=flag spring_found | hearts=2 | day=2 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_rim marisol
+marisol (hissing, laughing, one toe in): Ay ay AY! It's soup! We're going to be soup!
+* She goes in by centimetres, commenting on each of them. Then the steam closes behind her, and for a moment there's only her voice.
+marisol (blissful, from the mist): Okay. I live here now. Tell my family.
+! scene spring_stand marisol
+marisol (quieter, drawing circles on the water): You know what's funny? The sea pushes me all day, and I push back. This one doesn't want anything. I don't know what to do with my arms.
+? fire | "I've got a suggestion for your arms."
+	marisol (laughing, putting them round your neck): Is that a professional opinion?
+	! react marisol flutter
+	! aff marisol 8
+? heart | "Don't do anything with them. I'll wait."
+	marisol (letting them sink, amazed): ...Oh. Oh, that's strange. That's what it's like when nobody's watching.
+	! react marisol touched
+	! aff marisol 9
+? wit | "Celery floats too. You're in good company."
+	marisol (scandalised): I'm the CHORIZO!
+	! aff marisol 7
+marisol (soft, steam on her lashes): If I go quiet, it's not because I'm sad. It's because I'm in the middle of something I'd like to keep.
+~ if heart marisol 3
+	? fire | Wipe the steam off her cheek, and leave your hand there.
+		! kiss marisol spring_marisol
+	? | Float beside her until the lanterns burn low.
+		marisol (murmuring): Mm. This one. I'm keeping this one.
+		! aff marisol 5
+! memory spring_marisol Soup, with steam
+
+== marisol_springs | who=marisol | ask=The hot spring again, you and me? | after=marisol_spring | daily=1 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_arms marisol
+marisol (humming, chin on her arms): I told my knees about tonight at breakfast. They've been good all day.
+* You talk about nothing, for as long as nothing lasts. Up in the steam the moon looks slightly boiled.
+! aff marisol 5
+
+== freya_spring | who=freya | ask=Come to the hot spring with me | needs=flag spring_found | hearts=2 | day=2 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_rim freya
+freya (reading a thermometer on a string): Thirty-nine point four. Magnesium, sulphur, a trace of iron. It's geologically quite ordinary.
+freya (quietly, not putting it away): I'm saying that because I'm nervous. You'll have learned that by now. The decimals go up.
+? heart | "Give me the thermometer."
+	freya (handing it over like a weapon): ...Thank you. That's much worse. That's much better.
+	! react freya touched
+	! aff freya 9
+? wit | "And what are you? In decimals?"
+	freya (honestly): Thirty-seven point nine. It was thirty-six point six before you took your shirt off.
+	! aff freya 8
+? fire | "It's about to get less ordinary."
+	freya (swallowing): That isn't measurable. ...I would be prepared to look into it.
+	! react freya flutter
+	! aff freya 8
+! scene spring_stand freya
+* In the water she stops being precise. Her shoulders come down. She has hair in her eyes, and leaves it there.
+freya (dreamy, looking up): In Gothenburg we do this in the snow. You sit in the hot water, and the snow falls on your hair, and nobody says anything for an hour. It's considered the height of intimacy.
+freya (turning her head to you): I never had anybody to not say anything to.
+~ if heart freya 3
+	? heart | Don't say anything.
+		* It takes her about a minute to understand that you're doing it on purpose. Then her hand finds yours under the water.
+		! kiss freya spring_freya
+	? | "It's snowing. Look." Blow a little steam at her.
+		freya (catching it on her palm, enchanted): ...So it is.
+		! aff freya 6
+~ else
+	freya (after a very long, very good silence): ...That was excellent. Again, please.
+	! aff freya 5
+! memory spring_freya Thirty-nine point four
+
+== freya_springs | who=freya | ask=The hot spring again, you and me? | after=freya_spring | daily=1 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_arms freya
+freya (peaceful): I left the thermometer in the lab. I thought you should know. It's a considerable step.
+* You're silent together for a long time, in the Swedish way. It goes very well.
+! aff freya 5
+
+== scarlett_spring | who=scarlett | ask=Come to the hot spring with me | needs=flag spring_found | hearts=2 | day=2 | alone=1 | hours=18.5-25.5 | takes=0.8
+! scene spring_rim scarlett
+scarlett (wary, arms folded): How deep is it. Don't say "not very". People have said "not very" to me before.
+? heart | "To here. I went in first and checked."
+	scarlett (looking at your hand against your chest, then at you): ...You came up here on your own, and measured it. For me. ...You absolute menace.
+	! react scarlett touched
+	! aff scarlett 10
+? wit | "Up to your reputation."
+	scarlett (snorting): Ankles, then. Fine.
+	! aff scarlett 7
+? fire | "Deep enough that you'd have to hold on to somebody."
+	scarlett (dry, already reaching for you): Oh, that's low. That's a filthy trick. Which side do I hold?
+	! react scarlett flutter
+	! aff scarlett 8
+! scene spring_stand scarlett
+* She hangs on to the edge for a while. Then to your arm. Then, when she thinks you've stopped noticing, to nothing.
+scarlett (amazed, very quiet): I'm standing in the dark, in water, and my heart isn't doing the thing.
+scarlett (after a moment, rough): Danny used to say I only had two speeds. Loud and gone. I'd like to have told him there's a third.
+? heart | "What's it called?"
+	scarlett (looking at you through the steam): ...I dunno yet. This.
+	! aff scarlett 9
+	! charm heart 1
+? | Just stay where she can reach you.
+	scarlett (softly): Yeah. That. Keep doing that.
+	! aff scarlett 6
+~ if heart scarlett 3
+	? fire | "Come here, then. At the third speed."
+		! kiss scarlett spring_scarlett
+	? | "You're humming."
+		scarlett (instantly): I'm not. ...It's B flat. Shut up and listen.
+		! aff scarlett 5
+! memory spring_scarlett The third speed
+
+== scarlett_springs | who=scarlett | ask=The hot spring again, you and me? | after=scarlett_spring | daily=1 | alone=1 | hours=18.5-25.5 | takes=0.8
+! scene spring_arms scarlett
+scarlett (lazy, half asleep): If you tell anybody I own a favourite puddle, I'll deny it in court.
+* She sings something with no words, very low, for the water. You're allowed to be there.
+! aff scarlett 5
+
+== naomi_spring | who=naomi | ask=Come to the hot spring with me | needs=flag spring_found | hearts=2 | day=2 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_rim naomi
+naomi (slowly, trailing one foot): Look at this. Everything's got a soft edge. The rocks, the lanterns, you. It's impossible to take a sharp picture here.
+naomi (contented): What a relief.
+? fire | "I can see you quite sharply."
+	naomi (letting the foot stop): Can you. ...Then you must be standing too close. Don't move.
+	! react naomi flutter
+	! aff naomi 8
+? heart | "Is it tiring? Seeing everything?"
+	naomi (after a pause, disarmed): ...Nobody's ever asked me that. They always say, what a gift. Yes, chéri. It's like never being able to close a window.
+	! react naomi touched
+	! aff naomi 9
+? wit | "Bernard's cousins would like a word about the noise."
+	naomi (listening gravely to the frogs): They want to know if we've booked.
+	! aff naomi 7
+! scene spring_stand naomi
+* She closes her eyes, and keeps them closed. She puts out one hand and finds your collarbone, your shoulder, the side of your neck, like somebody reading a page in the dark.
+naomi (barely above the water): I'm developing you. It only works without light. ...There. That's the shoulder that carries things. And here's where you laugh from.
+~ if heart naomi 3
+	? fire | "And here?" Bring her hand to your mouth.
+		! kiss naomi spring_naomi
+	? | Hold still until the picture's done.
+		naomi (opening her eyes): ...Mm. That one came out.
+		! aff naomi 6
+~ else
+	naomi (opening her eyes, a little shy): ...That one came out well. I shan't show it to anybody.
+	! aff naomi 5
+! memory spring_naomi Developed in the dark
+
+== naomi_springs | who=naomi | ask=The hot spring again, you and me? | after=naomi_spring | daily=1 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_arms naomi
+naomi (velvety, eyes closed): Tell me what you see. I've taken the evening off.
+* You tell her. The lantern, the leaf, the star that keeps going out. You're slow at it, and she's very patient.
+! aff naomi 5
+
+== isadora_spring | who=isadora | ask=Come to the hot spring with me | needs=flag spring_found | hearts=3 | day=3 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_rim isadora
+isadora (surveying it, cool): I had that deck built. Nine years ago. The guests adore it. I have a man who changes the towels.
+isadora (a crack in the marble): I've never put so much as a foot in. It was always for the brochure.
+? wit | "What does the brochure say?"
+	isadora (reciting, pained): "A place to let go." I wrote it myself. At my desk. In shoes.
+	! aff isadora 8
+? heart | "Then tonight you're not the owner. You're a guest."
+	isadora (testing the word): A guest. ...And who takes care of things? ...Ah. You just did. I see how it's done.
+	! react isadora touched
+	! aff isadora 10
+? fire | "Give me your shoes, signora."
+	isadora (one brow, holding out a foot): You may take them. I shall want them back. Not soon.
+	! react isadora flutter
+	! aff isadora 9
+! scene spring_stand isadora
+* The steam ruins her hair in under a minute. She puts up a hand to repair it, stops halfway, and looks at the hand as if it belonged to the staff.
+isadora (low, wondering): It's warm. How ridiculous. I knew it was warm. I had it in the brochure in three languages. I didn't know it was warm like this.
+isadora (after a while, to the dark water): I believe I've been running a very beautiful waiting room.
+~ if heart isadora 4
+	? fire | "Then your appointment's here."
+		! kiss isadora spring_isadora
+	? | "How long can you stay?"
+		isadora (closing her eyes): Until somebody wants something. ...No. Longer than that.
+		! aff isadora 6
+~ else
+	isadora (almost laughing): Don't let me put that in the brochure.
+	! aff isadora 6
+! memory spring_isadora A guest
+
+== isadora_springs | who=isadora | ask=The hot spring again, you and me? | after=isadora_spring | daily=1 | alone=1 | hours=18.5-25 | takes=0.8
+! scene spring_arms isadora
+isadora (serene): I have sent the towel man home. I told him the pool was being inspected. It's being inspected very thoroughly.
+* She floats her glass on the tray between you, and neither of you mentions the time.
+! aff isadora 5
+
+== bianca_spring | who=bianca | ask=Come to the hot spring with me | needs=flag spring_found | hearts=2 | day=2 | alone=1 | hours=18.5-25.5 | takes=0.8
+! scene spring_rim bianca
+bianca (bouncing on her toes): Rules! Whoever says "ooh" first loses. Ten coins. On three. One, two...
+* You both get in. There's a terrible silence. Her face goes slowly, helplessly pink.
+bianca (through her teeth): ...ooooooh.
+bianca (outraged): That doesn't count! That was the WATER saying it!
+? wit | "Lawyer will be in touch."
+	bianca (giggling): He'll want half!
+	! aff bianca 7
+? fire | "Double or nothing. Say it again, slower."
+	bianca (mouth open, nothing coming out): ...That's cheating. That's, wow. That's cheating in a really low voice.
+	! react bianca flutter
+	! aff bianca 9
+? heart | "Keep the coins. I just like watching you lose."
+	bianca (blinking): Nobody likes that! I'm unbearable when I lose! ...Do you really?
+	! react bianca touched
+	! aff bianca 9
+! scene spring_stand bianca
+* After a bit she runs out of bets. She floats her chin on the water like a small, thoughtful crocodile.
+bianca (softly): Can I say a thing without a joke on the end? I keep having them this week. ...When I'm with you I feel like my actual age.
+? heart | "It suits you."
+	bianca (quick, shining): Twenty-six. I've been trying to get there for ages.
+	! aff bianca 9
+	! charm heart 1
+? | "I'm waiting for the joke."
+	bianca (shaking her head slowly): There isn't one. Look. No hands.
+	! aff bianca 7
+~ if heart bianca 3
+	? fire | "Then I'll put something else on the end."
+		! kiss bianca spring_bianca
+	? | "Ooh," you say, very quietly.
+		bianca (a shriek of triumph): TEN COINS!
+		! aff bianca 6
+! memory spring_bianca Ooh
+
+== bianca_springs | who=bianca | ask=The hot spring again, you and me? | after=bianca_spring | daily=1 | alone=1 | hours=18.5-25.5 | takes=0.8
+! scene spring_arms bianca
+bianca (muffled, cheek on her arm): I've got a speech. It's about how I'm not falling asleep. It's really good, it's...
+* She's asleep for eleven minutes. When she wakes up she finishes the sentence, and you say you were there for all of it.
+! aff bianca 5

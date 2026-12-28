@@ -90,7 +90,7 @@ func _collect() -> void:
 		if _skip(m):
 			continue
 		var top: Node3D = m
-		while top.get_parent() != w.villa and top.get_parent() != w.places and top.get_parent() != w and top.get_parent() != null:
+		while top.get_parent() != w.villa and top.get_parent() != w.places and top.get_parent() != w.nooks and top.get_parent() != w and top.get_parent() != null:
 			top = top.get_parent()
 		var id := top.get_instance_id()
 		if not by_body.has(id):

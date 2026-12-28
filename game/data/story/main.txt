@@ -637,6 +637,8 @@ bianca (sleepy, tiny): You know what's stupid? It's the worst day ever, and I'm 
 	scarlett (husky, thick): Bloody hell, Isadora. All right. Shamelessly.
 	! on bianca 38
 	bianca (small, warm): Wherever we go, I'm bringing the parrot.
+~ if flag stakes_out
+	* He'd wanted to walk the site as well. There was no site. There were no stakes, no ribbons, and six women who had never seen a stake in their lives. The bonfire is burning very evenly tonight.
 ! on naomi 38
 naomi (velvety): You write a name inside. Or a wish. Or nothing, if you're brave. Then you light it with somebody, and let it go. That's all. It's very simple. It's the hardest thing I know.
 ! on marisol 38

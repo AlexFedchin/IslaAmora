@@ -49,6 +49,7 @@ func walk() -> void:
 		Game.women[id].set_process(false)
 		Game.women[id].set_physics_process(false)
 		Game.women[id].global_position.y -= 60.0
+	World.me.nooks.open_door(true, true)
 	var n := 0
 	for l in Build.links:
 		var a := l.get_slice(" ", 0)

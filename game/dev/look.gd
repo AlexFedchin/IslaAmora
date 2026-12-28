@@ -25,6 +25,12 @@ func _ready() -> void:
 			continue
 		var v: Dictionary = list[n]
 		w.set_storm(v.get("storm", 0.0), true)
+		if v.has("flags"):                       # what the story has done by then: "flags": ["red_found", …]
+			for f in Game.s["flags"].keys().filter(func(k: String) -> bool: return k.begins_with("red_")):
+				Game.s["flags"].erase(f)
+			for f: String in v["flags"]:
+				Game.s["flags"][f] = true
+			w.nooks.refresh()
 		w.set_hour(v.get("hour", 12.0))
 		cam.fov = v.get("fov", 60.0)
 		var all := []

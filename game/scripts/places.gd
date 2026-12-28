@@ -12,14 +12,17 @@ var white: Material
 var thatch: Material
 var lanterns: Array[Node3D] = []
 
-func build() -> void:
-	name = "Places"
+func _materials() -> void:
 	w = World.me
 	wood = Mats.pbr("Planks012", 1.6, Color(0.80, 0.62, 0.45))
 	old = Mats.pbr("Planks012", 1.4, Color(0.86, 0.77, 0.67))
 	hemp = Mats.pbr("Rope001", 0.4, Color(0.9, 0.8, 0.62))
 	white = Mats.pbr("Planks012", 1.8, Color(0.90, 0.90, 0.87), {"paint": 1})
 	thatch = Mats.pbr("Rope001", 0.7, Color(0.78, 0.62, 0.38))
+
+func build() -> void:
+	name = "Places"
+	_materials()
 	for f in [_bar, _bonfire, _surf, _dock, _lab, _lagoon, _gazebo, _lighthouse, _cliff, _cove, _paths, _shore]:
 		f.call()
 		await get_tree().process_frame
@@ -456,6 +459,7 @@ func _lab() -> void:
 	put("succulent", Vector3(b.x + 2.72, y + 0.92, b.z - 3.5), 0, {"flat": true, "size": 0.26})
 	put("rug", Vector3(b.x - 1.0, y + 0.004, b.z - 0.7), 90, {"flat": true, "size": 2.7})
 	put("pouf", Vector3(b.x + 2.9, y, b.z + 1.9), 0)
+	put("oldradio", Vector3(b.x + 0.55, y + 0.92, b.z - 3.3), 10, {"flat": true})
 	for h: float in [1.62, 2.02]:                # shelves over the bench, right of the window
 		box(Vector3(b.x + 1.0, y + h, b.z - 3.93), Vector3(b.x + 2.9, y + h + 0.03, b.z - 3.70), old, false)
 		for x: float in [1.2, 2.66]:

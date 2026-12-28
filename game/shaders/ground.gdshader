@@ -8,6 +8,7 @@ uniform sampler2D lawn_c : source_color, filter_linear_mipmap_anisotropic; unifo
 uniform sampler2D soil_c : source_color, filter_linear_mipmap_anisotropic; uniform sampler2D soil_n; uniform sampler2D soil_r;
 uniform sampler2D rock_c : source_color, filter_linear_mipmap_anisotropic; uniform sampler2D rock_n; uniform sampler2D rock_r;
 uniform sampler2D path_c : source_color, filter_linear_mipmap_anisotropic; uniform sampler2D path_n; uniform sampler2D path_r;
+uniform sampler2D leaf_c : source_color, filter_linear_mipmap_anisotropic; uniform sampler2D leaf_n; uniform sampler2D leaf_r;
 uniform sampler2D noise : filter_linear_mipmap;
 global uniform float wet;
 uniform vec3 lagoon = vec3(-62.0, 9.55, -78.0);
@@ -44,12 +45,13 @@ void fragment() {
 	vec2 p = wp.xz;
 	vec4 nz = texture(noise, p * 0.013);
 	float fine = texture(noise, p * 0.11).r - 0.5;
-	vec3 m = texture(mask, (p + SIZE * 0.5 + 0.25) / (SIZE + 0.5)).rgb;
+	vec4 m = texture(mask, (p + SIZE * 0.5 + 0.25) / (SIZE + 0.5));
 	float dist = -VERTEX.z;
 	float far = 0.6 * smoothstep(10.0, 60.0, dist);
 	float sand = smoothstep(0.35, 0.65, m.r + fine * 0.35);
 	float lawn = smoothstep(0.35, 0.65, m.g + fine * 0.4);
 	float path = smoothstep(0.4, 0.6, m.b + fine * 0.35);
+	float shade = smoothstep(0.22, 0.72, m.a + fine * 0.7 + (nz.b - 0.5) * 0.35);      // leaves lie under the trees
 	float e = 2.5;      // steepness judged over a few metres, so cliffs have no stripes of soil
 	vec3 wide = normalize(vec3(hat(p - vec2(e, 0)) - hat(p + vec2(e, 0)), 2.0 * e, hat(p - vec2(0, e)) - hat(p + vec2(0, e))));
 	float rock = smoothstep(0.82, 0.70, min(n.y, wide.y) + fine * 0.12) * (1.0 - path);
@@ -58,7 +60,12 @@ void fragment() {
 	vec3 c = vec3(0.0); vec3 nm = vec3(0.5, 0.5, 1.0); float r = 0.9;
 	vec3 c1; vec3 n1; float r1;
 	if (rock < 0.99) {
-		if (lawn < 0.99) { lay(soil_c, soil_n, soil_r, p * 0.42, far, c, nm, r); c *= vec3(0.72, 0.68, 0.55); }
+		if (lawn < 0.99) { lay(soil_c, soil_n, soil_r, p * 0.42, far, c, nm, r); c *= vec3(0.50, 0.56, 0.36);
+			if (shade > 0.01) {
+				lay(leaf_c, leaf_n, leaf_r, p * 0.50, far, c1, n1, r1);
+				c = mix(c, c1 * vec3(0.92, 0.80, 0.62), shade); nm = mix(nm, n1, shade); r = mix(r, max(0.8, r1), shade);
+			}
+		}
 		if (lawn > 0.01) {
 			lay(lawn_c, lawn_n, lawn_r, p * 0.55, far, c1, n1, r1);
 			c1 *= vec3(0.72, 0.86, 0.50) * mix(vec3(1.10, 0.98, 0.72), vec3(0.94, 1.02, 1.12), smoothstep(0.30, 0.70, nz.g));      // drier here, lusher there
@@ -68,7 +75,7 @@ void fragment() {
 		c *= 0.72 + nz.r * 0.62;                        // old and young patches
 		if (path > 0.01) {
 			lay(path_c, path_n, path_r, p * 0.5, far, c1, n1, r1);
-			c = mix(c, c1 * vec3(1.05, 0.98, 0.86), path); nm = mix(nm, n1, path); r = mix(r, r1, path);
+			c = mix(c, c1 * mix(vec3(1.05, 0.98, 0.86), vec3(0.74, 0.66, 0.54), smoothstep(0.1, 0.7, m.a)), path); nm = mix(nm, n1, path); r = mix(r, r1, path);
 		}
 		if (sand > 0.01) {
 			lay(sand_c, sand_n, sand_r, p * 0.38, far, c1, n1, r1);

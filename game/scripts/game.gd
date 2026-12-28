@@ -24,6 +24,7 @@ const ITEMS := {
 	"sunglasses": ["Vintage sunglasses", 30, "Everyone looks better in these."], "book": ["A book of sea poems", 20, "Somebody has underlined the good parts."],
 	"hat": ["Straw hat", 20, "Shade for a beautiful face."], "champagne": ["A bottle of champagne", 40, "Cold. For now."],
 	"film": ["A roll of film", 25, "36 chances."], "vinyl": ["Rare vinyl", 35, "Side B is the good side."],
+	"flowers": ["Wild flowers", 0, "Picked this morning, still wet. She will know you walked for them."],
 	"shell": ["A sea shell", 0, "Found on the beach. The kiosk buys them too."], "coconut": ["A coconut", 0, "Heavier than it looks. Like feelings."],
 }
 const SCHED := {
@@ -69,6 +70,7 @@ var ui: Ui
 var story: Story
 var heat: Heat
 var hands: Hands
+var moments: Moments
 var women := {}
 var main: Node
 var slot := 0
@@ -111,6 +113,8 @@ func _ready() -> void:
 	add_child(heat)
 	hands = Hands.new()
 	add_child(hands)
+	moments = Moments.new()
+	add_child(moments)
 	story.read_all()
 
 func fresh() -> void:
@@ -196,6 +200,7 @@ func enter(first: bool) -> void:
 		_mark[id] = ""
 		_send(id, true)
 	_things()
+	world.nooks.refresh()
 	if first:
 		mode = "talk"
 		await story.run("intro")
@@ -209,7 +214,7 @@ func enter(first: bool) -> void:
 
 func set_mode(m: String) -> void:
 	mode = m
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if m in ["play", "talk"] else Input.MOUSE_MODE_VISIBLE
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if m in ["play", "talk", "sit"] else Input.MOUSE_MODE_VISIBLE
 	if player:
 		player.free = m == "play"
 
@@ -295,7 +300,8 @@ func _ambience() -> void:
 			if world.height(p.x + a.x * r, p.z + a.y * r) < 0.2:
 				d = minf(d, r)
 				break
-	var inside := absf(p.x) < 16.0 and p.z > -12.0 and p.z < 2.0 and p.y > 9.0 and p.y < 16.0
+	var inside := absf(p.x) < 16.0 and p.z > -12.0 and p.z < 2.0 and p.y > 9.0 and p.y < 16.0 or p.x > 0.2 and p.x < 7.4 and p.z > -78.2 and p.z < -72.6
+	var hot := world.spot("spring")
 	var k := 0.35 if inside else 1.0
 	var n := world.night
 	var calm := 1.0 - world.storm
@@ -306,7 +312,7 @@ func _ambience() -> void:
 	var fire := world.spot("bonfire")
 	Sfx.ambience({"waves_beach": clampf(1.1 - d / 60.0, 0.06, 0.9) * k * lerpf(0.6, 1.0, calm), "waves_big": world.storm * 0.8 * k,
 		"jungle_day": (1.0 - n) * clampf(d / 60.0, 0.12, 0.65) * k * calm, "jungle_night": n * clampf(d / 40.0, 0.25, 0.7) * k * calm,
-		"wind_palms": (0.14 + world.storm * 0.7) * k, "waterfall": fall * fall * 0.95, "rain": clampf(world.storm - 0.35, 0.0, 0.6) * 1.4 * (0.55 if inside else 1.0),
+		"wind_palms": (0.14 + world.storm * 0.7) * k, "waterfall": fall * fall * 0.95, "hotspring": clampf(1.0 - Vector2(p.x - hot.x, p.z - hot.z).length() / 16.0, 0.0, 1.0) * 0.7, "rain": clampf(world.storm - 0.35, 0.0, 0.6) * 1.4 * (0.55 if inside else 1.0),
 		"pool": 0.3 if p.z > 2.0 and p.z < 21.0 and absf(p.x) < 21.0 and p.y > 8.0 else 0.0, "room": 0.18 if inside else 0.0, "heartbeat": smoothstep(0.2, 1.0, heat.close_) * 0.9,
 		"party": barn * barn * 0.35 * smoothstep(18.5, 20.0, s["hour"]) * calm, "fire": clampf(1.0 - Vector2(p.x - fire.x, p.z - fire.z).length() / 14.0, 0.0, 1.0) * 0.8 if world.night > 0.3 else 0.0})
 	if Sfx.hold == "" and mode != "title":
@@ -744,8 +750,14 @@ func _hub(id: String) -> void:
 				return
 			_:
 				await story.run(a.substr(2))
-				if not s["flags"].has("lied_" + id):      # said sorry, but not well enough: she can be asked again
+				if story.meta(a.substr(2)).has("daily"):
+					s["flags"]["did_" + a.substr(2)] = s["day"]
+				elif not s["flags"].has("lied_" + id):      # said sorry, but not well enough: she can be asked again
 					s["seen"].append(a.substr(2))
+				if story.meta(a.substr(2)).has("takes"):      # you were somewhere else for this, and it took a while
+					_pass(float(story.meta(a.substr(2))["takes"]))
+					player.attend(null)
+					return
 		player.attend(w, 42.0)
 		w.face = "smile"
 
@@ -775,6 +787,14 @@ func _quest_open(q: String, m: Dictionary) -> bool:
 		return false
 	if m.has("after") and not s["seen"].has(m["after"]):
 		return false
+	if m.has("hearts") and s["hearts"][m["who"]] < int(m["hearts"]) or m.has("day") and (s["day"] < int(m["day"]) or s["day"] == 6 and s["hour"] > 14.0):
+		return false
+	if m.has("daily") and s["flags"].get("did_" + q, 0) == s["day"]:
+		return false
+	if m.has("alone"):                           # it takes a while: not when something is about to begin
+		var e := event()
+		if not in_time(q) or not e.is_empty() and s["hour"] > float(e["hour"]) - 1.2:
+			return false
 	if m.has("needs"):
 		var p: PackedStringArray = (m["needs"] as String).split(" ")
 		return story._test(p) if p[0] != "count" else int(s["bag"].get(p[1], 0)) >= int(p[2])
@@ -860,6 +880,7 @@ func _after() -> void:
 			_mark[id] = "?"
 		_send(id)
 	set_mode("play")
+	moments.check()
 	changed.emit()
 
 ## They notice you: a look, a wave, a word.
@@ -1215,6 +1236,9 @@ const QUESTS := {
 	"turtles": ["Night watch", "Freya's turtle nest is by the rowboat in the secret cove. Look in on it after dark."],
 	"shells": ["Eight shells", "Marisol wants eight shells for a necklace. The beach is generous in the morning."],
 	"menu": ["A drink with your name", "Bianca wants you to invent the house cocktail. Do well behind the bar."],
+	"red": ["The house with the red door", "Lucia built it with her own hands in 1961, and left a list of what was still to do. Everybody on this island is good at something."],
+	"stakes": ["Orange ribbons", "Somebody has been measuring the island: ten stakes with orange ribbons, from the lagoon to the cliff. They come out quite easily."],
+	"quiet": ["Quiet places", "The island has benches, swings and edges to sit on. Try them all. Nobody is timing you."],
 	"portrait": ["The one who hides", "Get a picture of Naomi. She never lets anyone. Win her photo walk first."],
 }
 func quest(id: String, state := "on") -> void:
@@ -1260,6 +1284,7 @@ func _things() -> void:
 		world.add_child(b)
 		_placed.append(b)
 		Build.use("t_note", p + Vector3(0, 0.2, 0), "A notebook, damp at the edges", func() -> void: _pick_story("q_found_notebook"), 2.4)
+	moments.things(r)
 	if s["quests"].get("turtles", "") == "on" and not s["flags"].has("turtles"):
 		var p := world.spot("cove") + Vector3(-4.0, 0.3, 1.5)
 		Build.use("t_nest", p, "Look at the turtle nest", func() -> void: _pick_story("q_nest"), 3.0, func() -> bool: return world.night > 0.5)
@@ -1279,7 +1304,7 @@ func refresh_things() -> void:
 func _thing(id: String, item: String, p: Vector3, text: String) -> void:
 	if id in s["seen"]:
 		return
-	var n := Props.make("shell1" if item == "shell" else "coconut")
+	var n := Props.make({"shell": "shell1", "flowers": "goldflower"}.get(item, "coconut"))
 	n.position = p
 	n.rotation.y = randf() * TAU
 	world.add_child(n)

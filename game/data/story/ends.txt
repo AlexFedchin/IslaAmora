@@ -19,6 +19,8 @@ marisol (whispering): One, two, three... and wait.
 ~ else
 	* The hotel opens in spring. By then there's a red van on a coast two countries on, with two boards on the roof, and sand in absolutely everything.
 * She still leaves first, in the mornings. For the waves. And every single time she turns round on the sand, and comes back, because she's forgotten to kiss you.
+~ if flag red_done
+	* You repaint the shutters every spring. She says the bay's changed its mind since last year, and she isn't going to be the one to argue with it.
 ! ending marisol
 
 == end_freya
@@ -42,6 +44,8 @@ freya (whispering): I'm going to come closer now. You needn't hold still.
 ~ else
 	* She got them to move the turtles' beach into a reserve. It took forty letters, one hearing, and a crab in a bucket. You carried the bucket.
 * Thirty years from now, one in a thousand will come back to nest here. It's in the calendar. In her handwriting. "Both of us. Bring a blanket."
+~ if flag red_done
+	* The tomatoes behind the wall took ten weeks. She was there for all ten. She has the measurements, and a picture of you with your mouth full.
 ! ending freya
 
 == end_scarlett
@@ -65,6 +69,8 @@ scarlett (hoarse whisper): That's the encore. There's nobody left to play for. J
 ~ else
 	* The record was made in a kitchen, with rain on it, and a parrot on track six. It's called "Row Twelve". She says it's about nobody. She says it looking at you.
 * She's learned the chords for the next morning. It turns out there are only two. Coffee, and stay.
+~ if flag red_done
+	* On the last Sunday of the month you wind the gramophone in the house with the red door, and push back the table. There's only one record. Nobody's asked for another.
 ! ending scarlett
 
 == end_naomi
@@ -88,6 +94,8 @@ naomi (whispering): No camera. Nobody watching. ...This is ours.
 ~ else
 	* You went to Lyon together, with a ladder. The bank was very reasonable about it, in the end.
 * The exhibition was called "The Second After". Every picture was of somebody who had said yes. The last one was a self-portrait, and she was laughing, and it was blurred, because somebody had just kissed her ear.
+~ if flag red_done
+	* There's still one free peg on the line in the old house. She puts a new picture there every year, and won't say which it's going to be. It's always you two. It's always blurred.
 ! ending naomi
 
 == end_isadora
@@ -107,10 +115,12 @@ isadora (whispering): Everybody's watching. How perfectly wonderful. Let them.
 ! kiss isadora end_isadora
 ! fade out 1.5
 ~ if flag saved
-	* The villa has eight rooms, one red door, and a co-manager with forty-four single earrings. Dinner is at half past seven. The hostess is frequently late. She's in the pool.
+	* The villa has eight rooms, a red door up the hill, and a co-manager with forty-four single earrings. Dinner is at half past seven. The hostess is frequently late. She's in the pool.
 ~ else
 	* It's a small flat over a harbour. There's one good chair, and you take turns. She burns the coffee every morning, and has never apologised for it in any of her four languages.
 * The man in Trieste lost in nine moves. He wrote, in very shaky letters: "Signora, you have started to enjoy yourself."
+~ if flag red_done
+	* On Mondays there's a tablecloth on a farm table, two glasses, and nobody to serve. She lights the candle before it's dark. It's a terrible waste. She recommends it to everyone.
 ! ending isadora
 
 == end_bianca
@@ -134,6 +144,8 @@ bianca (whispering, slow, no joke at all): I'm not going to say anything. Look. 
 ~ else
 	* The new bar's on another beach, and the parrot hates it, and says so in two languages. It made a profit in May.
 * The board behind her still has one drink that's never been taken off. The Stranger. She makes it for you every anniversary. It needs salt. You've never told her. She knows.
+~ if flag red_done
+	* First coffee's always at the house with the red door, on the stove that only listens to her. It takes four minutes. You've both got very good at four minutes.
 ! ending bianca
 
 == end_friends
@@ -163,6 +175,8 @@ isadora (moved): To the seventh. Who came with nothing they'd miss.
 ~ else
 	* The hotel has two hundred rooms. None of you has ever stayed in it. You meet every year in the cove next door, with too much cake, and one crooked lantern.
 * The group chat's called "The Six Suspects and the Seventh". It has never once been quiet for longer than a day.
+~ if flag red_done
+	* And the house with the red door is open. It says so on a card in the window, in seven handwritings. The kettle's on more often than the lights.
 ! ending friends
 
 == end_alone
@@ -183,6 +197,8 @@ isadora (moved): To the seventh. Who came with nothing they'd miss.
 * You came with nothing you'd miss. You're leaving with a phone full of numbers, a sunburned nose, and somebody you hadn't seen for years, and had missed the most: you.
 ~ if flag saved
 	* The boat's at ten. The bay will still be here. You've seen to that yourself. There's always next summer.
+~ if flag red_done
+	* On the way to the boat you stop at the house with the red door, and leave it open. Somebody's going to need it. It might be you.
 ! ending alone
 
 == end_keeper
@@ -221,6 +237,8 @@ marisol (whispering, wet-cheeked): Who keeps it now? The light?
 ? | "We do."
 	freya (certain): Seven. It's a good number. It's a prime.
 ! fade out 1.8
-* The house with the red door has eight rooms, and the eighth belongs to whoever arrives with a card in their pocket and no idea why. You write the cards yourself now. You use green ink.
+* The villa has eight rooms, and the eighth belongs to whoever arrives with a card in their pocket and no idea why. You write the cards yourself now. You use green ink.
 * And whether one of the six stays longest in the lamp room in the evenings, and which one, and what's said up there: that's nobody's business. The light turns twice. That's all anybody sees.
+~ if flag red_done
+	* The door of the old house stands open day and night, as she asked. Swallows have moved in over the bed. Nobody's had the heart to send them a bill.
 ! ending keeper

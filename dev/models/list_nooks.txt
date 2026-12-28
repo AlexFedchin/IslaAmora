@@ -1,0 +1,71 @@
+fishingboat cc4200e4018843f28ddca72adc61e887 1 4.4  # FishingBoat | Godot2000 | peeling blue and white; CC Attribution
+buoy 14b2372cd30b432f8ed85971bdc1dcd7 1 3.4  # River buoy | PolyPhantom | rusty red, a lamp tower; CC Attribution
+beachchair 57e9477018d244378302070a8738b566 1 1.15  # Beach Chair | stealth86 | bamboo, striped cloth; CC Attribution
+lifeguard 81c4b045b52045dcae34dfa89d5b1e94 1 7.0  # Lifeguard tower | Chenchanchong | weathered wood, stairs, flag; CC Attribution
+benchswing 6192bef809d8431da3c6ad916de9f342 1 2.4  # Wooden_Swing | ahmagh2e | bench swing on a frame; CC Attribution
+eggchair bfbf84c34eee467389c4feaddcef2023 0.5 1.95  # Hanging Egg Chair | Average3DmodelEnjoyer | gold frame, pale cushions; CC Attribution
+coconutdrink 67b53ae82d944a0baaccf336918f7c8a 1 0.22  # Coconutdrink | Lheadache | green coconut, straw, umbrella; CC Attribution
+grill c04a6cbc6dfd4126bf3ba6c41244aa0a 1 0.85  # Barbecue | BrushDip | fire bowl with skewers and corn; CC Attribution
+flamingo 1e3177972173413c9533f59395bd4910 1 1.35  # Flamingosf | kenchoo, after SAVIA_Colombia | animated; CC Attribution
+macaw 97b9d8948f2f4afb8e317b981f16c1f3 1 0.62  # Parrotbird | kenchoo, after Mateus Schwaab | perched, animated; CC Attribution
+lizard 2405fa5c4338474ebb646a21aaf81f2d 1 0.42  # Lizard | Froggreen | animated; CC Attribution
+dragonfly e104fe96951d42c1a2b9d67e9459c6a9 1 0.13  # Giant spiketail | ZorDob | animated; CC Attribution
+hermitcrab 7e71ce922fd44ab8b9221737e9618361 1 0.13  # Hermit Crab | kenchoo, after Citflo | animated; CC Attribution
+# under the trees and in the garden
+taro 9cd6cf1553844d4999530f8916991cef 1 1.1  # Elephant Ear Plant | BAND_ANNA | big veined leaves; CC Attribution
+ixora c3e52b42f2104991bc5f972cfab9c7ee 0.5 1.0  # Chinese jungle geranium (1/10) | PlantCatalog | a bush with red heads; CC Attribution
+goldflower 34299f4a63d44fca8427bbad0d66ed6f 1 0.4  # Marsh marigold flowers low-poly | elenaferfor | yellow clump; CC Attribution
+mossylog 55bb84704c42412f809c5f2a93a00bc4 0.4 2.2  # Mossy Log MEDPOLY | evan4129 | a scan, moss and wet leaves; CC Attribution
+mushrooms 843446e22d324247b16b5a8b9fa06662 0.4 0.4  # Mushroom Clump | therendercode | brown caps round a stump; CC Attribution
+claypots 64ff23ac3d724e78a486b7b891c12285 1 1.5  # Clay garden pots set | markuzo | six, empty; CC Attribution
+geraniums 01fa24aac87f4b62bd51c36c55c297d6 1 1.6  # Geranium Flowering Plants Free | Nicholas01 | five pots in flower; CC Attribution
+wateringcan 3f6dee60aa044f4b8cbb3fc6d6d31fe5 1 0.45  # Watering Can | Kathi_Len | worn turquoise; CC Attribution
+wheelbarrow 2be2971dbfa742c292bfff11451d5bb8 1 1.35  # Rusty Wheelbarrow | MrM0lten | CC Attribution
+gardenset 62c95e13cfbe4c60a1ba54a17cc369ed 1 3.0  # 5 Props Assignment | yasminebogaert | only the bed of cabbages is used; CC Attribution
+crops 9b59e7cf3bcd4feb80ff0cf5fb780055 1 3.0  # Farm plants models | lolipop_1707 | pumpkins, carrots, tomatoes, onions; CC Attribution
+beachstones 76a820b39ae44a44981facde1ce2947d 1 1.5  # Lowpoly Rocks - Free Download | norgeotloic | twenty scanned pebbles; CC Attribution
+# the rooms
+chess e359783c98394128956e25c6e1c9b39c 1 0.45  # Wooden chess | igor.cvitko | set up; CC Attribution
+caneseat e54f711755a54b119b364fe6fcbfd821 1 0.85  # Midcentury Harvey Probber Armchair | eireni | cane sides, linen; CC Attribution
+rockingchair 329ec30e0f3e46a694d72f2ddafd57e7 0.6 1.05  # Rattan Rocking Chair | noobozkurt | CC0
+ficus 1933dbf6d1dd4a6296ac65eefa395136 0.6 2.0  # Ficus_ Lyrata | naveenNaveen3563 | CC Attribution
+sideboard 75c10ba0bbf24da0a8b5b12feb6092d8 0.35 1.9  # Old vintage mid century Sideboard fully PBR | lightpixel | teak; CC Attribution
+sunmirror 7eaaca8acf234b17b6c5c8c00de0de0d 0.25 0.95  # Sunburst Mirror | horrd | brass; CC Attribution
+barcart ab8f2a2449a3431bbf0ac57dcb86b933 0.6 1.1  # Trolley Bar | mattruszala | round brass frame, bottles, limes; CC Attribution
+ceilingfan 20026b96c5144e5b923f1c8c4f8d41e7 1 1.3  # Ceiling_Fan_LP | Vitor.Gomes1 | CC Attribution
+studiomic c6b0d7c071964652be6aa900b146ed53 1 0.36  # RCA 44-BX Microphone | bloodmeat08 | on a table stand; CC Attribution
+micstand 9bee76120cd8472b9f68db91d820f5ff 1 1.6  # Microphone Stand With Boom Arm (Legged) | JMGameDev | one open, one folded; CC Attribution
+amp 5c4c4769394349d3a5d320ed46cc7db1 1 0.6  # Old amp | hypermegadev | CC Attribution
+musicstand 54f5ea4266824751843a69b009d28006 1 1.35  # Music Stand | graygabriel | CC Attribution
+sheetmusic d444261c68464623b1b2e08ec8ae62f3 1 0.42  # Sheet Music | cscottd | CC Attribution
+conga f965fcb767b04d0eb85a3a0f485ef779 0.6 0.85  # conga | alixor22 | CC Attribution
+globe 07c3e5fa70174f41b6a8298471ab27d7 0.7 1.15  # Game-Ready Antique Globe | Okapiguy | on the floor; CC Attribution
+bankerlamp c53c0856cea944b284ff97465823853e 1 0.42  # Vintage desk lamp | dusan.lamos | green glass; CC Attribution
+screen 02d573740af34facac3bc3e6f5369bb4 0.2 1.75  # Mid Century Mahogany Folding Screen | calebkung | CC Attribution
+macrame 93de6d4177eb479ca064a40f7317ba31 1 1.1  # MACRAME JUNGLE | eeelabvisual | CC Attribution
+seaprints 2656b711625f486b839a7687e6e27df7 1 1.3  # Pictures | tatiana_gladkaya | Merian's shells and crabs, three frames; CC Attribution
+suitcase 24deeb105683487eb54250a441029013 1 0.7  # Traveler's Suitcase | Sp1cy.Offc | CC Attribution
+tablemirror 99767db78b3248c1b5078ea4b9bb369d 1 0.38  # Table Mirror | rickmaolly | CC Attribution
+polaroids a802f3ec0c51493388a6e584f727ee31 1 1.7  # Hanging Photo and Notes | Jerovdl | on strings; CC Attribution
+tray 857eb67de4114e899789eb17de16711a 1 0.48  # Wood Tray | unyxium | CC Attribution
+croissant 6e1a234d62f141c9a82b7efdf50ecd5d 0.12 0.15  # Croissant | cemdemir9199 | a scan; CC Attribution
+lemontree 6b83a641afee45a0940031b43f47ac24 0.6 3.4  # Lemon tree (26/30) | PlantCatalog | CC Attribution
+# the house with the red door, 1961
+gramophone a7508a4233a344008029d21a2f0024bd 1 0.75  # Vintage Gramophone | mvrc.art | CC Attribution
+farmtable c4ddf03df3904e6e963d3d20d8df5b48 1 1.6  # Old Wooden Table | MaX3Dd | CC Attribution
+farmchair 603a83ccd3c34643ba738b0030bf62ee 1 0.95  # Old Wooden Chair Low-poly | MaX3Dd | CC Attribution
+oillamp 637b04f33d4b4c1496c937e6dea58542 1 0.42  # Rusty Kerosene Lamp | GameDevNick | CC Attribution
+stormlamp be7f2451597e49f1906afce8805128ab 1 0.36  # Oil Lamp | MatiasMyma | CC Attribution
+well 7fa29793eff14a7587ee0af15446a675 1 2.5  # Old Well with Hanging Bucket | glowbox3d | CC Attribution
+stove 960fb2a40da5473e8ac0721a3eb4c4e5 0.7 1.35  # Potbelly Stove | wolfgar74 | CC Attribution
+oldbed 210be84bcb5449f5a9f66a923c8ae307 1 2.05  # Old Bed | donnichols | CC Attribution
+claymugs 662fb3735bfa48dc90e51c7ac36baae7 0.6 0.75  # Antique Ceramic Pottery | conkin | three jars; CC Attribution
+enamel a46217ec3f22454ab29f8d33f6b562e1 1 0.7  # abandoned crockery | jameshughdalton | CC Attribution
+oldphoto 772e7ca1bdc64a2ea537c2d191ab8918 1 0.34  # Fancy Victorian Square Picture Frame | jamiemcfarlane | CC Attribution
+bluedresser 0a46621504c24197b5653608f474f73b 0.6 0.95  # Antique Dresser | DarrenMcnerney3D | CC Attribution
+basket a0b900d9de78485bad2534a88e2c19c4 1 0.42  # Basket | herda | CC Attribution
+ivy d8991bd2a8c84e96b15a721a833bd4c3 1 1.9  # Ivy | dangry | a hanging curtain; CC Attribution
+stonewall f4a349e24a104118838510736291bb02 0.35 2.6  # Low Wall | slls666 | a scan; CC Attribution
+oldradio 26fb0de1015d4570bac28cd8b1fb0a62 1 0.42  # VINTAGE RETRO RADIO | Pavlo_Holubov | CC Attribution
+anchor abb9321ad29243228b4ea6dabc325db9 1 1.9  # Old rusted anchor | trivial.cat | CC Attribution
+shipbell 18190985986841909d7743c9759427a9 1 0.5  # Old rusty bell | kenergy | on a bracket; CC Attribution

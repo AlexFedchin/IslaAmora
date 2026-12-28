@@ -7,6 +7,7 @@ signal progress(part: float, what: String)
 
 const SIZE := 512
 const N := SIZE + 1
+const SPRING := 9.30           # the water of the hot spring (dev/world/island.py)
 static var me: World
 
 var data := {}
@@ -28,6 +29,7 @@ var night := 0.0
 var power := true              # false in the storm: electric lamps are off
 var villa: Node3D
 var places: Node3D
+var nooks: Nooks
 var life: Node3D
 var rain: GPUParticles3D
 var under := false             # the camera is below the surface
@@ -72,6 +74,9 @@ func build() -> void:
 	places = Places.new()
 	add_child(places)
 	await places.build()
+	nooks = Nooks.new()
+	add_child(nooks)
+	await nooks.build()
 	progress.emit(0.85, "Waking the parrots")
 	await get_tree().process_frame
 	life = Life.new()
@@ -112,8 +117,9 @@ func _ground() -> void:
 	m.set_shader_parameter("mask", ImageTexture.create_from_image(mi))
 	m.set_shader_parameter("noise", Mats.noise("rgb"))
 	m.set_shader_parameter("patches", Mats.noise("rgb"))
-	for k in {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock030", "path": "Ground054"}.keys():
-		var t: String = {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "rock": "Rock030", "path": "Ground054"}[k]
+	var of := {"sand": "Ground080", "lawn": "Grass004", "soil": "Ground037", "leaf": "Ground023", "rock": "Rock030", "path": "Ground054"}
+	for k: String in of:
+		var t: String = of[k]
 		m.set_shader_parameter(k + "_c", Mats.tex(t))
 		m.set_shader_parameter(k + "_n", Mats.tex(t, "NormalGL"))
 		m.set_shader_parameter(k + "_r", Mats.tex(t, "Roughness"))
@@ -234,6 +240,9 @@ func water(p: Vector3) -> float:
 	var l := spot("lagoon")
 	if Vector2(p.x - l.x, p.z - l.z).length() < 21.0 and p.y > 5.0:
 		return 9.55
+	var h := spot("spring")
+	if Vector2((p.x - h.x) / 1.25, p.z - h.z).length() < 4.2 and p.y > 5.0:
+		return SPRING
 	return 0.0 if height(p.x, p.z) < 0.5 else -INF
 
 ## Rings around everybody who is in the water, and around you.
@@ -592,6 +601,11 @@ const PLANTS := {
 	"monstera_wild": [["monstera_wild", {}], 65.0, 0.0, 1.0],
 	"fern": [["fern", {}], 55.0, 0.0, 1.0],
 	"hibiscus": [["hibiscus", {}], 80.0, 0.0, 1.0],
+	"taro": [["taro", {}], 60.0, 0.0, 0.9],
+	"ixora": [["ixora", {}], 60.0, 0.0, 0.7],
+	"goldflower": [["goldflower", {}], 32.0, 0.0, 1.0],
+	"mossylog": [["mossylog", {}], 90.0, 0.42, -1.0],
+	"mushrooms": [["mushrooms", {}], 30.0, 0.0, -1.0],
 	"beachgrass": [["beachgrass", {}], 60.0, 0.0, 1.0],
 	"grass_tall": [["tropgrass", {"only": ["Grass tall high_"], "size": 0.75}], 34.0, 0.0, 1.0],
 	"grass_low": [["tropgrass", {"only": ["Grass main fresh_"], "size": 0.42}], 28.0, 0.0, 1.0],

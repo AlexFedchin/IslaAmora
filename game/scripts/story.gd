@@ -377,6 +377,8 @@ func _do(a: PackedStringArray) -> void:
 			await Game.memory(a[1], " ".join(a.slice(2)))
 		"close":
 			Game.player.attend(Game.women[speaking] if speaking != "" else null, float(a[1]))
+		"house":                         # the old house as it is now
+			World.me.nooks.refresh()
 		"near":                          # step closer: near who metres
 			Game.come_near(a[1], float(a[2]))
 		"sit":

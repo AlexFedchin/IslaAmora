@@ -28,6 +28,7 @@ var shake := 0.0
 var roll := 0.0
 var riding := false             # on the jet ski: it moves you
 var seated := 0.0                # eye height lowered
+var sitting := false             # on a bench: you look round, nothing else
 
 func _ready() -> void:
 	var cs := CollisionShape3D.new()
@@ -99,7 +100,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			m.y = -m.y
 		if _look != null:
 			_lead = (_lead + Vector2(-m.x, -m.y) * 0.6).limit_length(0.22 if wobble <= 0.0 else 0.27)
-		elif free:
+		elif free or sitting:
 			yaw -= m.x
 			pitch = clampf(pitch - m.y, -1.45, 1.45)
 
@@ -108,7 +109,7 @@ func eye() -> Vector3:
 
 func _physics_process(dt: float) -> void:
 	var w: World = World.me
-	if w == null or riding:
+	if w == null or riding or sitting:
 		return
 	var in2 := Vector2.ZERO
 	if free and _look == null:

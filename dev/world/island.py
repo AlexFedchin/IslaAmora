@@ -43,6 +43,12 @@ EDGES = ["stairs slope", "slope beach", "beach bonfire", "bonfire beach_e", "bea
          "lagoon_w cove_path", "cove_path cove", "gate garden", "garden gazebo", "gazebo hill", "hill lighthouse", "gazebo ridge",
          "ridge cliff", "cliff east", "east surf", "corner_e garden", "corner_w fork", "back corner_e", "corner_e terrace_e", "back corner_w", "corner_w terrace_w"]
 
+# added later (the red-door house, the hot spring, the wreck, the kitchen garden): laid into the finished ground, so everything older stays where it was
+NEW_SPOTS = {"redhouse": (6, -72), "spring": (-121, -36), "wreck": (97, 75), "orchard": (41, -15)}
+NEW_NODES = {"redhouse": (6, -62), "red_n": (18, -84), "north": (46, -84), "spring": (-112, -36), "west_hill": (-98, -4), "wreck": (92, 70), "orchard": (36, -15)}
+NEW_EDGES = ["gate redhouse", "redhouse red_n", "red_n north", "north hill", "lagoon_w spring", "spring west_hill", "west_hill lab", "surf wreck", "wreck east", "corner_e orchard", "orchard gazebo"]
+SPRING = 9.30           # its water
+
 def ss(a, b, v):
     t = np.clip((v - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
@@ -74,6 +80,65 @@ def curve(a, b, k):
     t = np.linspace(0, 1, m); side = np.array([-(b - a)[1], (b - a)[0]]) / L
     bend = min(4.0, L * .07) * (1 if k % 2 else -1) if L > 22 else 0
     return a + (b - a) * t[:, None] + side * (np.sin(t * np.pi) * bend)[:, None]
+
+def in_clearing(x, z, n):
+    """The new places are free of what was sown before them; the hot spring also has its view of the sea."""
+    r = {"redhouse": 8.6, "spring": 7.6, "wreck": 8.0, "orchard": 8.6}
+    if any(np.hypot(x - NEW_SPOTS[k][0], z - NEW_SPOTS[k][1]) < q for k, q in r.items()): return True
+    tall = n in ("palm1", "palm2", "palm3", "jungletree1", "jungletree2", "bamboo", "bananaplant", "frangipani")
+    return tall and -150 < x < -121 and abs(z + 36) < 7 + (-121 - x) * .55
+
+def grow(plants, H, pd, d, beach, lines, built):
+    """Undergrowth, sown later than the rest with dice of its own: thick along the paths and under the trees, thin on the lawns."""
+    r = np.random.default_rng(89)
+    gy, gx = np.gradient(H); slope = np.hypot(gx, gy)
+    at = lambda a, x, z: nd.map_coordinates(a, [[z + S / 2], [x + S / 2]], order=1)[0]
+    pat = lambda x, z: nd.map_coordinates(pd, [[(z + S / 2) * 2], [(x + S / 2) * 2]], order=1)[0]
+    lx, lz = SPOTS["lagoon"]
+    trees = np.array([(p[0], p[2]) for n in ("jungletree1", "jungletree2", "palm1", "palm2", "palm3", "bamboo") for p in plants[n]])
+    big = np.array([(p[0], p[2]) for p in plants["jungletree1"] + plants["jungletree2"]])
+    clear = [("bar", 9), ("surf", 9), ("lab", 8), ("gazebo", 7), ("lighthouse", 7), ("cliff", 7), ("bonfire", 13), ("cove", 9), ("dock", 9), ("beach", 9)]
+    spots = dict(SPOTS)
+    def lawnish(x, z):
+        return (abs(x) < 34 and -38 < z < 46) or np.hypot(x - 58, z + 30) < 15 or np.hypot(x - 122, z + 90) < 17 or np.hypot(x - 128, z - 9) < 12 or np.hypot(x - 41, z + 15) < 12
+    def ok(x, z, m, gap):
+        if at(H, x, z) < 1.0 or pat(x, z) < gap or in_clearing(x, z, ""): return False
+        if any(np.hypot(x - spots[n][0], z - spots[n][1]) < q for n, q in clear): return False
+        if np.hypot((x - lx) / 1.15, z - lz) < 21.5: return False
+        return not (len(built) and np.any((built[:, 0] - m < x) & (x < built[:, 2] + m) & (built[:, 1] - m < z) & (z < built[:, 3] + m)))
+    def put(name, x, z, smin, smax, sink=.03, foot=.3):
+        sc = r.uniform(smin, smax); f = foot * sc
+        low = min(at(H, x + a * f, z + b * f) for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
+        plants.setdefault(name, []).append((x, low - sink, z, r.uniform(0, 6.283), sc))
+    def sow(name, tries, rule, smin, smax, gap=1.35, m=.3, **k):
+        for x, z in zip(r.uniform(-155, 155, tries), r.uniform(-148, 100, tries)):
+            h = at(H, x, z)
+            if h < 1.0 or r.random() > rule(x, z, h, at(slope, x, z), at(beach, x, z), pat(x, z)): continue
+            if ok(x, z, m, gap): put(name, x, z, smin, smax, **k)
+    wood = lambda x, z, h, s, b, p: 0 if h < 2.6 or s > .8 or lawnish(x, z) else 1
+    edge = lambda x, z, h, s, b, p: wood(x, z, h, s, b, p) * (1 if p < 5 else .10)         # what you walk past
+    for name, tries, rule, a, b, o in UNDERGROWTH(wood, edge, lawnish):
+        sow(name, tries, rule, a, b, **o)
+    def under(name, n, lo, hi, smin, smax, who, sink=.0, foot=.1):       # close to a trunk
+        for _ in range(n):
+            t = who[r.integers(len(who))]; a, q = r.uniform(0, 6.283), r.uniform(lo, hi); x, z = t[0] + np.cos(a) * q, t[1] + np.sin(a) * q
+            if ok(x, z, .3, .9) and at(slope, x, z) < .8 and at(H, x, z) > 1.3: put(name, x, z, smin, smax, sink, foot)
+    for a in BENEATH: under(*a[:6], big if a[6] == "big" else trees, *a[7:])
+    print({n: len(p) for n, p in plants.items()})
+
+# name, tries, where, size from, to, options
+UNDERGROWTH = lambda wood, edge, lawnish: [
+    ("fern", 26000, lambda *a: edge(*a) * .55, .7, 1.5, {}),
+    ("monstera_wild", 16000, lambda *a: edge(*a) * .30, .7, 1.35, {"gap": 1.6}),
+    ("taro", 12000, lambda *a: edge(*a) * .22, .75, 1.5, {"gap": 1.5}),
+    ("ixora", 9000, lambda *a: edge(*a) * .10, .8, 1.45, {"gap": 1.7}),
+    ("goldflower", 15000, lambda *a: edge(*a) * .16, .7, 1.25, {}),
+]
+BENEATH = [
+    ("mossylog", 46, 2.2, 4.5, .7, 1.25, "big", .12, .8),
+    ("mushrooms", 150, .75, 1.5, .5, 1.1, "big", .02, .2),
+    ("goldflower", 240, .8, 2.4, .7, 1.1, "all", .02, .15),
+]
 
 def main():
     # ---- coast
@@ -153,6 +218,27 @@ def main():
     H = np.where(south & (near < 27), np.maximum(H, LAGOON - .5 - np.maximum(0, 12 - near) * .8 + ss(11.5, 15.5, near) * .85 + ss(15, 17.5, near) * .1), H)
     pad(142.0, 146.0, -94.5, -88.5, 22.6, 4)            # where they stand on the rim above the sea
     pad(-114.5, -111.5, -115.5, -112.5, 1.72, 2.6)      # the daybed at the cove
+    # ---- the places that came later
+    pad(-1.5, 13.5, -79, -66, 13.9, 9)                  # the red-door house and its yard
+    pad(33, 49, -22, -8, 9.6, 6)                        # the kitchen garden
+    pad(-128, -113, -42, -30, 9.35, 6)                  # a ledge above the sea for the hot spring
+    nodes = dict(NODES, **NEW_NODES)
+    P2 = np.zeros_like(P)
+    for i, e in enumerate(NEW_EDGES):
+        a, b = e.split(); lines[e] = curve(nodes[a], nodes[b], i)
+        L = lines[e]
+        for t in np.linspace(0, 1, 5)[:-1]:
+            q = np.round((L[:-1] * (1 - t) + L[1:] * t + S / 2) * 2).astype(int); P2[q[:, 1], q[:, 0]] = 1
+    pd2 = nd.distance_transform_edt(P2 == 0) / 2
+    old = ss(1.5, 5, pd[::2, ::2])                      # the older paths keep their height
+    k = (1 - ss(1.6, 6, pd2[::2, ::2]))[:N, :N] * old
+    for _ in range(4):
+        H = H * (1 - k) + nd.gaussian_filter(H, 4) * k
+    pad(-128, -113, -42, -30, 9.35, 3)
+    pad(-1.5, 13.5, -79, -66, 13.9, 4)
+    sx, sz = NEW_SPOTS["spring"]; rs = np.hypot((X - sx) / 1.25, Z - sz)
+    H = np.where(rs < 5.5, np.minimum(H, SPRING - .95 + 1.0 * ss(2.9, 4.3, rs)), H)
+    pd = np.minimum(pd, pd2)
     H.astype("<f4").tofile(OUT / "island_h.bin")
     # ---- what covers the ground (twice as fine): R sand, G lawn, B path
     big = lambda a, o=1: nd.zoom(a, (2 * N - 1) / N, order=o)
@@ -166,10 +252,10 @@ def main():
     lawn = np.maximum(lawn, .9 - ss(8, 14, np.hypot(X2 - 128, Z2 - 9) + nz * 2)) * (1 - sand)
     near2 = np.hypot((X2 - lx) / 1.15, Z2 - lz)
     sand = np.maximum(sand, ss(10.12, 9.86, H2 + nz * .05) * (1 - ss(20, 25, near2)))      # the lagoon has a sandy bed and rim
+    lawn = np.maximum(lawn, 1 - ss(9, 13, np.hypot(X2 - 41, Z2 + 15) + nz)) * (1 - sand)
+    lawn = np.maximum(lawn, .85 - ss(8, 13, np.hypot(X2 - 6, Z2 + 72) + nz * 2))
     path = 1 - ss(.75, 1.7, pd + nz * .16)
     path *= 1 - sand * .75
-    mask = np.stack([sand, np.clip(lawn, 0, 1), path], -1)
-    Image.fromarray((mask * 255).astype("u1")).save(OUT / "island_mask.bin", "PNG")
     # ---- plants
     Hn, pdn, H, pd = H, pd, H0, pd0
     gy, gx = np.gradient(H); slope = np.hypot(gx, gy)
@@ -228,6 +314,7 @@ def main():
     for n, rows in plants.items():
         kept, wet, inside = [], 0, 0
         for x, y, z, yaw, sc in rows:
+            if in_clearing(x, z, n): continue
             small = n in ("fern", "monstera_wild", "hibiscus", "beachgrass", "grass_tall", "grass_low", "bananaplant")
             if n == "rock":
                 if at(slope, x, z) > 1.1 or np.hypot(x - 144, z + 91.5) < 5 or nd.map_coordinates(pd, [[(z + S / 2) * 2], [(x + S / 2) * 2]], order=1)[0] < 2.2: continue
@@ -239,15 +326,26 @@ def main():
             if nd.map_coordinates(pd, [[(z + S / 2) * 2], [(x + S / 2) * 2]], order=1)[0] < 1.0: continue
             kept.append((x, max(low - .03, at(H, x, z) - 1.1), z, yaw, sc))
         print(f"{n:14} {len(rows)} -> {len(kept)}  (water {wet}, buildings {inside})"); plants[n] = kept
+    grow(plants, H, pd, d, beach, lines, built)
+    # how much shade there is: leaves lie there instead of grass (the fourth part of the mask)
+    shade = np.zeros((2 * N - 1, 2 * N - 1))
+    for n, w in (("jungletree1", 1.5), ("jungletree2", 1.0), ("palm3", .35), ("palm1", .3), ("palm2", .3), ("bamboo", .8), ("bananaplant", .3)):
+        for x, y, z, yaw, sc in plants[n]:
+            shade[int(round((z + S / 2) * 2)), int(round((x + S / 2) * 2))] += w * sc
+    shade = nd.gaussian_filter(shade, 9) * 9 * 9 * 2 * np.pi
+    shade = np.clip(ss(.10, .85, shade + nz * .10) * (1 - .9 * np.clip(lawn, 0, 1)) * (1 - sand), 0, 1)
+    mask = np.stack([sand, np.clip(lawn, 0, 1), path, shade], -1)
+    Image.fromarray((mask * 255).astype("u1"), "RGBA").save(OUT / "island_mask.bin", "PNG")
     blob, index = b"", {}
     for n, rows in plants.items():
         index[n] = [len(blob) // 20, len(rows)]; blob += np.array(rows, "<f4").reshape(-1, 5).tobytes()
     (OUT / "island_plants.bin").write_bytes(blob)
+    SPOTS.update(NEW_SPOTS)
     ground = {n: round(float(at(H, *p)), 2) for n, p in SPOTS.items()}
     steep = max((float(np.abs(np.diff([at(H, *p) for p in L])).max()), e) for e, L in lines.items())
     print("steepest path", steep, "ground", ground)
     json.dump({"size": S, "spots": {n: [p[0], ground[n], p[1]] for n, p in SPOTS.items()},
-               "nodes": {n: [p[0], round(float(at(H, *p)), 2), p[1]] for n, p in NODES.items()},
+               "nodes": {n: [p[0], round(float(at(H, *p)), 2), p[1]] for n, p in nodes.items()},
                "lines": {e: [[round(float(a), 2), round(float(b), 2)] for a, b in L[::3].tolist() + [L[-1].tolist()]] for e, L in lines.items()},
                "plants": index}, open(OUT / "island.json", "w"))
     # ---- the map, like an old painted one

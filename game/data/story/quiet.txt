@@ -1,0 +1,62 @@
+# What you think when you sit down somewhere: by the place first, then by the hour. One line at a time, never twice.
+
+== sit_cliff
+* From up here the villa is a white crumb, and everybody in it is the size of a decision.
+* The wind plays three notes on the chimes, over and over. It has never once finished the tune.
+
+== sit_lighthouse
+* He must have sat here, in the evenings, with his nine words.
+* A hundred and four steps, and a light that nobody thanked. You find you're looking for ships.
+
+== sit_lagoon
+* You take your shoes off without having decided to.
+* Bernard is out there somewhere. You can hear him not being impressed.
+
+== sit_spring
+* The heat goes up your legs like good news.
+* Every thought you've brought with you gets a little softer round the edges, and then you can't find it at all.
+
+== sit_swing_red
+* It creaks on the way back, never on the way out. She'll have known that. She'll have liked it.
+* From here you can see what she saw: the roofs, the bay, the light. Somebody hung this swing exactly where you'd see a boat come home.
+
+== sit_swing_beach
+* Two seats. You've sat down on the left one, as if you were keeping the other.
+
+== sit_boat
+* Embers, salt, a dead boat, and the sea saying the same thing again and again until it's true.
+
+== sit_orchard
+* Lemon, warm earth, bees. Somebody's written "NOT for guests" on a stick next to the tomatoes, and somebody else has added "(help yourself)".
+
+== sit_west
+* The whole west is one slope of treetops, and then nothing at all until Panama.
+
+== sit_north
+* You can hear the waterfall from here if you hold your breath. So you hold your breath.
+
+== sit_ridge
+* On this side, the sea. On that side, the jungle. The bench can't decide either.
+
+== sit_slope
+* Halfway. You could go down to the noise or up to the quiet. For once nobody's waiting for the answer.
+
+== sit_morning
+* Everything's wet and new. A gull walks past like somebody late for the office.
+* The day hasn't got any fingerprints on it yet.
+* You think about yesterday, and about who was in it.
+
+== sit_day
+* It's too hot to be clever. You feel that this may be the point of the place.
+* The shade has moved a hand's breadth. That's all that has happened, and it was plenty.
+* You haven't looked at your phone for an hour. You only notice because you've just looked at it.
+
+== sit_sunset
+* The light lies down on everything, one thing after another, like somebody saying good night to children.
+* Six women, one week. You do the sum again, and it comes out different every evening.
+* There's a moment when even the parrots stop. Now. That was it.
+
+== sit_night
+* The stars are out, all of them, even the shy ones.
+* Somewhere down the hill somebody's laughing. You know whose laugh it is. You wouldn't have, on the ferry.
+* The dark is as warm as a hand here.

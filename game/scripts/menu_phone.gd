@@ -8,7 +8,9 @@ const H := 750.0
 ## name, label offset in map pixels
 const PLACES := {"villa": ["The villa", Vector2(0, -46)], "bar": ["Tipsy Parrot", Vector2(-22, 8)], "beach": ["Beach", Vector2(-8, -16)], "bonfire": ["Bonfire", Vector2(30, 12)],
 	"surf": ["Surf shack", Vector2(14, 8)], "dock": ["Dock", Vector2(0, 8)], "lab": ["Marine lab", Vector2(8, -28)], "pools": ["Tide pools", Vector2(2, 9)],
-	"lagoon": ["Lagoon", Vector2(0, -26)], "gazebo": ["Gazebo", Vector2(8, 8)], "lighthouse": ["Lighthouse", Vector2(-18, -28)], "cliff": ["The cliff", Vector2(-20, 8)], "cove": ["Secret cove", Vector2(26, -26)]}
+	"lagoon": ["Lagoon", Vector2(0, -26)], "gazebo": ["Gazebo", Vector2(8, 8)], "lighthouse": ["Lighthouse", Vector2(-18, -28)], "cliff": ["The cliff", Vector2(-20, 8)], "cove": ["Secret cove", Vector2(26, -26)],
+	"redhouse": ["The red door", Vector2(0, -28)], "spring": ["Hot spring", Vector2(0, 8)], "wreck": ["The old boat", Vector2(8, 8)], "orchard": ["Garden", Vector2(8, 8)]}
+const HIDDEN := ["redhouse", "spring", "wreck", "orchard"]          # a question mark until you have been there
 const LETTER_AT := {1: "the library", 2: "the lighthouse", 3: "the cove", 4: "the gazebo", 5: "the lagoon", 6: "the dock", 7: "the cliff"}
 
 var menu: Menu
@@ -150,7 +152,10 @@ func _map() -> void:
 		var dot := Kit.icon("dot", 11, Kit.GOLD)
 		dot.position = q - Vector2(5.5, 5.5)
 		holder.add_child(dot)
-		var l := Kit.shadow(Kit.label(PLACES[n][0], 18, Kit.CREAM, "body", 600), 0.95)
+		var known: bool = n not in HIDDEN or Game.s["flags"].has(n + "_found")
+		if not known:
+			dot.modulate.a = 0.55
+		var l := Kit.shadow(Kit.label(PLACES[n][0] if known else "?", 18, Kit.CREAM, "body", 600), 0.95)
 		holder.add_child(l)
 		var off: Vector2 = PLACES[n][1]
 		var sz := l.get_minimum_size()
@@ -245,6 +250,22 @@ func _journal() -> void:
 		v.add_child(Kit.label(Game.QUESTS[q][0], 28, Kit.DIM if done else Kit.CREAM, "serif", 600))
 		v.add_child(MenuKit.text(Game.QUESTS[q][1], 500, 19, Kit.DIM))
 		row.add_child(v)
+		list.add_child(p)
+	var small := []
+	var quiet: Array = Game.s["flags"].get("quiet", [])
+	if quiet.size():
+		small.append("Quiet places sat in: %d of %d. %s" % [quiet.size(), Moments.names().size(), ", ".join(quiet)])
+	if Game.s["flags"].has("skips"):
+		small.append("Best stone: %d skips" % int(Game.s["flags"]["skips"]))
+	if Game.s["flags"].has("lawyer"):
+		small.append("Consultations with Lawyer: %d. Legal value: none" % int(Game.s["flags"]["lawyer"]))
+	if small.size():
+		var p := MenuKit.card(16, false)
+		var v := Kit.vbox(6)
+		p.add_child(v)
+		v.add_child(Kit.label("Small things", 28, Kit.CREAM, "serif", 600))
+		for t: String in small:
+			v.add_child(MenuKit.text(t, 540, 19, Kit.DIM))
 		list.add_child(p)
 	if list.get_child_count() == 0:
 		list.add_child(MenuKit.text("Nothing written here yet. Go and meet somebody.", 560, 24, Kit.DIM, "serif_i", 500))

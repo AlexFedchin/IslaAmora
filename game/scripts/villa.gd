@@ -41,6 +41,8 @@ func build() -> void:
 	_library()
 	await get_tree().process_frame
 	_upstairs()
+	await get_tree().process_frame
+	_lived_in()
 	_ways()
 	var day := Color(1.0, 0.93, 0.84)
 	room(Vector3(-7, F, -12), Vector3(7, C, 2), day, 0.62)
@@ -613,7 +615,7 @@ func _library() -> void:
 	col(Vector3(-12.3, F + 0.4, -9.6), Vector3(2.5, 0.8, 1.0))
 	put("laptop", Vector3(-12.3, F + 0.735, -9.7), 180, {"flat": true})
 	put("books", Vector3(-11.4, F + 0.735, -9.5), 20, {"size": 0.38, "flat": true})
-	put("tablelamp", Vector3(-13.25, F + 0.735, -9.7), 0, {"only": ["Object_14", "Object_16", "Object_17"], "size": 0.55, "flat": true})
+	tame(put("bankerlamp", Vector3(-13.22, F + 0.735, -9.75), 180, {"size": 0.42, "flat": true}), 0.0, 0.35)
 	put("armchair", Vector3(-12.3, F, -10.9), 0)
 	put("armchair", Vector3(-9.4, F, -10.6), -40)
 	put("sidetable", Vector3(-8.35, F, -11.3), 0, {"flat": true, "size": 0.48})
@@ -739,6 +741,84 @@ func _upstairs() -> void:
 	use("telescope", Vector3(-14.8, U + 1.4, 0.8), "Look through the telescope", func() -> void: Game.stars(), 2.2, func() -> bool: return World.me.night > 0.6 and World.me.storm < 0.3)
 	use("mirror", Vector3(3.2, U + 1.1, -5.6), "Check yourself out", func() -> void: Game.mirror())
 	use("invite", Vector3(12.9, U + 0.6, -6.4), "Read the invitation", func() -> void: Game.invitation())
+
+## What people leave in a house once they live in it: a game of chess, a drum, a bar on wheels, pictures of fish.
+func _lived_in() -> void:
+	# living room: chess by the glass, a bar on wheels, a sun over the records
+	var t := Vector3(4.55, F, -0.55)
+	cyl(t, 0.20, 0.03, dark, false)
+	cyl(t, 0.03, 0.60, dark, false)
+	cyl(t + Vector3(0, 0.60, 0), 0.40, 0.035, wood, true)
+	put("chess", t + Vector3(0, 0.635, 0), 90, {"flat": true, "size": 0.46})
+	for q: float in [-1.0, 1.0]:
+		tame(put("caneseat", t + Vector3(0.92 * q, 0, 0.03 * q), -87 * q, {"slim": 0.75, "size": 0.78}), 0.0, 0.8, Color(0.90, 0.77, 0.60))
+	tame(put("barcart", Vector3(6.35, F, -8.85), -90, {"slim": 0.8}), 0.0, 0.45, Color(1.5, 1.4, 1.25))
+	_silver(put("sunmirror", Vector3(-6.87, F + 1.35, -5.6), 90, {"flat": true}), "Silver")
+	put("ficus", Vector3(2.0, F, 0.95), 0, {"slim": 0.35, "size": 2.1})
+	fan(Vector3(-1.0, C, -5.0), 1.5)
+	# music room: hers to be loud in
+	tame(put("amp", Vector3(-8.0, F, -3.1), -65, {"slim": 0.9, "size": 0.56}), 0.0, 0.7)
+	put("conga", Vector3(-14.75, F, -1.0), 0, {"slim": 0.8})
+	put("conga", Vector3(-14.35, F, -0.35), 50, {"slim": 0.8, "size": 0.78})
+	tame(put("musicstand", Vector3(-10.9, F, -0.35), 215, {"slim": 0.4}), 0.0, 0.5, Color(2.2, 2.2, 2.2))
+	put("sheetmusic", Vector3(-11.55, F + 0.905, -3.0), 0, {"flat": true, "size": 0.38})
+	put("ficus", Vector3(-7.75, F, 1.05), 90, {"slim": 0.35, "size": 2.0})
+	put("polaroids", Vector3(-8.55, F + 1.65, -4.86), 90, {"flat": true, "size": 1.3})
+	# library
+	put("globe", Vector3(-14.7, F, -8.1), 30, {"slim": 0.8})
+	put("ficus", Vector3(-7.75, F, -6.2), 200, {"slim": 0.35, "size": 1.9})
+	fan(Vector3(-10.4, C, -8.4), 1.3)
+	put("seaprints", Vector3(-10.9, F + 0.72, -11.83), 0, {"flat": true, "size": 1.15})
+	# kitchen: breakfast
+	put("tray", Vector3(11.4, F + 0.98, -7.1), 4, {"flat": true})
+	for q: Array in [[-0.10, 0.03, 20], [0.04, -0.03, 110], [0.13, 0.05, 250]]:
+		put("croissant", Vector3(11.4 + q[0], F + 0.995, -7.1 + q[1]), q[2], {"flat": true, "size": 0.15})
+	# the bedroom and its balcony
+	_silver(put("tablemirror", Vector3(13.58, U + 0.60, -5.98), -90, {"flat": true}), "")
+	put("macrame", Vector3(3.12, U + 1.15, -2.75), 90, {"flat": true, "size": 1.15})
+	fan(Vector3(8.4, T, -4.0), 1.4)
+	put("eggchair", Vector3(12.6, U + 0.05, 0.75), 150, {"slim": 0.7})
+	put("sidetable", Vector3(11.5, U + 0.05, 0.4), 0, {"flat": true, "size": 0.44})
+	put("coconutdrink", Vector3(11.5, U + 0.49, 0.4), 40, {"flat": true})
+	put("ficus", Vector3(13.35, U + 0.05, -0.75) + Vector3(0, 0, 0.35), 0, {"slim": 0.35, "size": 1.9})
+	# the studio
+	put("screen", Vector3(1.75, U + 0.02, -7.75), 8, {"slim": 0.8})
+	put("polaroids", Vector3(-0.35, U + 1.75, -8.28), 90, {"flat": true, "size": 1.7})
+	put("ficus", Vector3(-7.25, U + 0.02, -7.6), 0, {"slim": 0.35, "size": 2.0})
+	put("tray", Vector3(-2.55, U + 0.78, -4.12), 95, {"flat": true, "size": 0.40})
+	put("croissant", Vector3(-2.55, U + 0.795, -4.10), 70, {"flat": true})
+	fan(Vector3(-2.4, T, -4.4), 1.3)
+	# outside: a place to swing by the pool, breakfast left on the table
+	put("eggchair", Vector3(-18.6, F, 5.2), 120, {"slim": 0.7})
+	put("ixora", Vector3(-19.2, F, 3.9), 0, {"flat": true, "size": 0.9})
+	put("geraniums", Vector3(19.1, F, 10.4), -90, {"flat": true, "only": ["Pots_1", "Geranium_02"], "size": 0.95})
+	put("geraniums", Vector3(19.2, F, 11.4), 40, {"flat": true, "only": ["Pots_2", "Geranium_01"], "size": 0.85})
+	put("croissant", Vector3(11.95, F + 0.76, 6.55), 30, {"flat": true})
+	put("coconutdrink", Vector3(13.35, F + 0.40, 12.47), 0, {"flat": true})
+	put("claypots", Vector3(19.0, F, 13.2), 60, {"flat": true})
+
+## Polished glass that shows brightness but no room: there's nobody in this one, and a real mirror would say so.
+func _silver(g: Node3D, only: String) -> void:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.72, 0.76, 0.80)
+	m.roughness = 0.16
+	m.metallic_specular = 0.9
+	for mi: MeshInstance3D in g.find_children("*", "MeshInstance3D", true, false):
+		if only != "" and mi.get_active_material(0).resource_name.contains(only):
+			mi.material_override = m
+	if only == "":
+		tame(g, 0.0, 0.25, Color(1.6, 1.6, 1.7))
+	else:
+		for mi: MeshInstance3D in g.find_children("*", "MeshInstance3D", true, false):
+			var k := mi.get_active_material(0) as BaseMaterial3D
+			if mi.material_override == null and k:
+				k.metallic = 0.25
+				k.roughness = 0.5
+
+## A slow fan under the ceiling; `at`: where it hangs from.
+func fan(at: Vector3, size: float) -> void:
+	var g := put("ceilingfan", at - Vector3(0, size * 0.44, 0), 0, {"flat": true, "size": size, "far": 45.0})
+	create_tween().set_loops().tween_property(g, "rotation:y", TAU, 5.0).as_relative()
 
 func _ways() -> void:
 	node("in", Vector3(-1.0, F, 1.4), "living out")

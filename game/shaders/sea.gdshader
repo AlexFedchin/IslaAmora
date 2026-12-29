@@ -98,6 +98,9 @@ void fragment() {
 		vec3 absorb = exp(-through2 * vec3(0.42, 0.075, 0.062));
 		vec3 body = mix(shallow, deep, smoothstep(1.0, 11.0, d)) * light;
 		float murk = 1.0 - exp(-through2 * 0.115);
+		float down = wp.y - (INV_VIEW_MATRIX * vec4(v2.xyz / v2.w, 1.0)).y;       // of the foot of the rocks out there nothing is seen
+		if (through2 == through) down = wp.y - (INV_VIEW_MATRIX * vec4(v.xyz / v.w, 1.0)).y;
+		murk = max(murk, smoothstep(3.0, 8.0, down));
 		float glow = clamp(wp.y * 0.5 + 0.2, 0.0, 1.0) * 0.4;                 // light through the crests
 		vec3 col = bed * absorb * (1.0 - murk) + body * (murk + glow * 0.3);
 		// foam: at the water's edge, on breakers, a little on the open sea

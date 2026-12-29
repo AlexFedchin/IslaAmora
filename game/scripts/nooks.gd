@@ -843,6 +843,21 @@ func _old_wall(x: float, z: float, yaw: float, long: float, sink: float, far := 
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for turn: float in [0.0, PI]:
 			st.append_from(half, 0, Transform3D(Basis(Vector3.UP, turn), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0.2, 0, -0.06)))
+		var core := BoxMesh.new()                           # the scans don't quite meet at the corners: stone behind the gaps, all of one colour of theirs
+		core.size = Vector3(1.94, 0.97, 0.27)
+		var box_a := core.get_mesh_arrays()
+		var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+		var pale := Vector2.ZERO
+		for i in v.size():
+			if v[i].y > 1.0 and absf(v[i].x) < 0.1:
+				pale = uv[i]
+				break
+		var flat: PackedVector2Array = box_a[Mesh.ARRAY_TEX_UV]
+		flat.fill(pale)
+		box_a[Mesh.ARRAY_TEX_UV] = flat
+		var inside := ArrayMesh.new()
+		inside.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, box_a)
+		st.append_from(inside, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.485, 0)))
 		st.set_material(src.surface_get_material(0))
 		_wall_m = st.commit()
 	var s := long / LEN

@@ -174,6 +174,7 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if phase != "result":           # on the result card Esc only closes it
 			_score = 0.0
+			quit = true
 		_leave()
 		return
 	var next: bool = e.is_action_pressed("next") or (e is InputEventMouseButton and e.pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT)
@@ -192,6 +193,7 @@ func _input(e: InputEvent) -> void:
 
 # ------------------------------------------------------------------ result
 var _score := 0.0
+var quit := false                # left before it was over
 
 func finish(score: float, line: String) -> void:
 	if phase != "play":

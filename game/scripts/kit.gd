@@ -153,9 +153,16 @@ class Icon extends Control:
 				for i in n * 2:
 					p.append(m + Vector2.from_angle(-PI / 2 + PI * i / n) * r * (1.0 if i % 2 == 0 else (0.30 if n == 4 else 0.45)))
 				draw_colored_polygon(p, c)
-			"coin":
-				draw_circle(m, r, c)
-				draw_circle(m, r * 0.72, c.darkened(0.25), false, s * 0.06, true)
+			"tip":                          # something to know: an i in a ring
+				draw_circle(m, r, c, false, s * 0.08, true)
+				draw_circle(m + Vector2(0, -0.45) * r, s * 0.06, c, true, -1.0, true)
+				draw_line(m + Vector2(0, -0.12) * r, m + Vector2(0, 0.55) * r, c, s * 0.1, true)
+			"gift":                         # a box with a bow
+				draw_rect(Rect2(m + Vector2(-0.75, -0.05) * r, Vector2(0.66, 0.95) * r), c)
+				draw_rect(Rect2(m + Vector2(0.09, -0.05) * r, Vector2(0.66, 0.95) * r), c)
+				draw_rect(Rect2(m + Vector2(-0.9, -0.42) * r, Vector2(1.8, 0.28) * r), c)
+				draw_arc(m + Vector2(-0.32, -0.66) * r, r * 0.26, 0, TAU, 16, c, s * 0.07, true)
+				draw_arc(m + Vector2(0.32, -0.66) * r, r * 0.26, 0, TAU, 16, c, s * 0.07, true)
 			"lock":
 				draw_rect(Rect2(m + Vector2(-0.6, -0.1) * r, Vector2(1.2, 1.0) * r), c)
 				draw_arc(m + Vector2(0, -0.1) * r, r * 0.4, PI, TAU, 16, c, s * 0.09, true)

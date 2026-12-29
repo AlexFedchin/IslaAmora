@@ -278,4 +278,3 @@ naomi (shy, low): So. My hand. You can have my hand. It's a start.
 naomi (soft, surprised): ...It's a nice hand, isn't it? I'd forgotten.
 ! quest portrait done
 ! aff naomi 12
-! money 40

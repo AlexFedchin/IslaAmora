@@ -6,21 +6,23 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 | File | What |
 |---|---|
 | `main.gd` | loading, then title; `Game.main` |
-| `game.gd` (autoload `Game`) | rules and state `Game.s`: day, hour, money, charm, aff(ection), hearts, bag, letters, quests, messages, memories, flags. Modes: `load title play talk mini menu`. Events, schedules, heart scenes, gifts, saves |
+| `game.gd` (autoload `Game`) | rules and state `Game.s`: day, hour, charm, aff(ection), hearts, bag, letters, quests, messages, memories, flags. Modes: `load title play talk mini menu`. Events, schedules, heart scenes, gifts, saves |
 | `story.gd` (`Game.story`) | reads and plays `data/story/*.txt`; the format is explained at its top |
-| `heat.gd` (`Game.heat`) | moods and lines that miss, who knows, invitations, texts, bets, The Look, leaning in, women who walk up to you, the storm search. Its words are in `data/story/heat.txt`. `user://book.json` keeps what stays between weeks: best scores, scenes seen, last ending |
+| `heat.gd` (`Game.heat`) | what an answer is worth, who knows, the invitation of the day, texts, The Look, leaning in, women who walk up to you, the storm search. Its words are in `data/story/heat.txt`. `user://book.json` keeps what stays between weeks: best scores, scenes seen, last ending |
 | `moments.gd` (`Game.moments`) | what you do alone: sitting (mode `sit`), skipping stones, the stakes, wild flowers, Lawyer, the red door and its list |
+| `guide.gd` (`Game.guide`) | hints: `show("id")` puts one in the queue, `explain("id")` waits until it has been read (before something that needs your hands at once). Once per game, words in `WORDS`; `_watch()` sees what happens for the first time |
 | `hands.gd` (`Game.hands`) | your arms (model `fpsarms`, posed by `Arm.pose`) and hers in them (`Woman.give`) |
 | `ski.gd`, `photo.gd`, `pad.gd` | the jet ski, photo mode (P), the controller (`Pad.key("E")` gives the name of the button to show) |
 | `ui.gd` (`Game.ui`) | clock, prompts, toasts, dialogue, choices, fades, day cards |
 | `kit.gd` (`Kit`) | the look: colours, fonts, `label panel button icon vbox hbox full` |
-| `menu.gd` (`Menu`) | loading, title, pause, settings, saves, phone, shop, credits |
+| `menu.gd` (`Menu`) | loading, title, pause, settings, saves, phone, kiosk, how to play, credits |
 | `mini_*.gd` | minigames |
 | `player.gd`, `woman.gd`, `motion.gd`, `soft.gd` | you, the women, their movement, the soft bust. `WAYS` in `woman.gd`: how each of them stands and walks |
 | `face.gd` | their faces: moods, short reactions, each one's own habits (`HER`), and the lip tracks |
 | `world.gd`, `villa.gd`, `places.gd`, `nooks.gd`, `life.gd`, `build.gd`, `props.gd`, `mats.gd`, `flame.gd` | the island |
-| `reports.gd` (autoload `Reports`) | F8: the player writes what is wrong; saves a picture, everybody's state, the last 120 events and the end of Godot's log to `logs/reports/` (read them with `dev/logs.py`; in a build without that folder: the user data folder) |
-| `dev.gd` (`DevMode`) | developer mode: Settings > Game > Developer mode, then F3 flies through everything. The keys are on the screen while you fly |
+| `reports.gd` (autoload `Reports`) | F8: the player writes what is wrong; saves a picture, everybody's state, the last 160 events and the end of Godot's log to `logs/reports/` (read them with `dev/logs.py`; in a build without that folder: the user data folder) |
+| `playlog.gd` (autoload `PlayLog`) | the play log: everything that goes through `Reports.note()`, where you are, where you get stuck, keys that do nothing, stutters, errors and a small picture now and then, in `logs/plays/<start>/`. Read it with `dev/plays.py` |
+| `dev.gd` (`DevMode`) | developer mode: Settings > Testing > Developer mode, then F3 flies through everything. The keys are on the screen while you fly |
 | `sfx.gd` (`Sfx`), `voice.gd` (`Voice`), `settings.gd` (`Settings`) | sound, speech, options |
 | `selftest.gd` | tests |
 
@@ -79,12 +81,18 @@ Godot 4.7.2, GDScript, Forward+. Everything starts in `game/scripts/main.gd`. Th
 - Whoever is in the water is filmed at the face (`Story.near`). Keep it like that.
 
 ### Risk (`heat.gd`)
-- `Heat.landing()` decides what a tagged answer is worth. Only `_chat_` and `_flirt_` scenes can miss, and only when the option's body is nothing but her reply, because the reply is then replaced by `<who>_miss_<tag>`. Everywhere else it changes the affection a little.
+- `Heat.landing()` decides what a tagged answer is worth. Only bold lines in `_chat_` and `_flirt_` scenes can miss, before two hearts and with somebody who doesn't like them, and only when the option's body is nothing but her reply, because the reply is then replaced by `<who>_miss_<tag>`. Everywhere else it changes the affection a little.
 - In the story files: `! timed 7` gives the next choice a clock and `? silent |` says what happens when it runs out; `! hold who`, `! hair who`, `! search`, `! chosen who`; `-> after_*` goes to the scene of whoever is closest; tests `free who` and `rumour who`.
 - A `! kiss` you step back from ends its answer there: what follows was written for a kiss.
 - Nobody can be flirted with who has been lied to (`lied_<who>`), until `sorry_<who>` goes well.
 - Pictures of all of it: `--shots=<folder> --what=heat` (or `heat:hold`, `heat:ski`, ... see `selftest.gd`). With real keys: `input_test.gd --t=heat`.
 - Bianca's and Isadora's hair is drawn by `hair.gdshader` (the solid strands) and `hair_soft.gdshader` (their ends); `HAIR` in `woman.gd` has the colour. Bianca's is made by `grow()` in `mould.py`.
+
+### The play log and hints
+- `Reports.note("what", {...})` is all it takes to log something new: it goes into the F8 reports and the play log. Give new mechanics one, and a line in `dev/plays.py` if it deserves better words.
+- Tests don't write a play log. `--diary=<folder>` makes any of them do it: `python dev/hidden.py --shots=<folder> --what=menus --diary=<folder>`.
+- A new mechanic also gets a hint in `guide.gd` (two short sentences, keys in braces) and stays out of days that already have something new.
+- `python dev/hidden.py engine:res://dev/screens.tscn --out=<folder>` photographs the HUD, her menu, hints and The Look; it also runs in older versions, for the before/after page.
 
 ### Dresses when sitting
 `dev/people/drape.py` simulates each dress from standing to sitting while the women are built and stores the result as the blend shape `sit`; `woman.gd` turns it on whenever she plays `sitting-idle`. If you change that clip or the `KNEES` angles, change them in both files and rebuild (`python dev/people/build.py`, about 4 minutes for each woman; needs numpy and scipy).

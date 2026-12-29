@@ -1,6 +1,6 @@
 class_name DevMode
 extends CanvasLayer
-## Developer mode (Settings > Game): F3 lets go of your body and flies anywhere, through walls too. The story stands still meanwhile;
+## Developer mode (Settings > Testing): F3 lets go of your body and flies anywhere, through walls too. The story stands still meanwhile;
 ## the hour and the weather change only for the eye and are put back afterwards.
 
 const PLACES := [["villa", "Villa"], ["beach", "Beach"], ["bar", "Bar"], ["dock", "Dock"], ["lagoon", "Lagoon"], ["gazebo", "Gazebo"], ["lighthouse", "Lighthouse"], ["cliff", "Cliff"], ["cove", "Cove"], ["lab", "Lab"]]

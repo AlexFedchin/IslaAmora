@@ -1,14 +1,8 @@
-# Risk, closeness and what they know. <who>_miss_<tag>: a line that didn't land. <who>_look_n: what she says to make you look away.
-# <who>_come_n: she walks up to you. <who>_notyet: you didn't kiss her. <who>_unread: you left her on read. <who>_bet_won / _lost: you won / she won.
+# Risk, closeness and what they know. <who>_miss_fire: a bold line too early, to somebody who doesn't like bold ones. <who>_look_n: what she says to make you look away.
+# <who>_come_n: she walks up to you. <who>_notyet: you didn't kiss her.
 # <who>_dejavu: a new week after her ending. <who>_ride_n: behind you on the jet ski. know_<who>: the talk in the storm. found_<who>: out in the storm.
 
 # ------------------------------------------------------------------ Marisol
-== marisol_miss_fire
-marisol (a short laugh, stepping back): Ay, slowly! You're swimming before you've looked at the sea.
-== marisol_miss_heart
-marisol (restless, looking away): That's sweet. Not today, okay? Today I can't stand still long enough for sweet.
-== marisol_miss_wit
-marisol (flat, tired): Ha. ...Sorry. I'm not in the mood to be funny today.
 == marisol_look_1
 marisol (low, teasing): You've got sand on your lip. No, don't touch it. Leave it there.
 == marisol_look_2
@@ -23,13 +17,6 @@ marisol (out of breath, happy): There you are! I saw you from over there and my 
 marisol (grinning): Walk with me. I don't care where. I only want to walk next to you.
 == marisol_notyet
 marisol (whispering, warm): ...No? Okay. Then we both know what we're waiting for. That's nice too.
-== marisol_unread
-marisol (pretending to be offended): You read my message. I saw it. The little tick was blue, corazón. I talked to a coconut instead.
-== marisol_bet_won
-marisol (groaning, laughing): No! Fine! I owe you one. Ask me when I least expect it.
-== marisol_bet_lost
-marisol (wicked): You lose! So. You go to that bar, you climb on a chair, and you sing. One verse. I'll clap.
-* You sing one verse. Somewhere a parrot leaves the building.
 == marisol_dejavu
 marisol (frowning, curious): Wait. Do I know you? I've got the feeling I've already taught you to fall off a board.
 == marisol_ride_1
@@ -101,10 +88,6 @@ marisol (arms crossed): I know. I was there.
 # ------------------------------------------------------------------ Freya
 == freya_miss_fire
 freya (stiff, stepping back): Oh. I... no. That was rather a lot. I haven't got a form for that.
-== freya_miss_heart
-freya (guarded, quiet): That's kind. I don't quite know where to put it today. Could you keep it for me?
-== freya_miss_wit
-freya (dry, a little hurt): I see. That was a joke. I'd actually been about to say something.
 == freya_look_1
 freya (whispering, dry): Your pupils are getting larger. I'm not saying why that happens. I'm only taking notes.
 == freya_look_2
@@ -119,13 +102,6 @@ freya (shy, a little breathless): Hello. I wasn't following you. I was walking i
 freya (soft): Would you mind some company? I've nothing to report. I just noticed you were here.
 == freya_notyet
 freya (a tiny breath): ...No. You're right. I'd like to be nervous about it for one more day.
-== freya_unread
-freya (dry, a little fragile): You didn't answer. It's all right. I've drafted several explanations for you, and in one of them you were eaten.
-== freya_bet_won
-freya (astonished): You won. I'd calculated that at eleven percent. I owe you... within reason. Or a little outside it.
-== freya_bet_lost
-freya (delighted, trying to hide it): You lost. So you have to hold Gunnar. For one whole minute. He's been told.
-* You hold Gunnar for one whole minute. Neither of you will ever speak of it.
 == freya_dejavu
 freya (puzzled): Excuse me. This isn't scientific at all. But have you stood exactly there before?
 == freya_ride_1
@@ -194,12 +170,6 @@ freya (quiet): Yes. I wrote it down, and then I crossed it out, and it was still
 	! aff freya 3
 
 # ------------------------------------------------------------------ Scarlett
-== scarlett_miss_fire
-scarlett (cool, one eyebrow): Down, tiger. I've had that line from a drummer. He said it better.
-== scarlett_miss_heart
-scarlett (sharp, defensive): Don't be nice to me today. I'll only do something horrible with it.
-== scarlett_miss_wit
-scarlett (flat, tired): Yeah. Good one. ...Could you be a person for a minute?
 == scarlett_look_1
 scarlett (husky, unhurried): You're thinking about my mouth. I'm not guessing, sunshine. I can see you do it.
 == scarlett_look_2
@@ -214,13 +184,6 @@ scarlett (gruff, falling into step): Don't say anything. I was going this way. I
 scarlett (husky, dry): You walk like somebody with nowhere to be. Mind if I haven't got anywhere either?
 == scarlett_notyet
 scarlett (a rough breath, half a laugh): ...You're leaving me on the second chorus. God. That's actually quite hot. Fine.
-== scarlett_unread
-scarlett (deadpan): I texted you. With my thumbs. Do you know what those are insured for?
-== scarlett_bet_won
-scarlett (scowling, delighted): I demand a recount. ...Fine. I owe you. Don't be boring about it.
-== scarlett_bet_lost
-scarlett (gleeful): You lose. So you tell me one thing you've never told anybody. A small one'll do. I'm not a monster.
-* You tell her. She doesn't laugh. "Right," she says. "That's mine now. I'll look after it."
 == scarlett_dejavu
 scarlett (narrowing her eyes): Hang on. Have we met? Not a gig. It feels like... a song I've had stuck in my head, and I can't get past the first line.
 == scarlett_ride_1
@@ -289,12 +252,6 @@ scarlett (flat): Did you. I'd forgotten. I've thought about it eleven times and 
 	! aff scarlett 2
 
 # ------------------------------------------------------------------ Naomi
-== naomi_miss_fire
-naomi (cool, velvety): No. You're looking at what you want, not at me. Try again when you can tell the two apart.
-== naomi_miss_heart
-naomi (gently distant): That was a beautiful sentence. I think you made it before you saw me.
-== naomi_miss_wit
-naomi (slow, unamused): Mm. You put the joke in front of the lens. Now I can't see anything.
 == naomi_look_1
 naomi (velvety, very slow): You have a small scar, just there. Don't tell me. I'd like to go on wondering.
 == naomi_look_2
@@ -309,13 +266,6 @@ naomi (velvety): I've been watching how the light follows you. I decided to do t
 naomi (soft, amused): Don't change your step. I'll find it. ...There. Now we're walking.
 == naomi_notyet
 naomi (low, close): Mm. The second before. You leave it to me, just as it is? That's very generous. Or very cruel.
-== naomi_unread
-naomi (calm, cool velvet): I sent you a few words last night. They're still standing there, I think. In their good dress.
-== naomi_bet_won
-naomi (one eyebrow, impressed): So. I owe you a picture of me. A bad one. That's much rarer.
-== naomi_bet_lost
-naomi (velvet, merciless): You lost. So you'll sit for me. Ten minutes. Without the smile that you use for people.
-* You sit for ten minutes without it. It's the longest anybody has looked at you in years.
 == naomi_dejavu
 naomi (tilting her head, slow): I never forget a face. And I've never seen yours. ...So why do I know what it does next?
 == naomi_ride_1
@@ -387,10 +337,6 @@ naomi (cool, waiting): Go on. I'm looking.
 # ------------------------------------------------------------------ Isadora
 == isadora_miss_fire
 isadora (icy, perfectly polite): I beg your pardon? ...I'm going to pretend that was the wind.
-== isadora_miss_heart
-isadora (smooth, closing a door): How thoughtful. I'm quite all right, thank you. I'm always quite all right.
-== isadora_miss_wit
-isadora (weary): Very droll. I've had a long day, and it isn't noon.
 == isadora_look_1
 isadora (silky, quite calm): I've made ministers nervous like this. You're fidgeting far less than they did.
 == isadora_look_2
@@ -405,13 +351,6 @@ isadora (composed, slightly out of breath): I happened to be passing. I've been 
 isadora (silky): Give me your arm. One doesn't stroll alone when there's an alternative.
 == isadora_notyet
 isadora (an unsteady breath): ...Restraint. How perfectly infuriating. It used to be my own best trick.
-== isadora_unread
-isadora (velvet over steel): I wrote you two lines last night. I revised them four times. I do hope they weren't a burden.
-== isadora_bet_won
-isadora (faintly scandalised): I've lost. I'd forgotten what one does with one's face. Very well. I'm in your debt. Be civilised about it.
-== isadora_bet_lost
-isadora (delicious satisfaction): You've lost. So you'll serve dinner tonight. With the white gloves. And you'll call Bianca "madam".
-* You serve dinner in white gloves. Bianca has never been so happy in her life.
 == isadora_dejavu
 isadora (a pause, unsettled): Forgive me. For a moment I was about to ask whether you'd like your usual room.
 == isadora_ride_1
@@ -480,12 +419,6 @@ isadora (composed): So I gathered. I've been running a house on lies since April
 	! aff isadora 2
 
 # ------------------------------------------------------------------ Bianca
-== bianca_miss_fire
-bianca (flinching, too quick): Whoa. Okay! That was a lot of eyebrows for before lunch.
-== bianca_miss_heart
-bianca (squirming): Don't be serious at me. I'm holding it together with glitter today. I mean it.
-== bianca_miss_wit
-bianca (small, hurt): Ha ha. ...People always do the joke with me. I kind of hoped you'd do the other one.
 == bianca_look_1
 bianca (whispering fast): You've got really long eyelashes, and I'm totally calm, and this is totally a normal thing to be doing.
 == bianca_look_2
@@ -500,13 +433,6 @@ bianca (panting): Hi! I ran. I wasn't going to say that I ran. Hi.
 bianca (cheeky, falling into step): I'm your bodyguard now. I'm very cheap. You pay in attention.
 == bianca_notyet
 bianca (tiny, wide-eyed): ...Oh, you're evil. You're so evil. I'm going to think about that for, like, a year.
-== bianca_unread
-bianca (mock tragic, a little real): You left me on read. Me! I showed the parrot. The parrot said a word I can't repeat.
-== bianca_bet_won
-bianca (outraged): You WON? Nobody wins! I haven't got a system for this! Okay. Okay, I owe you a dare. Be nice.
-== bianca_bet_lost
-bianca (cackling): Pay up! You have to order your next drink in Italian, on one leg, to my sister!
-* You do it. Isadora, without blinking, corrects your grammar.
 == bianca_dejavu
 bianca (squinting): Okay, weird question. Do you owe me money? Because I've got this really strong feeling that you owe me a drink.
 == bianca_ride_1
@@ -735,15 +661,3 @@ bianca: do you ever think the stars look like someone spilled something and just
 ? fire | I'm looking at them too. Move over.
 	bianca: ok. moved. ...there's space now. it's a very obvious space
 	! aff bianca 4
-== mail_missed_marisol
-marisol: I waited last night. It's ok. The sea came. But the sea doesn't talk so much. Come today? 💛
-== mail_missed_freya
-freya: You didn't come. I had prepared two topics. They'll keep. I'd still like to, if you would.
-== mail_missed_scarlett
-scarlett: so I sat there like a plum. it's fine. plums are underrated. offer's still open. S
-== mail_missed_naomi
-naomi: I kept your place empty in the picture last night. It's a good picture. It's a little sad. Come and spoil it.
-== mail_missed_isadora
-isadora: I'd laid two glasses. I've washed one. The other I've left out, in case. I.V.
-== mail_missed_bianca
-bianca: you didn't come so I told everything to a lime. the lime was very supportive. rematch today??

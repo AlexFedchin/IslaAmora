@@ -40,7 +40,7 @@ func run(test: Node, folder: String) -> void:
 	await test.frames(40)
 	await test.snap(folder, "endings")
 	m.back()
-	for i in 3:
+	for i in 4:
 		m._settings(i)
 		await test.frames(40)
 		await test.snap(folder, "settings_%d" % i)
@@ -70,7 +70,7 @@ func run(test: Node, folder: String) -> void:
 		m.phone(i)
 		await test.frames(40)
 		await test.snap(folder, "phone_%d" % i)
-		if i == 4:
+		if i == 3:
 			m.photo(MenuKit.image(pic), "Golden hour by the pool  ·  Day 2")
 			await test.frames(40)
 			await test.snap(folder, "photo")
@@ -146,20 +146,23 @@ func _keys(test: Node) -> void:
 	_want(test, Game.mode == "play" and not m.get_tree().paused and m._stack.is_empty(), "Esc resumes")
 	m.shop()
 	await test.frames(20)
-	var money: int = Game.s["money"]
+	Game.s["flags"].erase("kiosk")
+	var had := int(Game.s["bag"]["rose"])
 	var buy: Button
 	for b: Button in m._stack.back().find_children("*", "Button", true, false):
-		if b.text.begins_with("Buy") and not buy:
+		if b.text == "Take it" and not buy:
 			buy = b
 	buy.pressed.emit()
 	await test.frames(10)
-	_want(test, Game.s["money"] == money - 25, "buying takes the money")
+	_want(test, int(Game.s["bag"]["rose"]) == had + 1 and Game.mode == "play" and m._stack.is_empty(), "the kiosk gives one thing and closes")
+	m.shop()
+	await test.frames(20)
 	_press(KEY_ESCAPE)
 	await test.frames(20)
 	_want(test, Game.mode == "play" and m._stack.is_empty(), "Esc closes the kiosk")
+	Game.s["flags"].erase("kiosk")
 	for c in Game.ui.toasts.get_children():
 		c.free()
-	Game.s["money"] = money
 
 func _press(k: Key) -> void:
 	for down in [true, false]:
@@ -178,7 +181,6 @@ func _want(test: Node, ok: bool, what: String) -> void:
 func _sample() -> void:
 	var s: Dictionary = Game.s
 	s["day"] = 3
-	s["money"] = 72
 	for q in [["marisol", 47, 2], ["freya", 22, 1], ["scarlett", 9, 0], ["naomi", 63, 3], ["isadora", 100, 5]]:
 		s["aff"][q[0]] = q[1]
 		s["hearts"][q[0]] = q[2]

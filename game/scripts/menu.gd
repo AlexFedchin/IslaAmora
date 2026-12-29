@@ -4,12 +4,12 @@ extends CanvasLayer
 ## Screens are stacked: the newest one is on top and Esc takes it away. The sheets are in menu_*.gd.
 
 const TIPS := [
-	"A gift she loves is worth three that she merely likes.",
+	"A gift she loves is worth more than two that she merely likes.",
 	"Hearts fill only after her heart scene. The phone tells you where and when.",
-	"One flirt a day counts in full. Make it a good one.",
+	"The kiosk by the bar gives you one gift a day.",
 	"Bold, sincere, teasing: the way you answer shapes your charm.",
 	"Some things only happen after dark.",
-	"Shells on the morning beach can be sold at the kiosk.",
+	"The clock stands still while you talk, and waits for you when everyone else does.",
 	"A no is an answer. Pushing only costs you.",
 	"Old letters are hiding around the island. Somebody should read them.",
 ]
@@ -308,6 +308,7 @@ func pause() -> void:
 	if not Game.mode in ["play", "talk"] or not _stack.is_empty():
 		return
 	_from = Game.mode
+	Reports.note("pause")
 	var scene: bool = _from == "talk" or Game.player.riding or not Game.heat.searching.is_empty()          # in the middle of a scene there is nothing to save or load
 	Game.set_mode("menu")
 	get_tree().paused = true
@@ -326,7 +327,7 @@ func pause() -> void:
 	v.add_child(Kit.label("Day %d  ·  %s. The island will wait." % [Game.s["day"], Game.part_of_day()], 27, Kit.GOLD, "serif_i", 500))
 	v.add_child(MenuKit.gap(36))
 	var first: Button
-	for q in [["Resume", back], ["Save", _save_screen], ["Load", _load_screen], ["Settings", _settings], ["Controls", _controls],
+	for q in [["Resume", back], ["Save", _save_screen], ["Load", _load_screen], ["Settings", _settings], ["How to play", _controls],
 			["Quit to title", _ask_title], ["Quit game", func() -> void:
 				_dialog("Leave the island?", "You'll be back just before this scene." if scene else "The game is saved to the autosave slot first.", "Quit", func() -> void:
 					if not scene:
@@ -346,28 +347,8 @@ func _ask_title() -> void:
 		title())
 
 func _controls() -> void:
-	var p := MenuKit.glass(44)
-	var v := Kit.vbox(20)
-	p.add_child(v)
-	v.add_child(MenuKit.heading("Controls"))
-	var g := GridContainer.new()
-	g.columns = 2
-	g.add_theme_constant_override("h_separation", 60)
-	g.add_theme_constant_override("v_separation", 14)
-	for q in [["W A S D  /  arrows", "Walk"], ["Mouse", "Look around"], ["Shift", "Run"], ["Space", "Jump, swim up"], ["E", "Talk, use, pick up"],
-			["Space  /  Enter  /  click", "Next line"], ["1 to 9", "Pick an answer"], ["Tab", "Your phone"], ["P", "Keep a photo"], ["Esc", "Pause, back"], ["F8", "Report a problem"]]:
-		var k := Kit.label(q[0], 25, Kit.GOLD, "body", 600)
-		k.custom_minimum_size.x = 340
-		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		g.add_child(k)
-		var l := Kit.label(q[1], 25)
-		l.custom_minimum_size.x = 340
-		g.add_child(l)
-	v.add_child(g)
-	var h := CenterContainer.new()
-	h.add_child(MenuKit.button("Back", back))
-	v.add_child(h)
-	_sheet(p)
+	Reports.note("how to play")
+	_sheet(MenuPages.how(self))
 
 # --------------------------------------------------------------- saves
 func _load_screen() -> void:
@@ -446,6 +427,7 @@ func shop() -> void:
 	if Game.mode != "play":
 		return
 	Game.set_mode("menu")
+	Reports.note("kiosk")
 	_sheet(MenuPages.shop(self), 0.45)
 
 func phone(tab := 0) -> void:
@@ -470,6 +452,10 @@ func phone(tab := 0) -> void:
 	var tw := p.create_tween().set_parallel()
 	tw.tween_property(p, "offset_top", -sz.y * 0.5, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(p, "offset_bottom", sz.y * 0.5, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+## A sheet over the phone; Esc goes back to the phone.
+func over(panel: Control) -> void:
+	_sheet(panel, 0.6, Callable(), true)
 
 ## One picture, large.
 func photo(tex: Texture2D, caption: String) -> void:

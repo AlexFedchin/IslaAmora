@@ -165,7 +165,6 @@ bianca (wiping her face, steadier): I've got the books. Real ones. If she'd let 
 	! aff bianca 8
 	! flag bianca_plan
 bianca (soft, tired): You told me no secret, and I told you all of mine. I owe you ten coins.
-! money 10
 
 == bianca_5 | who=bianca | at=bar_front | hours=19-26 | where=At the Tipsy Parrot | when=after 19:00 | sms=I've worked out my drink. You asked me on the first day. Come and taste it. (this is a line) (it's also a drink)
 ! scene bar_front bianca 20.5
@@ -305,4 +304,3 @@ bianca (theatrical): Ladies, gentlemen, parrots. I give you... The Stranger. Rum
 	! aff bianca 6
 ! quest menu done
 ! aff bianca 6
-! money 40

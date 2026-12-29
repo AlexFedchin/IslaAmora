@@ -38,6 +38,7 @@ func sit(id: String) -> void:
 	_back = p.global_transform
 	on = id
 	Game.set_mode("sit")
+	Reports.note("sits", {"at": id})
 	p.velocity = Vector3.ZERO
 	p.sitting = true
 	Sfx.play("towel", -16.0, 0.8)
@@ -404,9 +405,9 @@ func check() -> void:
 		Game.world.nooks.refresh()
 
 # ------------------------------------------------------------------ Lawyer
-## He repeats everything and charges for it.
+## He repeats everything.
 const SAID := [
-	["", "ONE COIN! ONE COIN!"],
+	["", "No comment! NO COMMENT!"],
 	["", "Objection! ...Mango!"],
 	["", "The tide table is WRONG. The tide table is WRONG. I will write to somebody."],
 	["", "Is it five o'clock? It's five o'clock! IT'S NINE IN THE MORNING, BIANCA."],
@@ -425,11 +426,6 @@ const SAID := [
 func lawyer() -> void:
 	if Game.mode != "play":
 		return
-	if int(Game.s["money"]) < 1:
-		Sfx.play("parrot_2", -6.0)
-		Game.ui.caption("", Color.WHITE, "Lawyer turns his back. He doesn't work for nothing.", 4.0)
-		return
-	Game.add_money(-1)
 	var can := SAID.filter(func(q: Array) -> bool:
 		return q[0] == "" or Game.s["flags"].has(q[0]) or (q[0] in WHO and int(Game.s["hearts"][q[0]]) >= 2))
 	var n := int(Game.s["flags"].get("lawyer", 0))

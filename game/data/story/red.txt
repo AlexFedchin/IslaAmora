@@ -61,7 +61,6 @@ lucia (wry again): It's yours to use. The key was never anything but decoration.
 	* You look at the date on the page for a long time. It's this week's.
 ! flag red_done
 ! charm heart 2
-! money 60
 ! memory red_house The seventh thing
 ! phone isadora There is smoke above the old house. And lights. Did somebody ask me? No. Do I mind? I find I do not. I.V.
 

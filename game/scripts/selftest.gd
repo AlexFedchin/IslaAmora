@@ -172,9 +172,13 @@ func play_week(round_: int) -> void:
 	Game.fresh()
 	await Game.enter(true)
 	var fav: String = Game.IDS[randi() % 6]
+	var asked := 0
 	print("[test] week %d, after %s" % [round_, fav])
 	while Game.s["ending"] == "":
 		var d: int = Game.s["day"]
+		asked += 1 if Game.s["invited"] != "" else 0
+		if Game.s.has("money") or Game.s["messages"].filter(func(m: Dictionary) -> bool: return int(m["day"]) == d).size() > 6:
+			bad("day %d begins with %d messages" % [d, Game.s["messages"].size()])
 		for h in 40:
 			if Game.s["ending"] != "" or Game.s["day"] != d:
 				break
@@ -209,6 +213,7 @@ func play_week(round_: int) -> void:
 			await frames(3)
 			await _calm()
 	await _calm()
+	print("[test] days with an invitation: ", asked)
 	print("[test] ending: ", Game.s["ending"], "  hearts ", Game.s["hearts"], "  charm ", Game.s["charm"], " aff ", Game.s["aff"])
 
 ## Until no scene is running.
@@ -380,7 +385,7 @@ func _heat(folder: String, one: String) -> void:
 		Game.player.set_process_unhandled_input(true)
 	if one in ["", "clock"]:
 		await stand.call("freya", "surf_sea", 11.0)
-		Game.ui.choose([{"text": "A bold thing, said quickly", "tag": "fire"}, {"text": "A true thing, said slowly", "tag": "heart"}, {"text": "Something silly about the crab", "tag": "wit"}], 5.0, Heat.CUES["guarded"])
+		Game.ui.choose([{"text": "A bold thing, said quickly", "tag": "fire"}, {"text": "A true thing, said slowly", "tag": "heart"}, {"text": "Something silly about the crab", "tag": "wit"}], 5.0)
 		await get_tree().create_timer(1.5).timeout
 		await snap(folder, "clock_0")
 		await get_tree().create_timer(2.2).timeout
@@ -633,7 +638,6 @@ func _quiet(folder: String) -> void:
 	await Game.enter(false)
 	Game.s["day"] = 4
 	Game.s["event"] = true
-	Game.s["money"] = 50
 	for i in Game.IDS:
 		Game.s["flags"]["met_" + i] = true
 	Game.s["letters"] = [1, 2, 3, 4, 5, 6, 7]

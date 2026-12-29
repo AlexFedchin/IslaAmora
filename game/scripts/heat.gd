@@ -1,7 +1,7 @@
 class_name Heat
 extends Node
-## Risk and closeness: her mood of the day and lines that miss, who knows about whom, evenings with two invitations, texts with an answer,
-## bets and records, The Look, leaning in for a kiss, women who walk up to you, the search in the storm. `Game.heat`; words in heat.txt.
+## Risk and closeness: how a line lands, who knows about whom, invitations, texts with an answer, records, The Look, leaning in for a kiss,
+## women who walk up to you, the search in the storm. `Game.heat`; words in heat.txt.
 
 var close_ := 0.0                # 0..1: how near her face is; the sound follows it
 var pulse := 0.0                 # a scene can ask for more heartbeat
@@ -60,38 +60,19 @@ func record(kind: String, r: float) -> bool:
 	_keep()
 	return not first
 
-# --------------------------------------------------------------- her mood, and lines that miss
-const MISSES := {"guarded": "fire", "tender": "wit", "restless": "heart"}
-const CUES := {"guarded": "She keeps half a step more distance than usual today.", "tender": "She isn't laughing as easily as usual today.", "restless": "She can't stand still today. Nothing heavy, say her eyes.", "open": ""}
-const FACES := {"guarded": "serious", "tender": "soft", "restless": "smirk", "open": "smile"}
+# --------------------------------------------------------------- how a line lands
+const SOON := 2                  # hearts: before that a bold line is too much for somebody who doesn't like bold ones
 
-func mood(id: String) -> String:
-	if int(Game.s["day"]) < 2:
-		return "open"
-	var r := RandomNumberGenerator.new()
-	r.seed = hash("%s %d %d" % [id, int(Game.s["day"]), int(Game.s.get("seed", 7))])
-	var k := r.randf()
-	return "open" if k < 0.34 else ("guarded" if k < 0.56 else ("tender" if k < 0.78 else "restless"))
-
-func cue(id: String) -> String:
-	return CUES[mood(id)]
-
-## How a line lands: 0 it misses; otherwise what its affection is multiplied with.
+## 0: it misses; otherwise what its affection is multiplied with. Her taste decides, nothing else.
 func landing(id: String, tag: String, gold: bool, scene: String, simple: bool) -> float:
 	if tag not in ["fire", "heart", "wit"] or not Game.WOMEN.has(id):
 		return 1.0
 	if gold:
 		return 1.25
-	var k := 1.2 if tag in Game.WOMEN[id]["likes"] else 0.8
-	var small := "_chat_" in scene or "_flirt_" in scene          # only there: the big scenes are written to go on
-	if small and simple:
-		if MISSES.get(mood(id), "") == tag:
-			return 0.0
-		if tag == "fire" and int(Game.s["hearts"][id]) < 2 and tag not in Game.WOMEN[id]["likes"]:      # too early
-			return 0.0
-	if tag == "fire" and int(Game.s["hearts"][id]) >= 3:
-		k *= 1.25                                 # the same line, later, lands harder
-	return k
+	var hers: bool = tag in Game.WOMEN[id]["likes"]
+	if tag == "fire" and not hers and simple and int(Game.s["hearts"][id]) < SOON and ("_chat_" in scene or "_flirt_" in scene):      # (the big scenes are written to go on)
+		return 0.0
+	return 1.2 if hers else 0.8
 
 # --------------------------------------------------------------- who knows about whom
 func involved() -> Array:
@@ -118,49 +99,31 @@ func before(id: String) -> String:
 	var f: Dictionary = Game.s["flags"]
 	if f.has("lied_" + id):
 		return id + "_cool"
-	for k in ["cool_", "unread_"]:
-		if f.has(k + id):
-			f.erase(k + id)
-			return id + ("_cool" if k == "cool_" else "_unread")
+	if f.has("cool_" + id):
+		f.erase("cool_" + id)
+		return id + "_cool"
 	return ""
 
-# --------------------------------------------------------------- two invitations, one evening
-func invitations() -> void:
-	Game.s["tonight"] = []
+# --------------------------------------------------------------- one invitation a day
+## Each morning at most one of them asks for you: whoever is closest and has a moment for you, or else a first swim. Nothing is lost if you don't come.
+func invite() -> void:
+	Game.s["invited"] = ""
 	var d := int(Game.s["day"])
-	if d not in [3, 4, 5]:
+	if d == 6:
 		return
-	var l: Array = Game.IDS.filter(func(i: String) -> bool: return int(Game.s["hearts"][i]) in [1, 2, 3] and Game.scene_ready(i))
-	if l.size() < 2:
-		return
+	var l: Array = Game.IDS.filter(func(i: String) -> bool: return int(Game.s["hearts"][i]) >= 1 and Game.scene_ready(i) and not Game.s["flags"].has("lied_" + i))
 	l.sort_custom(func(a: String, b: String) -> bool: return Game.s["aff"][a] > Game.s["aff"][b])
-	Game.s["tonight"] = [l[0], l[1]]
-	Game.ui.toast("%s and %s have both asked for you today. There's only time for one of them." % [Game.WOMEN[l[0]]["name"], Game.WOMEN[l[1]]["name"]], "heart", Kit.CORAL)
-
-## You went to one of them: the other one waits for nothing.
-func kept(id: String) -> void:
-	var l: Array = Game.s.get("tonight", [])
-	if id in l:
-		for o in l:
-			if o != id:
-				Game.s["flags"]["scene_" + o] = Game.s["day"]
-				Game.s["flags"]["missed_" + o] = true
-		Game.s["tonight"] = []
-
-func morning() -> void:
-	for id in Game.s.get("tonight", []):                # you went to neither
-		Game.s["flags"]["missed_" + id] = true
+	if l.size():
+		Game.s["invited"] = l[0]
+		Game.message(l[0], Game.story.meta(Game.next_scene(l[0])).get("sms", ""))
+		return
+	if d < 3:
+		return
 	for id in Game.IDS:
-		if Game.s["flags"].has("missed_" + id):
-			Game.s["flags"].erase("missed_" + id)
-			Game.s["aff"][id] = maxi(0, int(Game.s["aff"][id]) - 3)
-			Game.message(id, _first("mail_missed_" + id))
-	for m in Game.s["messages"]:                 # left without an answer
-		if m.has("scene") and not m.has("you") and not m.has("old"):
-			m["old"] = true
-			Game.s["flags"]["unread_" + str(m["who"])] = true
-			Game.s["aff"][m["who"]] = maxi(0, int(Game.s["aff"][m["who"]]) - 1)
-	invitations()
+		if int(Game.s["hearts"][id]) >= (3 if id == "isadora" else 1) and int(Game.s["aff"][id]) >= 12 and id + "_swim" not in Game.s["seen"] and not Game.s["flags"].has("asked_swim_" + id):
+			Game.s["flags"]["asked_swim_" + id] = true
+			Game.message(id, Game.story.meta(id + "_swim").get("sms", ""))
+			return
 
 func _first(scene: String) -> String:
 	return Game.story.scenes[scene]["body"][0]["text"]
@@ -168,7 +131,7 @@ func _first(scene: String) -> String:
 # --------------------------------------------------------------- texts late in the evening
 func half_hour() -> void:
 	var h: float = Game.s["hour"]
-	if h >= 21.5 and int(Game.s["flags"].get("texted", 0)) != int(Game.s["day"]) and int(Game.s["day"]) != 6:
+	if h >= 21.5 and int(Game.s["day"]) >= 3 and int(Game.s["flags"].get("texted", 0)) != int(Game.s["day"]) and int(Game.s["day"]) != 6:
 		var l := []
 		for id in Game.IDS:
 			for n in [1, 2]:
@@ -191,6 +154,7 @@ func answers(m: Dictionary) -> Array:
 func answer(m: Dictionary, i: int) -> void:
 	var o: Dictionary = answers(m)[i]
 	m["you"] = o["text"]
+	Reports.note("text answered", {"who": m["who"], "with": o["text"]})
 	Game.add_charm(o["tag"], 1)
 	for n in o["body"]:
 		if n["k"] == "say":
@@ -199,13 +163,14 @@ func answer(m: Dictionary, i: int) -> void:
 			Game.add_aff(n["a"][1], int(n["a"][2]))
 
 # --------------------------------------------------------------- she comes to you
+var _to := Vector3.INF           # where her way round the houses leads
 var beside := ""                 # who walks with you
 var _left := 0.0
 var _met := false
 var _next := 0.0
 
 func _maybe_come() -> void:
-	if beside != "" or Game.mode != "play" or int(Game.s["day"]) < 2 or Game.world.storm > 0.4 or int(Game.s["flags"].get("came", 0)) == int(Game.s["day"]) or not searching.is_empty():
+	if beside != "" or Game.mode != "play" or int(Game.s["day"]) < 4 or Game.world.storm > 0.4 or int(Game.s["flags"].get("came", 0)) == int(Game.s["day"]) or not searching.is_empty():
 		return
 	var e: Dictionary = Game.event()
 	if (not e.is_empty() and float(Game.s["hour"]) > float(e["hour"]) - 1.6) or Game.player.swim or Game.player.riding or randf() < 0.35:
@@ -256,6 +221,7 @@ func _walk(dt: float) -> void:
 		w.walk_path.clear()
 		w.face_to(p.global_position)
 		w.react("glad")
+		Game.guide.show("beside")
 		Game._met_at[beside] = Time.get_ticks_msec() * 0.001
 		Game.speak(beside, Game.story.scenes["%s_come_%d" % [beside, 1 + randi() % 2]]["body"][0])
 		Game.s["aff"][beside] = mini(100, int(Game.s["aff"][beside]) + 2)
@@ -271,8 +237,12 @@ func _walk(dt: float) -> void:
 		return
 	var goal := p.global_position + (side + Vector3(p.velocity.x, 0, p.velocity.z) * 1.1 if _met else Vector3.ZERO)      # where you will be, or she is always late
 	var path: Array[Vector3] = [goal]
-	if d > 5.0 and not _clear(w.global_position, goal):          # round the houses; for a while, or she'd turn back to the first corner each time
+	if d > 5.0 and not _clear(w.global_position, goal):          # round the houses
+		if not w.walk_path.is_empty() and _to.distance_to(goal) < 4.0:      # she is on her way: a new route would send her back to its first corner
+			w.walk_path[-1] = goal
+			return
 		path = Game.route(w.global_position, goal)
+		_to = goal
 		_next = 3.0
 	w.go(path, Callable(), clampf(Vector2(p.velocity.x, p.velocity.z).length() + (w.global_position.distance_to(goal) - 0.4) * 0.7, 1.0, 4.4) if _met else clampf(0.9 + d * 0.22, 1.2, 3.0))
 	if d < 5.0:
@@ -291,10 +261,10 @@ func _clear(a: Vector3, b: Vector3) -> bool:
 # --------------------------------------------------------------- a knock at night
 func knock() -> void:
 	var d := int(Game.s["day"])
-	if d not in [2, 3, 4] or Game.world.storm > 0.3:
+	if d != 4 or Game.world.storm > 0.3:
 		return
-	var l: Array = Game.IDS.filter(func(i: String) -> bool: return int(Game.s["hearts"][i]) >= (2 if d < 4 else 3) and "knock_" + i not in Game.s["seen"] and not Game.s["flags"].has("lied_" + i))
-	if l.is_empty() or (not Game.test and randf() > 0.75):
+	var l: Array = Game.IDS.filter(func(i: String) -> bool: return int(Game.s["hearts"][i]) >= 2 and "knock_" + i not in Game.s["seen"] and not Game.s["flags"].has("lied_" + i))
+	if l.is_empty():
 		return
 	l.sort_custom(func(a: String, b: String) -> bool: return Game.s["aff"][a] > Game.s["aff"][b])
 	var id: String = l[0]
@@ -306,23 +276,6 @@ func knock() -> void:
 	await Game.story.run("knock_" + id)
 	Game.player.attend(null)
 	Sfx.hold = ""
-
-# --------------------------------------------------------------- bets
-func bet() -> bool:
-	var i: int = await Game.ui.choose([{"text": "Just for fun"}, {"text": "Bet you a dare I'm good at this", "tag": "fire"}])
-	return i == 1
-
-func settle(id: String, kind: String, r: float, before_: float) -> void:
-	var need := maxf(0.6, minf(before_, 0.92))
-	var won := r >= need
-	await Game.story.run("%s_bet_%s" % [id, "won" if won else "lost"])
-	if won:
-		Game.add_aff(id, 5)
-		Game.add_money(15)
-		Game.s["flags"]["dare_" + id] = true
-	else:
-		Game.add_aff(id, 3)
-		Game.add_charm("wit", 1)
 
 # --------------------------------------------------------------- The Look
 ## Three beats: you find her eyes; she looks at your mouth and says something to make you break; and then it is a question of who looks away first.

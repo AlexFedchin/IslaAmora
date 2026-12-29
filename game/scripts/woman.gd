@@ -146,6 +146,9 @@ func _dress(mi: MeshInstance3D, s: int) -> void:
 		part = "hair"
 	var n := (part + " " + m.resource_name).to_lower()
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if id == "naomi" and m.resource_name == "day_lining":      # deeper under the dress: in many poses it came through and looked like holes
+		m.grow = true
+		m.grow_amount = -0.014
 	if "skin" in n or (part == "head"):
 		m.metallic = 0.0
 		m.metallic_texture = null

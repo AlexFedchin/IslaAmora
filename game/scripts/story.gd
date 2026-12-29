@@ -22,7 +22,6 @@ var last_kiss := true             # false: you stayed where you were
 var _clock := 0.0                # the next choice has this many seconds
 var _scale := 1.0                # how well a line landed
 var _scale_for := ""
-var _cue := ""                   # said once, above the next choices
 var playing := false
 var _stop := false
 var fast := false                # self-test: no waiting, first or random choices
@@ -171,8 +170,6 @@ func _test(t: PackedStringArray) -> bool:
 			return Game.s["letters"].size() >= int(t[1])
 		"charm":
 			return Game.s["charm"][t[1]] >= int(t[2])
-		"money":
-			return Game.s["money"] >= int(t[1])
 		"day":
 			return Game.s["day"] >= int(t[1])
 		"closest":
@@ -240,8 +237,13 @@ func _menu(options: Array) -> void:
 		options.erase(quiet)
 	for o in options:
 		open.append({"text": o["text"], "tag": o["tag"] if o["tag"] != "silent" else "", "need": o["need"], "locked": o["need"] > 0 and Game.s["charm"].get(o["tag"], 0) < o["need"]})
-	var i: int = await Game.ui.choose(open, secs, _cue)
-	_cue = ""
+	if secs > 0.0:
+		Game.guide.show("timed")
+	elif open.any(func(o: Dictionary) -> bool: return o["need"] > 0):
+		Game.guide.show("gold")
+	elif open.any(func(o: Dictionary) -> bool: return o["tag"] != ""):
+		Game.guide.show("choice")
+	var i: int = await Game.ui.choose(open, secs)
 	if i < 0:                             # you said nothing
 		if quiet != null:
 			await _play(quiet["body"])
@@ -252,13 +254,14 @@ func _menu(options: Array) -> void:
 	var who := speaking
 	_scale = Game.heat.landing(who, o["tag"], o["need"] > 0, "" if trace.is_empty() else str(trace.back()), _simple(o["body"]))
 	_scale_for = who
-	if _scale <= 0.0:                     # not today, or not yet: her own answer instead of the one it was written for
+	if _scale <= 0.0:                     # too early for that: her own answer instead of the one it was written for
 		_scale = 1.0
 		_scale_for = ""
-		Game.women[who].react("doubt" if o["tag"] == "fire" else "hurt")
-		trace.append("%s_miss_%s" % [who, o["tag"]])
-		await _play(scenes["%s_miss_%s" % [who, o["tag"]]]["body"])
-		Game.add_aff(who, -3)
+		Game.women[who].react("doubt")
+		trace.append(who + "_miss_fire")
+		await _play(scenes[who + "_miss_fire"]["body"])
+		Game.add_aff(who, -3)                 # pushing costs
+		Game.guide.show("soon")
 		return
 	_lands(o)
 	await _play(o["body"])
@@ -359,8 +362,6 @@ func _do(a: PackedStringArray) -> void:
 			Game.give(a[1], int(a[2]) if a.size() > 2 else 1)
 		"take":
 			Game.give(a[1], -1)
-		"money":
-			Game.add_money(int(a[1]))
 		"letter":
 			await Game.find_letter(int(a[1]))
 		"quest":

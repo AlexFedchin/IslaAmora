@@ -24,6 +24,7 @@ Sfx="*res://scripts/sfx.gd"
 Voice="*res://scripts/voice.gd"
 Pad="*res://scripts/pad.gd"
 Reports="*res://scripts/reports.gd"
+PlayLog="*res://scripts/playlog.gd"
 
 [display]
 

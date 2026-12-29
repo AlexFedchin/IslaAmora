@@ -1,8 +1,8 @@
 class_name MenuPhone
 extends PanelContainer
-## Your phone: hearts, map, journal, messages, photos, bag.
+## Your phone: hearts, map, journal (what you look for, the letters, your bag and charm), messages (with your photos).
 
-const TABS := ["Hearts", "Map", "Journal", "Messages", "Photos", "Bag"]
+const TABS := ["Hearts", "Map", "Journal", "Messages"]
 const W := 1244.0
 const H := 750.0
 ## name, label offset in map pixels
@@ -17,7 +17,6 @@ var menu: Menu
 var tab := 0
 var _bar: CenterContainer
 var _body: VBoxContainer
-var _letter := 0
 
 func _init(m: Menu, start := 0) -> void:
 	menu = m
@@ -56,6 +55,7 @@ func step(d: int) -> void:
 
 func show_tab(i: int) -> void:
 	tab = i
+	Reports.note("phone", {"tab": TABS[i]})
 	for c in _bar.get_children() + _body.get_children():
 		c.get_parent().remove_child(c)
 		c.queue_free()
@@ -63,15 +63,9 @@ func show_tab(i: int) -> void:
 	if Game.unread() > 0 and i != 3:
 		names[3] = "Messages (%d)" % Game.unread()
 	_bar.add_child(MenuKit.tabs(names, i, show_tab, 24))
-	[_hearts, _map, _journal, _messages, _photos, _bag][i].call()
+	[_hearts, _map, _journal, _messages][i].call()
 	_body.modulate.a = 0.0
 	_body.create_tween().tween_property(_body, "modulate:a", 1.0, 0.18)
-
-func _empty(t: String) -> void:
-	var l := MenuKit.centred(MenuKit.text(t, W, 28, Kit.DIM, "serif_i", 500))
-	l.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_body.add_child(l)
 
 # --------------------------------------------------------------- hearts
 func _hearts() -> void:
@@ -90,7 +84,7 @@ func _stranger() -> Control:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	p.add_child(v)
 	v.add_child(MenuKit.centred(Kit.label("?", 110, Color(Kit.GOLD, 0.5), "title")))
-	v.add_child(MenuKit.centred(Kit.label("Somebody you have not met yet", 20, Kit.DIM, "serif_i", 500)))
+	v.add_child(MenuKit.centred(Kit.label("Somebody you have not met yet.\nThe map shows a question mark.", 20, Kit.DIM, "serif_i", 500)))
 	return p
 
 func _woman(id: String) -> Control:
@@ -163,15 +157,21 @@ func _map() -> void:
 		names.append(Rect2(l.position, sz))
 	var taken: Array[Vector2] = []
 	var here: Array[String] = []
+	var strangers := 0
+	_goals(holder, at, taken, names)
 	for id in Game.IDS:
 		var w: Node3D = Game.women.get(id)
-		if w == null or not w.visible or not Game.s["flags"].has("met_" + id):
+		if w == null or not w.visible:
 			continue
-		here.append(id)
+		var met: bool = Game.s["flags"].has("met_" + id)
+		if met:
+			here.append(id)
+		else:
+			strangers += 1
 		var q: Vector2 = at.call(w.global_position) + Vector2(0, -14)
 		q = _free_spot(q, taken, names)
 		taken.append(q)
-		var pin := _pin(id, 34.0)
+		var pin := _pin(id if met else "", 34.0)
 		pin.position = q - Vector2(17, 17)
 		holder.add_child(pin)
 	if Game.player:
@@ -195,9 +195,23 @@ func _map() -> void:
 	you.add_child(Kit.icon("pin", 24, Kit.CORAL))
 	you.add_child(Kit.label("You are here", 22))
 	legend.add_child(you)
+	for q: Array in _next():
+		var line := Kit.hbox(12)
+		var ic := Kit.icon(q[1], 24, q[2])
+		ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		line.add_child(ic)
+		line.add_child(MenuKit.text(q[3], W - side - 70, 21))
+		legend.add_child(line)
 	legend.add_child(MenuKit.gap(8))
 	legend.add_child(Kit.label("Out and about", 22, Kit.GOLD))
-	if here.is_empty():
+	if strangers:
+		var row := Kit.hbox(14)
+		row.add_child(_pin("", 34.0))
+		var n := Kit.label("Somebody you haven't met", 22)
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(n)
+		legend.add_child(row)
+	if here.is_empty() and strangers == 0:
 		legend.add_child(MenuKit.text("Nobody you know is around just now.", 380, 21, Kit.DIM, "serif_i", 500))
 	for id in here:
 		var row := Kit.hbox(14)
@@ -206,6 +220,35 @@ func _map() -> void:
 		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(n)
 		legend.add_child(row)
+
+## Where you are expected: the next appointment (a star) and whoever has asked for you (a heart). [mark, icon, colour, words]
+func _next() -> Array:
+	var out := []
+	var e := Game.event()
+	if not e.is_empty():
+		out.append([e["at"], "star", Kit.GOLD, e["goal"]])
+	if Game.invited() != "":
+		var m := Game.story.meta(Game.next_scene(Game.s["invited"]))
+		out.append([m.get("at", ""), "heart", Kit.HEART, Game.invited().replace("\n", ": ")])
+	return out
+
+func _goals(holder: Control, at: Callable, taken: Array[Vector2], names: Array[Rect2]) -> void:
+	for q: Array in _next():
+		if not Build.marks.has(q[0]):
+			continue
+		var c: Vector2 = _free_spot(at.call(Build.marks[q[0]]["at"]), taken, names)
+		taken.append(c)
+		var ring := Control.new()
+		ring.position = c
+		var col: Color = q[2]
+		ring.draw.connect(func() -> void:
+			ring.draw_circle(Vector2.ZERO, 21.0, Color(Kit.NIGHT, 0.85), true, -1.0, true)
+			ring.draw_arc(Vector2.ZERO, 21.0, 0, TAU, 48, col, 2.5, true))
+		holder.add_child(ring)
+		var i := Kit.icon(q[1], 28, col)
+		i.position = c - Vector2(14, 14)
+		i.size = Vector2(28, 28)
+		holder.add_child(i)
 
 ## Nearest place for a pin that covers neither another pin nor a name.
 func _free_spot(q: Vector2, taken: Array[Vector2], names: Array[Rect2]) -> Vector2:
@@ -221,10 +264,10 @@ func _pin(id: String, size: float) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(size, size)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var i := Kit.icon("heart", size, Game.WOMEN[id]["color"])
+	var i := Kit.icon("heart", size, Game.WOMEN[id]["color"] if id != "" else Color(0.80, 0.78, 0.82))
 	i.size = Vector2(size, size)
 	c.add_child(i)
-	var l := MenuKit.centred(Kit.label(str(Game.WOMEN[id]["name"]).left(1), int(size * 0.46), Kit.NIGHT, "body", 800))
+	var l := MenuKit.centred(Kit.label(str(Game.WOMEN[id]["name"]).left(1) if id != "" else "?", int(size * 0.46), Kit.NIGHT, "body", 800))
 	l.size = Vector2(size, size * 0.86)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	c.add_child(l)
@@ -274,19 +317,16 @@ func _journal() -> void:
 	var right := Kit.vbox(14)
 	right.custom_minimum_size.x = W - 610 - 28
 	h.add_child(right)
+	var rw := W - 610 - 28
 	var found: Array = Game.s["letters"]
 	right.add_child(Kit.label("Lucia's letters  ·  %d of 7" % found.size(), 30, Kit.GOLD, "serif", 600))
 	var row := Kit.hbox(10)
 	right.add_child(row)
-	if _letter == 0 and not found.is_empty():
-		_letter = found.min()
 	for n in range(1, 8):
-		var b := MenuKit.button("", func() -> void:
-			_letter = n
-			show_tab(2), 74.0)
+		var b := MenuKit.button("", func() -> void: _read(n), 74.0)
 		b.custom_minimum_size.y = 62
 		b.disabled = n not in found
-		var ic := Kit.icon("lock" if b.disabled else "letter", 30, Color(Kit.CREAM, 0.25) if b.disabled else (Kit.GOLD if n == _letter else Kit.CREAM))
+		var ic := Kit.icon("lock" if b.disabled else "letter", 30, Color(Kit.CREAM, 0.25) if b.disabled else Kit.GOLD)
 		ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 		ic.offset_left = -15
 		ic.offset_top = -15
@@ -294,24 +334,67 @@ func _journal() -> void:
 		ic.offset_bottom = 15
 		b.add_child(ic)
 		row.add_child(b)
+	right.add_child(MenuKit.text("Old envelopes are hiding around the island." if found.is_empty() else "Click on one to read it again.", rw, 19, Kit.DIM, "serif_i", 500))
+	right.add_child(MenuKit.hairline(400, true))
+	right.add_child(Kit.label("Your bag", 30, Kit.GOLD, "serif", 600))
+	var items := Kit.vbox(8)
+	for i in Game.ITEMS:
+		var n := int(Game.s["bag"].get(i, 0))
+		if n > 0:
+			var line := Kit.hbox(12)
+			line.add_child(Kit.label(Game.ITEMS[i][0], 23, Kit.CREAM, "serif", 600))
+			line.add_child(Kit.label("×%d" % n, 23, Kit.GOLD, "serif", 600))
+			items.add_child(line)
+	if items.get_child_count() == 0:
+		items.add_child(MenuKit.text("Empty. The kiosk by the bar has one gift a day for you, and the beach has shells.", rw - 20, 21, Kit.DIM, "serif_i", 500))
+	items.custom_minimum_size.x = rw - 20
+	var sc := MenuKit.scroll(items, Vector2(rw, 170))
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(sc)
+	right.add_child(MenuKit.hairline(400, true))
+	right.add_child(Kit.label("Your charm", 30, Kit.GOLD, "serif", 600))
+	var three := Kit.hbox(12)
+	right.add_child(three)
+	for k in ["fire", "heart", "wit"]:
+		var q := MenuKit.card(14)
+		q.custom_minimum_size.x = (rw - 24) / 3.0
+		var v := Kit.vbox(8)
+		q.add_child(v)
+		var head := Kit.hbox(8)
+		head.add_child(Kit.icon(k, 24, Kit.TAG[k]))
+		head.add_child(Kit.label(Kit.TAGNAME[k], 22, Kit.TAG[k], "serif", 600))
+		head.add_child(MenuKit.spring())
+		head.add_child(Kit.label(str(int(Game.s["charm"][k])), 24, Kit.CREAM, "serif", 600))
+		v.add_child(head)
+		var bar := Control.new()             # up to 20; the small marks are where golden answers open
+		bar.custom_minimum_size.y = 14
+		var have := int(Game.s["charm"][k])
+		var col: Color = Kit.TAG[k]
+		bar.draw.connect(func() -> void:
+			var top := float(Game.GOLD[-1])
+			bar.draw_line(Vector2(0, 7), Vector2(bar.size.x, 7), Color(1, 1, 1, 0.12), 6.0)
+			bar.draw_line(Vector2(0, 7), Vector2(bar.size.x * minf(1.0, have / top), 7), col, 6.0)
+			for g: int in Game.GOLD:
+				bar.draw_line(Vector2(bar.size.x * g / top - 1.0, 0), Vector2(bar.size.x * g / top - 1.0, 14), Kit.GOLD if have >= g else Color(Kit.GOLD, 0.45), 2.0))
+		v.add_child(bar)
+		three.add_child(q)
+	right.add_child(MenuKit.text("Every bold, sincere or teasing answer raises its own. At the small marks golden answers open.", rw, 18, Kit.DIM, "serif_i", 500))
+
+## A letter, over the phone.
+func _read(n: int) -> void:
 	var paper := PanelContainer.new()
-	paper.add_theme_stylebox_override("panel", Kit.box(Color(0.93, 0.87, 0.76), 14, Color(Kit.GOLD, 0.8), 30))
-	paper.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(paper)
+	paper.add_theme_stylebox_override("panel", Kit.box(Color(0.93, 0.87, 0.76), 14, Color(Kit.GOLD, 0.8), 44))
 	var ink := Color(0.24, 0.13, 0.14)
-	var words := Kit.vbox(14)
-	var pw := W - 610 - 28 - 80
-	if _letter in found:
-		words.add_child(Kit.label("Letter %d, found at %s" % [_letter, LETTER_AT[_letter]], 20, Color(ink, 0.65), "serif_i", 500))
-		var body: Array = Game.story.scenes.get("letter_%d" % _letter, {}).get("body", [])
-		for n in body:
-			if n["k"] == "say":
-				words.add_child(MenuKit.text(n["text"], pw, 29, ink, "hand"))
-		if body.is_empty():
-			words.add_child(MenuKit.text("The ink has run.", pw, 29, ink, "hand"))
-	else:
-		words.add_child(MenuKit.text("Old envelopes are hiding around the island.", pw, 29, ink, "hand"))
-	paper.add_child(MenuKit.scroll(words, Vector2(pw + 16, 300)))
+	var v := Kit.vbox(16)
+	paper.add_child(v)
+	v.add_child(Kit.label("Letter %d, found at %s" % [n, LETTER_AT[n]], 22, Color(ink, 0.65), "serif_i", 500))
+	for l in Game.story.scenes.get("letter_%d" % n, {}).get("body", []):
+		if l["k"] == "say":
+			v.add_child(MenuKit.text(l["text"], 820, 32, ink, "hand"))
+	var h := CenterContainer.new()
+	h.add_child(MenuKit.button("Back", menu.back))
+	v.add_child(h)
+	menu.over(paper)
 
 ## A drawn tick: the fonts have no check mark to count on.
 func _tick() -> Control:
@@ -320,13 +403,13 @@ func _tick() -> Control:
 	c.draw.connect(func() -> void: c.draw_polyline([Vector2(3, 15), Vector2(9, 22), Vector2(21, 7)], Kit.GOLD, 3.0, true))
 	return c
 
-# --------------------------------------------------------------- messages
+# --------------------------------------------------------------- messages, and your photos beside them
+const MW := 760.0
 func _messages() -> void:
-	var all: Array = Game.s["messages"]
-	if all.is_empty():
-		_empty("No messages yet. Give it time.")
-		return
+	var both := Kit.hbox(28)
+	_body.add_child(both)
 	var list := Kit.vbox(12)
+	var all: Array = Game.s["messages"]
 	for i in range(all.size() - 1, -1, -1):
 		var m: Dictionary = all[i]
 		var who: String = m["who"]
@@ -344,14 +427,17 @@ func _messages() -> void:
 		d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(d)
 		v.add_child(head)
-		v.add_child(MenuKit.text(m["text"], W - 180, 22))
+		v.add_child(MenuKit.text(m["text"], MW - 160, 22))
 		if m.has("scene"):
 			_reply(v, m)
 		row.add_child(v)
 		list.add_child(p)
 		m["read"] = true
-	list.custom_minimum_size.x = W - 20
-	_body.add_child(MenuKit.scroll(list, Vector2(W, H)))
+	if all.is_empty():
+		list.add_child(MenuKit.text("No messages yet. Give it time.", MW - 30, 24, Kit.DIM, "serif_i", 500))
+	list.custom_minimum_size.x = MW - 20
+	both.add_child(MenuKit.scroll(list, Vector2(MW, H)))
+	_photos(both, W - MW - 28)
 
 ## Under a message that asks something: three answers; then yours, and after a moment hers.
 func _reply(v: VBoxContainer, m: Dictionary) -> void:
@@ -359,7 +445,7 @@ func _reply(v: VBoxContainer, m: Dictionary) -> void:
 		var mine := Kit.label("You:  " + str(m["you"]), 21, Kit.GOLD, "serif_i", 500)
 		v.add_child(mine)
 		if m.has("back"):
-			var hers := MenuKit.text(m["back"], W - 180, 22)
+			var hers := MenuKit.text(m["back"], MW - 160, 22)
 			v.add_child(hers)
 			if not m.has("shown"):                    # she's typing
 				m["shown"] = true
@@ -369,29 +455,26 @@ func _reply(v: VBoxContainer, m: Dictionary) -> void:
 					hers.text = m["back"]
 					Sfx.play("notify", -12.0)
 		return
-	if m.has("old"):
-		v.add_child(Kit.label("You never answered.", 19, Kit.DIM, "serif_i", 500))
-		return
 	var o := Game.heat.answers(m)
 	for i in o.size():
 		var b := MenuKit.button(o[i]["text"], func() -> void:
 			Game.heat.answer(m, i)
-			show_tab(3), W - 200)
+			show_tab(3), MW - 170)
 		b.custom_minimum_size.y = 46
 		b.add_theme_font_size_override("font_size", 21)
 		v.add_child(b)
 
 # --------------------------------------------------------------- photos
-func _photos() -> void:
+func _photos(into: Control, w: float) -> void:
+	var col := Kit.vbox(12)
+	into.add_child(col)
 	var all: Array = Game.s["memories"]
+	col.add_child(Kit.label("Your photos", 30, Kit.GOLD, "serif", 600))
 	if all.is_empty():
-		_empty("No pictures yet. P stops time and lets you take one.")
+		col.add_child(MenuKit.text("No pictures yet. P stops time and lets you take one.", w, 22, Kit.DIM, "serif_i", 500))
 		return
-	var g := GridContainer.new()
-	g.columns = 3
-	g.add_theme_constant_override("h_separation", 16)
-	g.add_theme_constant_override("v_separation", 16)
-	var ts := Vector2((W - 56) / 3.0, 224)
+	var g := Kit.vbox(14)
+	var ts := Vector2(w - 20, (w - 20) * 0.5625)
 	for i in range(all.size() - 1, -1, -1):
 		var m: Dictionary = all[i]
 		var tex := MenuKit.image(m.get("file", ""))
@@ -416,59 +499,4 @@ func _photos() -> void:
 		l.size = Vector2(ts.x - 16, 28)
 		b.add_child(l)
 		g.add_child(b)
-	_body.add_child(MenuKit.scroll(g, Vector2(W, H)))
-
-# --------------------------------------------------------------- bag
-func _bag() -> void:
-	var h := Kit.hbox(28)
-	_body.add_child(h)
-	var items := Kit.vbox(10)
-	for i in Game.ITEMS:
-		var n := int(Game.s["bag"].get(i, 0))
-		if n <= 0:
-			continue
-		var p := MenuKit.card(14)
-		var row := Kit.hbox(14)
-		p.add_child(row)
-		var v := Kit.vbox(0)
-		v.add_child(Kit.label(Game.ITEMS[i][0], 26, Kit.CREAM, "serif", 600))
-		v.add_child(MenuKit.text(Game.ITEMS[i][2], 560, 19, Kit.DIM))
-		row.add_child(v)
-		row.add_child(MenuKit.spring())
-		var c := Kit.label("×%d" % n, 30, Kit.GOLD, "serif", 600)
-		c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(c)
-		items.add_child(p)
-	if items.get_child_count() == 0:
-		items.add_child(MenuKit.text("Your bag is empty. The kiosk by the bar sells gifts.", 640, 24, Kit.DIM, "serif_i", 500))
-	items.custom_minimum_size.x = 700
-	h.add_child(MenuKit.scroll(items, Vector2(720, H)))
-	var right := Kit.vbox(16)
-	right.custom_minimum_size.x = W - 720 - 28
-	h.add_child(right)
-	var money := Kit.hbox(14)
-	money.add_child(Kit.icon("coin", 40, Kit.GOLD))
-	money.add_child(Kit.label("%d coins" % Game.s["money"], 40, Kit.CREAM, "serif", 600))
-	right.add_child(money)
-	right.add_child(MenuKit.hairline(400, true))
-	right.add_child(Kit.label("Your charm", 44, Kit.CREAM, "title"))
-	for k in ["fire", "heart", "wit"]:
-		var p := MenuKit.card(18)
-		var v := Kit.vbox(10)
-		p.add_child(v)
-		var row := Kit.hbox(12)
-		row.add_child(Kit.icon(k, 30, Kit.TAG[k]))
-		row.add_child(Kit.label(Kit.TAGNAME[k], 27, Kit.TAG[k], "serif", 600))
-		row.add_child(MenuKit.spring())
-		row.add_child(Kit.label("Level %d" % Game.charm_level(k), 22, Kit.CREAM))
-		v.add_child(row)
-		var bar := ProgressBar.new()
-		bar.show_percentage = false
-		bar.custom_minimum_size.y = 8
-		bar.max_value = 4.0
-		bar.value = int(Game.s["charm"][k]) % 4
-		bar.add_theme_stylebox_override("background", Kit.box(Color(1, 1, 1, 0.10), 4, Color(0, 0, 0, 0), 0))
-		bar.add_theme_stylebox_override("fill", Kit.box(Kit.TAG[k], 4, Color(0, 0, 0, 0), 0))
-		v.add_child(bar)
-		right.add_child(p)
-	right.add_child(MenuKit.text("Bold, sincere and teasing answers raise their own charm. A high one opens golden choices.", 450, 19, Kit.DIM, "serif_i", 500))
+	col.add_child(MenuKit.scroll(g, Vector2(w, H - 50)))

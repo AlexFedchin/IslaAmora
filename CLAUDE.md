@@ -67,6 +67,10 @@ After every change the player can see, make an artifact page with before/after s
 - `--view <folder>` gives the command that photographs the same spot again.
 - As soon as a report is fixed, mark it: `python dev/logs.py --fix <folder>... "what was done"`. `--all` lists the fixed ones too.
 
+## The player's plays
+- The game writes down every play by itself in `logs/plays/` (Settings > Testing > Play log). When the user says they played, or that something was unclear, run `python dev/plays.py last` before asking anything: signs of trouble first, then the whole story. `--sheet` makes sheets of its pictures; look at the ones round each sign.
+- It stays on this computer: never commit it or put it on a page.
+
 ## Adding models
 1. Add a name and Sketchfab uid to `dev/models/list_villa.txt`.
 2. `python dev/models/fetch.py`, then `python dev/models/process.py`, then `play.ps1 -ImportOnly`. Sketchfab allows about 15 downloads every few minutes.

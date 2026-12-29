@@ -53,7 +53,6 @@ lucia (tender): He had a brother, my Tomás. The brother had a daughter, and the
 lucia (matter-of-fact, warm): I chose the others the same way. Six women who all said "not yet". I'm eighty-nine. I've no more time for subtlety. Be brave, and be quick about it, and let nobody build a hotel. L.
 * You turn the great lamp by hand. Twice, slowly. Down in the village, in a window by the church, somebody with a hand mirror answers: off, and on, and off, and on.
 ! flag saved
-! money 100
 ! charm heart 3
 ! memory letters_light Twice, slowly, at ten
 ! phone isadora Who is up at the lighthouse? It turned. Twice. It hasn't turned since I was a child.

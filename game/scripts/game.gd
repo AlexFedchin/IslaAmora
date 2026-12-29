@@ -18,14 +18,14 @@ const WOMEN := {
 		"likes": ["wit", "fire"], "loves": ["chocolates", "necklace"], "meh": ["perfume"], "about": "Runs the Tipsy Parrot, wins every bet, loses every earring. Isadora's little sister, adopted from Seoul as a baby, and tired of the word little."},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
-const ITEMS := {
-	"rose": ["A bunch of roses", 25, "Red, obvious, effective."], "chocolates": ["Heart-shaped chocolates", 20, "Melting fast. Hurry."],
-	"perfume": ["Perfume, Notte Blu", 45, "Fig, salt and bad decisions."], "necklace": ["Silver necklace", 60, "A tiny lantern on a chain."],
-	"sunglasses": ["Vintage sunglasses", 30, "Everyone looks better in these."], "book": ["A book of sea poems", 20, "Somebody has underlined the good parts."],
-	"hat": ["Straw hat", 20, "Shade for a beautiful face."], "champagne": ["A bottle of champagne", 40, "Cold. For now."],
-	"film": ["A roll of film", 25, "36 chances."], "vinyl": ["Rare vinyl", 35, "Side B is the good side."],
-	"flowers": ["Wild flowers", 0, "Picked this morning, still wet. She will know you walked for them."],
-	"shell": ["A sea shell", 0, "Found on the beach. The kiosk buys them too."], "coconut": ["A coconut", 0, "Heavier than it looks. Like feelings."],
+const ITEMS := {                              # name, whether it lies on the kiosk, what it says about itself
+	"rose": ["A bunch of roses", true, "Red, obvious, effective."], "chocolates": ["Heart-shaped chocolates", true, "Melting fast. Hurry."],
+	"perfume": ["Perfume, Notte Blu", true, "Fig, salt and bad decisions."], "necklace": ["Silver necklace", true, "A tiny lantern on a chain."],
+	"sunglasses": ["Vintage sunglasses", true, "Everyone looks better in these."], "book": ["A book of sea poems", true, "Somebody has underlined the good parts."],
+	"hat": ["Straw hat", true, "Shade for a beautiful face."], "champagne": ["A bottle of champagne", true, "Cold. For now."],
+	"film": ["A roll of film", true, "36 chances."], "vinyl": ["Rare vinyl", true, "Side B is the good side."],
+	"flowers": ["Wild flowers", false, "Picked this morning, still wet. She will know you walked for them."],
+	"shell": ["A sea shell", false, "Found on the beach. Somebody on this island knows its name in Latin."], "coconut": ["A coconut", false, "Heavier than it looks. Like feelings."],
 }
 const SCHED := {
 	"marisol": [[8, "surf_sea"], [11, "surf"], [14, "pool_edge"], [17, "surf_sea"], [19.5, "dance"], [23, "terrace_fire"]],
@@ -59,6 +59,7 @@ const PLANS := {
 	"bianca": [[[2], 15.8, 17.0, "pool_float"], [[4], 12.5, 14.8, "pool_float"], [[5], 13.5, 15.0, "pool_towel"], [[7], 14.0, 16.8, "towel5"], [[4], 23.0, 24.5, "roof"]],
 }
 const DAYCARD := {2: "This afternoon: the pool", 3: "Sand first. Fire later", 4: "Tonight: falling stars", 5: "Tonight: salsa", 6: "The air is too still", 7: "Lantern Night"}
+const GOLD := [10, 13, 20]                      # what golden answers ask for
 const HOUR := 45.0                               # seconds per game hour
 const LETTERS := {1: "library", 2: "lighthouse", 3: "cove", 4: "gazebo", 5: "lagoon", 6: "dock", 7: "cliff"}
 
@@ -71,6 +72,7 @@ var story: Story
 var heat: Heat
 var hands: Hands
 var moments: Moments
+var guide: Guide
 var women := {}
 var main: Node
 var slot := 0
@@ -111,6 +113,8 @@ func _ready() -> void:
 	add_child(story)
 	heat = Heat.new()
 	add_child(heat)
+	guide = Guide.new()
+	add_child(guide)
 	hands = Hands.new()
 	add_child(hands)
 	moments = Moments.new()
@@ -118,8 +122,8 @@ func _ready() -> void:
 	story.read_all()
 
 func fresh() -> void:
-	s = {"day": 1, "hour": 16.0, "money": 80, "charm": {"fire": 0, "heart": 0, "wit": 0}, "aff": {}, "hearts": {}, "talked": {}, "flirted": {}, "gifted": {}, "chat": {}, "flirt": {},
-		"bag": {}, "letters": [], "flags": {}, "quests": {}, "messages": [], "memories": [], "seen": [], "event": false, "shells": [], "ending": "", "with": "", "played": 0.0, "tonight": [], "seed": randi() % 100000}
+	s = {"day": 1, "hour": 16.0, "charm": {"fire": 0, "heart": 0, "wit": 0}, "aff": {}, "hearts": {}, "talked": {}, "flirted": {}, "gifted": {}, "chat": {}, "flirt": {},
+		"bag": {}, "letters": [], "flags": {}, "quests": {}, "messages": [], "memories": [], "seen": [], "event": false, "shells": [], "ending": "", "with": "", "played": 0.0, "invited": "", "hints": [], "seed": randi() % 100000}
 	for id in IDS:
 		s["aff"][id] = 0
 		s["hearts"][id] = 0
@@ -150,8 +154,8 @@ func load_game(n: int) -> void:
 	fresh()
 	for k in d:
 		s[k] = d[k]
-	for k in ["day", "money"]:
-		s[k] = int(s[k])
+	s["day"] = int(s["day"])
+	s.erase("money")                             # saves from when there were coins
 	for g in ["aff", "hearts", "charm", "bag", "chat", "flirt", "talked", "flirted", "gifted"]:
 		for k in s[g]:
 			s[g][k] = int(s[g][k])
@@ -186,6 +190,8 @@ func new_game() -> void:
 
 func enter(first: bool) -> void:
 	await ui.fade(true, 1.2)
+	guide.clear()
+	Reports.note("game", {"new": first, "day": s["day"]})
 	_marks()
 	heat.beside = ""
 	set_hour(s["hour"])
@@ -247,7 +253,17 @@ func goal() -> String:
 	for id in IDS:
 		if scene_ready(id) and in_time(next_scene(id)):
 			return "%s has a moment for you" % WOMEN[id]["name"]
-	return "Late. Your bed is waiting" if s["hour"] >= 24.0 else ("" if e.is_empty() else e["goal"])
+	if s["hour"] >= 24.0:
+		return "Late. Your bed is waiting"
+	return e["goal"] if not e.is_empty() else ("The evening is yours. Your bed ends the day" if s["hour"] >= 18.0 else "The day is yours")
+
+## Who has asked for you today, and where: a second line under the goal. "" if nobody has.
+func invited() -> String:
+	var id: String = s.get("invited", "")
+	if id == "" or not scene_ready(id) or not heat.searching.is_empty():
+		return ""
+	var m := story.meta(next_scene(id))
+	return "%s would like to see you\n%s, %s" % [WOMEN[id]["name"], m.get("where", ""), m.get("when", "any time")]
 
 func _process(dt: float) -> void:
 	if mode == "play" and world:
@@ -529,23 +545,17 @@ func wait(t: float) -> void:
 # --------------------------------------------------------------- closeness
 func add_aff(id: String, n: int) -> void:
 	s["aff"][id] = clampi(s["aff"][id] + n, 0, 100)
+	Reports.note("affection", {"who": id, "by": n, "now": s["aff"][id]})
 	ui.hearts(id, n)
 	changed.emit()
 
 func add_charm(k: String, n: int) -> void:
-	var a := int(s["charm"][k] / 4)
-	s["charm"][k] += n
-	if int(s["charm"][k] / 4) > a:
-		ui.toast("%s charm: level %d" % [Kit.TAGNAME[k], charm_level(k)], k, Kit.TAG[k], "sparkle")
-
-## Gold choices compare with points; the phone shows levels.
-func charm_level(k: String) -> int:
-	return int(s["charm"][k] / 4)
-
-func add_money(n: int) -> void:
-	s["money"] = maxi(0, s["money"] + n)
-	if n:
-		ui.toast("%s%d coins" % ["+" if n > 0 else "", n], "coin", Kit.GOLD, "coins")
+	var a: int = s["charm"][k]
+	s["charm"][k] = a + n
+	for q in GOLD:
+		if a < q and a + n >= q:
+			ui.toast("%s charm %d: golden answers for %d are open to you now" % [Kit.TAGNAME[k], a + n, q], k, Kit.GOLD, "sparkle")
+			break
 
 func give(item: String, n := 1) -> void:
 	s["bag"][item] = maxi(0, int(s["bag"].get(item, 0)) + n)
@@ -587,6 +597,7 @@ func hint(id: String) -> String:
 
 # --------------------------------------------------------------- talking
 func _use(t: Dictionary) -> void:
+	Reports.note("use", {"what_": t["text"]})
 	if t["kind"] == "woman":
 		talk(t["id"])
 	else:
@@ -644,11 +655,14 @@ func heart_scene(id: String) -> void:
 		await story.run(id + "_dejavu")
 	await story.run(scene)
 	s["hearts"][id] = n
-	heat.kept(id)
+	if s.get("invited", "") == id:
+		s["invited"] = ""
 	s["seen"].append(scene)
 	s["flags"]["scene_" + id] = s["day"]
 	add_aff(id, 8)
 	ui.toast("%s: heart %d of 5" % [WOMEN[id]["name"], n], "heart", Kit.HEART, "sparkle")
+	Reports.note("heart", {"who": id, "n": n})
+	guide.show("heart")
 	Sfx.hold = ""
 
 func _met() -> void:
@@ -657,57 +671,38 @@ func _met() -> void:
 		n += 1 if s["flags"].has("met_" + id) else 0
 	if n == 6 and s["quests"].get("meet", "") != "done":
 		quest("meet", "done")
-		add_money(40)
 
-## Ordinary talk: chat, flirt, gifts, play.
+## Ordinary talk. The same four things every time: talk, a gift, something together, goodbye. What isn't possible now is grey and says why;
+## a story of hers that needs you comes first, with a star.
 func _hub(id: String) -> void:
 	var w: Woman = women[id]
-	w.face = Heat.FACES[heat.mood(id)]
+	w.face = "smile"
 	var first := heat.before(id)
 	await story.run(first if first != "" else "%s_hello_%d" % [id, 1 + (s["day"] + int(s["hour"])) % 3])
-	story._cue = heat.cue(id)
+	guide.show("hub")
 	while true:
 		var o := []
 		var act := []
-		if s["talked"].get(id, 0) != s["day"]:
-			o.append({"text": "Talk for a while"})
-			act.append("chat")
-		if s["flirted"].get(id, 0) != s["day"]:
-			o.append({"text": "Flirt with her"})
-			act.append("flirt")
-		for q in story.scenes:                   # side stories
-			var m: Dictionary = story.scenes[q]["meta"]
-			if m.get("who", "") == id and m.has("ask") and _quest_open(q, m):
-				o.append({"text": m["ask"]})
-				act.append("q:" + q)
+		var q := _errand(id)
+		if q != "":
+			o.append({"text": story.meta(q)["ask"], "icon": "star"})
+			act.append("story")
+		var talked: bool = s["talked"].get(id, 0) == s["day"]
+		var flirted: bool = s["flirted"].get(id, 0) == s["day"]
+		o.append({"text": "Flirt with her" if talked and not flirted else "Talk", "icon": "heart", "why": "more tomorrow" if talked and flirted else ""})
+		act.append("flirt" if talked else "chat")
 		var bag := _gifts()
-		if bag.size() and s["gifted"].get(id, 0) != s["day"]:
-			o.append({"text": "I brought you something"})
-			act.append("gift")
-		var play: String = {"marisol": "Dance with me", "freya": "Show me the stars", "scarlett": "Play me something", "naomi": "Take me on a photo walk", "bianca": "Let me behind the bar", "isadora": "Bet I can hold your gaze"}[id]
-		if id != "freya" or world.night > 0.6:
-			o.append({"text": play})
-			act.append("mini")
-		if id != "isadora" and s["hearts"][id] >= 2 and s["flags"].get("look_" + id, 0) != s["day"]:
-			o.append({"text": "Bet I can hold your gaze", "tag": "fire"})
-			act.append("look")
-		if id == "naomi" and s.has("photo") and s["flags"].get("showed", 0) != s["day"]:
-			o.append({"text": "Look at a picture I took"})
-			act.append("show")
-		if can_swim(id):
-			o.append({"text": "Fancy a swim?", "tag": "heart" if id + "_swim" not in s["seen"] else ""})
-			act.append("swim")
-		if s["hearts"][id] >= 2 and s["flags"].get("ride_" + id, 0) != s["day"] and Ski.can():
-			o.append({"text": "Get on the jet ski with me", "tag": "fire"})
-			act.append("ride")
+		o.append({"text": "Give her something", "icon": "gift", "why": "one a day" if s["gifted"].get(id, 0) == s["day"] else ("your bag is empty" if bag.is_empty() else "")})
+		act.append("gift")
+		var can := _together(id)
+		var new_ := can.any(func(c: Dictionary) -> bool: return c.get("icon", "") == "star")
+		o.append({"text": "Do something together", "icon": "star" if new_ else "sun", "why": "" if can.size() else ("after dark" if id == "freya" else "later")})
+		act.append("together")
 		o.append({"text": "See you around"})
 		act.append("bye")
 		ui.talk.visible = false
-		var i: int = await ui.choose(o, 0.0, story._cue)
-		var a: String = act[i]
-		if a not in ["chat", "flirt"]:
-			story._cue = ""
-		if story.fast and act.size() > 1 and randf() < 0.3:
+		var a: String = act[await ui.choose(o)]
+		if story.fast and randf() < 0.3:
 			a = "bye"
 		match a:
 			"chat":
@@ -716,55 +711,111 @@ func _hub(id: String) -> void:
 				await story.run("%s_chat_%d" % [id, 1 + (s["chat"][id] - 1) % _count(id + "_chat_")])
 				add_aff(id, 4)
 				_pass(0.4)
+				if not flirted:
+					guide.show("flirt")
+					ui.talk.visible = false
+					if await ui.choose([{"text": "Stay close, and flirt a little", "icon": "heart"}, {"text": "Leave it at that"}]) == 0:
+						await _flirt(id)
 			"flirt":
-				s["flirted"][id] = s["day"]
-				s["flirt"][id] = int(s["flirt"].get(id, 0)) + 1
-				await story.run("%s_flirt_%d" % [id, 1 + (s["flirt"][id] - 1) % _count(id + "_flirt_")])
-				_pass(0.3)
+				await _flirt(id)
 			"gift":
 				await _gift(id, bag)
-			"mini":
-				await _play_with(id)
-				_pass(0.7)
-			"look":
-				s["flags"]["look_" + id] = s["day"]
-				var r := await the_look(id, 11.0)
-				await story.run("%s_look_%s" % [id, "won" if r >= 0.6 else "lost"])
-				add_aff(id, int(round(r * 7.0)))
-				_pass(0.2)
-			"show":
-				s["flags"]["showed"] = s["day"]
-				var q := float(s["photo"])
-				await story.run("naomi_photo_" + ("good" if q > 0.7 else ("fair" if q > 0.0 else "empty")))
-				add_aff(id, 6 if q > 0.7 else (3 if q > 0.0 else 1))
-			"ride":
-				s["flags"]["ride_" + id] = s["day"]
-				player.attend(null)
-				await Ski.ride(id)
-				return
-			"swim":
-				await swim_with(id)
-				return
+			"together":
+				if await _do_together(id, can):
+					return
+			"story":
+				await _tell(q)
 			"bye":
 				await story.run("%s_bye_%d" % [id, 1 + randi() % 2])
 				return
-			_:
-				await story.run(a.substr(2))
-				if story.meta(a.substr(2)).has("daily"):
-					s["flags"]["did_" + a.substr(2)] = s["day"]
-				elif not s["flags"].has("lied_" + id):      # said sorry, but not well enough: she can be asked again
-					s["seen"].append(a.substr(2))
-				if story.meta(a.substr(2)).has("takes"):      # you were somewhere else for this, and it took a while
-					_pass(float(story.meta(a.substr(2))["takes"]))
-					player.attend(null)
-					return
 		player.attend(w, 42.0)
 		w.face = "smile"
+
+func _flirt(id: String) -> void:
+	s["flirted"][id] = s["day"]
+	s["flirt"][id] = int(s["flirt"].get(id, 0)) + 1
+	await story.run("%s_flirt_%d" % [id, 1 + (s["flirt"][id] - 1) % _count(id + "_flirt_")])
+	_pass(0.3)
+
+## A story of hers that waits for a word from you: an apology first. Those that take you somewhere are in _together().
+func _errand(id: String) -> String:
+	var out := ""
+	for q: String in story.scenes:
+		var m: Dictionary = story.scenes[q]["meta"]
+		if m.get("who", "") == id and m.has("ask") and not m.has("takes") and _quest_open(q, m):
+			if q.begins_with("sorry_"):
+				return q
+			if out == "":
+				out = q
+	return out
+
+func _tell(q: String) -> void:
+	await story.run(q)
+	if story.meta(q).has("daily"):
+		s["flags"]["did_" + q] = s["day"]
+	elif not s["flags"].has("lied_" + str(story.meta(q)["who"])):      # said sorry, but not well enough: she can be asked again
+		s["seen"].append(q)
+
+## Everything the two of you could do now. A star: you have never done it.
+func _together(id: String) -> Array:
+	var out := []
+	if id != "freya" or world.night > 0.6:
+		out.append({"text": {"marisol": "Dance", "freya": "Look at the stars", "scarlett": "Play a song", "naomi": "Go on a photo walk", "bianca": "Mix drinks behind the bar", "isadora": "See who looks away first"}[id], "do": "mini"})
+	if id != "isadora" and s["hearts"][id] >= 2 and s["flags"].get("look_" + id, 0) != s["day"]:
+		out.append({"text": "See who looks away first", "do": "look"})
+	if id == "naomi" and s.has("photo") and s["flags"].get("showed", 0) != s["day"]:
+		out.append({"text": "Show her a picture you took", "do": "show"})
+	if can_swim(id):
+		out.append({"text": "Go for a swim", "do": "swim", "icon": "" if id + "_swim" in s["seen"] else "star"})
+	if s["hearts"][id] >= 2 and s["flags"].get("ride_" + id, 0) != s["day"] and Ski.can():
+		out.append({"text": "Ride the jet ski", "do": "ride"})
+	for q: String in story.scenes:
+		var m: Dictionary = story.scenes[q]["meta"]
+		if m.get("who", "") == id and m.has("ask") and m.has("takes") and _quest_open(q, m):
+			out.append({"text": m["ask"], "do": q, "icon": "" if m.has("daily") else "star"})
+	return out
+
+## True: it took you somewhere else, and the talk is over.
+func _do_together(id: String, can: Array) -> bool:
+	guide.show("together")
+	var i: int = await ui.choose(can + [{"text": "Something else"}])
+	if i >= can.size():
+		return false
+	var a: String = can[i]["do"]
+	match a:
+		"mini":
+			await _play_with(id)
+			_pass(0.7)
+		"look":
+			s["flags"]["look_" + id] = s["day"]
+			var r := await the_look(id, 11.0)
+			await story.run("%s_look_%s" % [id, "won" if r >= 0.6 else "lost"])
+			add_aff(id, int(round(r * 7.0)))
+			_pass(0.2)
+		"show":
+			s["flags"]["showed"] = s["day"]
+			var q := float(s["photo"])
+			await story.run("naomi_photo_" + ("good" if q > 0.7 else ("fair" if q > 0.0 else "empty")))
+			add_aff(id, 6 if q > 0.7 else (3 if q > 0.0 else 1))
+		"ride":
+			s["flags"]["ride_" + id] = s["day"]
+			player.attend(null)
+			await Ski.ride(id)
+			return true
+		"swim":
+			await swim_with(id)
+			return true
+		_:
+			await _tell(a)
+			_pass(float(story.meta(a)["takes"]))      # you were somewhere else for this, and it took a while
+			player.attend(null)
+			return true
+	return false
 
 ## In the water with her: her own afternoon the first time, a short one after that.
 func can_swim(id: String) -> bool:
 	var h: float = s["hour"]
-	if h < 8.5 or h > 18.0 or s["day"] < 2 or (s["day"] == 6 and h > 14.0) or s["flags"].get("swam_" + id, 0) == s["day"]:
+	if h < 8.5 or h > 18.0 or s["day"] < 3 or (s["day"] == 6 and h > 14.0) or s["flags"].get("swam_" + id, 0) == s["day"]:
 		return false
 	return s["hearts"][id] >= (3 if id == "isadora" else 1) and s["aff"][id] >= 12 and story.scenes.has(id + "_swim")
 
@@ -827,18 +878,13 @@ func _gift(id: String, bag: Array) -> void:
 	var k := "love" if it in WOMEN[id]["loves"] else ("meh" if it in WOMEN[id]["meh"] else "like")
 	if k == "love":
 		s["flags"]["loves_" + id] = true
+	Reports.note("gift", {"who": id, "item": it, "liked": k})
 	await story.run("%s_gift_%s" % [id, k])
 	add_aff(id, {"love": 9, "like": 5, "meh": 1}[k])
 
 func _play_with(id: String) -> void:
 	var kind: String = {"marisol": "dance", "freya": "stars", "scarlett": "song", "naomi": "photo", "bianca": "cocktails", "isadora": "look"}[id]
 	var r := 0.0
-	var had := heat.best(kind)
-	var bet := false
-	if s["hearts"][id] >= 1 and s["flags"].get("bet_" + id, 0) != s["day"]:
-		bet = await heat.bet()
-		if bet:
-			s["flags"]["bet_" + id] = s["day"]
 	if kind == "look":
 		r = await the_look(id, 11.0)
 	else:
@@ -847,17 +893,13 @@ func _play_with(id: String) -> void:
 		s["flags"][kind + "_won"] = true
 	if heat.record(kind, r):
 		ui.toast("Your best yet: %d%%" % roundi(r * 100.0), "star", Kit.GOLD, "sparkle")
-	if bet:
-		await heat.settle(id, kind, r, had)
-	elif kind == "look":
+	if kind == "look":
 		await story.run("isadora_look_" + ("won" if r >= 0.6 else "lost"))
 	else:
 		await story.run("%s_%s" % [id, "won" if r >= 0.6 else "lost"])
 	var once: bool = s["flags"].get("mini_" + id, 0) != s["day"]
 	s["flags"]["mini_" + id] = s["day"]
 	add_aff(id, (int(round(r * 6.0)) if once else 1))
-	if once and kind in ["cocktails", "photo", "song"]:
-		add_money(int(10 + r * 30.0))
 
 ## Things to tidy up when a talk is over.
 func _after() -> void:
@@ -978,6 +1020,7 @@ func _overhear() -> bool:
 
 # --------------------------------------------------------------- set pieces
 func _begin_event(e: Dictionary) -> void:
+	Reports.note("event begins", {"which": e["id"], "goal": e["goal"]})
 	s["seen"].append(e["id"])
 	set_mode("talk")
 	for id in IDS:
@@ -1006,6 +1049,7 @@ func finale() -> void:
 	elif IDS.filter(func(i: String) -> bool: return s["hearts"][i] >= 2).size() >= 3:
 		name_ = "friends"
 	s["ending"] = name_
+	Reports.note("ending", {"which": name_})
 	await story.run("end_" + name_)
 	heat.ended(name_)
 	if not test:
@@ -1023,6 +1067,7 @@ func the_look(id: String, secs: float) -> float:
 	if story.fast:
 		await get_tree().process_frame
 		return randf()
+	await guide.explain("look")
 	return await heat.look(id, secs)
 
 class LookRing extends Control:
@@ -1040,6 +1085,7 @@ class LookRing extends Control:
 		draw_arc(m, 150.0, 0, TAU, 96, Color(1, 1, 1, 0.13), 2.0, true)
 		draw_arc(m, 150.0, -PI / 2, -PI / 2 + TAU * clampf(value, 0.0, 1.0), 96, Kit.HEART, 5.0, true)
 		draw_circle(m + Vector2(off.x, off.y) * 900.0, 7.0, c)
+		draw_arc(m, 94.0, 0, TAU, 72, Color(c, 0.28), 2.0, true)      # inside this you hold it
 		var f := Kit.font("serif_i", 500)
 		draw_multiline_string(f, m + Vector2(-378, 216), line, HORIZONTAL_ALIGNMENT_CENTER, 760, 30, 3, Color(0.05, 0.02, 0.04, 0.8))
 		draw_multiline_string(f, m + Vector2(-380, 214), line, HORIZONTAL_ALIGNMENT_CENTER, 760, 30, 3, Color(Kit.CREAM, 0.86))
@@ -1134,7 +1180,9 @@ func play_mini(kind: String, args: Dictionary) -> float:
 	ui.root.add_child(Kit.full(m))
 	args["kind"] = kind
 	m.start(args)
+	var since := Time.get_ticks_msec()
 	var r: float = await m.done
+	Reports.note("minigame", {"kind": kind, "score": snappedf(r, 0.01), "secs": int((Time.get_ticks_msec() - since) * 0.001), "played": snappedf(m.t, 0.1), "left": m.quit})
 	m.queue_free()
 	set_mode(was)
 	return clampf(r, 0.0, 1.0)
@@ -1177,6 +1225,7 @@ func ask_sleep() -> void:
 		sleep()
 
 func sleep() -> void:
+	Reports.note("sleep")
 	set_mode("talk")
 	Sfx.play("bed", -6.0)
 	await ui.fade(true, 1.4)
@@ -1207,6 +1256,7 @@ func sleep() -> void:
 # --------------------------------------------------------------- phone
 func message(who: String, text: String) -> void:
 	s["messages"].append({"who": who, "text": text, "day": s["day"], "read": false})
+	Reports.note("message", {"from": who, "text": text})
 	Sfx.play("notify", -8.0)
 	changed.emit()
 
@@ -1215,20 +1265,11 @@ func unread() -> int:
 
 ## Morning messages: what is in the story files as mail_<day>, and from who likes you.
 func _mail() -> void:
-	heat.morning()
 	if story.scenes.has("mail_%d" % s["day"]):
 		for n in story.scenes["mail_%d" % s["day"]]["body"]:
 			if n["k"] == "say":
 				message(n["who"], n["text"])
-	for id in IDS:
-		if scene_ready(id) and s["hearts"][id] >= 1:
-			var t: String = story.meta(next_scene(id)).get("sms", "")
-			if t != "":
-				message(id, t)
-				continue
-		if s["day"] >= 3 and s["day"] != 6 and s["hearts"][id] >= (3 if id == "isadora" else 1) and s["aff"][id] >= 12 and id + "_swim" not in s["seen"] and not s["flags"].has("asked_swim_" + id):
-			s["flags"]["asked_swim_" + id] = true
-			message(id, story.meta(id + "_swim").get("sms", ""))
+	heat.invite()
 
 const QUESTS := {
 	"meet": ["Six strangers", "Meet everybody on the island: at the surf shack, the lab, the music room, the lighthouse, the terrace and the bar."],
@@ -1276,7 +1317,7 @@ func _things() -> void:
 		_placed.append(e)
 		Build.use("t_letter%d" % n, p, "An old envelope", func() -> void: find_letter(n), 2.4)
 	var bar := world.spot("bar")
-	Build.use("t_shop", bar + Vector3(-4.6, 1.3, -1.0), "Look at the kiosk", func() -> void: main.shop(), 2.4)
+	Build.use("t_shop", bar + Vector3(-4.6, 1.3, -1.0), "Pick a gift at the kiosk", func() -> void: main.shop(), 2.4)
 	if s["quests"].get("notebook", "") == "on" and not s["flags"].has("notebook"):
 		var p := world.spot("lagoon") + Vector3(12.0, 0, 9.0)
 		p.y = world.height(p.x, p.z)
@@ -1374,8 +1415,8 @@ func pet_cat() -> void:
 	Sfx.play("cat_purr", -4.0)
 	if s["flags"].get("cat", 0) != s["day"]:
 		s["flags"]["cat"] = s["day"]
-		ui.toast("Limón approves of you. Sincere +1", "heart", Kit.HEART)
-		s["charm"]["heart"] += 1
+		ui.toast("Limón approves of you. Sincere charm +1", "heart", Kit.HEART)
+		add_charm("heart", 1)
 	else:
 		ui.toast("Limón has had enough. For now.", "heart", Kit.HEART)
 

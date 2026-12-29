@@ -1,8 +1,8 @@
 class_name MenuSettings
 extends RefCounted
-## The options sheet: Graphics, Sound, Game.
+## The options sheet: Graphics, Sound, Game, Testing.
 
-const TABS := ["Graphics", "Sound", "Game"]
+const TABS := ["Graphics", "Sound", "Game", "Testing"]
 
 static func build(menu: Menu, tab := 0) -> Control:
 	var panel := MenuKit.glass(40)
@@ -61,10 +61,15 @@ static func _page(body: VBoxContainer, i: int) -> void:
 		2:
 			_slide(body, "Mouse speed", "mouse", 0.2, 3.0, 0.1, times)
 			_switch(body, "Invert look", "invert")
+			_switch(body, "Hints", "hints")
 			_switch(body, "Head bob", "bob")
 			_switch(body, "Clock on some answers", "timed")
 			_switch(body, "Controller vibration", "rumble")
 			_slide(body, "Text speed", "text_speed", 0.5, 3.0, 0.1, times)
 			_switch(body, "Auto-advance dialogue", "auto")
-			_switch(body, "Developer mode (F3 to fly)", "dev")
 			_slide(body, "Subtitle size", "subtitle_size", 0.8, 1.4, 0.05, pct)
+		3:
+			_switch(body, "Play log", "log")
+			body.add_child(MenuKit.text("Writes down what happens while you play, with small pictures, into the folder “logs/plays” of the game on this computer. Nothing is sent anywhere.", 860, 20, Kit.DIM))
+			body.add_child(MenuKit.gap(6))
+			_switch(body, "Developer mode (F3 to fly)", "dev")

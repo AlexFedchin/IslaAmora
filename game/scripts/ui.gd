@@ -12,9 +12,11 @@ var vignette: ColorRect
 var clock_l: Label
 var day_l: Label
 var goal_l: Label
-var money_l: Label
+var invite_box: Control          # who has asked for you today
+var invite_l: Label
 var prompt: PanelContainer
 var prompt_l: Label
+var prompt_k: Label              # the key in its little box
 var dot: Control
 var toasts: VBoxContainer
 var talk: Control
@@ -33,7 +35,6 @@ var _hold := 0.0
 var _heart: Control
 var _time := 0.0                 # what is left of a timed choice
 var _time_all := 0.0
-var _cue_l: Label
 var _hint_l: Label
 
 func _init() -> void:
@@ -82,16 +83,18 @@ func _hud() -> void:
 	goal_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	goal_l.custom_minimum_size.x = 430
 	top.add_child(goal_l)
-	var right := Kit.hbox(8)
-	right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	right.offset_left = -330
-	right.offset_right = -44
-	right.offset_top = 40
-	right.alignment = BoxContainer.ALIGNMENT_END
-	right.add_child(Kit.icon("coin", 24, Kit.GOLD))
-	money_l = Kit.shadow(Kit.label("0", 24, Kit.CREAM, "body", 500))
-	right.add_child(money_l)
-	hud.add_child(right)
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 12
+	top.add_child(gap)
+	invite_box = Kit.hbox(10)
+	var heart := Kit.icon("heart", 22, Kit.HEART)
+	heart.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	invite_box.add_child(heart)
+	invite_l = Kit.shadow(Kit.label("", 21, Kit.CREAM, "body", 400))
+	invite_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	invite_l.custom_minimum_size.x = 520
+	invite_box.add_child(invite_l)
+	top.add_child(invite_box)
 	phone_dot = Kit.hbox(8)
 	phone_dot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	phone_dot.offset_left = -300
@@ -117,8 +120,19 @@ func _hud() -> void:
 	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	prompt.offset_top = 92
+	var ph := Kit.hbox(14)
+	var cap := PanelContainer.new()
+	var cs := Kit.box(Color(1, 1, 1, 0.10), 8, Color(Kit.GOLD, 0.8), 0)
+	cs.content_margin_left = 11
+	cs.content_margin_right = 11
+	cap.add_theme_stylebox_override("panel", cs)
+	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	prompt_k = Kit.label("E", 21, Kit.GOLD, "body", 700)
+	cap.add_child(prompt_k)
+	ph.add_child(cap)
 	prompt_l = Kit.label("", 24)
-	prompt.add_child(prompt_l)
+	ph.add_child(prompt_l)
+	prompt.add_child(ph)
 	prompt.visible = false
 	hud.add_child(prompt)
 	toasts = Kit.vbox(10)
@@ -130,6 +144,7 @@ func _hud() -> void:
 	root.add_child(toasts)
 
 func toast(t: String, icon := "star", c := Kit.GOLD, sound := "") -> void:
+	Reports.note("toast", {"text": t})
 	var p := Kit.panel(Color(0.10, 0.055, 0.11, 0.84), 16, 14)
 	var h := Kit.hbox(12)
 	h.add_child(Kit.icon(icon, 28, c))
@@ -178,12 +193,14 @@ func _process(dt: float) -> void:
 		var h: float = Game.s.get("hour", 9.0)
 		clock_l.text = "%02d:%02d" % [int(h) % 24, int(fposmod(h, 1.0) * 60.0) / 10 * 10]
 		day_l.text = "Day %d  ·  %s" % [Game.s.get("day", 1), Game.part_of_day()]
-		money_l.text = str(Game.s.get("money", 0))
 		goal_l.text = Game.goal()
+		invite_l.text = Game.invited()
+		invite_box.visible = invite_l.text != ""
 		var t: Dictionary = Game.player.target if Game.player else {}
 		prompt.visible = not t.is_empty()
 		if prompt.visible:
-			prompt_l.text = Pad.key("E") + "   " + str(t["text"])
+			prompt_k.text = Pad.key("E")
+			prompt_l.text = str(t["text"])
 		phone_dot.visible = Game.unread() > 0
 	if _time > 0.0 and Game.mode != "menu" and not get_tree().paused:
 		_time -= dt
@@ -370,25 +387,21 @@ func hint(t: String) -> void:
 	_hint_l.text = t
 	_hint_l.visible = t != ""
 
-## `secs`: how long she waits; then it returns -1. `cue`: something you notice about her, over the choices.
-func choose(options: Array, secs := 0.0, cue := "") -> int:
+## Options: text, and if wanted tag, need (gold), locked, icon, why (it can't be chosen now, and this is the reason).
+## `secs`: how long she waits; then it returns -1.
+func choose(options: Array, secs := 0.0) -> int:
 	if Game.story.fast:
 		await get_tree().process_frame
 		if secs > 0.0 and randf() < 0.2:
 			return -1
 		var ok := []
 		for i in options.size():
-			if not options[i].get("locked", false):
+			if not options[i].get("locked", false) and options[i].get("why", "") == "":
 				ok.append(i)
 		return ok[randi() % ok.size()]
-	if cue != "":
-		_cue_l = Kit.shadow(Kit.label(cue, 25, Kit.GOLD, "serif_i", 500))
-		_cue_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_cue_l.custom_minimum_size.x = 650
 	for i in options.size():
 		choices.add_child(_choice(i, options[i]))
-	if cue != "":
-		_place_cue()
+	var since := Time.get_ticks_msec()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if Pad.used:
 		for b: Button in choices.get_children():
@@ -402,11 +415,10 @@ func choose(options: Array, secs := 0.0, cue := "") -> int:
 		bar = _clock_bar()
 	var i: int = await picked
 	_time = 0.0
+	Reports.note("choice", {"of": options.map(func(o: Dictionary) -> String: return ("(%s) " % o["tag"] if o.get("tag", "") != "" else "") + str(o["text"]) + (" [no]" if o.get("locked", false) or o.get("why", "") != "" else "")),
+		"picked": i, "secs": snappedf((Time.get_ticks_msec() - since) * 0.001, 0.1), "scene": Game.story.trace[-1] if Game.story.trace.size() else ""})
 	if bar:
 		bar.queue_free()
-	if _cue_l:
-		_cue_l.queue_free()
-		_cue_l = null
 	for c in choices.get_children():         # one of them is still being pressed: it can't be freed yet
 		choices.remove_child(c)
 		c.queue_free()
@@ -416,29 +428,38 @@ func choose(options: Array, secs := 0.0, cue := "") -> int:
 
 func _choice(i: int, o: Dictionary) -> Button:
 	var tag: String = o.get("tag", "")
+	var why: String = o.get("why", "")
 	var c: Color = Kit.TAG.get(tag, Kit.CREAM)
 	var gold: bool = o.get("need", 0) > 0
 	var b := Kit.button("", 24, func() -> void: picked.emit(i))
-	b.disabled = o.get("locked", false)
+	b.disabled = o.get("locked", false) or why != ""
 	b.custom_minimum_size = Vector2(650, 0)
 	var h := Kit.hbox(14)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Kit.full(h)
 	h.offset_left = 20
 	h.offset_right = -20
-	h.add_child(Kit.icon("lock" if b.disabled else (tag if tag != "" else "dot"), 26, Kit.GOLD if gold else c) if tag != "" or b.disabled else _pad())
+	var pic: String = "lock" if o.get("locked", false) else (tag if tag != "" else str(o.get("icon", "")))
+	h.add_child(Kit.icon(pic, 26, Color(Kit.CREAM, 0.3) if why != "" else (Kit.GOLD if gold or tag == "" else c)) if pic != "" else _pad())
 	var l := Kit.label(o["text"], 24, Color(Kit.CREAM, 0.4) if b.disabled else (Kit.GOLD if gold else Kit.CREAM), "body", 400)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	h.add_child(l)
+	var side: String = why
 	if tag != "":
-		var t: String = Kit.TAGNAME[tag] + ((" %d" % o["need"]) if gold else "")
-		var q := Kit.label(t, 17, Color(c, 0.85))
+		side = Kit.TAGNAME[tag]
+		if gold:
+			side = "%s %d" % [side, o["need"]] + ("  ·  you have %d" % int(Game.s["charm"][tag]) if b.disabled else "")
+	var room := 540.0                  # what is left for the words
+	if side != "":
+		room -= Kit.font("body", 400).get_string_size(side, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 14.0
+		var q := Kit.label(side, 17, Color(Kit.CREAM, 0.55) if why != "" else Color(c, 0.85))
 		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		h.add_child(q)
 	b.add_child(h)
-	b.custom_minimum_size.y = 66 if (o["text"] as String).length() < 52 else 94
+	var lines := ceilf(Kit.font("body", 400).get_string_size(o["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x * 1.06 / room)
+	b.custom_minimum_size.y = 66 if lines < 2.0 else 24 + 36 * lines
 	b.modulate.a = 0.0
 	var tw := b.create_tween()
 	tw.tween_interval(0.06 * i)
@@ -460,19 +481,6 @@ func _clock_bar() -> Control:
 		c.draw_circle(Vector2(650 * k, y), 6.0 + 1.5 * sin(_time * 9.0), Kit.GOLD, true, -1.0, true))
 	root.add_child(c)
 	return c
-
-func _place_cue() -> void:
-	root.add_child(_cue_l)
-	_cue_l.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	_cue_l.offset_left = -720
-	_cue_l.offset_right = -70
-	_cue_l.modulate.a = 0.0
-	await get_tree().process_frame
-	if _cue_l:
-		var y := -choices.size.y * 0.5 - 24.0
-		_cue_l.offset_bottom = y
-		_cue_l.offset_top = y - _cue_l.get_combined_minimum_size().y
-		_cue_l.create_tween().tween_property(_cue_l, "modulate:a", 1.0, 0.4)
 
 func _pad() -> Control:
 	var c := Control.new()

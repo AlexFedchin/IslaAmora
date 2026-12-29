@@ -1,13 +1,12 @@
 class_name MenuPages
 extends RefCounted
-## The kiosk, the endings gallery and the text of the credits.
+## The kiosk, how to play, the endings gallery and the text of the credits.
 
 const ENDINGS := {
 	"marisol": ["Marisol", "A lantern for two, and salsa after"], "freya": ["Freya", "Quiet light over deep water"], "scarlett": ["Scarlett", "A song nobody else gets to hear"],
 	"naomi": ["Naomi", "The one picture she is in"], "isadora": ["Isadora", "The lady of the house says yes"], "bianca": ["Bianca", "All bets won at once"],
 	"friends": ["Friends of the island", "Seven lanterns, one table"], "alone": ["The one that flew alone", "Sometimes the sky is the date"], "keeper": ["Keeper of the light", "What Lucia left behind"],
 }
-const SHELL_PRICE := 8
 
 static func endings(menu: Menu, seen: Array) -> Control:
 	var panel := MenuKit.glass(40)
@@ -78,74 +77,98 @@ static func _moments() -> Control:
 	return v
 
 # --------------------------------------------------------------- the kiosk
+## One thing a day, on the house. A name under what you know somebody loves.
 static func shop(menu: Menu) -> Control:
 	var panel := MenuKit.glass(36)
 	var v := Kit.vbox(18)
 	panel.add_child(v)
-	var fill := {}
-	fill["do"] = func(note: String) -> void:
-		for c in v.get_children():
-			v.remove_child(c)
+	var had: bool = Game.s["flags"].get("kiosk", 0) == Game.s["day"]
+	v.add_child(MenuKit.heading("The Kiosk", "You have picked something today. Come back tomorrow." if had else "Pick one thing a day, for somebody in particular. It's on the house."))
+	var g := GridContainer.new()
+	g.columns = 5
+	g.add_theme_constant_override("h_separation", 14)
+	g.add_theme_constant_override("v_separation", 14)
+	v.add_child(g)
+	for i: String in Game.ITEMS:
+		if not Game.ITEMS[i][1]:
+			continue
+		var p := MenuKit.card(16)
+		p.custom_minimum_size = Vector2(312, 206)
+		var t := Kit.vbox(8)
+		p.add_child(t)
+		var name_ := MenuKit.text(Game.ITEMS[i][0], 280, 25, Kit.CREAM, "serif", 600)
+		name_.custom_minimum_size.y = 36
+		t.add_child(name_)
+		t.add_child(MenuKit.text(Game.ITEMS[i][2], 280, 18, Kit.DIM))
+		t.add_child(MenuKit.spring())
+		var who: Array = Game.IDS.filter(func(id: String) -> bool: return i in Game.WOMEN[id]["loves"] and Game.s["flags"].has("loves_" + id))
+		var own := int(Game.s["bag"].get(i, 0))
+		t.add_child(Kit.label("%s loves this" % Game.WOMEN[who[0]]["name"] if who.size() else ("In your bag: %d" % own if own else " "), 17, Kit.GOLD))
+		var b := MenuKit.button("Take it", func() -> void:
+			if Game.s["flags"].get("kiosk", 0) != Game.s["day"]:
+				Game.s["flags"]["kiosk"] = Game.s["day"]
+				Game.give(i)
+				menu.back(), 280.0, 21)
+		b.disabled = had
+		t.add_child(b)
+		g.add_child(p)
+	var close := CenterContainer.new()
+	close.add_child(MenuKit.button("Close", menu.back))
+	v.add_child(close)
+	return panel
+
+# ---------------------------------------------------------------- how to play
+const KEYS := [["W A S D  /  arrows", "Walk"], ["Mouse", "Look around"], ["Shift", "Run"], ["Space", "Jump, swim up"], ["E", "Talk, use, pick up"],
+	["Space  /  Enter  /  click", "Next line"], ["1 to 9", "Pick an answer"], ["Tab", "Your phone"], ["P", "Take a photo"], ["Esc", "Pause, back"], ["F8", "Report a problem"]]
+## What the hints say, in an order to read: the ones that explain the game, not those about a single moment.
+const TOPICS := ["choice", "heart", "hub", "together", "gold", "soon", "invite", "late", "time", "bed", "kiosk", "bag", "journal", "look", "last", "several"]
+
+static func how(menu: Menu) -> Control:
+	var panel := MenuKit.glass(40)
+	var v := Kit.vbox(18)
+	panel.add_child(v)
+	v.add_child(MenuKit.heading("How to play"))
+	var bar := CenterContainer.new()
+	v.add_child(bar)
+	var topics := Kit.vbox(12)
+	for id: String in TOPICS:
+		var p := MenuKit.card(16)
+		var c := Kit.vbox(4)
+		c.add_child(Kit.label(Guide.WORDS[id][0], 26, Kit.GOLD, "serif", 600))
+		var w := Guide.words(Guide.WORDS[id][1], 21)
+		w.custom_minimum_size.x = 980
+		c.add_child(w)
+		p.add_child(c)
+		topics.add_child(p)
+	topics.custom_minimum_size.x = 1020
+	var game := MenuKit.scroll(topics, Vector2(1050, 560))
+	v.add_child(game)
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 60)
+	g.add_theme_constant_override("v_separation", 14)
+	for q in KEYS:
+		var k := Kit.label(q[0], 25, Kit.GOLD, "body", 600)
+		k.custom_minimum_size.x = 440
+		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		g.add_child(k)
+		var l := Kit.label(q[1], 25)
+		l.custom_minimum_size.x = 440
+		g.add_child(l)
+	g.custom_minimum_size.y = 560
+	v.add_child(g)
+	var show := {}
+	show["do"] = func(i: int) -> void:
+		for c in bar.get_children():
+			bar.remove_child(c)
 			c.queue_free()
-		v.add_child(MenuKit.heading("The Kiosk", "Little things, for somebody in particular"))
-		var money := Kit.hbox(12)
-		money.alignment = BoxContainer.ALIGNMENT_CENTER
-		money.add_child(Kit.icon("coin", 30, Kit.GOLD))
-		money.add_child(Kit.label("%d coins" % Game.s["money"], 32, Kit.CREAM, "serif", 600))
-		v.add_child(money)
-		var g := GridContainer.new()
-		g.columns = 5
-		g.add_theme_constant_override("h_separation", 14)
-		g.add_theme_constant_override("v_separation", 14)
-		v.add_child(g)
-		for i in Game.ITEMS:
-			var price: int = Game.ITEMS[i][1]
-			if price <= 0:
-				continue
-			var p := MenuKit.card(16)
-			p.custom_minimum_size = Vector2(312, 196)
-			var t := Kit.vbox(8)
-			p.add_child(t)
-			var name_ := MenuKit.text(Game.ITEMS[i][0], 280, 25, Kit.CREAM, "serif", 600)
-			name_.custom_minimum_size.y = 36
-			t.add_child(name_)
-			t.add_child(MenuKit.text(Game.ITEMS[i][2], 280, 18, Kit.DIM))
-			t.add_child(MenuKit.spring())
-			var own := int(Game.s["bag"].get(i, 0))
-			t.add_child(Kit.label("In your bag: %d" % own if own else " ", 17, Kit.GOLD))
-			var b := MenuKit.button("Buy  ·  %d" % price, func() -> void:
-				if Game.s["money"] >= price:
-					Game.add_money(-price)
-					Game.give(i)
-					fill["do"].call.call_deferred("%s, wrapped and in your bag." % Game.ITEMS[i][0]), 280.0, 21)
-			b.disabled = Game.s["money"] < price
-			t.add_child(b)
-			g.add_child(p)
-		var sell := MenuKit.card(16)
-		var row := Kit.hbox(18)
-		sell.add_child(row)
-		var shells := int(Game.s["bag"].get("shell", 0))
-		var l := Kit.label("Sell shells, %d coins each  ·  you have %d" % [SHELL_PRICE, shells], 24)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(l)
-		var trade := func(n: int) -> void:
-			n = mini(n, int(Game.s["bag"].get("shell", 0)))
-			if n <= 0:
-				return
-			Game.give("shell", -n)
-			Game.add_money(n * SHELL_PRICE)
-			fill["do"].call.call_deferred("Sold. +%d coins." % (n * SHELL_PRICE))
-		for q in [["Sell one", 1], ["Sell all", 999]]:
-			var b := MenuKit.button(q[0], trade.bind(q[1]), 180.0, 21)
-			b.disabled = shells == 0
-			row.add_child(b)
-		v.add_child(sell)
-		v.add_child(MenuKit.centred(Kit.label(note if note != "" else " ", 22, Kit.GOLD, "serif_i", 500)))
-		var close := CenterContainer.new()
-		close.add_child(MenuKit.button("Close", menu.back))
-		v.add_child(close)
-	fill["do"].call("")
+		bar.add_child(MenuKit.tabs(["The game", "Controls"], i, show["do"], 24))
+		game.visible = i == 0
+		g.visible = i == 1
+	show["do"].call(0)
+	var back := CenterContainer.new()
+	back.add_child(MenuKit.button("Back", menu.back))
+	v.add_child(back)
 	return panel
 
 # --------------------------------------------------------------- credits

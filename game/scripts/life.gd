@@ -96,7 +96,7 @@ func _lawyer() -> void:
 	w.places.cyl(at, 0.028, 1.22, old, true)
 	w.places.box(at + Vector3(-0.27, 1.20, -0.018), at + Vector3(0.27, 1.236, 0.018), old, false)
 	macaw = _stay("macaw", at + Vector3(0, 1.115, 0), 20, 0.36, "idle", 45.0)
-	Build.use("lawyer", at + Vector3(0, 1.35, 0), "Consult Lawyer (1 coin)", func() -> void: Game.moments.lawyer(), 2.0, func() -> bool: return Game.s["flags"].has("met_bianca"))
+	Build.use("lawyer", at + Vector3(0, 1.35, 0), "Consult Lawyer, the parrot", func() -> void: Game.moments.lawyer(), 2.0, func() -> bool: return Game.s["flags"].has("met_bianca"))
 
 ## Fireflies where it is dark and damp.
 var _flies: Array = []

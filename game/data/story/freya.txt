@@ -290,4 +290,3 @@ freya (soft, overcome): One in a thousand comes back here to nest. Thirty years 
 ! flag turtles
 ! quest turtles done
 ! aff freya 12
-! money 30

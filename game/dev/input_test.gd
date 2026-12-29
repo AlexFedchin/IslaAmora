@@ -463,7 +463,7 @@ func heat() -> void:
 	# a choice with a clock
 	for way in ["wait", "click"]:
 		var got := []
-		var run := func() -> void: got.append(await Game.ui.choose([{"text": "One"}, {"text": "Two"}], 1.5, "She waits."))
+		var run := func() -> void: got.append(await Game.ui.choose([{"text": "One"}, {"text": "Two"}], 1.5))
 		run.call()
 		await secs(0.6)
 		if way == "click":
@@ -841,7 +841,7 @@ func menus() -> void:
 	check(at.distance_to(Game.player.global_position) < 0.05, "and stops the walking")
 	key(KEY_W, false)
 	var ph: MenuPhone = main.menu._stack.back().get_meta("phone")
-	for i in [1, 2, 3, 4, 5, 0]:
+	for i in [1, 2, 3, 0]:
 		await click(ph._bar.get_child(0).get_child(i).get_global_rect().get_center())
 		await secs(0.2)
 		check(ph.tab == i, "phone tab %s by mouse" % ph.TABS[i])
@@ -849,7 +849,7 @@ func menus() -> void:
 	check(ph.tab == 1, "E next tab")
 	await tap(KEY_Q)
 	await tap(KEY_Q)
-	check(ph.tab == 5, "Q previous tab, wrapping")
+	check(ph.tab == 3, "Q previous tab, wrapping")
 	await esc()
 	check(depth() == 0 and Game.mode == "play" and Game.player.free, "Esc closes the phone")
 	await tap(KEY_TAB)
@@ -863,7 +863,7 @@ func menus() -> void:
 	Game.message("marisol", "hi")
 	await tap(KEY_TAB)
 	ph = main.menu._stack.back().get_meta("phone")
-	ph.show_tab(4)
+	ph.show_tab(3)
 	await secs(0.4)
 	var photo_b: Button
 	for b: Button in buttons(ph, []):
@@ -875,6 +875,12 @@ func menus() -> void:
 	await esc()
 	check(depth() == 1, "Esc takes the photo away, the phone stays")
 	ph.show_tab(2)
+	await secs(0.3)
+	ph._read(1)
+	await secs(0.4)
+	check(depth() == 2, "a letter opens over the phone")
+	await esc()
+	check(depth() == 1, "and Esc goes back to the phone")
 	await esc()
 	# settings, from pause
 	await esc()
@@ -901,20 +907,21 @@ func menus() -> void:
 	check(is_equal_approx(float(Settings.v["master"]), want) and Settings.v["invert"], "settings read back at start")
 	await esc()
 	check(depth() == 1 and get_tree().paused, "back to pause from settings")
+	await hit("How to play")
 	await hit("Controls")
 	await hit("Back")
 	# save
-	Game.s["money"] = 123
+	Game.s["charm"]["wit"] = 123
 	await hit("Save")
 	await hit("Slot 1")
-	check(int(Game.peek(1).get("money", -1)) == 123, "saved to slot 1")
-	Game.s["money"] = 124
+	check(int(Game.peek(1)["charm"]["wit"]) == 123, "saved to slot 1")
+	Game.s["charm"]["wit"] = 124
 	await hit("Slot 1")
 	await hit("Back")
-	check(int(Game.peek(1)["money"]) == 123, "overwrite can be called off")
+	check(int(Game.peek(1)["charm"]["wit"]) == 123, "overwrite can be called off")
 	await hit("Slot 1")
 	await hit("Overwrite")
-	check(int(Game.peek(1)["money"]) == 124 and depth() == 2, "overwritten")
+	check(int(Game.peek(1)["charm"]["wit"]) == 124 and depth() == 2, "overwritten")
 	await esc()
 	check(depth() == 1, "back to pause")
 	# quit game: look, don't touch
@@ -925,12 +932,12 @@ func menus() -> void:
 	check(depth() == 1 and get_tree().paused, "quit can be called off")
 	await esc()
 	# load
-	Game.s["money"] = 5
+	Game.s["charm"]["wit"] = 5
 	await esc()
 	await hit("Load")
 	await hit("Slot 1")
 	await secs(5.0)
-	check(Game.mode == "play" and Game.s["money"] == 124 and depth() == 0 and not get_tree().paused, "loading slot 1 (mode %s, money %d)" % [Game.mode, Game.s["money"]])
+	check(Game.mode == "play" and Game.s["charm"]["wit"] == 124 and depth() == 0 and not get_tree().paused, "loading slot 1 (mode %s, wit %d)" % [Game.mode, Game.s["charm"]["wit"]])
 	# to title and back
 	await esc()
 	await hit("Quit to title")
@@ -942,15 +949,14 @@ func menus() -> void:
 	await secs(5.0)
 	check(Game.mode == "play" and depth() == 0, "Continue")
 	# the kiosk
-	Game.s["money"] = 100
-	Game.s["bag"]["shell"] = 2
 	main.shop()
-	await hit("Buy")
-	check(Game.s["money"] < 100, "bought something")
-	await hit("Sell all")
-	check(Game.s["bag"].get("shell", 0) == 0, "sold the shells")
+	await hit("Take it")
+	await secs(0.4)
+	check(Game.s["bag"].values().any(func(n: int) -> bool: return n > 0) and depth() == 0 and Game.mode == "play", "one gift from the kiosk, and it closes")
+	main.shop()
+	await secs(0.3)
+	check(find("Take it") == null or find("Take it").disabled, "only one a day")
 	await hit("Close")
-	check(depth() == 0 and Game.mode == "play", "kiosk closes")
 	main.shop()
 	await esc()
 	check(depth() == 0 and Game.mode == "play", "Esc closes the kiosk")

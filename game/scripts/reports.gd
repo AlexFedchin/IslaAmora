@@ -2,7 +2,7 @@ extends Node
 ## F8 anywhere: "What is wrong?" Saves what you write with a picture and the state of the game, to logs/reports/<time>/
 ## (autoload "Reports"; python dev/logs.py lists them). It also remembers the last things that happened: scenes, lines, who does what.
 
-const KEEP := 120                # things it remembers
+const KEEP := 160                # things it remembers
 const TAIL := 60                 # lines of Godot's own log that go along
 var open := false                # the form is on the screen: nothing else listens to keys
 var dir := ""
@@ -29,6 +29,7 @@ func _ready() -> void:
 func note(what: String, data := {}) -> void:
 	var d := {"t": snappedf(Time.get_ticks_msec() * 0.001, 0.01), "hour": clock(), "what": what}
 	d.merge(data)
+	PlayLog.write(what, data)
 	_recent.append(d)
 	if _recent.size() > KEEP:
 		_recent.pop_front()

@@ -3,6 +3,8 @@ extends Node3D
 ## hover over their seat or sink into it. Prints a list, worst first.
 ##   python dev/hidden.py engine:res://dev/audit.tscn --what=float,overlap,plants,women [--only=pool_rim,towel0] [--who=freya]
 ##   --what=probe "--at=name:x,y,z;name:x,y,z"   how high the surfaces below these points are, from top to bottom
+##   --what=dump --to=<folder>   writes every triangle of what is built, with the line of the script that made it; dev/world/clash.py finds
+##                  faces that flicker (two materials in one plane) and models that stand in each other in it
 ##   --what=lawn    writes game/data/lawn.bin: where no blade of grass can stand on the lawns, because something lies or stands there
 ##   --what=clear   writes dev/world/built.json: where something is built or somebody lies, so that island.py grows no grass there
 ## float: nothing within 3 cm of it. gap: its lowest points hang that far above what is below them.
@@ -24,8 +26,14 @@ func _ready() -> void:
 			only = a.substr(7).split(",")
 	w = World.new()
 	add_child(w)
+	if "dump" in what:
+		get_tree().node_added.connect(_made)
 	await w.build()
 	w.set_hour(12.0)
+	if "dump" in what:
+		_dump()
+		get_tree().quit()
+		return
 	await _collect()
 	space = get_world_3d().direct_space_state
 	print("[audit] ", things.size(), " things")
@@ -40,6 +48,68 @@ func _ready() -> void:
 			"clear": _clear()
 			"lawn": _lawn()
 	get_tree().quit()
+
+## Which line of villa.gd, places.gd, … made this: the callers outside build.gd and props.gd, innermost first.
+var _src := {}
+func _made(n: Node) -> void:
+	if not n is MeshInstance3D or n is Woman:
+		return
+	var out := PackedStringArray()
+	for t in Engine.capture_script_backtraces():
+		for i in t.get_frame_count():
+			var f := t.get_frame_file(i).get_file()
+			if f in ["villa.gd", "places.gd", "nooks.gd", "life.gd"] and out.size() < 3:
+				out.append("%s:%d" % [f, t.get_frame_line(i)])
+	_src[n.get_instance_id()] = " < ".join(out)
+
+func _dump() -> void:
+	var to := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--to="):
+			to = a.substr(5)
+	DirAccess.make_dir_recursive_absolute(to)
+	var f := FileAccess.open(to + "/tris.bin", FileAccess.WRITE)
+	var list := []
+	var at := 0
+	for m: MeshInstance3D in w.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh == null or m == w.sea or m.get_parent() == w:
+			continue
+		var top: Node3D = m
+		while top.get_parent() not in [w.villa, w.places, w.nooks, w.life, w] and top.get_parent() != null:
+			top = top.get_parent()
+		for i in m.mesh.get_surface_count():
+			var k := m.get_active_material(i)
+			var kind := ""
+			var see := false
+			var both := false
+			if k is ShaderMaterial:
+				kind = (k as ShaderMaterial).shader.resource_path.get_file().get_basename()
+				if kind != "surface":
+					continue
+			elif k is BaseMaterial3D:
+				see = k.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+				both = k.cull_mode == BaseMaterial3D.CULL_DISABLED
+				kind = k.albedo_texture.resource_path.get_file() if k.albedo_texture else str(k.albedo_color)
+			var arr := m.mesh.surface_get_arrays(i)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var ix = arr[Mesh.ARRAY_INDEX]
+			var x := m.global_transform
+			var o := PackedVector3Array()
+			if ix == null or (ix as PackedInt32Array).is_empty():
+				for q in v:
+					o.append(x * q)
+			else:
+				for q: int in ix:
+					o.append(x * v[q])
+			o.resize(o.size() / 3 * 3)                # wires are strips, not triangles: a corner too many
+			f.store_buffer(o.to_byte_array())
+			list.append({"at": at, "n": o.size(), "name": _name(top, m), "part": str(top.get_path_to(m)), "top": top.get_instance_id(), "prim": m.mesh is PrimitiveMesh, "box": m.mesh is BoxMesh,
+				"mat": k.get_instance_id() if k else 0, "kind": kind, "see": see, "both": both, "shown": m.is_visible_in_tree(), "world": k is ShaderMaterial or k is BaseMaterial3D and (k.uv1_world_triplanar or k.albedo_texture == null),
+				"src": _src.get(m.get_instance_id(), ""), "place": str(top.get_parent().name)})
+			at += o.size()
+	f.close()
+	FileAccess.open(to + "/list.json", FileAccess.WRITE).store_string(JSON.stringify(list))
+	print("[audit] dumped ", list.size(), " surfaces, ", at / 3, " triangles")
 
 func _probe() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -150,10 +220,8 @@ func _stamp(im: Image, a: Vector3, b: Vector3, c: Vector3) -> int:
 func _skip(m: MeshInstance3D) -> bool:
 	if m.get_parent() == w and m.mesh is PlaneMesh or m == w.sea or not m.visible or m.mesh == null:
 		return true
-	if m.material_override is ShaderMaterial:
-		return true
 	var k := m.get_active_material(0)
-	if k is ShaderMaterial:
+	if k is ShaderMaterial and (k as ShaderMaterial).shader.resource_path.get_file() != "surface.gdshader":      # water, leaves, flames; walls and floors stay
 		return true
 	var p: Node = m
 	while p != w and p != null:

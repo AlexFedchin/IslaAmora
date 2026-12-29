@@ -30,8 +30,10 @@ const FIX := {
 	"copperpots": {"Copper": [Color(0.78, 0.40, 0.25), 0.28, 0.55], "Aluminium": [Color(0.72, 0.70, 0.67), 0.35, 0.5], "Cast_Iron": [Color(0.10, 0.10, 0.10), 0.6, 0.2]},
 	"mokapot": {"": [Color(0.66, 0.66, 0.67), 0.33, 0.5]},
 	"yogamat": {"Material": [Color(0.22, 0.38, 0.38), 0.9, 0.0]},
+	"slippers": {"shvy": [Color(0.55, 0.44, 0.33), 0.9, 0.0], "voylok": [Color(0.78, 0.71, 0.60), 0.95, 0.0]},      # felt
 	"floorlamp": {"Metal": [Color(0.42, 0.33, 0.20), 0.4, 0.5]},
 }
+const PIERCED := ["lanternfloor"]
 const NOT_LAMPS := ["slippers", "cocktails", "hat", "necklace"]
 ## Many scans come without shading, so they shine at night. They take the light like everything else. (The meshes are shared: once per model.)
 static func _honest(n: String, root: Node3D) -> void:
@@ -55,6 +57,11 @@ static func _honest(n: String, root: Node3D) -> void:
 					m.roughness = FIX[n][k][1]
 					m.metallic_texture = null
 					m.metallic = FIX[n][k][2]
+			if n in PIERCED:                      # holes, not half-seen glass: by day the whole lantern looked like a ghost
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				m.alpha_scissor_threshold = 0.5
+				m.roughness = 0.45
+				m.albedo_color = Color(0.80, 0.62, 0.42)      # brass gone dark
 			if n in NOT_LAMPS:
 				m.emission_enabled = false
 

@@ -220,12 +220,12 @@ func _surf() -> void:
 	wall(Vector3(b.x - 4, y, b.z - 4), Vector3(b.x + 4, y + 2.8, b.z - 4), 0.12, sea_blue, [[b.x - 0.2, b.x + 1.9, y + 1.0, y + 2.0]], white)
 	wall(Vector3(b.x + 4, y, b.z - 4), Vector3(b.x + 4, y + 2.8, b.z + 0.4), 0.12, sea_blue, [], white)
 	for q in [Vector2(-4, -4), Vector2(4, -4), Vector2(4, 0.4)]:         # corner posts
-		box(Vector3(b.x + q.x - 0.08, y, b.z + q.y - 0.08), Vector3(b.x + q.x + 0.08, y + 2.8, b.z + q.y + 0.08), white, false)
+		box(Vector3(b.x + q.x - 0.08, y, b.z + q.y - 0.08), Vector3(b.x + q.x + 0.08, y + 2.79, b.z + q.y + 0.08), white, false)
 	for z: float in [-0.055, 0.055]:                                     # the hatch: a frame and a shelf to lean on
-		box(Vector3(b.x - 0.28, y + 1.0, b.z - 4 + z - 0.02), Vector3(b.x - 0.2, y + 2.08, b.z - 4 + z + 0.02), white, false)
-		box(Vector3(b.x + 1.9, y + 1.0, b.z - 4 + z - 0.02), Vector3(b.x + 1.98, y + 2.08, b.z - 4 + z + 0.02), white, false)
-		box(Vector3(b.x - 0.2, y + 2.0, b.z - 4 + z - 0.02), Vector3(b.x + 1.9, y + 2.08, b.z - 4 + z + 0.02), white, false)
-	box(Vector3(b.x - 0.3, y + 0.96, b.z - 4.06), Vector3(b.x + 2.0, y + 1.004, b.z - 3.66), old, false)
+		box(Vector3(b.x - 0.28, y + 1.0, b.z - 4 + z - 0.02), Vector3(b.x - 0.19, y + 2.08, b.z - 4 + z + 0.02), white, false)
+		box(Vector3(b.x + 1.89, y + 1.0, b.z - 4 + z - 0.02), Vector3(b.x + 1.98, y + 2.08, b.z - 4 + z + 0.02), white, false)
+		box(Vector3(b.x - 0.19, y + 1.99, b.z - 4 + z - 0.02), Vector3(b.x + 1.89, y + 2.08, b.z - 4 + z + 0.02), white, false)
+	box(Vector3(b.x - 0.3, y + 0.96, b.z - 4.075), Vector3(b.x + 2.0, y + 1.007, b.z - 3.66), old, false)
 	for x in [-3.9, 3.9]:
 		cyl(Vector3(b.x + x, y, b.z + 2.8), 0.07, 2.66, old)
 		cyl(Vector3(b.x + x, y, b.z + 2.8), 0.10, 0.12, old, false, 0.08)
@@ -319,7 +319,7 @@ func _beach_day() -> void:
 	put("beachbag", g(o.x + 2.75, o.y - 3.2, -0.01), 200, {"flat": true, "size": 0.55})
 	put("flipflops", g(o.x + 1.95, o.y - 0.7, 0.0), 150, {"flat": true})
 	put("flipflops", g(o.x - 3.0, o.y - 2.1, 0.0), 40, {"flat": true, "size": 0.24})
-	put("openbook", g(o.x - 1.35, o.y - 2.9, 0.01), 70, {"flat": true, "size": 0.32})
+	put("openbook", g(o.x - 1.35, o.y - 2.9, 0.01), 70, {"flat": true, "size": 0.32, "only": ["Book_Opened"]})
 	put("sandcastle", g(o.x + 7.4, o.y + 4.2, -0.03), 30, {"flat": true, "size": 1.1})
 	put("sandcastle", g(o.x + 8.5, o.y + 4.9, -0.03), 120, {"flat": true, "size": 0.6})
 	put("shell2", g(o.x + 7.9, o.y + 5.1, 0.0), 30, {"flat": true})
@@ -374,7 +374,7 @@ func _dock() -> void:
 	lantern_at(Vector3(b.x + 4.4, y, b.z + 42.5), 10, 0.42)
 	lantern_at(Vector3(b.x - 4.4, y, b.z + 42.3), 50, 0.42)
 	put("sidetable", Vector3(b.x - 4.3, y, b.z + 39.75), 0, {"size": 0.44})
-	put("openbook", Vector3(b.x - 4.3, y + 0.435, b.z + 39.75), 30, {"flat": true, "size": 0.26})
+	put("openbook", Vector3(b.x - 4.3, y + 0.435, b.z + 39.75), 30, {"flat": true, "size": 0.26, "only": ["Book_Opened"]})
 	# a ladder into the water
 	var steel := Mats.pbr("Metal012", 1.0, Color(0.8, 0.8, 0.82), {"metal": 0.9})
 	for dz in [-0.24, 0.24]:
@@ -389,7 +389,7 @@ func _dock() -> void:
 		box(Vector3(b.x + 5.13, y - 0.25 - k * 0.32, b.z + 44.37), Vector3(b.x + 5.22, y - 0.22 - k * 0.32, b.z + 44.83), steel, false)
 	put("outdoorsofa", Vector3(b.x - 3.6, y, b.z + 41.0), 90, {"size": 1.6})
 	put("bench", Vector3(b.x + 3.2, y, b.z + 39.0), 0, {"size": 1.7, "tall": 0.88})
-	afloat("rowboat", Vector3(b.x + 3.0, 0.0, b.z + 30.0), {"size": 4.0, "sink": 0.25, "calm": 8.0, "yaw": 8.0})
+	afloat("rowboat", Vector3(b.x + 3.0, 0.0, b.z + 30.0), {"size": 4.0, "sink": 0.14, "calm": 8.0, "yaw": 8.0})
 	rope(sagging(Vector3(b.x + 1.38, y + 0.80, b.z + 27.0), Vector3(b.x + 2.75, 0.50, b.z + 28.15), 0.20, 10), 0.014, hemp, 6)
 	col(Vector3(b.x + 3.0, 0.1, b.z + 30.0), Vector3(1.4, 0.7, 3.8), Basis(Vector3.UP, deg_to_rad(8.0)))
 	var yacht := put("speedboat", Vector3(b.x - 13.5, -1.5, b.z + 46.0), 0, {"far": 900.0, "size": 24.0, "slim": 0.8})
@@ -415,7 +415,7 @@ func _lab() -> void:
 	wall(Vector3(b.x + 4, y, b.z - 4), Vector3(b.x + 4, y + 2.9, b.z + 2.5), 0.14, white, [[b.z - 0.6, b.z + 0.9, y, y + 2.3]], teal)
 	wall(Vector3(b.x - 4, y, b.z + 2.5), Vector3(b.x + 4, y + 2.9, b.z + 2.5), 0.14, white, [[b.x - 3.2, b.x + 2.6, y + 0.95, y + 2.4]], teal)
 	for q in [Vector2(-4, -4), Vector2(4, -4), Vector2(4, 2.5), Vector2(-4, 2.5)]:
-		box(Vector3(b.x + q.x - 0.09, y, b.z + q.y - 0.09), Vector3(b.x + q.x + 0.09, y + 2.9, b.z + q.y + 0.09), teal, false)
+		box(Vector3(b.x + q.x - 0.09, y + 0.003, b.z + q.y - 0.09), Vector3(b.x + q.x + 0.09, y + 2.9, b.z + q.y + 0.09), teal, false)
 	for k in 10:                                 # rafters under the roof
 		box(Vector3(b.x - 4.3 + k * 0.99, y + 2.80, b.z - 4.55), Vector3(b.x - 4.24 + k * 0.99, y + 2.905, b.z + 3.35), white, false)
 	box(Vector3(b.x - 4.53, y + 2.82, b.z + 3.38), Vector3(b.x + 4.83, y + 3.07, b.z + 3.42), teal, false)
@@ -439,7 +439,7 @@ func _lab() -> void:
 	w.lamp(Vector3(b.x + 0.6, y + 1.3, b.z + 1.5), Color(0.3, 0.9, 1.0), 1.3, 4.5, {"fire": true})
 	w.lamp(Vector3(b.x - 0.6, y + 2.5, b.z - 1.4), Color(1.0, 0.85, 0.65), 2.0, 8.0, {"shadow": true})
 	hanging(Vector3(b.x - 0.6, y + 2.18, b.z - 1.4), 0.6)
-	box(Vector3(b.x + 4.07, y + 1.30, b.z - 3.55), Vector3(b.x + 4.11, y + 2.02, b.z - 1.05), teal, false)       # the sign
+	box(Vector3(b.x + 4.07, y + 1.30, b.z - 3.53), Vector3(b.x + 4.11, y + 2.02, b.z - 1.07), teal, false)       # the sign
 	for z: float in [-3.55, -1.09]:
 		box(Vector3(b.x + 4.07, y + 1.27, b.z + z), Vector3(b.x + 4.12, y + 2.05, b.z + z + 0.04), white, false)
 	for h: float in [1.27, 2.01]:
@@ -455,7 +455,7 @@ func _lab() -> void:
 	put("slippers", Vector3(b.x + 3.5, y, b.z + 1.2), 95, {"flat": true})
 	put("barstool", Vector3(b.x - 1.0, y, b.z - 2.62), 180, {"size": 0.66, "slim": 0.6})
 	put("coffee", Vector3(b.x - 0.75, y + 0.92, b.z - 3.15), 40, {"flat": true})
-	put("openbook", Vector3(b.x - 1.8, y + 0.922, b.z - 3.2), 8, {"flat": true, "size": 0.32})
+	put("openbook", Vector3(b.x - 1.8, y + 0.922, b.z - 3.2), 8, {"flat": true, "size": 0.32, "only": ["Book_Opened"]})
 	put("succulent", Vector3(b.x + 2.72, y + 0.92, b.z - 3.5), 0, {"flat": true, "size": 0.26})
 	put("rug", Vector3(b.x - 1.0, y + 0.004, b.z - 0.7), 90, {"flat": true, "size": 2.7})
 	put("pouf", Vector3(b.x + 2.9, y, b.z + 1.9), 0)
@@ -584,7 +584,7 @@ func _lagoon() -> void:
 	fmat.edge_fade = 0.7
 	fv.material = fmat
 	add_child(fv)
-	for a in [30.0, 75.0, 130.0, 160.0]:
+	for a in [26.0, 94.0, 130.0, 160.0]:
 		var p := Vector2(b.x, b.z) + Vector2.from_angle(deg_to_rad(a)) * 19.0
 		var at := g(p.x, p.y)
 		lantern_at(at, a, 0.45, 1.0, 6.0)
@@ -596,7 +596,7 @@ func _lagoon() -> void:
 		var c := put("cliff1", Vector3(b.x + cl[0], 8.0, b.z + cl[1]), cl[2], {"size": cl[3], "flat": true, "far": 260.0})
 		tame(c, 0.0, -1.0, Color(0.80, 0.78, 0.68))
 		c.name = "cliff"
-	for cl in [[152.0, 11.2, 1.5], [163.0, 12.4, 1.1], [32.0, 11.6, 1.3], [18.0, 12.6, 1.6], [140.0, 12.6, 0.9]]:
+	for cl in [[176.0, 8.4, 1.5], [190.0, 9.0, 1.1], [32.0, 9.8, 1.3], [16.0, 10.6, 1.6], [163.0, 7.4, 0.9]]:
 		var at := deg_to_rad(cl[0])
 		tame(afloat("waterlily", Vector3(b.x + cos(at) * cl[1] * 1.1, 9.55, b.z + sin(at) * cl[1]), {"size": cl[2], "sink": 0.415 * cl[2], "calm": 3.0}), 0.0, 0.5)
 	for i in 12:
@@ -642,7 +642,7 @@ func _gazebo() -> void:
 	for i in 12:
 		var a := i * TAU / 12.0
 		var p := g(b.x + cos(a) * 8.6, b.z + sin(a) * 8.6)
-		if absf(sin(a)) > 0.35:
+		if absf(sin(a)) > 0.35 and i != 2:                        # there the way to the ridge goes out
 			put("hibiscus", p, i * 50, {"flat": true, "size": 1.8})
 	var fl := w.height(b.x, b.z) + 0.32
 	for i in 8:                                 # lights from column to column
@@ -655,7 +655,7 @@ func _gazebo() -> void:
 	lantern_at(Vector3(b.x + 0.55, fl, b.z - 0.55), 30, 0.36, 0.8, 4.0)
 	lantern_at(Vector3(b.x + 0.85, fl, b.z + 0.75), 70, 0.30, 0.6, 3.5)
 	put("champagne", Vector3(b.x + 0.62, fl, b.z + 0.05), 20, {"flat": true, "size": 0.38})
-	for q in [Vector2(-2.9, -1.4), Vector2(-2.9, 1.4)]:
+	for q in [Vector2(-3.0, -3.0), Vector2(-2.9, 1.4)]:
 		put("plant_palm", g(b.x + q.x, b.z + q.y), q.y * 40, {"flat": true, "size": 1.2})
 	for n in ["bench"]:
 		mark("garden_bench", g(b.x - 4.855, b.z + 5.75), -30, "sitting-idle", Vector3.INF, {"down": 0.17})
@@ -666,7 +666,7 @@ func _gazebo() -> void:
 func _lighthouse() -> void:
 	var b := w.spot("lighthouse")
 	var p := g(b.x, b.z, -0.1)
-	put("lighthouse", p, 200, {"flat": true, "far": 1500.0, "size": 26.6})
+	put("lighthouse", p, rad_to_deg(atan2(8.0, 2.6)), {"flat": true, "far": 1500.0, "size": 26.6, "drop": ["#325"]})      # its own doorway, a metre up in the wall, is behind ours
 	var cs := CollisionShape3D.new()
 	var cy := CylinderShape3D.new()
 	cy.radius = 3.6
@@ -740,6 +740,8 @@ func _light_door(b: Vector3) -> void:
 	part.call(Vector3(0.52, 0.32, 2.6), Vector3(0.72, 2.62, 3.62), stone)
 	part.call(Vector3(-0.80, 2.50, 2.6), Vector3(0.80, 2.78, 3.70), stone)
 	part.call(Vector3(-0.90, 2.78, 2.6), Vector3(0.90, 2.86, 3.82), stone)
+	part.call(Vector3(-0.84, 1.0, 2.3), Vector3(0.84, 2.80, 3.24), stone)
+	part.call(Vector3(-0.86, 2.86, 2.3), Vector3(0.86, 3.62, 3.16), stone)      # over the top of the tower's own doorway
 	part.call(Vector3(-0.52, 0.32, 2.6), Vector3(0.52, 2.50, 3.50), blue)
 	for k in 4:
 		part.call(Vector3(-0.40 + k * 0.265, 0.36, 3.5), Vector3(-0.395 + k * 0.265, 2.48, 3.504), iron)
@@ -837,6 +839,9 @@ func _paths() -> void:
 					p = g(b.x - side.x, b.y - side.y)
 				if absf(p.x) < 21.0 and p.z > -13.0 and p.z < 20.0:
 					continue
+				for q: Vector2 in [Vector2(-44.3, -68.7), Vector2(-112.7, -114.6), Vector2(10.7, -70.3)]:      # something stands there already
+					if q.distance_to(Vector2(p.x, p.z)) < 0.6:
+						p = g(b.x - side.x, b.y - side.y)
 				bollard(p, iron, _warm())
 				w.lamp(p + Vector3(0, 0.75, 0), WARM, 0.8, 5.0, {"far": 38.0})
 
@@ -863,9 +868,14 @@ func _shore() -> void:
 			continue
 		xs.append(Transform3D(Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * r.randf_range(0.8, 2.4)), g(p.x, p.y, -0.8)))
 	w.place_rocks("rock2", 2.8, xs)
-	for p in [Vector3(168, -7, 60), Vector3(182, -8, 32), Vector3(-176, -8, -60)]:
-		var s := put("seastack", p, p.z * 3.0, {"size": 34.0, "far": 900.0, "slim": 0.5})
+	var rims := []
+	for p in [Vector3(168, -11, 60), Vector3(182, -12, 32), Vector3(-176, -12, -60)]:      # deep enough that the slab of sea floor in the scan isn't seen
+		var s := put("seastack", p, p.z * 3.0, {"size": 38.0, "far": 900.0, "slim": 0.5})
 		s.name = "stack"
+		rims.append(Vector4(p.x, p.z, 19.0, 0))
+	while rims.size() < 3:
+		rims.append(Vector4.ZERO)
+	w.sea_m.set_shader_parameter("stacks", rims)
 
 ## Lantern Night: paper lanterns on the water and in the sky.
 func lantern_night() -> void:

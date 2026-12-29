@@ -87,8 +87,8 @@ void fragment() {
 	}
 	vec3 d = vec3(nm.x * 2.0 - 1.0, 0.0, 1.0 - nm.y * 2.0);           // how the picture bends the surface, in the world
 	if (rock > 0.01) {
-		vec3 q = wp + (texture(noise, wp.xz * 0.06 + wp.y * 0.03).rgb - 0.5) * 1.2;      // no straight lines down the face
-		vec3 b = pow(abs(normalize(mix(n, wide, 0.7))), vec3(3.0)); b /= b.x + b.y + b.z;
+		vec3 q = wp + (texture(noise, wp.xz * 0.012 + wp.y * 0.006).rgb - 0.5) * 2.0;      // no straight lines down the face; wide and gentle, or the stone smears
+		vec3 b = pow(abs(normalize(mix(n, wide, 0.7))), vec3(8.0)); b /= b.x + b.y + b.z;
 		vec3 rc = vec3(0.0); vec3 rd = vec3(0.0); float rr = 0.0;
 		if (b.x > 0.02) { lay(rock_c, rock_n, rock_r, q.zy * 0.16, 0.0, c1, n1, r1); n1 = n1 * 2.0 - 1.0; rc += c1 * b.x; rd += vec3(0.0, -n1.y, n1.x) * b.x; rr += r1 * b.x; }
 		if (b.y > 0.02) { lay(rock_c, rock_n, rock_r, q.xz * 0.16, 0.0, c1, n1, r1); n1 = n1 * 2.0 - 1.0; rc += c1 * b.y; rd += vec3(n1.x, 0.0, -n1.y) * b.y; rr += r1 * b.y; }

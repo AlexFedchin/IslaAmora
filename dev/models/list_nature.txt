@@ -21,7 +21,7 @@ rock3 bf8c1853b87249219833ba9621f7b120 0.27 3  # Orange Moss Boulder Photoscan |
 cliff1 cceaa2c8a2f04e91953765e47790f02a 0.16 20  # Beach cliff rock face | matousekfoto | layered face
 cliff2 e4bf57abe35f4df3b6f4c0f32507091f 0.074 25  # Sea cliff rock face | axonite | ledges and fallen blocks
 seastack 6b5d8a0c63264f37a46127c7b0b0f3a2 0.2 30  # Mohakatino Beach Sea Stack | afboyes | includes a thin ground plane (sink below water)
-driftwood 95d1087e513e4fb992a27b7b8a05ca9e 0.125 3  # Large Pine Driftwood | crufro | bleached roots on sand
+driftwood 95d1087e513e4fb992a27b7b8a05ca9e 0.35 1.6  # Large Pine Driftwood | crufro | bleached roots on sand
 coconut 48108a3babb04b2e96a38c0925132bae 1 0.3  # Coconut 01 Photogrammetry | scanwow |
 shell1 1ca90c233cfd4fa0bd52077b37efde97 1 0.3  # Horse Conch Shell | jblock |
 shell2 59d8d367e9f34632a78ca82c79605ffa 1 0.12  # Realistic Scallop Shell | noobozkurt | CC0

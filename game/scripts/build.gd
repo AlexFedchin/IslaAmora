@@ -103,12 +103,12 @@ func wall(a: Vector3, b: Vector3, thick: float, m: Material, holes := [], trim: 
 			for d: float in where:
 				bar.call(h[0] - 0.05, h[1] + 0.05, h[2] - 0.035, h[2] + 0.004, d * (h2 - 0.02), d * (h2 + 0.05))
 			continue
-		for d: float in where:
+		for d: float in where:                 # 2 mm short of the wall's own ends and off its underside, or the two flicker
 			if h[0] - at > 0.05:
-				bar.call(at, h[0] - (0.075 if h[1] > h[0] else 0.0), a.y, a.y + 0.085, d * (h2 - 0.01), d * (h2 + 0.014))
+				bar.call(at + (0.002 if at == p0 else 0.0), h[0] - (0.075 if h[1] > h[0] else 0.002), a.y + 0.002, a.y + 0.085, d * (h2 - 0.01), d * (h2 + 0.014))
 		if h[1] > h[0]:                        # a doorway: jambs and a head
-			bar.call(h[0] - 0.075, h[0] + 0.02, a.y, h[3] + 0.075, -h2 - 0.02, h2 + 0.02)
-			bar.call(h[1] - 0.02, h[1] + 0.075, a.y, h[3] + 0.075, -h2 - 0.02, h2 + 0.02)
+			bar.call(h[0] - 0.075, h[0] + 0.02, a.y + 0.002, h[3] + 0.075, -h2 - 0.02, h2 + 0.02)
+			bar.call(h[1] - 0.02, h[1] + 0.075, a.y + 0.002, h[3] + 0.075, -h2 - 0.02, h2 + 0.02)
 			bar.call(h[0] + 0.02, h[1] - 0.02, h[3] - 0.02, h[3] + 0.075, -h2 - 0.02, h2 + 0.02)
 		at = h[1] + 0.075
 
@@ -176,12 +176,15 @@ func steps(a: Vector3, b: Vector3, width: float, m: Material, solid_under := fal
 	col((a + b) * 0.5 - bs.y * 0.10, Vector3(width, 0.2, len + 0.1), bs)
 
 ## A model with a box to bump into. `flat`: no collision.
+## It never stands exactly at the height asked for: its underside and the floor in one plane flicker wherever one can look in or under it.
+## Big things go 3 mm into the floor, small ones 1 mm (they stand on the big ones too), and what is as thin as paper lies 1.5 mm over it.
 func put(n: String, at: Vector3, yaw := 0.0, o := {}) -> Node3D:
 	var g := Props.make(n, o)
 	g.position = at
 	g.rotation.y = deg_to_rad(yaw)
 	add_child(g)
 	var s: Vector3 = g.get_meta("size")
+	g.position.y += 0.0015 if s.y < 0.03 else (-0.002 if s.y < 0.5 else -0.003)
 	if not o.get("flat", false) and s.y > 0.25:
 		var k: float = o.get("slim", 0.92)
 		col(at + Vector3(0, s.y * 0.5, 0), Vector3(s.x * k, s.y, s.z * k), Basis(Vector3.UP, g.rotation.y))
@@ -191,6 +194,30 @@ func put(n: String, at: Vector3, yaw := 0.0, o := {}) -> Node3D:
 		if maxf(s.x, maxf(s.y, s.z)) < 0.6:
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	return g
+
+## Like put(), but it leans as the ground does (`sink`: how deep it sits). For long things on a slope.
+func lay(n: String, x: float, z: float, yaw := 0.0, o := {}, sink := 0.0) -> Node3D:
+	var at := Vector3(x, World.me.height(x, z), z)
+	var g := put(n, at, yaw, o.merged({"flat": true}, true))
+	var s: Vector3 = g.get_meta("size")
+	g.basis = slope(x, z, yaw, s.x * 0.5, s.z * 0.5)
+	g.position = at - g.basis.y * sink
+	if not o.get("flat", false):
+		var k: float = o.get("slim", 0.92)
+		col(at + g.basis.y * (s.y * 0.5 - sink), Vector3(s.x * k, s.y, s.z * k), g.basis)
+	return g
+
+## Turned by `yaw` and tilted like the ground under a thing that reaches so far to both sides.
+static func slope(x: float, z: float, yaw: float, rx: float, rz: float) -> Basis:
+	var b := Basis(Vector3.UP, deg_to_rad(yaw))
+	var w := World.me
+	var a := b.x * maxf(rx, 0.1)
+	var c := b.z * maxf(rz, 0.1)
+	a.y = (w.height(x + a.x, z + a.z) - w.height(x - a.x, z - a.z)) * 0.5
+	c.y = (w.height(x + c.x, z + c.z) - w.height(x - c.x, z - c.z)) * 0.5
+	var up := c.cross(a).normalized()
+	var ax := a.normalized()
+	return Basis(ax, up, ax.cross(up))
 
 ## Wires with bulbs: from a to b, hanging through in the middle. A bulb every `gap` metres, each in a socket under the wire.
 static var _bulb_m := {}
@@ -330,6 +357,7 @@ func towel(at: Vector3, yaw: float, a: Color, b: Color, size := Vector2(0.95, 1.
 	var nx := 8
 	var nz := 16
 	var turn := Basis(Vector3.UP, deg_to_rad(yaw))
+	var sand := World.me and World.me.heights.size() and absf(World.me.height(at.x, at.z) - at.y) < 0.12      # not on a deck just above it
 	for z in nz + 1:
 		for x in nx + 1:
 			var u := Vector2(x / float(nx), z / float(nz))
@@ -337,7 +365,7 @@ func towel(at: Vector3, yaw: float, a: Color, b: Color, size := Vector2(0.95, 1.
 			q.x += sin(u.y * 9.0 + at.x) * 0.012
 			var wp := at + turn * q
 			var h := 0.012 + 0.010 * absf(sin(u.x * 11.0 + u.y * 5.0 + at.z)) * float(x % 2)
-			if World.me and World.me.heights.size() and absf(World.me.height(wp.x, wp.z) - at.y) < 0.35:
+			if sand and absf(World.me.height(wp.x, wp.z) - at.y) < 0.35:
 				h += World.me.height(wp.x, wp.z) - at.y      # it lies on the sand as the sand lies
 			st.set_uv(u)
 			st.add_vertex(q + Vector3(0, h, 0))
@@ -442,15 +470,17 @@ func cabinet(a: Vector3, b: Vector3, m: Material, front: String, doors := 3, top
 			box(Vector3(h - 0.006, b.y - 0.22, face + out * 0.018), Vector3(h + 0.006, b.y - 0.10, face + out * 0.036), brass, false)
 	if on_x:                              # and the back: a cupboard in the middle of a room is seen from there
 		var bx: float = a.x if out > 0.0 else b.x
-		box(Vector3(bx - 0.006, a.y + 0.08, a.z), Vector3(bx + 0.006, b.y - 0.035, b.z), m, false)
+		box(Vector3(bx - 0.006, a.y + 0.077, a.z), Vector3(bx + 0.006, b.y - 0.035, b.z), m, false)
 	else:
 		var bz: float = a.z if out > 0.0 else b.z
-		box(Vector3(a.x, a.y + 0.08, bz - 0.006), Vector3(b.x, b.y - 0.035, bz + 0.006), m, false)
+		box(Vector3(a.x, a.y + 0.077, bz - 0.006), Vector3(b.x, b.y - 0.035, bz + 0.006), m, false)
+	var d0 := 0.003 if out < 0.0 else 0.0     # not quite to the front, where the dark gap beside the doors is
+	var d1 := 0.003 - d0
 	for q in [a, b]:                      # the ends in wood too
 		if on_x:
-			box(Vector3(a.x, a.y + 0.08, q.z - 0.004), Vector3(b.x, b.y - 0.035, q.z + 0.004), m, false)
+			box(Vector3(a.x + d0, a.y + 0.077, q.z - 0.004), Vector3(b.x - d1, b.y - 0.035, q.z + 0.004), m, false)
 		else:
-			box(Vector3(q.x - 0.004, a.y + 0.08, a.z), Vector3(q.x + 0.004, b.y - 0.035, b.z), m, false)
+			box(Vector3(q.x - 0.004, a.y + 0.077, a.z + d0), Vector3(q.x + 0.004, b.y - 0.035, b.z - d1), m, false)
 
 ## Metal that came out black or mirror-like: skin it down to what it should be. `metal`, `rough`: new values.
 func tame(g: Node3D, metal := 0.0, rough := -1.0, tint := Color.WHITE, only := "") -> Node3D:

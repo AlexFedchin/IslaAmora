@@ -3,6 +3,7 @@
     python dev/models/process.py [name ...]      needs, once:  cd tools/gltf && npm i @gltf-transform/cli@4
 """
 import concurrent.futures as cf, json, os, pathlib, subprocess, sys, tempfile
+from crop import CROP, crop
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 SRC, OUT = ROOT / "tools/sketchfab", ROOT / "game/assets/m"; CLI = ROOT / "tools/gltf/node_modules/@gltf-transform/cli/bin/cli.js"
 BIG = set("sofa bed kitchen piano daybed tikibar speedboat cliff1 cliff2 rock1 rock2 rock3 lighthouse gazebo painting palm1 palm2 palm3 junglepack".split())     # 2k textures, the rest 1k
@@ -16,6 +17,7 @@ def one(row):
     try:
         with tempfile.TemporaryDirectory() as t:
             t = pathlib.Path(t); cur = src; s = 2048 if n in BIG else 1024
+            if n in CROP: cur = t / "crop.glb"; crop(src, cur, *CROP[n])
             for i, step in enumerate([("dedup",), ("weld",)] + ([("simplify", "--ratio", ratio, "--error", 0.012 if ratio < .3 else 0.004)] if ratio < 1 else []) + [("resize", "--width", s, "--height", s), ("webp", "--quality", 88), ("prune",)]):
                 nxt = t / f"{i}.glb"; run(step[0], cur, nxt, *step[1:]); cur = nxt
             dst.write_bytes(cur.read_bytes())

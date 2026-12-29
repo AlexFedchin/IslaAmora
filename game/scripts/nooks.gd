@@ -188,8 +188,8 @@ func _window(at: Vector3, yaw: float, h := 1.10, shut := true) -> void:
 			[Vector3(-0.02, 0.05, -0.185), Vector3(0.02, h - 0.05, -0.145)], [Vector3(-0.45, h * 0.6 - 0.018, -0.185), Vector3(0.45, h * 0.6 + 0.018, -0.145)]]:
 		part.call(q[0], q[1], paint_, root)
 	(part.call(Vector3(-0.45, 0.05, -0.168), Vector3(0.45, h - 0.05, -0.162), Mats.glass(Color(0.82, 0.90, 0.86, 0.14)), root) as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	part.call(Vector3(-0.58, -0.07, -0.20), Vector3(0.58, 0.0, 0.07), rubble, root)
-	part.call(Vector3(-0.62, h, -0.02), Vector3(0.62, h + 0.13, 0.02), old, root)
+	part.call(Vector3(-0.58, -0.07, -0.215), Vector3(0.58, 0.006, 0.07), rubble, root)
+	part.call(Vector3(-0.62, h - 0.006, -0.02), Vector3(0.62, h + 0.13, 0.02), old, root)
 	if not shut:
 		return
 	var blue := Mats.pbr("Planks012", 0.8, Color(0.20, 0.44, 0.46), {"turn": 1, "uv": 1, "paint": 1})
@@ -229,6 +229,7 @@ func _red_door() -> void:
 		door.add_child(mi)
 	for k in 6:
 		part.call(Vector3(0.002 + k * 0.156, 0, -0.022), Vector3(0.002 + k * 0.156 + 0.151, 2.02, 0.022), red)
+	part.call(Vector3(0.004, 0.004, -0.006), Vector3(0.934, 2.016, 0.006), Mats.flat(Color(0.10, 0.012, 0.01), 0.9))      # no daylight between the planks
 	for y: float in [0.22, 1.02, 1.74]:
 		part.call(Vector3(0.0, y, -0.045), Vector3(0.94, y + 0.13, -0.022), red)
 	for y: float in [0.30, 1.72]:
@@ -267,7 +268,7 @@ func _old_rooms() -> void:
 	put("jars", Vector3(X1 - 0.32, y + 1.285, -75.0), 90, {"flat": true, "size": 0.28})
 	put("oldphoto", Vector3(X0 + 0.20, y + 1.42, -74.35), 0, {"flat": true, "size": 0.36})
 	put("stormlamp", Vector3(0.31, y + 0.838, -75.72), 40, {"flat": true, "size": 0.27})                     # on the sill
-	put("openbook", Vector3(4.40, y + 0.725, -74.80), 12, {"flat": true, "size": 0.30})
+	put("openbook", Vector3(4.40, y + 0.725, -74.80), 12, {"flat": true, "size": 0.30, "only": ["Book_Opened"]})
 	# Scarlett: the gramophone
 	put("gramophone", Vector3(2.35, y + 0.955, -77.60), 0, {"flat": true, "size": 0.72})
 	after("red_scarlett", put("sheetmusic", Vector3(4.95, y + 0.732, -75.35), 70, {"flat": true}))
@@ -358,8 +359,8 @@ func _old_yard() -> void:
 		var x := lerpf(5.9, 3.8, smoothstep(0.25, 0.9, t)) + r.randf_range(-0.12, 0.12)
 		var z := lerpf(-62.8, -71.2, t)
 		_slab(x, z, r.randf_range(0.75, 1.05), r.randf_range(0.5, 0.62), r.randf() * 0.5 - 0.25)
-	for q: Array in [[-1.1, -66.0, 4], [1.35, -65.75, -3], [8.85, -68.1, 54], [10.45, -70.6, 60]]:      # the wall of the yard, with a gap to come in by
-		put("stonewall", g(q[0], q[1], -0.16), q[2], {"slim": 0.8, "size": 2.75})
+	for q: Array in [[-1.1, -66.0, 4], [1.35, -65.75, -3], [8.85, -68.1, 54], [10.33, -70.2, 57]]:      # the wall of the yard, with a gap to come in by
+		_old_wall(q[0], q[1], q[2], 2.5, 0.16)
 	put("well", g(9.4, -71.9, -0.10), 35, {"slim": 0.72})
 	put("claymugs", g(8.35, -72.6), 60, {"flat": true, "size": 0.7})
 	put("ivy", Vector3(6.75, RY + 0.88, Z1 + 0.30), 0, {"flat": true, "size": 1.7})
@@ -634,7 +635,7 @@ func _sand() -> void:
 	put("rowboat", g(f.x + 5.2, f.y - 1.5, -0.15), 100, {})
 	for q: Vector2 in [Vector2(-2.6, 2.2), Vector2(2.6, 1.9)]:
 		put("lobsterpot", g(f.x + q.x, f.y + q.y, -0.02), q.x * 50.0, {"flat": true})
-	put("lobsterpot", g(f.x + 2.7, f.y + 1.9, 0.43), 20, {"flat": true, "size": 0.74})
+	put("lobsterpot", g(f.x + 2.7, f.y + 1.9, 0.45), 20, {"flat": true, "size": 0.74})
 	put("ropecoil", g(f.x + 1.7, f.y + 2.7, 0.0), 0, {"flat": true})
 	put("barrel", g(f.x + 3.4, f.y + 2.8, -0.05), 0, {"size": 0.85})
 	put("anchor", g(f.x - 4.4, f.y - 0.6, -0.25), 130, {"slim": 0.5})
@@ -667,7 +668,7 @@ func _sand() -> void:
 		put(q[0], g(q[1], q[2], -0.03), q[1] * 37.0, {"flat": true} if q[3] == 0.0 else {"flat": true, "size": q[3]})
 
 	for q: Vector3 in [Vector3(-46, 78.0, 40), Vector3(22, 79.0, 10), Vector3(80, 79.5, 75), Vector3(92.4, 77.6, 70), Vector3(101.8, 72.0, 10)]:
-		put("driftwood", g(q.x, q.y, -0.13), q.z, {"flat": true, "size": 2.2})      # its own slab of sand stays below ours
+		lay("driftwood", q.x, q.y, q.z, {"flat": true, "size": [1.7, 1.3, 1.6, 1.2, 1.5][int(absf(q.x)) % 5]}, 0.10)
 
 ## A fishing net hung up: thin lines that sag.
 func _net(a: Vector3, b: Vector3) -> void:
@@ -697,14 +698,14 @@ func _net(a: Vector3, b: Vector3) -> void:
 func _lagoon_side() -> void:
 	var y := 10.50
 	deck(-75.6, -72.6, -68.6, -69.4, y, wood)
-	box(Vector3(-76.1, 10.1, -71.9), Vector3(-75.6, 10.40, -70.1), old, false)
+	box(Vector3(-76.1, 10.1, -71.9), Vector3(-75.62, 10.40, -70.1), old, false)
 	col(Vector3(-75.95, y - 0.17, -71.0), Vector3(1.1, 0.2, 2.6), Basis(Vector3.BACK, 0.22))
 	for q: Array in [[-69.2, -69.9, 0.42], [-69.2, -72.1, 0.36], [-75.1, -72.15, 0.36]]:
 		lantern_at(Vector3(q[0], y, q[1]), q[0] * 30.0, q[2], 1.0, 6.0)
 	put("cushions", Vector3(-71.4, y - 0.01, -72.0), 20, {"only": ["pillow 1"], "size": 0.62, "flat": true})
 	put("cushions", Vector3(-70.7, y - 0.01, -72.1), 75, {"only": ["pillow 2"], "size": 0.62, "flat": true})
 	towel(Vector3(-72.6, y + 0.008, -71.7), 12, Color(0.24, 0.52, 0.52), Color(0.95, 0.91, 0.82), Vector2(1.25, 0.95))
-	put("openbook", Vector3(-71.0, y, -71.4), 40, {"flat": true, "size": 0.28})
+	put("openbook", Vector3(-71.0, y, -71.4), 40, {"flat": true, "size": 0.28, "only": ["Book_Opened"]})
 	Build.use("skip_lagoon", Vector3(-69.0, y + 0.3, -71.6), "Skip stones", func() -> void: Game.moments.skip(9.55), 1.6)
 	put("beachstones", Vector3(-69.15, y, -71.6), 0, {"flat": true, "only": ["rock_005", "rock_006", "rock_010", "rock_013", "rock_014"], "size": 0.42})
 	sit("lagoon", Vector3(-68.85, y + 0.03, -70.7), -90, "The deck by the lagoon", 1.6)
@@ -713,7 +714,7 @@ func _lagoon_side() -> void:
 	mark("lagoon_deck", Vector3(-71.0, y, -70.6), -90, "idle-subtle", Vector3(1.1, 0, 0.6))
 	# paper lanterns in the trees round the water
 	var b := w.spot("lagoon")
-	for a: float in [22.0, 50.0, 100.0, 122.0, 148.0]:
+	for a: float in [22.0, 50.0, 76.0, 122.0, 148.0]:
 		var p := Vector2(b.x, b.z) + Vector2.from_angle(deg_to_rad(a)) * 20.5
 		var at := g(p.x, p.y)
 		cyl(at - Vector3(0, 0.3, 0), 0.04, 2.5, old, true)
@@ -726,14 +727,14 @@ func _lagoon_side() -> void:
 func _on_the_hill() -> void:
 	var b := w.spot("lighthouse")
 	put("anchor", g(b.x + 9.5, b.z + 5.6, -0.10), 40, {"slim": 0.6})
-	put("fishingboat", g(b.x + 13.0, b.z - 5.0, 0.02), 100, {"slim": 0.75, "size": 4.2})
+	put("fishingboat", g(b.x + 5.6, b.z - 4.9, 0.08), 100, {"slim": 0.75, "size": 4.2})
 	for s: float in [-1.0, 1.0]:                 # on two blocks, ready for a keeper
-		box(g(b.x + 13.0 + s * 1.0, b.z - 5.6, -0.2), g(b.x + 13.2 + s * 1.0, b.z - 4.4, 0.06), old, false)
-	put("barrel", g(b.x + 10.6, b.z - 6.4, -0.02), 0)
-	put("ropecoil", g(b.x + 10.8, b.z - 4.9, 0.0), 0, {"flat": true})
-	put("lobsterpot", g(b.x + 11.6, b.z - 7.4, 0.0), 70, {"flat": true})
-	for q: Array in [[-6.4, 6.2, 40.0], [-8.0, 4.0, 65.0], [9.4, 8.6, -20.0], [12.0, 7.8, -8.0]]:
-		put("stonewall", g(b.x + q[0], b.z + q[1], -0.18), q[2], {"slim": 0.8, "size": 2.7})
+		box(g(b.x + 5.6 - 0.7, b.z - 4.9 + s * 1.1 - 0.1, -0.2), g(b.x + 5.6 + 0.7, b.z - 4.9 + s * 1.1 + 0.1, 0.13), old, false)
+	put("barrel", g(b.x + 7.7, b.z - 6.6, -0.02), 0)
+	put("ropecoil", g(b.x + 7.6, b.z - 4.6, 0.0), 0, {"flat": true})
+	put("lobsterpot", g(b.x + 7.6, b.z - 7.7, 0.0), 70, {"flat": true})
+	for q: Array in [[-6.4, 6.2, 40.0], [-8.0, 4.0, 65.0], [4.9, 7.85, 8.0], [7.4, 7.85, -10.0]]:
+		_old_wall(b.x + q[0], b.z + q[1], q[2], 2.4, 0.18)
 	for i in 9:                                  # white stones along the way to the door
 		var t := i / 8.0
 		put("beachstones", g(lerpf(113.5, 125.5, t), lerpf(-83.4, -87.6, t) + 1.15 * (1 if i % 2 else -1), -0.02), i * 40.0, {"flat": true, "only": ["rock_0%02d_" % (i + 6)], "size": 0.42})
@@ -808,21 +809,58 @@ func _wayside() -> void:
 	_signpost(Vector2(-96.4, -2.6), [["Hot spring", Vector2(-112, -36)], ["Reef lab", Vector2(-110, 38)]])
 	_signpost(Vector2(105.6, 41.6), [["Cliff", Vector2(127, 9)], ["Beach", Vector2(60, 60)], ["Old boat", Vector2(92, 70)]])
 	# benches where the view is
-	for q: Array in [["west", -100.6, -5.4, 90.0, "The west hill"], ["north", 49.0, -81.4, 180.0, "Above the trees"], ["ridge", 99.0, -7.2, 200.0, "The ridge"], ["slope", 14.4, 47.0, 180.0, "Halfway down"]]:
+	for q: Array in [["west", -100.6, -5.4, 90.0, "The west hill"], ["north", 54.0, -80.4, 180.0, "Above the trees"], ["ridge", 99.0, -13.2, 200.0, "The ridge"], ["slope", 14.4, 47.0, 180.0, "Halfway down"]]:
 		var a := deg_to_rad(q[3])
 		var p := g(q[1], q[2])
-		put("bench", p, q[3] + 180.0, {"tall": 0.90})
+		lay("bench", q[1], q[2], q[3] + 180.0, {"tall": 0.90}, 0.01)
 		sit(q[0], p + Vector3(-sin(a), 0, -cos(a)) * -0.12 + Vector3(0, 0.46, 0), q[3], q[4])
 		lantern_at(g(q[1] + cos(a) * 1.25, q[2] - sin(a) * 1.25), 0, 0.38, 0.8, 4.5)
 	# the west wall of an older garden, going back to the jungle
 	for q: Array in [[-38.0, -58.5, 38.0], [-41.6, -61.4, 42.0], [-93.8, -47.4, 52.0], [-103.0, -14.0, 100.0], [22.0, -86.6, 0.0], [34.0, -88.0, 4.0]]:
-		put("stonewall", g(q[0], q[1], -0.28), q[2], {"slim": 0.8, "size": 2.6, "far": 80.0})
+		_old_wall(q[0], q[1], q[2], 2.4, 0.26, 80.0)
+
+## An old wall of field stones, `long` metres, that follows the ground. The scan is only the front of one: two of them, back to back, make a whole.
+var _wall_m: ArrayMesh
+func _old_wall(x: float, z: float, yaw: float, long: float, sink: float, far := 120.0) -> void:
+	const LEN := 2.35                                    # of the scan at 2.75 m, without the ground round it
+	if _wall_m == null:
+		var src := Props.merged("stonewall", {"size": 2.75})
+		var a := src.surface_get_arrays(0)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		var keep := PackedInt32Array()
+		for i in range(0, ix.size(), 3):
+			var c := (v[ix[i]] + v[ix[i + 1]] + v[ix[i + 2]]) / 3.0
+			var up := (n[ix[i]] + n[ix[i + 1]] + n[ix[i + 2]]).y / 3.0
+			if c.x > 1.02 or c.y < 0.24 and up > 0.7 or c.z < (-0.11 if c.x > 0.75 else 0.03) or c.x < -1.16 and c.y > 0.86 and up > 0.6:
+				continue
+			keep.append_array([ix[i], ix[i + 1], ix[i + 2]])
+		a[Mesh.ARRAY_INDEX] = keep
+		var half := ArrayMesh.new()
+		half.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for turn: float in [0.0, PI]:
+			st.append_from(half, 0, Transform3D(Basis(Vector3.UP, turn), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(0.2, 0, -0.06)))
+		st.set_material(src.surface_get_material(0))
+		_wall_m = st.commit()
+	var s := long / LEN
+	var tilt := slope(x, z, yaw, long * 0.5, 0.25)
+	tilt = Basis(tilt.x, tilt.x.cross(Vector3.UP).cross(tilt.x).normalized(), tilt.x.cross(Vector3.UP).normalized())      # it follows the slope lengthwise only
+	var at := g(x, z) - Vector3(0, sink, 0)
+	var mi := MeshInstance3D.new()
+	mi.mesh = _wall_m
+	mi.transform = Transform3D(tilt.scaled_local(Vector3.ONE * s), at)
+	mi.visibility_range_end = far
+	add_child(mi)
+	col(at + tilt.y * 0.5 * s, Vector3(long, 1.0 * s, 0.46 * s), tilt)
 
 ## Beds with a stone rim on both sides of the way to the front door, and a corner in the shade.
 func _front_garden() -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = 19
-	var soil := Mats.wild("Ground054", 1.6, Color(0.36, 0.27, 0.20))
+	var soil := Mats.wild("Ground054", 1.6, Color(0.52, 0.38, 0.26))
 	var bed := func(a: Vector2, b: Vector2, wide: float, kinds: Array) -> void:
 		var d := (b - a).normalized()
 		var n := Vector2(-d.y, d.x)
@@ -850,7 +888,7 @@ func _front_garden() -> void:
 	var low := [["goldflower", 0.44], ["ixora", 0.86], ["goldflower", 0.40], ["fern", 0.85]]
 	var high := [["ixora", 1.05], ["hibiscus", 1.25], ["goldflower", 0.44], ["taro", 0.95], ["ixora", 0.95]]
 	for s: float in [-1.0, 1.0]:
-		bed.call(Vector2(-2.9 + s * 3.4, -15.2), Vector2(-2.9 + s * 5.9, -15.2), 0.9, low)
+		bed.call(Vector2(-2.9 + s * 3.4, -16.4), Vector2(-2.9 + s * 5.9, -16.4), 0.9, low)
 	bed.call(Vector2(4.4, -13.1), Vector2(13.6, -13.1), 0.9, high)
 	bed.call(Vector2(-15.2, -13.1), Vector2(-8.6, -13.1), 0.9, high)
 	for q: Array in [[-3.2, -23.5, -3.4, -29.6], [3.3, -23.5, 3.3, -29.0]]:
@@ -867,7 +905,7 @@ func _front_garden() -> void:
 	lantern_at(g(9.7, -24.4), 30, 0.40, 0.8, 4.5)
 	put("frangipani", g(-11.6, -25.4, -0.05), 200, {"flat": true})
 	col(g(-11.6, -25.4, 0.9), Vector3(0.34, 1.8, 0.34))
-	put("stonewall", g(-13.4, -27.6, -0.22), 20, {"slim": 0.8, "size": 2.6})
+	_old_wall(-13.4, -27.6, 20, 2.4, 0.20)
 	put("claypots", g(-9.2, -14.6), 40, {"flat": true})
 	put("wateringcan", g(-8.2, -14.4), 130, {"flat": true})
 

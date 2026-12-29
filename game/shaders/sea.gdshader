@@ -23,6 +23,7 @@ vec2 ripple(vec2 p) {
 	}
 	return o;
 }
+uniform vec4 stacks[3];     // rocks that stand in deep water: x, z, how far out it foams
 varying vec3 wp;
 varying float ground;
 varying float crest;
@@ -80,7 +81,8 @@ void fragment() {
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
 	float through = max(0.0, length(v.xyz / v.w) - length(VERTEX));
 	vec2 rim2 = smoothstep(vec2(0.0), vec2(0.22), SCREEN_UV) * smoothstep(vec2(1.0), vec2(0.78), SCREEN_UV);
-	vec2 suv = SCREEN_UV + vn.xy * 0.035 * rim2.x * rim2.y * clamp(through, 0.0, 1.0) * clamp(6.0 / dist, 0.15, 1.0);
+	vec2 bend = vn.xy - (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xy;      // only what the ripples tilt: still water shows the bottom where it is
+	vec2 suv = SCREEN_UV + bend * 0.035 * rim2.x * rim2.y * clamp(through, 0.0, 1.0) * clamp(6.0 / dist, 0.15, 1.0);
 	float raw2 = texture(depth_t, suv).r;
 	vec4 v2 = INV_PROJECTION_MATRIX * vec4(suv * 2.0 - 1.0, raw2, 1.0);
 	float through2 = length(v2.xyz / v2.w) - length(VERTEX);
@@ -102,6 +104,7 @@ void fragment() {
 		vec2 fuv = p * 0.23;
 		float ft = texture(foam_t, fuv + tilt * 0.12 + vec2(0.01, 0.02) * t).r * texture(foam_t, fuv * 0.47 - vec2(0.013, 0.006) * t).r * 2.4;
 		float edge = smoothstep(0.30, 0.0, through2) * smoothstep(1.4, 0.4, d);
+		for (int i = 0; i < 3; i++) edge = max(edge, 0.75 * smoothstep(2.4, 0.0, through2) * step(distance(p, stacks[i].xy), stacks[i].z));
 		float f = edge * 0.95 + crest * 1.25 + smoothstep(0.55, 0.95, wp.y * swell) * 0.35;
 		float trail = smoothstep(2.2, 0.0, d) * 0.16;
 		f = smoothstep(0.40, 1.0, f * 0.42 + ft * (f * 1.1 + trail));

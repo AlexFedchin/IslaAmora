@@ -46,7 +46,8 @@ void fragment() {
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
 	float through = max(0.0, length(v.xyz / v.w) - length(VERTEX));
 	vec2 rim2 = smoothstep(vec2(0.0), vec2(0.22), SCREEN_UV) * smoothstep(vec2(1.0), vec2(0.78), SCREEN_UV);
-	vec2 suv = SCREEN_UV + vn.xy * 0.10 * rim2.x * rim2.y * clamp(through, 0.0, 1.0) * clamp(4.0 / length(VERTEX), 0.1, 1.0);
+	vec2 bend = vn.xy - (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xy;      // only what the ripples tilt: still water shows the bottom where it is
+	vec2 suv = SCREEN_UV + bend * 0.10 * rim2.x * rim2.y * clamp(through, 0.0, 1.0) * clamp(4.0 / length(VERTEX), 0.1, 1.0);
 	float raw2 = texture(depth_t, suv).r;
 	vec4 v2 = INV_PROJECTION_MATRIX * vec4(suv * 2.0 - 1.0, raw2, 1.0);
 	float t2 = length(v2.xyz / v2.w) - length(VERTEX);

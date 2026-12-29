@@ -35,6 +35,7 @@ var _eyes: Array[int] = []
 var _jaw := -1
 var features: Face               # what her face does
 var _skirts: Array = []          # [mesh, index of its "sit" shape]
+var _tucks: Array = []           # [mesh, its shapes for both knees up, the left one, the right one] (swimsuit, dev/people/swim.py)
 var _sit := 0.0
 var _hy := 0.0
 var _hp := 0.0
@@ -93,6 +94,8 @@ func _ready() -> void:
 				ids[str(mi.mesh.get_blend_shape_name(i))] = i
 			if ids.has("sit"):
 				_skirts.append([mi, ids["sit"]])
+			elif ids.has("tuck"):
+				_tucks.append([mi, ids["tuck"], ids["tuckL"], ids["tuckR"]])
 			else:
 				heads.append([mi, ids])
 	features = Face.new(id, heads)
@@ -128,7 +131,7 @@ func wear(what: String) -> void:
 			(_parts[n] as Node3D).visible = n.begins_with(what + "_") or n.begins_with("body_" + what)
 
 ## Put-up hair that shone blue and came in grey and black strips: drawn by hair.gdshader, in this colour. The others keep what they came with.
-const HAIR := {"bianca": {"own": Color(0.046, 0.030, 0.023), "even": 1.0}, "isadora": {"own": Color(0.040, 0.027, 0.022), "even": 0.95}}
+const HAIR := {"bianca": {"own": Color(0.022, 0.015, 0.013), "shine": Color(0.80, 0.74, 0.70), "round": 0.25}, "isadora": {"own": Color(0.040, 0.027, 0.022), "even": 0.95}}
 var _hairs: Array[ShaderMaterial] = []
 func _dress(mi: MeshInstance3D, s: int) -> void:
 	var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
@@ -257,9 +260,9 @@ func _mouth(from: ArrayMesh) -> ArrayMesh:
 
 ## Where the iris is in each one's picture: its middle, radius, the pupil's share; "two": both eyes side by side.
 const EYES := {
+	"bianca": {"shine": 0.16},
 	"scarlett": {"two": true, "middle": Vector2(0.249, 0.74), "iris": 0.060, "pupil": 0.40},
 	"isadora": {"two": true, "middle": Vector2(0.25, 0.75), "iris": 0.108, "pupil": 0.38, "grow": 1.0, "shine": 0.16},
-	"bianca": {"two": true, "middle": Vector2(0.25, 0.75), "iris": 0.108, "pupil": 0.38, "grow": 1.0, "shine": 0.16},
 	"naomi": {"iris": 0.122, "pupil": 0.38, "colour": Color(0.80, 0.52, 0.32)},          # painted in grey: hers are brown
 }
 func _eye(m: BaseMaterial3D) -> ShaderMaterial:
@@ -542,6 +545,16 @@ func animate(dt: float) -> void:
 	for j in ORDER:
 		var x: Transform3D = motion.x[j]
 		skel.set_bone_global_pose(_bone[j], x * skel.get_bone_global_rest(_bone[j]))
+	if _tucks.size() and outfit == "swim":
+		var up := {}
+		for side: String in ["L", "R"]:              # how far each thigh is raised, from 60 to 130 degrees
+			var d: Vector3 = (motion.x["hips"] as Transform3D).basis.inverse() * ((motion.x["thigh" + side] as Transform3D).basis * ((_rest["shin" + side] as Vector3) - (_rest["thigh" + side] as Vector3)))
+			up[side] = smoothstep(60.0, 130.0, rad_to_deg(atan2(-d.z, -d.y)))
+		var both := minf(up["L"], up["R"])
+		for q in _tucks:
+			(q[0] as MeshInstance3D).set_blend_shape_value(q[1], both)
+			(q[0] as MeshInstance3D).set_blend_shape_value(q[2], up["L"] - both)
+			(q[0] as MeshInstance3D).set_blend_shape_value(q[3], up["R"] - both)
 	if close or dt == 0.0 or _near < 12.0:
 		bust.step(dt, skel.global_transform * (motion.x["chest"] as Transform3D), outfit)
 	else:
@@ -551,7 +564,7 @@ func animate(dt: float) -> void:
 		var mid := skel.global_transform * ((motion.x["head"] as Transform3D) * ((_rest["head"] as Vector3) + Vector3(0, 0.09, 0.02)))
 		for q in _hairs:
 			q.set_shader_parameter("mid", mid)
-			q.set_shader_parameter("rounded", 0.75)
+			q.set_shader_parameter("rounded", HAIR[id].get("round", 0.75))
 
 ## Lying and sitting on the ground: the clips' bodies are thicker than theirs (dev/audit.gd measures what is left).
 const SETTLE := {"lean-hands": -0.035, "hug-knees": -0.035, "sun-front": -0.035, "sun-back": -0.03, "meditate": -0.03}
@@ -562,7 +575,10 @@ var _tilt := {"L": Quaternion.IDENTITY, "R": Quaternion.IDENTITY}
 var _planted := false            # the first frame anywhere: at once, no gliding
 
 ## Bare feet: how high the heel and the ball are in the model. Two of them were modelled for heels: without shoes the foot is let down flat.
-const BARE := {"marisol": [0.023, 0.022, 0.0], "freya": [0.011, 0.013, 0.0], "naomi": [0.0, 0.0, 0.0], "bianca": [0.009, 0.0, 0.0], "scarlett": [0.105, 0.021, 0.56], "isadora": [0.093, 0.0, 0.66]}
+const BARE := {"marisol": [0.023, 0.022, 0.0], "freya": [0.011, 0.013, 0.0], "naomi": [0.0, 0.0, 0.0], "bianca": [0.0, 0.0, 0.0], "scarlett": [0.105, 0.021, 0.56], "isadora": [0.093, 0.0, 0.66]}
+
+## Shoes that came from another woman: how high their soles are in the model.
+const SOLES := {"bianca_day": -0.022}
 
 ## Her feet stand on what is really there: a slope, a step, a thick rug. The hips follow the lower foot, the knees do the rest.
 func _plant(dt: float) -> void:
@@ -578,6 +594,9 @@ func _plant(dt: float) -> void:
 	if on:
 		var low := {}
 		var bare: Array = BARE.get(id, [0.0, 0.0, 0.0]) if outfit == "swim" else [0.0, 0.0, 0.0]
+		if SOLES.has(id + "_" + outfit):
+			var sole: float = SOLES[id + "_" + outfit]
+			bare = [sole, sole, 0.0]
 		if bare[2] > 0.0:
 			for s: String in ["L", "R"]:
 				var a: Vector3 = _rest["foot" + s]

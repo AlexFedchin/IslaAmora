@@ -11,7 +11,7 @@ The six women are assembled from these models: faces, hair and bodies from the f
 | Hight Quality Realistic Girl Character | hammer.gamedev | CC BY 4.0 | https://sketchfab.com/3d-models/hight-quality-realistic-girl-character-a2fce1ee0c694542866724d6e47116ba |
 | Hight Quality Realistic Girl Character | hammer.gamedev | CC BY 4.0 | https://sketchfab.com/3d-models/hight-quality-realistic-girl-character-baba4b0b710745ceabfea9a9aede7f42 |
 | Hight Quality Realistic Girl Character | hammer.gamedev | CC BY 4.0 | https://sketchfab.com/3d-models/hight-quality-realistic-girl-character-e604d0b19f2f44c08f58bacad2ed03d8 |
-| Realistic woman walking (animated) | Jungle Jim | CC BY 4.0 | https://sketchfab.com/3d-models/realistic-woman-walking-animated-d1ce2b8009b8401481408aeecea903d0 |
+| Rigged Standing Asian Female Character Idle Pose | florah | CC BY 4.0 | https://sketchfab.com/3d-models/rigged-standing-asian-female-character-idle-pose-b31b024797194829af4637fbfb6838b7 |
 | Anna Ipati (animated) | Jungle Jim | CC BY 4.0 | https://sketchfab.com/3d-models/anna-ipati-animated-9ef7dbea47854f49b496e8c0a8332157 |
 | Arianna Iglesias | Jungle Jim | CC BY 4.0 | https://sketchfab.com/3d-models/arianna-iglesias-07eebda99199441fbefd9a3f988d4165 |
 | Rigged Female Character: Leather Jacket & Boots | Massimo Javer | CC BY 4.0 | https://sketchfab.com/3d-models/rigged-female-character-leather-jacket-boots-05c240d89fb34089ad6491ba9499ad0c |
@@ -21,6 +21,7 @@ The six women are assembled from these models: faces, hair and bodies from the f
 | A floral strap sundress | Style3D CG | CC BY 4.0 | https://sketchfab.com/3d-models/a-floral-strap-sundress-1f48479adea649fb8d519a9669e5e1ba |
 | Slim-fit slip dress修身吊带裙 | Style3D CG | CC BY 4.0 | https://sketchfab.com/3d-models/slim-fit-slip-dress-6a5344cc03664742b3fba7d7ccb1ec51 |
 | White Evening Gown Dress | Style3D CG | CC BY 4.0 | https://sketchfab.com/3d-models/white-evening-gown-dress-1f77c65b1542428f89b10f538b771ce4 |
+| Female celebrating dress | Alexander Kurmanin | CC BY 4.0 | https://sketchfab.com/3d-models/female-celebrating-dress-f5c6fcf2cf80427bb8e101a39bb35dbe |
 
 ## 3D models (Sketchfab)
 

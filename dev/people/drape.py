@@ -21,12 +21,12 @@ def axis(v, a):
 def between(a, b):
     a, b = a / np.linalg.norm(a), b / np.linalg.norm(b); return axis(np.cross(a, b), np.arccos(np.clip(a @ b, -1, 1)))
 
-def pose(J, names, par):
+def pose(J, names, par, clip="sitting-idle", knees=KNEES):
     """The clip on this skeleton, as motion.gd plays it: u (0 standing .. 1 sitting) -> a 4x4 for each bone."""
     raw = (ROOT / "game/assets/anim/human.bin").read_bytes(); n = struct.unpack("<I", raw[:4])[0]; k = json.loads(raw[4:4 + n]); js = k["joints"]; w = len(js) * 4 + 3
-    row = np.frombuffer(raw[4 + n:], "<i2").reshape(-1, w)[k["clips"]["sitting-idle"]["at"]].astype(float); src = np.array(k["rest"]); ix = {a: i for i, a in enumerate(names)}; Q = {}; turns = {}
+    row = np.frombuffer(raw[4 + n:], "<i2").reshape(-1, w)[k["clips"][clip]["at"]].astype(float); src = np.array(k["rest"]); ix = {a: i for i, a in enumerate(names)}; Q = {}; turns = {}
     for i, j in enumerate(js):
-        q = quat(row[i * 4:i * 4 + 4]); q = axis(np.array([0, 1., 0]), KNEES[j]) @ q if j in KNEES else q; p = k["parents"][i]; Q[j] = Q[js[p]] @ q if p >= 0 else q
+        q = quat(row[i * 4:i * 4 + 4]); q = axis(np.array([0, 1., 0]), knees[j]) @ q if j in knees else q; p = k["parents"][i]; Q[j] = Q[js[p]] @ q if p >= 0 else q
     fix = {j: between(J[ix[BONES[AIM[j]]]] - J[ix[BONES[j]]], src[js.index(AIM[j])] - src[js.index(j)]) if j in AIM else np.eye(3) for j in js}
     G = {j: Q[j] @ fix[j] for j in js}
     for i, j in enumerate(js):

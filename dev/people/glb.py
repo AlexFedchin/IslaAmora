@@ -93,3 +93,22 @@ class Writer:
         self.b += b"\0" * (-len(self.b) % 4); self.j["buffers"][0]["byteLength"] = len(self.b)
         s = json.dumps(self.j, separators=(",", ":")).encode(); s += b" " * (-len(s) % 4)
         open(path, "wb").write(struct.pack("<III", 0x46546C67, 2, 28 + len(s) + len(self.b)) + struct.pack("<II", len(s), 0x4E4F534A) + s + struct.pack("<II", len(self.b), 0x004E4942) + bytes(self.b))
+
+def thin(path):
+    """Blend shapes stored as only the points they move (sparse accessors): the same model in a smaller file."""
+    g = Glb(path); j = g.j; n = len(j["bufferViews"]); data = {i: bytes(g.b[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]]) for i, v in enumerate(j["bufferViews"])}
+    def view(b): data[len(j["bufferViews"])] = b; j["bufferViews"].append({"buffer": 0, "byteLength": len(b)}); return len(j["bufferViews"]) - 1
+    seen = set()
+    for t, k in [(t, k) for m in j["meshes"] for p in m["primitives"] for t in p.get("targets", []) for k in t]:
+        i = t[k]; a = j["accessors"][i]
+        if i in seen or "sparse" in a: continue
+        seen.add(i); x = g.acc(i); on = np.flatnonzero(np.abs(x).max(1) > (1e-3 if k == "NORMAL" else 1e-5))
+        if len(on) * 16 > len(x) * 12 * .8: continue
+        if not len(on): on = np.array([0])
+        a.pop("bufferView", None); a.pop("byteOffset", None); y = x[on].astype("<f4"); a["sparse"] = {"count": len(on), "indices": {"bufferView": view(on.astype("<u4").tobytes()), "componentType": 5125}, "values": {"bufferView": view(y.tobytes())}}
+        if "min" in a: a["min"] = np.minimum(y.min(0), 0).tolist(); a["max"] = np.maximum(y.max(0), 0).tolist()
+    us = [(a, "bufferView") for a in j["accessors"] if "bufferView" in a] + [(x, "bufferView") for x in j["images"]] + [(a["sparse"][k], "bufferView") for a in j["accessors"] if "sparse" in a for k in ("indices", "values")]
+    used = sorted({d[k] for d, k in us}); at = {o: i for i, o in enumerate(used)}; out = bytearray(); views = []
+    for d, k in us: d[k] = at[d[k]]
+    for o in used: out += b"\0" * (-len(out) % 4); v = dict(j["bufferViews"][o], byteOffset=len(out)); out += data[o]; views.append(v)
+    j["bufferViews"] = views; w = Writer.__new__(Writer); w.j, w.b = j, out; w.save(path)

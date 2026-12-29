@@ -19,8 +19,8 @@ from scipy.interpolate import CubicSpline
 from scipy.sparse import coo_matrix, diags
 from scipy.spatial import cKDTree
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-import build as B
-from glb import Glb, Writer
+import build as B, drape
+from glb import Glb, Writer, thin
 
 # All in metres, on a body 1.70 m tall. Heights of the bottom count from the hip joint.
 # low: middle of the waist edge in front; high: middle of it at the back; front, back: where the corners are (from the middle, height); groin: how far the leg edge
@@ -35,8 +35,8 @@ SUITS = {
     "freya": dict(top="cups", gap=.016, wide=.068, tall=.108, low=-.014, high=.044, front=(.112, .026), back=(.114, .052), groin=.054, cheek=.066, tie="bow", cloth=(26, 54, 112), trim=(238, 238, 234), cords=(238, 238, 234), look="rib"),
     "scarlett": dict(top="bandeau", tall=.052, pinch=.036, low=-.020, high=.040, front=(.104, .034), back=(.108, .058), groin=.048, cheek=.057, tie="ring", cloth=(24, 23, 27), trim=(24, 23, 27), cords=(24, 23, 27), look="plain"),
     "naomi": dict(top="cups", gap=.018, wide=.067, tall=.110, low=-.016, high=.042, front=(.108, .030), back=(.112, .055), groin=.051, cheek=.062, tie="ring", cloth=(12, 92, 76), trim=(9, 70, 58), cords=(9, 70, 58), look="leaf"),
-    "isadora": dict(top="cups", gap=.018, wide=.064, tall=.108, under=0.066, span=.010, low=-.018, high=.042, front=(.108, .032), back=(.112, .057), groin=.050, cheek=.060, floor=.003, still=.20, tie="ring", cloth=(240, 234, 222), trim=(240, 234, 222), cords=(240, 234, 222), look="rib"),
-    "bianca": dict(top="cups", gap=.016, wide=.057, tall=.108, under=0.070, span=.020, low=-.016, high=.042, front=(.108, .030), back=(.112, .054), groin=.052, cheek=.062, floor=.003, still=.15, tie="bow", cloth=(246, 190, 52), trim=(248, 244, 234), cords=(248, 244, 234), look="dots", second=(250, 246, 236)),
+    "isadora": dict(top="cups", gap=.018, wide=.064, tall=.108, under=0.066, span=.010, low=-.018, high=.042, front=(.108, .032), back=(.112, .057), groin=.050, cheek=.060, floor=.003, tie="ring", cloth=(240, 234, 222), trim=(240, 234, 222), cords=(240, 234, 222), look="rib"),
+    "bianca": dict(top="cups", gap=.016, wide=.064, tall=.108, low=-.016, high=.042, front=(.108, .030), back=(.112, .054), groin=.052, cheek=.062,  tie="bow", cloth=(246, 190, 52), trim=(248, 244, 234), cords=(248, 244, 234), look="dots", second=(250, 246, 236)),
 }
 CLOTH = .0014          # the middle of the cloth over the skin
 CORD = .0019           # radius of a string
@@ -428,7 +428,39 @@ def suit(name, me, full):
         k = (part[allf[:, 0]] == i) & ~gone; left.append(B.compact(allv, allf[k], alln, uv, aW, col) if k.any() else (allv[:0], allf[:0], alln[:0], uv[:0], aW[:0], col[:0]))
     left = [(*q[:4], F.steady(q[0], q[4], me.names), q[5]) if len(q[0]) else q for q in left]; w.out = [(*q[:4], F.steady(q[0], q[4], me.names), q[5]) for q in w.out]
     lv, lf, ln, lw = lining; lw = F.steady(lv, lw, me.names); w.out.append((lv, ln, np.zeros((len(lv), 2)), lf, lw, "lining"))
-    print(f"   {name}: {sum(len(q[3]) for q in w.out)} triangles of cloth, {sum(len(q[1]) for q in left)} of skin; covers with {least * 1000:.1f} mm to spare, floor {F.hip - F.floor:.3f} below the hip"); return w.out, left
+    print(f"   {name}: {sum(len(q[3]) for q in w.out)} triangles of cloth, {sum(len(q[1]) for q in left)} of skin; covers with {least * 1000:.1f} mm to spare, floor {F.hip - F.floor:.3f} below the hip")
+    T = tuck(me, F, [(q[0], q[4], q[1]) for q in left] + [(q[0], q[4], q[3]) for q in w.out]); return w.out, left, T[len(left):], T[:len(left)]
+
+TUCKS = ["tuck", "tuckL", "tuckR"]
+def tuck(me, F, pieces):
+    """What TUCKS add to every point (and normal): blend shapes for drawn-up knees, both or only one. Bones alone leave the panel between the legs hanging below the thighs then; a real
+    body folds there, and the panel goes in between them. So it is pushed in, in the pose itself (`hug-knees`, `lean-hands`), until no raised thigh shows any of it from the side. Skin,
+    cloth and lining go together (one field for all of them). woman.gd turns them on by how far each thigh is raised."""
+    from PIL import Image, ImageDraw; from scipy.ndimage import binary_closing, distance_transform_edt, gaussian_filter
+    v = np.concatenate([q[0] for q in pieces]); W = drape.four(np.concatenate([q[1] for q in pieces])); off = np.cumsum([0] + [len(q[0]) for q in pieces]); f = np.concatenate([q[2] + o for q, o in zip(pieces, off)])
+    ramp = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1)); y = v[:, 1] - F.floor; x = abs(v[:, 0])
+    zone = (1 - ramp(x, .026, .056)) * (1 - ramp(y, .022, .062)) * ramp(y, -.050, -.020) * (1 - ramp(abs(v[:, 2]), .060, .105)); k = np.where(zone > 0)[0]
+    f = f[((y > -.34) & (y < .16))[f].all(1)]; near, i = cKDTree(v[k]).query(v[k], k=min(60, len(k)), distance_upper_bound=.012); ok = np.isfinite(near); i = np.where(ok, i, 0); g = np.where(ok, np.exp(-(near / .006) ** 2), 0); g /= g.sum(1, keepdims=True); most = lambda e: np.quantile(e[zone[k] > .9], .995)
+    def field(A, sides, name):
+        p = drape.bend(A, W, v); add = np.zeros((len(k), 3)); maps = []
+        for s in sides:                                     # a thigh from the side, 1 mm a point: how far a place is outside of its outline, and the way in
+            q = p[:, [2, 1]]; t = f[(v[f][:, :, 0] * s > .040).all(1)]; lo = q[t].min((0, 1)) - .06; im = Image.new("1", tuple(((q[t].max((0, 1)) + .06 - lo) / .001).astype(int))); d = ImageDraw.Draw(im); c = (q - lo) / .001
+            for a in t: d.polygon([tuple(c[j]) for j in a], fill=1)
+            im = binary_closing(np.asarray(im), iterations=3); e = gaussian_filter((distance_transform_edt(~im) - distance_transform_edt(im)) * .001, 3); maps.append((lo, e, np.stack(np.gradient(e, .001)[::-1], -1)))
+        def outside(q):
+            r = []
+            for lo, e, way in maps: c = ((q[:, [2, 1]] - lo) / .001).astype(int); c = np.clip(c, 0, [e.shape[1] - 1, e.shape[0] - 1]); r.append((e[c[:, 1], c[:, 0]], way[c[:, 1], c[:, 0]]))
+            return r
+        worst = lambda q: most(np.max([r[0] for r in outside(q)], 0)); was = worst(p[k])
+        for _ in range(40):
+            r = outside(p[k] + add); step = sum(np.maximum(e + .004, 0)[:, None] * unit(w) for e, w in r) / len(r); add[:, 1:] -= .5 * (zone[k][:, None] * step)[:, ::-1]; add *= np.minimum(1, .030 / np.maximum(np.linalg.norm(add, axis=1), 1e-9))[:, None]; add = (add[i] * g[..., None]).sum(1) * .7 + add * .3
+        M = np.linalg.inv(np.tensordot(W[k], A, 1)[:, :3, :3]); D = np.zeros_like(v); D[k] = np.einsum("nij,nj->ni", M, add); far = np.linalg.norm(D, axis=1)
+        print(f"   {name}: {was * 1000:.0f} mm below the thigh before, {worst(p[k] + add) * 1000:.0f} now; moves at most {np.linalg.norm(add, axis=1).max() * 1000:.0f} mm, {far.max() * 1000:.0f} in the rest pose"); out = []
+        for q, a, b in zip(pieces, off[:-1], off[1:]): m = B.normals(q[0] + D[a:b], q[2]) - B.normals(q[0], q[2]) if b > a else D[a:b]; out.append((D[a:b], m * (far[a:b, None] > 1e-6)))
+        return out
+    both, one = (drape.pose(me.J, me.names, me.par, c, {})(1) for c in ("hug-knees", "lean-hands"))
+    ix = {n: i for i, n in enumerate(me.names)}; X = np.diag([-1., 1, 1, 1]); other = np.stack([X @ one[ix.get(("R" if n[0] == "L" else "L") + n[1:], i) if n[:2] in ("L_", "R_") else i] @ X for i, n in enumerate(me.names)])      # in the clip her right knee is up
+    return list(zip(field(both, (-1, 1), "tuck"), field(other, (-1,), "tuckL"), field(one, (1,), "tuckR")))
 
 class Reopen(Writer):
     """A finished GLB without its suit, open for writing."""
@@ -450,7 +482,7 @@ class Reopen(Writer):
         t = [v for m in j["materials"] for v in tex(m)]; keep("textures", {v["index"] for v in t}, [(v, "index") for v in t])
         keep("images", {x["source"] for x in j["textures"]}, [(x, "source") for x in j["textures"]])
         u = [(p["attributes"], k) for p in prims for k in p["attributes"]] + [(p, "indices") for p in prims] + [(x, k) for p in prims for x in p.get("targets", []) for k in x] + [(s, "inverseBindMatrices") for s in j["skins"]]
-        keep("accessors", {d[k] for d, k in u}, u); u = [(a, "bufferView") for a in j["accessors"]] + [(x, "bufferView") for x in j["images"]] + [(a["sparse"][k], "bufferView") for a in j["accessors"] if "sparse" in a for k in ("indices", "values")]
+        keep("accessors", {d[k] for d, k in u}, u); u = [(a, "bufferView") for a in j["accessors"] if "bufferView" in a] + [(x, "bufferView") for x in j["images"]] + [(a["sparse"][k], "bufferView") for a in j["accessors"] if "sparse" in a for k in ("indices", "values")]
         keep("bufferViews", {d[k] for d, k in u}, u); out = bytearray()
         for v in j["bufferViews"]:
             o = v.get("byteOffset", 0); out += b"\0" * (-len(out) % 4); v["byteOffset"], d = len(out), g.b[o:o + v["byteLength"]]; out += d
@@ -467,8 +499,8 @@ def sewn(o):
     knit = np.cos(2 * np.pi * (X * 8 + np.abs((Y * 10) % 1 - .5) * .9)); return picture(o["trim"], h + .10 * np.cos(2 * np.pi * X * 32), 1.6, sh), picture(o["cords"], knit * .5, 1.2, 1 + .07 * knit)
 
 def dress(name):
-    c = B.CAST[name]; print("== swim", name); me = B.Body(B.SRC / f"chars/{c['src']}.glb"); full = B.full_body(me, B.Body(B.DONOR)); path = B.OUT / f"{name}.glb"
-    prims, left = suit(name, me, full); W = Reopen(path); k = c["h"] / 1.70; o = SUITS[name]; mats = {m["name"]: i for i, m in enumerate(W.j["materials"])}
+    c = B.CAST[name]; print("== swim", name); me = B.source(name); full = B.full_body(me, B.Body(B.DONOR)); path = B.OUT / f"{name}.glb"
+    prims, left, tp, tl = suit(name, me, full); W = Reopen(path); k = c["h"] / 1.70; o = SUITS[name]; mats = {m["name"]: i for i, m in enumerate(W.j["materials"])}
     col, nm = fabric(o); (hc, hn), (cc, cn) = sewn(o); lin = lambda q: [(x / 255) ** 2.2 for x in q] + [1]; white = [1, 1, 1, 1]
     cloth = lambda n, a, b, rough, size: W.material("swim_" + n, pbrMetallicRoughness={"baseColorFactor": white, "metallicFactor": 0., "roughnessFactor": rough, "baseColorTexture": W.tex(a, f"swim_{n}_c", size)}, normalTexture=W.tex(b, f"swim_{n}_n", size))
     M = {"cloth": cloth("cloth", col, nm, .74, 1024), "trim": cloth("trim", hc, hn, .72, 128), "cord": cloth("cord", cc, cn, .70, 128), "metal": W.material("swim_metal", pbrMetallicRoughness={"baseColorFactor": lin((226, 184, 112)), "metallicFactor": 1., "roughnessFactor": .24}),
@@ -480,12 +512,12 @@ def dress(name):
             off = np.cumsum([0] + [len(p[0]) for p in q]); v, n, uv, w = [np.concatenate([p[i] for p in q]) for i in (0, 1, 2, 4)]; f = np.concatenate([p[3] + a for p, a in zip(q, off)])
             top = np.argsort(-w, 1)[:, :4]; tw = np.take_along_axis(w, top, 1); tw /= np.maximum(tw.sum(1, keepdims=True), 1e-9)
             a = {"POSITION": W.acc(v * k, "VEC3", 5126, 34962, True), "NORMAL": W.acc(n, "VEC3", 5126, 34962), "TEXCOORD_0": W.acc(uv, "VEC2", 5126, 34962), "JOINTS_0": W.acc(top, "VEC4", 5123, 34962), "WEIGHTS_0": W.acc(tw, "VEC4", 5126, 34962)}
-            if len(q[0]) > 6: a["COLOR_0"] = W.acc(np.concatenate([p[6] for p in q]), "VEC3", 5126, 34962)
-            out.append({"attributes": a, "indices": W.acc(f.ravel(), "SCALAR", 5125, 34963), "material": m})
-        W.j["meshes"].append({"name": nm_, "primitives": out}); W.j["nodes"].append({"name": nm_, "mesh": len(W.j["meshes"]) - 1, "skin": 0}); W.j["nodes"][0]["children"].append(len(W.j["nodes"]) - 1)
+            if len(q[0]) > 7: a["COLOR_0"] = W.acc(np.concatenate([p[6] for p in q]), "VEC3", 5126, 34962)
+            T = [[np.concatenate([p[-1][s_][i] for p in q]) for i in (0, 1)] for s_ in range(len(TUCKS))]; out.append({"attributes": a, "indices": W.acc(f.ravel(), "SCALAR", 5125, 34963), "material": m, "targets": [{"POSITION": W.acc(t[0] * k, "VEC3", 5126, 34962, True), "NORMAL": W.acc(t[1], "VEC3", 5126, 34962)} for t in T]})
+        W.j["meshes"].append({"name": nm_, "primitives": out, "extras": {"targetNames": TUCKS}, "weights": [0.0] * len(TUCKS)}); W.j["nodes"].append({"name": nm_, "mesh": len(W.j["meshes"]) - 1, "skin": 0}); W.j["nodes"][0]["children"].append(len(W.j["nodes"]) - 1)
     skin = lambda m: mats["head"] if m == "Std_Skin_Head" else next(i for n, i in mats.items() if n.rstrip("0123456789") == m)
-    add("body_swim", [(v, n, uv, f, w, skin(p["mat"]), col_) for p, (v, f, n, uv, w, col_) in zip(full, left) if len(f)]); add("swim_suit", [(*p[:5], M[p[5]]) for p in prims])
-    W.save(path); print("  ", round(path.stat().st_size / 1e6, 1), "MB")
+    add("body_swim", [(v, n, uv, f, w, skin(p["mat"]), col_, t) for p, (v, f, n, uv, w, col_), t in zip(full, left, tl) if len(f)]); add("swim_suit", [(*p[:5], M[p[5]], t) for p, t in zip(prims, tp)])
+    W.save(path); thin(path); print("  ", round(path.stat().st_size / 1e6, 1), "MB")
 
 if __name__ == "__main__":
     for n_ in sys.argv[1:] or SUITS: dress(n_)

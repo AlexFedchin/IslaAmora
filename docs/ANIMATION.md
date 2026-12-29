@@ -33,7 +33,7 @@ A clip is made on an average body. On a real one an arm is thicker or a hip lies
 - Standing clips: `plant()` nails the feet to the ground on each body (they slid up to 8 cm before, now under 1).
 - `hinge()` in `make.py`: a knee only bends backwards; the turn it can't make goes to the hip. `make.py` refuses a clip with a knee over 1° the wrong way.
 - A correction is at most 0.6 radians. If it needs more, the pose in `poses.py` is wrong: draw that again.
-- After a change to a woman's body or swimsuit: `python dev/motion/fit.py` shows what is left; `python dev/motion/make.py` fits all again (about 10 minutes).
+- After a change to a woman's body or swimsuit: `python dev/motion/fit.py` shows what is left; `python dev/motion/fit.py --write bianca` fits only hers again (then `python dev/anim/bake.py`); `python dev/motion/make.py` fits all (about 10 minutes).
 - Look at the result with `look.py --made clip --fit --who naomi`, from two sides.
 
 `make.py` spreads snaps (a wrist or elbow that turns over in one frame) and refuses a clip that still jumps. Stills never show such jumps: a film does.

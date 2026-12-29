@@ -2,6 +2,7 @@
 the way they can. make.py calls it for the clips in CONTACT; the result is a small turn of each joint on top of the clip ("<clip>@<woman>" in human.bin).
 
     python dev/motion/fit.py [clip,clip] [--who freya]        prints what is left, on every body (nothing is written)
+    python dev/motion/fit.py --write bianca                   one woman's body is new: fits every clip to her again (then dev/anim/bake.py)
 """
 import argparse, concurrent.futures as cf, re, sys
 import numpy as np
@@ -139,6 +140,13 @@ def stored(name, who):          # as make.py wrote it
     if k not in z.files: return None
     F = z[k] / 32767; return F[:, :-3].reshape(len(F), -1, 4), F[:, -3:] * 4
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("names", nargs="?", default=",".join(CONTACT)); p.add_argument("--who", default=",".join(T.WOMEN)); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument("names", nargs="?", default=",".join(CONTACT)); p.add_argument("--who", default=",".join(T.WOMEN)); p.add_argument("--write"); a = p.parse_args()
+    if a.write:
+        for f in sorted((T.ROOT / "dev/motion/clips").glob("*.npz")):
+            z = dict(np.load(f)); k = "fit_" + a.write
+            if k not in z: continue
+            q, h = B.load(f.stem); c, d = everyone(f.stem, q, h, [a.write])[a.write]; print(f.stem); show(f.stem, q, h, {a.write: (c, d)})
+            z[k] = (np.clip(np.concatenate([c.reshape(len(c), -1), d / 4], 1), -1, 1) * 32767).round().astype("<i2"); np.savez_compressed(f, **z)
+        sys.exit()
     for n in a.names.split(","):
         q, h = B.load(n); print(n); show(n, q, h, {w: stored(n, w) or everyone(n, q, h, [w])[w] for w in a.who.split(",")})

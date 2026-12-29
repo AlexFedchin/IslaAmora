@@ -14,8 +14,8 @@ const WOMEN := {
 		"likes": ["heart", "fire"], "loves": ["film", "hat"], "meh": ["sunglasses"], "about": "Sees everything, says half of it, slowly. Has never let anyone take a picture of her."},
 	"isadora": {"name": "Isadora", "full": "Isadora Valente", "age": 34, "from": "Positano, Italy", "job": "owner of the villa", "color": Color(0.86, 0.72, 1.0),
 		"likes": ["wit", "heart"], "loves": ["perfume", "rose"], "meh": ["coconut"], "about": "Owns the villa, the silence in a room, and one secret too many. Never raises her voice. Never needs to."},
-	"bianca": {"name": "Bianca", "full": "Bianca Valente", "age": 26, "from": "Positano, Italy", "job": "bartender, professional little sister", "color": Color(1.0, 0.58, 0.78),
-		"likes": ["wit", "fire"], "loves": ["chocolates", "necklace"], "meh": ["perfume"], "about": "Runs the Tipsy Parrot, wins every bet, loses every earring. Isadora's little sister, and tired of the word little."},
+	"bianca": {"name": "Bianca", "full": "Bianca Valente", "age": 26, "from": "Positano, Italy, born in Seoul", "job": "bartender, professional little sister", "color": Color(1.0, 0.58, 0.78),
+		"likes": ["wit", "fire"], "loves": ["chocolates", "necklace"], "meh": ["perfume"], "about": "Runs the Tipsy Parrot, wins every bet, loses every earring. Isadora's little sister, adopted from Seoul as a baby, and tired of the word little."},
 }
 const IDS := ["marisol", "freya", "scarlett", "naomi", "isadora", "bianca"]
 const ITEMS := {

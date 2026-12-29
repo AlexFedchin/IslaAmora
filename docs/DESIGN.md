@@ -14,7 +14,7 @@ Teasing, sensual, romantic. Everyone is an adult (26-34, said in the game). Clot
 | scarlett | Scarlett Voss, London rock singer in hiding | 29 | Fire, Heart (hidden) | husky, slow |
 | naomi | Naomi Baptiste, photographer from Martinique | 30 | Heart, Fire | velvety |
 | isadora | Isadora Valente, Italian owner of the villa | 34 | Wit, Heart | silky, composed |
-| bianca | Bianca Valente, her sister, bartender | 26 | Wit, Fire | cheeky, quick |
+| bianca | Bianca Valente, her adopted sister (born in Seoul), bartender | 26 | Wit, Fire | cheeky, quick |
 
 ## Story
 You got an unsigned invitation. The villa is to be sold on day 7. Lucia, who built the first house here in 1961, loved the lighthouse keeper; seven of her letters are hidden on the island. Found together they tell where the lighthouse keeper left the deed to the bay, and who invited you. With all seven the villa can be saved.

@@ -1,4 +1,4 @@
-# Bianca Valente, 26, Isadora's sister, bartender. Quick, cheeky, wins every bet. Under it: always the little sister; she wants to be taken seriously, once.
+# Bianca Valente, 26, Isadora's sister, bartender. Born in Seoul, adopted by the Valentes when she was one; Isadora was nine. Quick, cheeky, wins every bet. Under it: always the little sister; she wants to be taken seriously, once.
 
 == bianca_1 | who=bianca | where=Behind the bar of the Tipsy Parrot | when=afternoon and evening
 bianca (quick, cheeky): Wait, wait, don't tell me. ...Something sour, with a sweet bit you're embarrassed about. That's your drink. That's also your personality.
@@ -17,6 +17,9 @@ bianca (rattling it off): Bianca. Twenty-six. This is the Tipsy Parrot, that's t
 	! aff bianca 4
 ? | "You run this place on your own?"
 	bianca (proud, a bit too fast): All of it. The books, the ice, the band. My sister thinks I play shop. I made a profit in May.
+	! aff bianca 4
+? heart | "Valente, like the lady of the house?"
+	bianca (warm, amused): My sister! I was one when they brought me home from Seoul. Isa was nine. She got to pick the name, so I was very nearly called Principessa.
 	! aff bianca 4
 bianca (scheming, playful): Okay, new-person bet. I bet you ten coins that by the end of the week you've told me a secret you haven't told anybody.
 ? fire | "And what if you tell me one first?"

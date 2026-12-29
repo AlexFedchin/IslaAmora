@@ -27,6 +27,14 @@ const VIEWS := {
 	"s_isadora_back": {"people": [["isadora", "swim", "hip-easy", "smile"]], "cam": "7.0,1.3,69.2", "to": "6,1.05,72", "hour": 15.5, "fov": 27},
 	"s_bianca": {"people": [["bianca", "swim", "hip-easy", "smile"]], "cam": "5.2,1.3,74.9", "to": "6,1.1,72", "hour": 10.0, "fov": 27},
 	"s_bianca_back": {"people": [["bianca", "swim", "hip-easy", "smile"]], "cam": "7.0,1.3,69.2", "to": "6,1.05,72", "hour": 15.5, "fov": 27},
+	"q_isadora_knees": {"people": [["isadora", "swim", "hug-knees", "smile", "6,0,72", 90]], "cam": "6.7,0.75,75.3", "to": "5.8,0.44,72", "hour": 10.0, "fov": 19},
+	"q_isadora_lean": {"people": [["isadora", "swim", "lean-hands", "smile", "6,0,72", 90]], "cam": "6.7,0.75,75.3", "to": "5.8,0.44,72", "hour": 10.0, "fov": 19},
+	"q_bianca_knees": {"people": [["bianca", "swim", "hug-knees", "smile", "6,0,72", 90]], "cam": "6.7,0.75,75.3", "to": "5.8,0.44,72", "hour": 10.0, "fov": 19},
+	"q_bianca_lean": {"people": [["bianca", "swim", "lean-hands", "smile", "6,0,72", 90]], "cam": "6.7,0.75,75.3", "to": "5.8,0.44,72", "hour": 10.0, "fov": 19},
+	"q_marisol_knees": {"people": [["marisol", "swim", "hug-knees", "smile", "6,0,72", 90]], "cam": "6.7,0.75,75.3", "to": "5.8,0.44,72", "hour": 10.0, "fov": 19},
+	"q_marisol_lean": {"people": [["marisol", "swim", "lean-hands", "smile", "6,0,72", 90]], "cam": "6.7,0.75,75.3", "to": "5.8,0.44,72", "hour": 10.0, "fov": 19},
+	"b_day": {"people": [["bianca", "day", "hip-easy", "smile"]], "cam": "5.2,1.3,74.9", "to": "6,0.95,72", "hour": 10.0, "fov": 34},
+	"b_eve": {"people": [["bianca", "eve", "hip-easy", "smile"]], "cam": "5.2,1.3,74.9", "to": "6,0.95,72", "hour": 10.0, "fov": 34},
 	"speak": {"people": [["bianca", "day", "idle-foldarms", "grin"]], "hour": 10.0, "fov": 17, "close": "bianca", "say": 1.0},
 	"speak2": {"people": [["isadora", "eve", "idle-foldarms", "smile"]], "hour": 18.0, "fov": 17, "close": "isadora", "say": 1.6},
 	"flutter": {"people": [["freya", "day", "idle-foldarms", "smile"]], "hour": 10.0, "fov": 17, "close": "freya", "react": "flutter"},
@@ -275,7 +283,7 @@ func _shoot(n: String, v: Dictionary, cam: Camera3D, out: String) -> void:
 			yaw = k["yaw"]
 			clip = k["clip"]
 		elif q.size() > 4:
-			pos = q[4]
+			pos = _at(q[4]) if q[4] is String else q[4]
 			yaw = deg_to_rad(q[5])
 		var p = Woman.make(q[0], q[1])
 		add_child(p)

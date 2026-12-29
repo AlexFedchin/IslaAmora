@@ -17,14 +17,14 @@ def compact(W):
                 if "indices" in p: p["indices"] = o(p["indices"])
         for s in j["skins"]: s["inverseBindMatrices"] = o(s["inverseBindMatrices"])
     refs(lambda i: use.add(i) or i); order = sorted(use); new = {a: i for i, a in enumerate(order)}; refs(lambda i: new[i])
-    j["accessors"] = [j["accessors"][i] for i in order]; views = sorted({a["bufferView"] for a in j["accessors"]} | {i["bufferView"] for i in j["images"]}); at = {v: i for i, v in enumerate(views)}; old = bytes(W.b); W.b = bytearray(); out = []
+    j["accessors"] = [j["accessors"][i] for i in order]; us = [x for x in j["accessors"] + j["images"] if "bufferView" in x] + [a["sparse"][k] for a in j["accessors"] if "sparse" in a for k in ("indices", "values")]; views = sorted({x["bufferView"] for x in us}); at = {v: i for i, v in enumerate(views)}; old = bytes(W.b); W.b = bytearray(); out = []
     for v in views:
         q = dict(j["bufferViews"][v]); d = old[q.get("byteOffset", 0):q.get("byteOffset", 0) + q["byteLength"]]; W.b += b"\0" * (-len(W.b) % 4); q["byteOffset"] = len(W.b); W.b += d; out.append(q)
-    for x in j["accessors"] + j["images"]: x["bufferView"] = at[x["bufferView"]]
+    for x in us: x["bufferView"] = at[x["bufferView"]]
     j["bufferViews"] = out
 
 def faces(name):
-    c = B.CAST[name]; me = B.Body(B.SRC / f"chars/{c['src']}.glb"); donor = B.Body(B.DONOR); path = B.OUT / f"{name}.glb"; W = swim.Reopen(path); k = c["h"] / 1.70
+    c = B.CAST[name]; me = B.source(name); donor = B.Body(B.DONOR); path = B.OUT / f"{name}.glb"; W = swim.Reopen(path); k = c["h"] / 1.70
     for m, nm in (("Std_Skin_Head", "head"), ("Std_Eyelash", "lash")):
         t, d = me.part(m), donor.part(m); u = B.uv_match(t["uv"], d["uv"], .01); mesh = next(x for x in W.j["meshes"] if x["name"] == nm); p = mesh["primitives"][0]; assert W.j["accessors"][p["attributes"]["POSITION"]]["count"] == len(t["v"])
         T = []
@@ -33,7 +33,7 @@ def faces(name):
             for i, w in l:
                 x = donor.g.target(d, i)
                 if x is not None: D += (x @ donor.R.T * donor.s)[u] * (u >= 0)[:, None] * w
-            T.append({"POSITION": W.acc(D * k, "VEC3", 5126, 34962, True)})
+            T.append({"POSITION": W.acc(me.moved(m, D) * k, "VEC3", 5126, 34962, True)})
         p["targets"] = T; mesh["extras"] = {"targetNames": list(B.SHAPES)}; mesh["weights"] = [0.0] * len(T)
     compact(W); W.save(path); print("== faces", name, len(B.SHAPES), "expressions", round(path.stat().st_size / 1e6, 1), "MB")
 

@@ -33,21 +33,21 @@ for _n, _l, _r in (("mouthSmile", [(68, .55), (66, .24)], 1), ("mouthFrown", [(7
     SHAPES["a_" + _n + "Left"] = _l; SHAPES["a_" + _n + "Right"] = [(i + 1, w) for i, w in _l]
 SHAPES |= {"a_mouthClose": [(123, .42)], "a_mouthFunnel": [(3, .35), (86, .4), (87, .4), (88, .4), (89, .4)], "a_mouthPucker": [(4, 1.1), (3, .2)], "a_mouthLeft": [(108, .7)], "a_mouthRight": [(109, .7)],
            "a_mouthRollLower": [(92, .6), (93, .6)], "a_mouthRollUpper": [(90, .8), (91, .8)], "a_mouthShrugLower": [(115, 1.3)], "a_mouthShrugUpper": [(114, .8)], "a_cheekPuff": [(64, .45), (65, .45)], "a_browInnerUp": [(8, .5), (9, .5), (14, .5), (15, .5)]}
-# name: source, height, hair share kept, outfits: outfit -> (what it is, options). "own" are the source's own clothes.
+# name: source, height, hair share kept, outfits: outfit -> (what it is, options). "own" are the source's own clothes, "wear" those of others: (whose, what, tint).
 CAST = {
     "marisol": dict(src="hg_crop", h=1.69, own=["Female_T_Shirt", "Denim_shorts", "Canvas_shoes"], eve=("corset", {"tint": (5.2, .62, .85)})),
     "freya": dict(src="hg_shirt", h=1.72, own=["Rolled_sleeves_shirt", "Sport_sneakers", "Slim_fit_pants"], eve=("slip", {"tint": (0.62, 0.80, 0.92)})),
     "scarlett": dict(src="hg_jacket", h=1.77, day=("slip", {"tint": (.15, .14, .16)}), over=["Punk_Leather_jacket"], shoes=["High_Heels"], eve=("satin", {"tint": (3.0, 0.30, 0.42)})),
     "naomi": dict(src="jj_anna", h=1.71, day=("floral", {}), eve=("gown", {}), hair=0.38),
     "isadora": dict(src="jj_arianna", h=1.76, day=("swimdress", {}), eve=("corset", {}), hair=0.22, drop=["BodyTail"], heels="hg_jacket"),
-    "bianca": dict(src="jj_walk", h=1.66, day=("slip", {"tint": (1.0, .74, .22)}), eve=("swimdress", {"tint": (0.93, 0.36, 0.28)})),
+    "bianca": dict(src="vera", mould=True, h=1.66, wear=[("hg_shirt", "Rolled_sleeves_shirt", (2.7, 1.95, .72)), ("hg_jacket", "Denim_shorts", None), ("hg_crop", "Canvas_shoes", None)], eve=("reddress", {"tint": (.16, 1.25, .95), "snug": .75})),
 }
 # garments: which way they face (turn about y, degrees), a first guess of the scale, parts to leave out, arms lowered (degrees)
-CLOTH = {"corset": dict(s=.001), "floral": dict(s=.292, yaw=-90), "gown": dict(s=.001), "reddress": dict(s=1.0, skip=[1], arm=14, neck=.15), "satin": dict(s=.001),
+CLOTH = {"corset": dict(s=.001), "floral": dict(s=.292, yaw=-90), "gown": dict(s=.001), "reddress": dict(s=1.0, skip=[1], arm=14, neck=.15, sleeve=.150, top=.090, hem=.012, short=.03, slim=.84), "satin": dict(s=.001),
          "slip": dict(s=1.0, only="ClothPiece"), "strapless": dict(s=.001), "swimdress": dict(s=.001), "tankjeans": dict(s=.001)}
 SKIN = ["Std_Skin_Body", "Std_Skin_Arm", "Std_Skin_Leg", "Std_Nails"]
 EPS = 0.008
-CLOSED = ("gown", "satin", "floral")      # long, without a slit: no leg is ever seen above the hem
+CLOSED = ("gown", "satin", "floral", "reddress")      # long, without a slit: no leg is ever seen above the hem
 
 def bone(n):                       # CC_Base_L_Thigh_04 -> L_Thigh
     p = n.replace("CC_Base_", "").split("_")
@@ -91,6 +91,14 @@ class Body:
             self.par.append(-1 if p is None else idx[p])
     def place(self, v): return v @ self.R.T * self.s + self.t
     def part(self, mat): return next((r for r in self.parts if r["mat"] == mat), None)
+
+    moved = staticmethod(lambda part, D: D)                   # a chance to fit the expressions to other lids (mould.py)
+
+def source(name):
+    """The model a woman is made of."""
+    me = Body(SRC / f"chars/{CAST[name]['src']}.glb")
+    if CAST[name].get("mould"): import mould; mould.apply(me)
+    return me
 
 def reindex(W, frm, to):           # weights from one skeleton's bone order into another's
     ix = {n: i for i, n in enumerate(to)}; out = np.zeros((len(W), len(to)))
@@ -139,6 +147,22 @@ def full_body(me, donor):
         n = N[o:o + len(p["v"])]; neck = me.J[me.names.index("NeckTwist01")][1] - .01; p["n"] = np.where((p["ok"] & (p["v"][:, 1] > neck))[:, None], p["tn"], n)
     return out
 
+def carry(src, mats, me, full, donor):
+    """Clothes that another Character Creator woman wears, moved onto this one. Both bodies have the same points, so every point of the cloth moves as the skin under it does and keeps its distance."""
+    she = Body(SRC / f"chars/{src}.glb"); hers = {p["mat"]: p for p in full_body(she, donor)}; a = [hers[p["mat"]] for p in full if p["mat"] in hers]; b = [p for p in full if p["mat"] in hers]
+    A, D_ = np.concatenate([p["v"] for p in a]), np.concatenate([q["v"] - p["v"] for p, q in zip(a, b)]); tree = cKDTree(A); off = np.cumsum([0] + [len(p["v"]) for p in a]); F = np.concatenate([p["f"] + o for p, o in zip(a, off)])
+    sa = samples(A, F, normals(A, F), D_); B_ = A + D_; sb = samples(B_, F, normals(B_, F), D_); ta, tb = cKDTree(sa[0]), cKDTree(sb[0]); out = []
+    def signed(t, s, p): d, i = t.query(p); q = ((p - s[0][i]) * s[1][i]).sum(1); return np.where(q < 0, -d, d), i
+    for m in mats:
+        for r in [r for r in she.parts if r["mat"] == m]:
+            _, uq, inv = np.unique(np.round(r["v"], 5), axis=0, return_index=True, return_inverse=True); v = r["v"][uq]; d, i = ta.query(v, k=60); w = 1 / (d + .012) ** 2; w /= w.sum(1, keepdims=True); x = v + (sa[2][i] * w[..., None]).sum(1)
+            nb = cKDTree(v).query(v, k=13)[1]; want = np.clip(signed(ta, sa, v)[0], .003, .02); more = np.zeros_like(x)
+            for step in range(14):                          # no nearer to her skin than it was to the other one's
+                s, i = signed(tb, sb, x + more); more = more + sb[1][i] * np.where(s > -.06, np.maximum(want - s, 0), 0)[:, None]
+                if step < 12: more = .4 * more + .6 * more[nb].mean(1)
+            x = (x + more)[inv.ravel()]; out.append({**r, "v": x, "n": normals(x, r["f"]), "W": reindex(r["W"], she.names, me.names), "g": she.g})
+    return out
+
 def lbs(W, v, J, turns, par, inverse=False):
     """Bend the rest pose: turns = {bone index: 3x3}; joints without one follow their parent."""
     n = len(J); M = [None] * n
@@ -170,8 +194,8 @@ def garment(name):
         R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]); r["v"] = v @ R.T * o["s"]; out.append(r)
     return g, out
 
-def fit(name, body, J, names, par):
-    """The garment's parts placed on this body, with weights."""
+def fit(name, body, J, names, par, snug=0.):
+    """The garment's parts placed on this body, with weights. snug: how much of the air between cloth and body is taken in from the chest to the hips."""
     g, parts = garment(name); o = CLOTH[name]; ix = {n: i for i, n in enumerate(names)}
     bv = np.concatenate([p["v"] for p in body]); bn = np.concatenate([p["n"] for p in body]); bW = np.concatenate([p["W"] for p in body])
     off = np.cumsum([0] + [len(p["v"]) for p in body]); bf = np.concatenate([p["f"] + k for p, k in zip(body, off)])
@@ -204,6 +228,13 @@ def fit(name, body, J, names, par):
         d, s, i = signed(base + disp); need = np.maximum(EPS - s, 0); need[need > .09] = 0; push = sn[i] * need[:, None]; disp = disp + push
         if it < 12: disp = np.where(need[:, None] > 0, .5 * disp + .5 * disp[nb].mean(1), .25 * disp + .75 * disp[nb].mean(1))
     w = base + disp
+    if snug:
+        for _ in range(6):
+            d, s, i = signed(w); y = w[:, 1]; hipy = J[ix["Hip"]][1]; k = np.clip((y - hipy + .16) / .14, 0, 1) * np.clip((J[ix["L_Upperarm"]][1] - (.02 if "top" in o else .09) - y) / .06, 0, 1) * (s < .12); pull = -np.maximum(s - EPS - .004, 0)[:, None] * sn[i] * (k * snug * .45)[:, None]
+            for _ in range(10): pull = .3 * pull + .7 * pull[nb].mean(1)
+            w = w + pull; d, s, i = signed(w); w = w + sn[i] * (np.maximum(EPS - s, 0) * (s > -.05))[:, None]
+    if "slim" in o:                                          # a narrower skirt, down to the knees
+        a, b = J[ix["Hip"]][1] - .08, J[ix["L_Calf"]][1]; w[:, [0, 2]] *= 1 - (1 - o["slim"]) * np.clip((a - w[:, 1:2]) / (a - b), 0, 1.2)
     # weights from the skin next to it
     d, i = tree.query(w, k=6); ww = 1 / (d + .003); ww /= ww.sum(1, keepdims=True); W = (sW[i] * ww[..., None]).sum(1)
     if "arm" not in o:
@@ -217,6 +248,9 @@ def fit(name, body, J, names, par):
         for sd, k in (("L", side), ("R", 1 - side)):
             S[:, ix[sd + "_Thigh"]] += (1 - hipshare) * k * (1 - low); S[:, ix[sd + "_Calf"]] += (1 - hipshare) * k * low
         S[:, ix["Pelvis"] if "Pelvis" in ix else hip] += hipshare; W = W * (1 - below[:, None]) + S * below[:, None]
+    if "top" in o:                                           # nothing on the shoulders: they don't pull it along
+        for n, k in ix.items():
+            if any(a in n for a in ("Upperarm", "Forearm", "Elbow", "Clavicle", "Neck", "Head")): W[:, ix["Spine02"]] += W[:, k]; W[:, k] = 0
     W = W / np.maximum(W.sum(1, keepdims=True), 1e-9)
     for _ in range(8): W = .4 * W + .6 * W[nb].mean(1)
     if turns: w = lbs(W, w, J, turns, par, inverse=True)
@@ -226,6 +260,11 @@ def fit(name, body, J, names, par):
     allf = np.concatenate([r["f"] + a for r, a in zip(parts, lens)]); N = normals(v, allf)
     for r, a, b in zip(parts, lens[:-1], lens[1:]):
         n = N[a:b]; r["n"] = n
+        if "sleeve" in o: sleeveless(r, J, names, o["sleeve"])
+        if "short" in o:                                     # ends this far above the knees
+            y = J[ix["L_Calf"]][1] + o["short"]; cut(r, y); r["f"] = r["f"][~(r["v"][:, 1][r["f"]] < y - 1e-6).any(1)]; r["v"], r["f"], r["n"], r["uv"], r["W"] = compact(r["v"], r["f"], r["n"], r["uv"], r["W"])
+        if "top" in o:                                       # a straight edge this far under the shoulder joints: strapless
+            y = J[ix["L_Upperarm"]][1] - o["top"]; cut(r, y); r["f"] = r["f"][~(r["v"][:, 1][r["f"]] > y + 1e-6).any(1)]; r["v"], r["f"], r["n"], r["uv"], r["W"] = compact(r["v"], r["f"], r["n"], r["uv"], r["W"])
     return g, parts
 
 def covered(v, n, tv, tf, far):
@@ -269,6 +308,14 @@ def smooth_skin(im):
         a = a * (1 - k) + ring.mean(0) * k
     return Image.fromarray(a.astype("u1"))
 
+def sleeveless(r, J, names, wide):
+    """The sleeves off, in a straight line down each side at this distance from the middle."""
+    shoulder = J[names.index("L_Upperarm")][1]
+    for sg in (-1, 1):
+        v = r["v"].copy(); up = v[:, 1] > shoulder - .22 - np.maximum(sg * v[:, 0] - .20, 0) * 1.5; n0 = len(v); y = v[:, 1].copy(); r["v"] = np.stack([y, np.where(up, sg * v[:, 0], np.minimum(sg * v[:, 0], wide - .001)), v[:, 2]], 1); cut(r, wide)
+        r["f"] = r["f"][~(r["v"][:, 1][r["f"]] > wide + 1e-6).any(1)]; q = r["v"]; r["v"] = np.stack([sg * q[:, 1], q[:, 0], q[:, 2]], 1); r["v"][:n0] = v
+    r["v"], r["f"], r["n"], r["uv"], r["W"] = compact(r["v"], r["f"], r["n"], r["uv"], r["W"])
+
 def cut(p, line):
     """Split the triangles of a part at the height `line`, so that a border there is straight."""
     v, n, uv, w = [list(p[k]) for k in ("v", "n", "uv", "W")]; Y = p["v"][:, 1]; out = []; made = {}
@@ -286,7 +333,7 @@ def cut(p, line):
     p.update(v=np.array(v), n=np.array(n), uv=np.array(uv), W=np.array(w), f=np.array(out))
 
 def build(name):
-    c = CAST[name]; print("==", name); me = Body(SRC / f"chars/{c['src']}.glb"); donor = Body(DONOR); W = Writer(); k = c["h"] / 1.70
+    c = CAST[name]; print("==", name); me = source(name); donor = Body(DONOR); W = Writer(); k = c["h"] / 1.70
     nj = len(me.names); root = 1; J = me.J * k
     W.j["nodes"][0]["children"] = [1]                       # joints: nodes 1..nj, no turns
     for i, n in enumerate(me.names):
@@ -341,7 +388,7 @@ def build(name):
             for i, w in l:
                 x = donor.g.target(d, i)
                 if x is not None: D += (x @ donor.R.T * donor.s)[u] * (u >= 0)[:, None] * w
-            sh.append(D)
+            sh.append(me.moved(m, D))
         add(nm, [(t["v"], t["n"], t["uv"], t["f"], t["W"], mat(me.g, t["matid"], nm, 2048 if nm == "head" else 512), sh)], list(SHAPES))
     # ---- eyes, teeth, tongue, hair
     eyes = [r for r in me.parts if r["mat"] in ("Std_Cornea_R", "Std_Cornea_L", "Eye_Left", "Eye_Right")] or [r for r in me.parts if ("Std_Eye_" in r["mat"] and "Occ" not in r["mat"]) or r["mat"] == "Ga_Eye"]
@@ -354,7 +401,7 @@ def build(name):
             from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
             _, lab = connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v), len(v))), False)
             f = f[np.random.default_rng(3).random(lab.max() + 1)[lab[f[:, 0]]] < keep]
-        v, f, n, uv, w = compact(v, f, r["n"], r["uv"], r["W"]); prims.append((v, n, uv, f, w, mat(me.g, r["matid"], "hair_" + r["mat"], 1024, True)))
+        v, f, n, uv, w = compact(v, f, r["n"], r["uv"], r["W"]); prims.append((v, n, uv, f, w, mat(r.get("g", me.g), r["matid"], "hair_" + r["mat"], 1024, True)))
     add("hair", prims); print("   hair", sum(len(p[0]) for p in prims), "vertices")
     # ---- skin and clothes
     skins = {m: mat(me.g, me.part(m)["matid"], m, 1024) for m in SKIN}; skins["Std_Skin_Head"] = mat(me.g, me.part("Std_Skin_Head")["matid"], "head", 2048)
@@ -363,9 +410,16 @@ def build(name):
         add("body_day", [(r["v"], r["n"], r["uv"], r["f"], r["W"], skins[m]) for m in SKIN for r in [me.part(m)]])
         own = [r for r in me.parts if any(r["mat"].startswith(o) or r["name"].startswith(o) for o in c["own"])]
         add("day_own", [(r["v"], r["n"], r["uv"], r["f"], r["W"], mat(me.g, r["matid"], "day_" + r["mat"] + str(i), 1024, False)) for i, r in enumerate(own)])
+    if "wear" in c:
+        full = full_body(me, donor); on = [({**r}, t) for src, m, t in c["wear"] for r in carry(src, [m], me, full, donor)]; off = np.cumsum([0] + [len(r["v"]) for r, _ in on]); cv, cf = np.concatenate([r["v"] for r, _ in on]), np.concatenate([r["f"] + a for (r, _), a in zip(on, off)]); prims = []
+        for p in full:
+            hid = covered(p["v"], p["n"], cv, cf, .05); f = p["f"][~hid[p["f"]].all(1)]
+            if len(f): v, f, n, uv, w = compact(p["v"], f, p["n"], p["uv"], p["W"]); prims.append((v, n, uv, f, w, skins[p["mat"]]))
+        add("body_day", prims); print(f"   soles {-min(r['v'][:, 1].min() for r, _ in on) * 1000:.0f} mm under her bare feet (woman.gd: SOLES)")
+        add("day_own", [(r["v"], r["n"], r["uv"], r["f"], r["W"], mat(r["g"], r["matid"], f"day_{r['mat']}", 1024, False, t)) for r, t in on])
     for when in ("day", "eve"):
         if when not in c: continue
-        full = full_body(me, donor); nm, o = c[when]; g, parts = fit(nm, full, me.J, me.names, me.par); tv = np.concatenate([r["v"] for r in parts]); off = np.cumsum([0] + [len(r["v"]) for r in parts]); tf = np.concatenate([r["f"] + a for r, a in zip(parts, off)])
+        full = full_body(me, donor); nm, o = c[when]; g, parts = fit(nm, full, me.J, me.names, me.par, o.get("snug", 0.)); tv = np.concatenate([r["v"] for r in parts]); off = np.cumsum([0] + [len(r["v"]) for r in parts]); tf = np.concatenate([r["f"] + a for r, a in zip(parts, off)])
         sat, posed = drape.seat(parts, full, me.J, me.names, me.par, samples, normals); sf = tf
         for r, q in zip(parts, sat): r["sit"] = [(q[0], q[1])]
         sv_ = np.concatenate([q[2] for q in sat])
@@ -414,14 +468,14 @@ def build(name):
         prims = lined; shoes = [r for r in me.parts if any(r["mat"].startswith(s) for s in c.get("shoes", []))]
         for p in full:
             hid = covered(p["v"], p["n"], ov, of, .16); pv = posed(p)         # and still covered when she sits
-            pn = normals(pv, p["f"]); shown = (p["v"][:, 1] < jy("Hip")) & ~covered(pv, pn, sv_, sf, .16) & ~covered(pv, -pn, sv_, sf, .04); leg = (p["v"][:, 1] < jy("Hip")) & (p["v"][:, 1] > tv[:, 1].min() + .14)
+            pn = normals(pv, p["f"]); shown = (p["v"][:, 1] < jy("Hip")) & ~covered(pv, pn, sv_, sf, .16) & ~covered(pv, -pn, sv_, sf, .04); leg = (p["v"][:, 1] < jy("Hip")) & (p["v"][:, 1] > tv[:, 1].min() + CLOTH[nm].get("hem", .14))
             if nm in CLOSED: hid |= leg
             elif nm != "swimdress": hid &= ~joined(p, shown & hid, ~hid)      # a knee that only pokes through stays hidden
             if over: hid |= covered(p["v"], -p["n"], jv, jf, .035)          # skin that would poke through the jacket
             if lent: hid |= covered(p["v"], p["n"], lent[0][0], lent[0][3], .03) | (p["v"][:, 1] < .035)
             f = p["f"][~hid[p["f"]].all(1)]
             if shoes and p["mat"] in ("Std_Skin_Leg", "Std_Nails"):     # in heels: only the skin the source shows
-                r = me.part(p["mat"]); h2 = (covered(r["v"], r["n"], tv, tf, .16) & covered(posed(r), normals(posed(r), r["f"]), sv_, sf, .16)) | (r["v"][:, 1] > (tv[:, 1].min() + .14 if nm in CLOSED else low)); f2 = r["f"][~h2[r["f"]].any(1)]; 
+                r = me.part(p["mat"]); h2 = (covered(r["v"], r["n"], tv, tf, .16) & covered(posed(r), normals(posed(r), r["f"]), sv_, sf, .16)) | (r["v"][:, 1] > (tv[:, 1].min() + CLOTH[nm].get("hem", .14) if nm in CLOSED else low)); f2 = r["f"][~h2[r["f"]].any(1)]; 
                 if len(f2): v, f2, n, uv, w = compact(r["v"], f2, r["n"], r["uv"], r["W"]); prims.append((v, n, uv, f2, w, skins[p["mat"]]))
                 continue
             if len(f): v, f, n, uv, w = compact(p["v"], f, p["n"], p["uv"], p["W"]); prims.append((v, n, uv, f, w, skins[p["mat"]]))
